@@ -59,11 +59,28 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   }
 
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
+  const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
+  expect(v02Ids).toContain("alert-dialog");
+  expect(v02Ids).toContain("dialog");
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
     "image-card",
   ]);
+
+  for (const [id, name] of [
+    ["alert-dialog", "AlertDialog"],
+    ["dialog", "Dialog"],
+  ] as const) {
+    const entry = DEMO_REGISTRY.find((item) => item.id === id);
+    expect(entry).toMatchObject({
+      id,
+      name,
+      category: "Overlays",
+      milestone: "v0.2",
+    });
+    expect(typeof entry?.demo).toBe("function");
+  }
 });
 
 test("navigates Overview, Button, and Card demos with isolated canvas mounting", async () => {
@@ -148,11 +165,25 @@ test("filters sidebar components by keyword search and milestone", async () => {
 
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-dialog")).toBe(true);
+  expect(app.shows("id:nav-alert-dialog")).toBe(true);
+
+  await app.press("id:filter-v0.3");
+  expect(app.shows("id:nav-dialog")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-dialog")).toBe(true);
+  expect(app.shows("id:nav-alert-dialog")).toBe(true);
+
+  // Navigate to v0.2 Dialog and AlertDialog demos in isolation
+  await app.press("id:nav-dialog");
+  expect(app.shows("id:demo-dialog")).toBe(true);
+  await app.press("id:nav-alert-dialog");
+  expect(app.shows("id:demo-alert-dialog")).toBe(true);
+  expect(app.shows("id:demo-dialog")).toBe(false);
 });
 
 test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {

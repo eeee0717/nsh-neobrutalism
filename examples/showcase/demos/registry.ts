@@ -1,9 +1,11 @@
 import type { JSX } from "nsh";
 import { AlertDemo } from "./alert";
+import { AlertDialogDemo } from "./alert-dialog";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
+import { DialogDemo } from "./dialog";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
@@ -69,6 +71,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: AlertDemo,
   },
   {
+    id: "alert-dialog",
+    name: "AlertDialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Blocking confirmation modal with role=alertdialog, default/sm sizes, and media slot.",
+    demo: AlertDialogDemo,
+  },
+  {
     id: "badge",
     name: "Badge",
     category: "Data Display",
@@ -99,6 +109,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Tri-state toggle box supporting checked, unchecked, and indeterminate states.",
     demo: CheckboxDemo,
+  },
+  {
+    id: "dialog",
+    name: "Dialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Centered modal dialog with bg-black/80 backdrop, focus trap, and close button.",
+    demo: DialogDemo,
   },
   {
     id: "empty",

@@ -4,11 +4,35 @@ import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
+import {
+  AlertDialog as SubpathAlertDialog,
+  AlertDialogAction as SubpathAlertDialogAction,
+  AlertDialogCancel as SubpathAlertDialogCancel,
+  AlertDialogContent as SubpathAlertDialogContent,
+  alertDialogContentVariants,
+  AlertDialogDescription as SubpathAlertDialogDescription,
+  AlertDialogFooter as SubpathAlertDialogFooter,
+  AlertDialogHeader as SubpathAlertDialogHeader,
+  AlertDialogMedia as SubpathAlertDialogMedia,
+  AlertDialogTitle as SubpathAlertDialogTitle,
+  AlertDialogTrigger as SubpathAlertDialogTrigger,
+} from "nsh-neobrutalism/alert-dialog";
 import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
 import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
 import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import {
+  Dialog as SubpathDialog,
+  DialogClose as SubpathDialogClose,
+  DialogContent as SubpathDialogContent,
+  dialogContentVariants,
+  DialogDescription as SubpathDialogDescription,
+  DialogFooter as SubpathDialogFooter,
+  DialogHeader as SubpathDialogHeader,
+  DialogTitle as SubpathDialogTitle,
+  DialogTrigger as SubpathDialogTrigger,
+} from "nsh-neobrutalism/dialog";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
@@ -174,7 +198,11 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-case subpath exports", () => {
+const V02_COMPONENT_IDS = ["alert-dialog", "dialog"] as const;
+
+const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
+
+test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
   expect(pkgManifest.dependencies).toMatchObject({
     "nsh-icon": "^0.2",
     "nsh-icon-lucide": "^0.2",
@@ -184,7 +212,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
     "nsh-neobrutalism",
     "nsh-neobrutalism/theme",
     "nsh-neobrutalism/cn",
-    ...V01_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
+    ...ALL_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
@@ -193,7 +221,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel exports v0.1 foundation symbols, matches all 18 subpath exports, and does not re-export icons", () => {
+test("root barrel exports foundation & v0.2 symbols, matches all subpath exports, and does not re-export icons", () => {
   expect(typeof rootBarrel.cn).toBe("function");
   expect(rootBarrel.cn).toBe(cn);
   expect(typeof rootBarrel.applyPalette).toBe("function");
@@ -212,6 +240,18 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(typeof rootBarrel.AlertDescription).toBe("function");
   expect(rootBarrel.alertVariants).toBe(alertVariants);
 
+  expect(rootBarrel.AlertDialog).toBe(SubpathAlertDialog);
+  expect(rootBarrel.AlertDialogTrigger).toBe(SubpathAlertDialogTrigger);
+  expect(rootBarrel.AlertDialogContent).toBe(SubpathAlertDialogContent);
+  expect(rootBarrel.AlertDialogHeader).toBe(SubpathAlertDialogHeader);
+  expect(rootBarrel.AlertDialogFooter).toBe(SubpathAlertDialogFooter);
+  expect(rootBarrel.AlertDialogMedia).toBe(SubpathAlertDialogMedia);
+  expect(rootBarrel.AlertDialogTitle).toBe(SubpathAlertDialogTitle);
+  expect(rootBarrel.AlertDialogDescription).toBe(SubpathAlertDialogDescription);
+  expect(rootBarrel.AlertDialogAction).toBe(SubpathAlertDialogAction);
+  expect(rootBarrel.AlertDialogCancel).toBe(SubpathAlertDialogCancel);
+  expect(rootBarrel.alertDialogContentVariants).toBe(alertDialogContentVariants);
+
   expect(rootBarrel.Badge).toBe(SubpathBadge);
   expect(rootBarrel.badgeVariants).toBe(badgeVariants);
 
@@ -227,6 +267,16 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(typeof rootBarrel.CardFooter).toBe("function");
 
   expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
+
+  expect(rootBarrel.Dialog).toBe(SubpathDialog);
+  expect(rootBarrel.DialogTrigger).toBe(SubpathDialogTrigger);
+  expect(rootBarrel.DialogContent).toBe(SubpathDialogContent);
+  expect(rootBarrel.DialogHeader).toBe(SubpathDialogHeader);
+  expect(rootBarrel.DialogFooter).toBe(SubpathDialogFooter);
+  expect(rootBarrel.DialogTitle).toBe(SubpathDialogTitle);
+  expect(rootBarrel.DialogDescription).toBe(SubpathDialogDescription);
+  expect(rootBarrel.DialogClose).toBe(SubpathDialogClose);
+  expect(rootBarrel.dialogContentVariants).toBe(dialogContentVariants);
 
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
@@ -270,13 +320,20 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all 18 v0.1 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all v0.1 and v0.2 components with valid categories and milestones", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
   expect(new Set(ids).size).toBe(ids.length);
-  expect([...ids].sort()).toEqual([...V01_COMPONENT_IDS].sort());
+  expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
+
+  const v01Set = new Set<string>(V01_COMPONENT_IDS);
+  const v02Set = new Set<string>(V02_COMPONENT_IDS);
 
   for (const entry of DEMO_REGISTRY) {
-    expect(entry.milestone).toBe("v0.1");
+    if (v01Set.has(entry.id)) {
+      expect(entry.milestone).toBe("v0.1");
+    } else if (v02Set.has(entry.id)) {
+      expect(entry.milestone).toBe("v0.2");
+    }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }
@@ -384,4 +441,41 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("dialogContentVariants and alertDialogContentVariants use zero-warning built-in tokens, explicit centering, and append class last", () => {
+  const dialogDef = dialogContentVariants({ class: "max-w-xl" });
+  expect(dialogDef).not.toContain("transition-all");
+  expect(dialogDef).not.toContain("bg-main");
+  expect(dialogDef).not.toContain("bg-secondary-background");
+  expect(dialogDef).not.toContain("bg-overlay");
+  expect(dialogDef).not.toContain("rounded-(--radius-base)");
+  expect(dialogDef).not.toContain("#000000");
+  expect(dialogDef).toContain("m-auto");
+  expect(dialogDef).toContain("w-full");
+  expect(dialogDef).toContain("max-w-lg");
+  expect(dialogDef).toContain("border-2");
+  expect(dialogDef).toContain("border-border");
+  expect(dialogDef).toContain("rounded-(--radius)");
+  expect(dialogDef).toContain("bg-background");
+  expect(dialogDef).toContain("text-foreground");
+  expect(dialogDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(dialogDef.endsWith("max-w-xl")).toBe(true);
+
+  const alertDef = alertDialogContentVariants();
+  expect(alertDef).not.toContain("transition-all");
+  expect(alertDef).not.toContain("bg-main");
+  expect(alertDef).not.toContain("bg-overlay");
+  expect(alertDef).not.toContain("rounded-(--radius-base)");
+  expect(alertDef).not.toContain("#000000");
+  expect(alertDef).toContain("m-auto");
+  expect(alertDef).toContain("w-full");
+  expect(alertDef).toContain("max-w-lg");
+  expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+
+  const alertSm = alertDialogContentVariants({ size: "sm", class: "p-8" });
+  expect(alertSm).toContain("w-full");
+  expect(alertSm).toContain("max-w-sm");
+  expect(alertSm).not.toContain("max-w-lg");
+  expect(alertSm.endsWith("p-8")).toBe(true);
 });

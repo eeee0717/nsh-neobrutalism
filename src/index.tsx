@@ -12,6 +12,31 @@ export {
 } from "./components/Alert";
 
 export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  alertDialogContentVariants,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  type AlertDialogActionProps,
+  type AlertDialogCancelProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogFooterProps,
+  type AlertDialogHeaderProps,
+  type AlertDialogMediaProps,
+  type AlertDialogProps,
+  type AlertDialogSize,
+  type AlertDialogTitleProps,
+  type AlertDialogTriggerProps,
+} from "./components/AlertDialog";
+
+export {
   Badge,
   badgeVariants,
   type BadgeProps,
@@ -45,6 +70,26 @@ export {
 } from "./components/Card";
 
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  dialogContentVariants,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  type DialogCloseProps,
+  type DialogContentProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogProps,
+  type DialogTitleProps,
+  type DialogTriggerProps,
+} from "./components/Dialog";
 
 export {
   Empty,
