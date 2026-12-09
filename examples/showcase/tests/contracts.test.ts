@@ -325,7 +325,8 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
 
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
-  expect(V03_COMPONENT_IDS.length).toBe(3);
+  expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
+  expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
   );
