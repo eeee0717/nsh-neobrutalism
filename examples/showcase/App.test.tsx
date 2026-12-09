@@ -1,43 +1,201 @@
 import { expect, open, test } from "nsh/test";
-import { applyPalette, colors, type ColorMode } from "nsh-neobrutalism";
+import { colors } from "nsh-neobrutalism";
+import {
+  CATEGORIES,
+  DEMO_REGISTRY,
+  filterDemos,
+  MILESTONES,
+} from "./demos/registry";
+import { snap } from "./tests/helpers/visual";
 
-test("renders blue monochromatic default and increments counter", async () => {
-  const app = await open("./App.tsx");
+test("registry defines ordered categories, milestones, and v0.1 Button & Card demos", () => {
+  expect(CATEGORIES).toEqual([
+    "Core",
+    "Inputs",
+    "Feedback",
+    "Overlays",
+    "Navigation",
+    "Layout",
+    "Data Display",
+  ]);
+  expect(MILESTONES).toEqual(["v0.1", "v0.2", "v0.3", "v1.0"]);
+
+  const ids = DEMO_REGISTRY.map((entry) => entry.id);
+  expect(ids).toContain("button");
+  expect(ids).toContain("card");
+  expect(new Set(ids).size).toBe(ids.length);
+
+  const button = DEMO_REGISTRY.find((entry) => entry.id === "button");
+  expect(button).toMatchObject({
+    id: "button",
+    name: "Button",
+    category: "Core",
+    milestone: "v0.1",
+  });
+  expect(typeof button?.demo).toBe("function");
+
+  const card = DEMO_REGISTRY.find((entry) => entry.id === "card");
+  expect(card).toMatchObject({
+    id: "card",
+    name: "Card",
+    category: "Layout",
+    milestone: "v0.1",
+  });
+  expect(typeof card?.demo).toBe("function");
+
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBeGreaterThanOrEqual(2);
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
+  expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual(["card"]);
+});
+
+test("navigates Overview, Button, and Card demos with isolated canvas mounting", async () => {
+  const app = await open("./App.tsx", {
+    platform: "macos",
+    width: 1120,
+    height: 760,
+  });
+
   expect(app.texts()).toContain("NSH Neobrutalism");
-  expect(app.texts()).toContain("Palette: monochromatic / blue");
+  expect(app.shows("id:demo-overview")).toBe(true);
+  expect(app.shows("id:demo-button")).toBe(false);
+  expect(app.shows("id:demo-card")).toBe(false);
+  expect(app.shows("id:nav-button")).toBe(true);
+  expect(app.shows("id:nav-card")).toBe(true);
+  await snap(app, "showcase", "overview");
+
+  // Navigate to Button demo
+  await app.press("id:nav-button");
+  expect(app.shows("id:demo-button")).toBe(true);
+  expect(app.shows("id:demo-overview")).toBe(false);
+  expect(app.shows("id:demo-card")).toBe(false);
   expect(app.texts()).toContain("Pressed count: 0");
 
-  await app.press("Default");
-  await app.press("Neutral");
-  await app.press("Reverse");
+  await app.press("id:demo-btn-default");
+  await app.press("id:demo-btn-neutral");
+  await app.press("id:demo-btn-reverse");
   expect(app.texts()).toContain("Pressed count: 3");
-
-  await app.press("Reset Counter");
+  await expect(app.press("id:demo-btn-disabled")).rejects.toMatchObject({
+    code: "ERR_NSH_TEST_DISABLED",
+  });
+  await app.press("id:demo-btn-reset");
   expect(app.texts()).toContain("Pressed count: 0");
+  await snap(app, "showcase", "button");
+
+  // Navigate to Card demo
+  await app.press("id:nav-card");
+  expect(app.shows("id:demo-card")).toBe(true);
+  expect(app.shows("id:demo-button")).toBe(false);
+  expect(app.texts()).toContain("Saved interactions: 0");
+  await app.press("id:demo-card-action");
+  expect(app.texts()).toContain("Saved interactions: 1");
+  await snap(app, "showcase", "card");
+
+  // Return to Overview
+  await app.press("id:nav-overview");
+  expect(app.shows("id:demo-overview")).toBe(true);
+  expect(app.shows("id:demo-card")).toBe(false);
 });
 
-test("switches between monochromatic and duotone modes and palettes", async () => {
-  const app = await open("./App.tsx");
-  await app.press("emerald");
-  expect(app.texts()).toContain("Palette: monochromatic / emerald");
+test("filters sidebar components by keyword search and milestone", async () => {
+  const app = await open("./App.tsx", {
+    platform: "macos",
+    width: 1120,
+    height: 760,
+  });
 
-  await app.press("Duotone");
-  expect(app.texts()).toContain("Palette: duotone / emerald");
+  // Keyword search narrows matching entries
+  await app.type("id:sidebar-search", "car");
+  expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-button")).toBe(false);
 
-  await app.press("violet");
-  expect(app.texts()).toContain("Palette: duotone / violet");
+  // Non-matching search shows empty state
+  await app.clear("id:sidebar-search");
+  await app.type("id:sidebar-search", "zzz");
+  expect(app.shows("id:nav-card")).toBe(false);
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:sidebar-empty")).toBe(true);
+
+  await app.clear("id:sidebar-search");
+  expect(app.shows("id:nav-button")).toBe(true);
+  expect(app.shows("id:nav-card")).toBe(true);
+
+  // Milestone filters
+  await app.press("id:filter-v0.1");
+  expect(app.shows("id:nav-button")).toBe(true);
+  expect(app.shows("id:nav-card")).toBe(true);
+
+  await app.press("id:filter-v0.2");
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:sidebar-empty")).toBe(true);
+
+  await app.press("id:filter-all");
+  expect(app.shows("id:nav-button")).toBe(true);
+  expect(app.shows("id:nav-card")).toBe(true);
 });
 
-test("applies all 17 monochromatic and 13 duotone palettes via setTheme", async () => {
-  await open("./App.tsx");
+test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {
+  const app = await open("./App.tsx", {
+    platform: "macos",
+    width: 1120,
+    height: 760,
+  });
+
+  // Navigate to Button demo so palette colors and flex-row layout flip are observable
+  await app.press("id:nav-button");
+  expect(app.texts()).toContain("Palette: monochromatic / blue");
+  expect(app.texts()).toContain("RTL: Off");
+
+  // Verify LTR horizontal order before RTL toggle
+  const ltrFirst = app.layout("id:demo-btn-default");
+  const ltrSecond = app.layout("id:demo-btn-neutral");
+  expect(ltrFirst).not.toBeNull();
+  expect(ltrSecond).not.toBeNull();
+  expect(ltrFirst!.x).toBeLessThan(ltrSecond!.x);
+  expect(ltrFirst!.clipped).toBe(false);
+
+  // Toggle RTL On -> flex-row order flips cleanly inside demo canvas
+  await app.press("id:rtl-toggle");
+  expect(app.texts()).toContain("RTL: On");
+  const rtlFirst = app.layout("id:demo-btn-default");
+  const rtlSecond = app.layout("id:demo-btn-neutral");
+  expect(rtlFirst).not.toBeNull();
+  expect(rtlSecond).not.toBeNull();
+  expect(rtlFirst!.x).toBeGreaterThan(rtlSecond!.x);
+  expect(rtlFirst!.clipped).toBe(false);
+  await snap(app, "showcase", "rtl-mode");
+
+  // Toggle RTL back Off -> restores LTR order
+  await app.press("id:rtl-toggle");
+  expect(app.texts()).toContain("RTL: Off");
+  expect(app.layout("id:demo-btn-default")!.x).toBeLessThan(
+    app.layout("id:demo-btn-neutral")!.x,
+  );
+
+  // Open compact 30-Palette switcher in persistent top bar
+  await app.press("id:palette-trigger");
+  expect(app.shows("id:palette-mode-monochromatic")).toBe(true);
+  expect(app.shows("id:palette-mode-duotone")).toBe(true);
 
   expect(colors.monochromatic.length).toBe(17);
   expect(colors.duotone.length).toBe(13);
 
-  for (const mode of ["monochromatic", "duotone"] as ColorMode[]) {
-    for (const palette of colors[mode]) {
-      const applied = applyPalette(palette.name, mode);
-      expect(applied?.name).toBe(palette.name);
-    }
+  // Switch across all 17 monochromatic palettes
+  await app.press("id:palette-mode-monochromatic");
+  for (const palette of colors.monochromatic) {
+    await app.press(`id:palette-color-${palette.name}`);
+    expect(app.texts()).toContain(`Palette: monochromatic / ${palette.name}`);
   }
+
+  // Switch across all 13 duotone palettes
+  await app.press("id:palette-mode-duotone");
+  for (const palette of colors.duotone) {
+    await app.press(`id:palette-color-${palette.name}`);
+    expect(app.texts()).toContain(`Palette: duotone / ${palette.name}`);
+  }
+
+  // Leave on duotone violet for screenshot inspection
+  await app.press("id:palette-color-violet");
+  expect(app.texts()).toContain("Palette: duotone / violet");
+  await app.keyboard.press("Escape");
+  await snap(app, "showcase", "palette-duotone-violet");
 });
