@@ -3,6 +3,12 @@ import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
+import {
+  Accordion as SubpathAccordion,
+  AccordionContent as SubpathAccordionContent,
+  AccordionItem as SubpathAccordionItem,
+  AccordionTrigger as SubpathAccordionTrigger,
+} from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
 import {
   Avatar as SubpathAvatar,
@@ -16,6 +22,11 @@ import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
 import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import {
+  Collapsible as SubpathCollapsible,
+  CollapsibleContent as SubpathCollapsibleContent,
+  CollapsibleTrigger as SubpathCollapsibleTrigger,
+} from "nsh-neobrutalism/collapsible";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
@@ -185,7 +196,12 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-const V02_COMPONENT_IDS = ["avatar", "spinner"] as const;
+const V02_COMPONENT_IDS = [
+  "accordion",
+  "avatar",
+  "collapsible",
+  "spinner",
+] as const;
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
 
@@ -222,6 +238,11 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
   expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
 
+  expect(rootBarrel.Accordion).toBe(SubpathAccordion);
+  expect(rootBarrel.AccordionItem).toBe(SubpathAccordionItem);
+  expect(rootBarrel.AccordionTrigger).toBe(SubpathAccordionTrigger);
+  expect(rootBarrel.AccordionContent).toBe(SubpathAccordionContent);
+
   expect(rootBarrel.Alert).toBe(SubpathAlert);
   expect(typeof rootBarrel.AlertTitle).toBe("function");
   expect(typeof rootBarrel.AlertDescription).toBe("function");
@@ -248,6 +269,10 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.CardFooter).toBe("function");
 
   expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
+
+  expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
+  expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
+  expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
 
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
@@ -294,7 +319,7 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all v0.1 and v0.2 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all components with valid categories and milestones", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
