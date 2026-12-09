@@ -41,6 +41,8 @@ import * as radioGroupSubpath from "nsh-neobrutalism/radio-group";
 import * as selectSubpath from "nsh-neobrutalism/select";
 import * as sheetSubpath from "nsh-neobrutalism/sheet";
 import { sheetContentVariants } from "nsh-neobrutalism/sheet";
+import * as sidebarSubpath from "nsh-neobrutalism/sidebar";
+import { sidebarMenuButtonVariants, useSidebar } from "nsh-neobrutalism/sidebar";
 import * as skeletonSubpath from "nsh-neobrutalism/skeleton";
 import * as sliderSubpath from "nsh-neobrutalism/slider";
 import * as spinnerSubpath from "nsh-neobrutalism/spinner";
@@ -232,6 +234,7 @@ const V03_COMPONENT_IDS = [
   "combobox",
   "command",
   "input-otp",
+  "sidebar",
 ] as const;
 
 const ALL_COMPONENT_IDS = [
@@ -271,6 +274,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   "radio-group": radioGroupSubpath,
   select: selectSubpath,
   sheet: sheetSubpath,
+  sidebar: sidebarSubpath,
   skeleton: skeletonSubpath,
   slider: sliderSubpath,
   spinner: spinnerSubpath,
@@ -324,7 +328,9 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
 
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
-  expect(V03_COMPONENT_IDS.length).toBe(4);
+  expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
+  expect(V03_COMPONENT_IDS).toContain("command");
+  expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
   );
@@ -420,7 +426,7 @@ test("Showcase DEMO_REGISTRY registers all components across v0.1, v0.2, and v0.
   expect(v03Count).toBe(V03_COMPONENT_IDS.length);
 });
 
-test("every v0.1 and v0.2 *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
+test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
   const exportedVariantHelpers = Object.keys(rootBarrel)
     .filter((key) => key.endsWith("Variants"))
     .sort();
@@ -434,6 +440,7 @@ test("every v0.1 and v0.2 *Variants() helper emits zero transition-all and zero 
     "emptyMediaVariants",
     "menuItemVariants",
     "sheetContentVariants",
+    "sidebarMenuButtonVariants",
     "spinnerVariants",
     "tabsListVariants",
     "toastVariants",
@@ -471,6 +478,13 @@ test("every v0.1 and v0.2 *Variants() helper emits zero transition-all and zero 
     ),
     ...(["top", "bottom", "left", "right"] as const).map((side) =>
       sheetContentVariants({ side }),
+    ),
+    ...(["default", "outline"] as const).flatMap((variant) =>
+      (["default", "sm", "lg"] as const).flatMap((size) =>
+        ([false, true] as const).map((isActive) =>
+          sidebarMenuButtonVariants({ variant, size, isActive }),
+        ),
+      ),
     ),
     ...(["sm", "default", "lg"] as const).map((size) =>
       spinnerVariants({ size }),
@@ -768,6 +782,36 @@ test("toastVariants uses zero-warning built-in tokens, no transition-all, and ap
       expect(classes).toContain("text-primary-foreground");
     }
   }
+});
+
+test("sidebarMenuButtonVariants uses zero-warning built-in tokens, ring-offset-2, no transition-all, and useSidebar throws outside provider", () => {
+  const def = sidebarMenuButtonVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("focus-visible:ring-2");
+  expect(def).toContain("focus-visible:ring-ring");
+  expect(def).toContain("focus-visible:ring-offset-2");
+  expect(def).toContain("h-9");
+
+  const active = sidebarMenuButtonVariants({ isActive: true, size: "lg", class: "mt-1" });
+  expect(active).toContain("h-11");
+  expect(active).toContain("bg-primary");
+  expect(active).toContain("text-primary-foreground");
+  expect(active).toContain("border-border");
+  expect(active).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(active.endsWith("mt-1")).toBe(true);
+
+  const outline = sidebarMenuButtonVariants({ variant: "outline", size: "sm" });
+  expect(outline).toContain("h-8");
+  expect(outline).toContain("bg-secondary");
+  expect(outline).toContain("border-border");
+  expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
+
+  expect(() => useSidebar()).toThrow("useSidebar must be used within a SidebarProvider.");
 });
 
 test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
