@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "nsh-neobrutalism";
 
-/** Isolated showcase demo for `Accordion` covering single/multiple modes, controlled/uncontrolled state, reveal springs, disabled items, and custom icons. */
+/** Isolated showcase demo for `Accordion` covering single/multiple modes, controlled/uncontrolled state, reveal springs, disabled items, and Chrome Icon overrides. */
 export function AccordionDemo() {
   const openItems = signal<string[]>(["tokens"]);
 
@@ -24,7 +24,7 @@ export function AccordionDemo() {
         <CardHeader>
           <CardTitle>Single Mode (Uncontrolled)</CardTitle>
           <CardDescription>
-            Bordered 4px-shadowed disclosure sections with rotating ChevronDown icon, custom icon override, and per-item disabled state.
+            Bordered 4px-shadowed disclosure sections with rotating ChevronDown Chrome Icon, Chrome Icon override, and per-item disabled state.
           </CardDescription>
         </CardHeader>
         <CardContent>

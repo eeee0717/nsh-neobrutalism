@@ -111,7 +111,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Affected `nsh` version**: `0.9.0` (`nsh/base` `ToastManager`)
 - **Symptom / Repro**: `ToastManager.push(id, value, opts)` serializes `value` across the JS/Rust boundary, dropping `Infinity` to `null` and stripping closures (`action.onPress`, `onDismiss`) and JSX elements (`title`, `description`, `icon`).
 - **Proposed upstream fix**: Store JS toast payloads in a JS-side map keyed by `id` inside `nsh/base` `ToastManager` (or document `value` as JSON-serializable data only).
-- **Local workaround**: `createToastManager()` in `src/components/Toast.tsx` keeps rich `ToastData` payloads in a JS-side `Map<string, ToastData>`, passes only `data.id` to Rust, and prunes entries in sync with `advance().removed` and `dispose()`.
+- **Local workaround**: `createToastManager()` in `src/internal/toast-manager.ts` (re-exported from `src/components/Toast.tsx`) keeps rich `ToastData` payloads in a JS-side `Map<string, ToastData>`, passes only `data.id` to Rust, and prunes entries in sync with `advance().removed` and `dispose()`.
 
 ### 11. `nsh/base` `ContextMenu` `rightClick` auto-focus discrepancy between headless and real macOS
 
@@ -120,3 +120,11 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: Opening `<ContextMenu>` via pointer `rightClick` leaves keyboard focus unset in headless `nsh test` until `Home` or `ArrowDown` is pressed, whereas real macOS (`nsh-platform-macos 0.9.0`) immediately focuses the first enabled item.
 - **Proposed upstream fix**: Align initial menu-item focus after pointer-triggered `ContextMenu` open across headless `nsh test` and `nsh-platform-macos`.
 - **Local workaround**: In `examples/showcase/tests/context-menu.test.tsx`, press `Home` after `rightClick` before `ArrowDown` so keyboard navigation starts deterministically on the first enabled item on both targets.
+
+### 12. `nsh/base` `Menu` opened via `ArrowUp` loses trigger focus restoration on close on real macOS
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: When a focused `<Menu>` trigger is opened via `ArrowUp` (focusing the last enabled item) and then closed via `Escape` or `Enter` item selection, headless `nsh test` restores keyboard focus to the trigger button, whereas real macOS (`nsh-platform-macos 0.9.0`) leaves `NSWindow` focus unset so subsequent trigger keys (`ArrowDown` / `ArrowUp`) no longer re-open the menu. Menus opened via `Enter`, `Space`, or `ArrowDown` restore trigger focus properly on macOS.
+- **Proposed upstream fix**: Ensure the `ArrowUp` trigger-open path in `nsh/base` `Menu` captures and restores the trigger's focus target identically to the `Enter`, `Space`, and `ArrowDown` open paths on `nsh-platform-macos`.
+- **Local workaround**: In `examples/showcase/tests/dropdown-menu.test.tsx`, verify `Enter`, `Space`, and `ArrowDown` trigger-open + focus restoration first, then run the `ArrowUp` trigger-open + last-item selection assertion as the final keyboard sequence on that trigger.

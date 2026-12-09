@@ -22,6 +22,11 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   }
 
   expect(app.shows("id:hover-card-content")).toBe(false);
+  expect(app.accessibility("id:hover-card-content")).toBeNull();
+  expect(app.accessibility("id:hover-card-trigger")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: closed");
   expect(app.texts()).toContain("Follows: 0");
 
@@ -33,6 +38,11 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   // Crossing 600ms opens the card
   await app.clock!.runFor(200);
   expect(app.shows("id:hover-card-content")).toBe(true);
+  expect(app.accessibility("id:hover-card-content")).not.toBeNull();
+  expect(app.accessibility("id:hover-card-follow")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: open");
   expect(app.texts()).toContain("Reason: hover");
 
@@ -57,6 +67,11 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   expect(app.shows("id:hover-card-content")).toBe(true);
   await app.clock!.runFor(200);
   expect(app.shows("id:hover-card-content")).toBe(false);
+  expect(app.accessibility("id:hover-card-content")).toBeNull();
+  expect(app.accessibility("id:hover-card-trigger")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: closed");
 
   // Re-open via hover and dismiss immediately on Escape (no closeDelay wait)
@@ -85,6 +100,11 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
   });
 
   expect(app.shows("id:hover-card-controlled-content")).toBe(false);
+  expect(app.accessibility("id:hover-card-controlled-content")).toBeNull();
+  expect(app.accessibility("id:hover-card-controlled-trigger")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Controlled: closed");
   expect(app.texts()).toContain("CardClicks: 0");
   expect(app.texts()).toContain("Palette: blue");
@@ -92,6 +112,11 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
   // Open controlled card
   await app.press("id:hover-card-controlled-toggle");
   expect(app.shows("id:hover-card-controlled-content")).toBe(true);
+  expect(app.accessibility("id:hover-card-controlled-content")).not.toBeNull();
+  expect(app.accessibility("id:hover-card-controlled-action")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Controlled: open");
   expect(app.texts()).toContain("Release Preview");
 
@@ -113,6 +138,7 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
   // Escape dismisses controlled card via onOpenChange
   await app.keyboard.press("Escape");
   expect(app.shows("id:hover-card-controlled-content")).toBe(false);
+  expect(app.accessibility("id:hover-card-controlled-content")).toBeNull();
   expect(app.texts()).toContain("Controlled: closed");
 
   // Re-open and dismiss via outside press

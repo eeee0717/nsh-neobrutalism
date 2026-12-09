@@ -16,35 +16,11 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeStyleProps } from "../internal/style";
 
-export interface TooltipProps extends BaseTooltipProps {}
-
-export interface TooltipProviderProps {
-  /** Default hover delay in milliseconds before tooltips in this subtree open. */
+export interface TooltipSharedOptions {
+  /** Pointer hover delay in milliseconds before showing. */
   delay?: number;
-  /** Default placement side for tooltips in this subtree. */
-  placement?: Placement;
-  /** Default alignment along the placement side for tooltips in this subtree. */
-  align?: Align;
-  /** Default gap in points between trigger and tooltip bubble. */
-  offset?: number;
-  /** Default safe-area margin in points for tooltips in this subtree. */
-  margin?: number;
-  /** Disable tooltips across this subtree unless overridden on an individual `Tooltip`. */
-  disabled?: boolean;
-  /** Subtree elements receiving these defaults. */
-  children?: JSX.Element;
-}
-
-export interface TooltipTriggerProps extends Omit<ViewProps, "tooltip"> {
-  /** Tooltip content wrapped in a Neobrutalist `Tooltip`. */
-  content?: JSX.Element;
-  /** Pre-built `<Tooltip>` element or tooltip content alias. */
-  tooltip?: JSX.Element;
-  /** Controlled open state forwarded to the rendered `Tooltip`. */
-  open?: boolean | null;
-  /** Initial open state for uncontrolled mode. */
-  defaultOpen?: boolean;
   /** Preferred side of the trigger for the tooltip bubble. */
   placement?: Placement;
   /** Alignment along the placement side. */
@@ -53,10 +29,28 @@ export interface TooltipTriggerProps extends Omit<ViewProps, "tooltip"> {
   offset?: number;
   /** Safe-area margin in points. */
   margin?: number;
-  /** Pointer hover delay in milliseconds before showing. */
-  delay?: number;
   /** Suppress showing the tooltip when true. */
   disabled?: boolean;
+}
+
+export interface TooltipProps extends BaseTooltipProps {}
+
+export interface TooltipProviderProps extends TooltipSharedOptions {
+  /** Subtree elements receiving these defaults. */
+  children?: JSX.Element;
+}
+
+export interface TooltipTriggerProps
+  extends Omit<ViewProps, "tooltip">,
+    TooltipSharedOptions {
+  /** Tooltip content wrapped in a Neobrutalist `Tooltip`. */
+  content?: JSX.Element;
+  /** Pre-built `<Tooltip>` element or tooltip content alias. */
+  tooltip?: JSX.Element;
+  /** Controlled open state forwarded to the rendered `Tooltip`. */
+  open?: boolean | null;
+  /** Initial open state for uncontrolled mode. */
+  defaultOpen?: boolean;
   /** Additional Tailwind classes applied to the tooltip bubble. */
   tooltipClass?: string;
   /** Inline style applied to the tooltip bubble. */
@@ -79,14 +73,9 @@ export interface TooltipTriggerProps extends Omit<ViewProps, "tooltip"> {
   onClose?: () => void;
 }
 
-interface TooltipContextValue {
-  delay: () => number | undefined;
-  placement: () => Placement | undefined;
-  align: () => Align | undefined;
-  offset: () => number | undefined;
-  margin: () => number | undefined;
-  disabled: () => boolean | undefined;
-}
+type TooltipContextValue = {
+  [K in keyof TooltipSharedOptions]-?: () => TooltipSharedOptions[K];
+};
 
 const TooltipContext = context<TooltipContextValue>({
   delay: () => undefined,
@@ -97,12 +86,24 @@ const TooltipContext = context<TooltipContextValue>({
   disabled: () => undefined,
 });
 
-const TOOLTIP_ELEMENTS = new WeakSet<object>();
+const TOOLTIP_PROPS = new WeakMap<object, TooltipProps>();
 
 const DEFAULT_TOOLTIP_CLASS =
   "border-2 border-border rounded-(--radius) bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium shadow-[4px_4px_0_0_var(--border)]";
 
 const DEFAULT_TOOLTIP_TEXT_CLASS = "text-sm font-medium text-primary-foreground";
+
+function mergeHandlers<Args extends unknown[]>(
+  first?: (...args: Args) => void,
+  second?: (...args: Args) => void,
+): ((...args: Args) => void) | undefined {
+  if (first === undefined) return second;
+  if (second === undefined) return first;
+  return (...args: Args) => {
+    first(...args);
+    second(...args);
+  };
+}
 
 /**
  * Provides shared `delay`, `placement`, `align`, `offset`, `margin`, and `disabled`
@@ -166,7 +167,7 @@ export function Tooltip(props: TooltipProps) {
   );
 
   if (element !== null && (typeof element === "object" || typeof element === "function")) {
-    TOOLTIP_ELEMENTS.add(element as object);
+    TOOLTIP_PROPS.set(element as object, props);
   }
 
   return element;
@@ -227,6 +228,62 @@ export function TooltipTrigger(props: TooltipTriggerProps) {
     </Tooltip>
   );
 
+  const rebuildTooltip = (innerProps: TooltipProps) => {
+    const [innerOwn, innerRest] = split(innerProps, [
+      "open",
+      "defaultOpen",
+      "placement",
+      "align",
+      "offset",
+      "margin",
+      "delay",
+      "disabled",
+      "class",
+      "style",
+      "testID",
+      "startingClass",
+      "startingStyle",
+      "endingClass",
+      "endingStyle",
+      "onOpenChange",
+      "onOpen",
+      "onClose",
+      "children",
+    ]);
+
+    return (
+      <Tooltip
+        {...innerRest}
+        open={own.open !== undefined ? own.open : innerOwn.open}
+        defaultOpen={
+          own.defaultOpen !== undefined ? own.defaultOpen : innerOwn.defaultOpen
+        }
+        placement={own.placement !== undefined ? own.placement : innerOwn.placement}
+        align={own.align !== undefined ? own.align : innerOwn.align}
+        offset={own.offset !== undefined ? own.offset : innerOwn.offset}
+        margin={own.margin !== undefined ? own.margin : innerOwn.margin}
+        delay={own.delay !== undefined ? own.delay : innerOwn.delay}
+        disabled={own.disabled !== undefined ? own.disabled : innerOwn.disabled}
+        class={cn(innerOwn.class, own.tooltipClass)}
+        style={mergeStyleProps(innerOwn.style, own.tooltipStyle)}
+        testID={own.tooltipTestID !== undefined ? own.tooltipTestID : innerOwn.testID}
+        startingClass={
+          own.startingClass !== undefined ? own.startingClass : innerOwn.startingClass
+        }
+        startingStyle={mergeStyleProps(innerOwn.startingStyle, own.startingStyle)}
+        endingClass={
+          own.endingClass !== undefined ? own.endingClass : innerOwn.endingClass
+        }
+        endingStyle={mergeStyleProps(innerOwn.endingStyle, own.endingStyle)}
+        onOpenChange={mergeHandlers(innerOwn.onOpenChange, own.onOpenChange)}
+        onOpen={mergeHandlers(innerOwn.onOpen, own.onOpen)}
+        onClose={mergeHandlers(innerOwn.onClose, own.onClose)}
+      >
+        {innerOwn.children}
+      </Tooltip>
+    );
+  };
+
   const resolveTooltip = (): JSX.Element | undefined => {
     if (own.content !== undefined) {
       return buildTooltip(own.content);
@@ -237,10 +294,12 @@ export function TooltipTrigger(props: TooltipTriggerProps) {
     }
     if (
       rawTooltip !== null &&
-      (typeof rawTooltip === "object" || typeof rawTooltip === "function") &&
-      TOOLTIP_ELEMENTS.has(rawTooltip as object)
+      (typeof rawTooltip === "object" || typeof rawTooltip === "function")
     ) {
-      return rawTooltip;
+      const innerProps = TOOLTIP_PROPS.get(rawTooltip as object);
+      if (innerProps !== undefined) {
+        return rebuildTooltip(innerProps);
+      }
     }
     return buildTooltip(rawTooltip);
   };

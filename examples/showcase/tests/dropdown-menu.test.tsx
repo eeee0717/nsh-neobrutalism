@@ -228,7 +228,7 @@ test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowR
   expect(app.texts()).toContain("Action: invite-message");
   expect(app.texts()).toContain("Open: closed");
 
-  // Custom icon submenu works, disabled submenu does not open
+  // Chrome Icon override submenu works, disabled submenu (and disabled SubTrigger) do not open
   await app.press("id:trigger-basic");
   expect(app.accessibility("id:sub-disabled-trigger")).toMatchObject({
     role: "menuitem",
@@ -237,6 +237,26 @@ test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowR
   await app.hover("id:sub-disabled-trigger");
   await app.wait(250);
   expect(app.shows("id:sub-disabled-item")).toBe(false);
+
+  // Disabled set only on DropdownMenuSubTrigger must disable underlying BaseSubmenu (hover/press/keyboard)
+  expect(app.accessibility("id:sub-trigger-disabled-trigger")).toMatchObject({
+    role: "menuitem",
+    disabled: true,
+  });
+  await app.hover("id:sub-trigger-disabled-trigger");
+  await app.wait(250);
+  expect(app.shows("id:sub-trigger-disabled-item")).toBe(false);
+  await expect(app.press("id:sub-trigger-disabled-trigger")).rejects.toMatchObject({
+    code: "ERR_NSH_TEST_DISABLED",
+  });
+  expect(app.shows("id:sub-trigger-disabled-item")).toBe(false);
+
+  // Keyboard navigation skips both disabled submenus: sub-custom-trigger -> ArrowDown lands on item-delete (not sub-trigger-disabled)
+  await app.keyboard.press("End"); // item-delete
+  await app.keyboard.press("ArrowUp"); // sub-custom-trigger (skips both disabled submenus)
+  await app.keyboard.press("ArrowDown"); // back to item-delete
+  await app.keyboard.press("ArrowRight"); // item-delete has no submenu, sub-trigger-disabled must stay closed
+  expect(app.shows("id:sub-trigger-disabled-item")).toBe(false);
 
   await app.hover("id:sub-custom-trigger");
   await app.waitFor("id:sub-item-pdf", { state: "shown" });
@@ -287,10 +307,11 @@ test("DropdownMenu supports full desktop keyboard navigation (Enter/Space/ArrowD
   expect(app.texts()).toContain("Action: profile");
   expect(app.texts()).toContain("Open: closed");
 
-  // Re-open with ArrowDown, End jumps to Delete Account, Enter selects it
-  await app.keyboard.press("ArrowDown");
+  // ArrowUp on focused trigger opens menu cleanly and focuses the last enabled item (Delete Account)
+  // Note: kept as the final trigger-keyboard sequence because nsh 0.9.0 macOS does not restore
+  // trigger focus on close after ArrowUp-triggered open (see docs/upstream-nsh-issues.md #12).
+  await app.keyboard.press("ArrowUp");
   expect(app.texts()).toContain("Open: open");
-  await app.keyboard.press("End");
   await app.keyboard.press("Enter");
   expect(app.texts()).toContain("Action: delete");
   expect(app.texts()).toContain("Open: closed");

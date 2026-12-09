@@ -303,3 +303,41 @@ test("Sheet dismisses on backdrop press, respects closeOnEscape/closeOnBackdropP
   await app.press("id:close-detents-btn");
   await app.waitFor("id:close-detents-btn", { state: "gone" });
 });
+
+test("Standalone SheetContent with defaultOpen closes via X close button, SheetClose, and Escape", async () => {
+  const app = await open("./fixtures/sheet.tsx", {
+    platform: "macos",
+    width: WIDTH,
+    height: HEIGHT,
+  });
+
+  expect(app.shows("id:sheet-standalone-body")).toBe(false);
+  expect(app.texts()).toContain("StandaloneCloses: 0");
+
+  // Mount standalone SheetContent with defaultOpen -> closes via X close button
+  await app.press("id:toggle-standalone-sheet");
+  await app.waitFor("id:sheet-standalone-body");
+  expect(app.accessibility("role:dialog")).toMatchObject({
+    role: "dialog",
+    label: "Standalone DefaultOpen Sheet",
+  });
+  await app.press("id:close-x-standalone");
+  await app.waitFor("id:sheet-standalone-body", { state: "gone", timeout: 1500 });
+  expect(app.texts()).toContain("StandaloneCloses: 1");
+
+  // Unmount and remount standalone SheetContent -> closes via SheetClose
+  await app.press("id:toggle-standalone-sheet");
+  await app.press("id:toggle-standalone-sheet");
+  await app.waitFor("id:sheet-standalone-body");
+  await app.press("id:sheet-standalone-close");
+  await app.waitFor("id:sheet-standalone-body", { state: "gone", timeout: 1500 });
+  expect(app.texts()).toContain("StandaloneCloses: 2");
+
+  // Unmount and remount standalone SheetContent -> closes via Escape
+  await app.press("id:toggle-standalone-sheet");
+  await app.press("id:toggle-standalone-sheet");
+  await app.waitFor("id:sheet-standalone-body");
+  await app.keyboard.press("Escape");
+  await app.waitFor("id:sheet-standalone-body", { state: "gone", timeout: 1500 });
+  expect(app.texts()).toContain("StandaloneCloses: 3");
+});

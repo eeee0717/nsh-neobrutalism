@@ -367,6 +367,7 @@ export {
   TooltipTrigger,
   type TooltipProps,
   type TooltipProviderProps,
+  type TooltipSharedOptions,
   type TooltipTriggerProps,
 } from "./components/Tooltip";
 

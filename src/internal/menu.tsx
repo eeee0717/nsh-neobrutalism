@@ -1,4 +1,5 @@
 import {
+  computed,
   context,
   signal,
   split,
@@ -330,22 +331,44 @@ const MenuSubContext = context<MenuSubContextValue>({
   disabled: () => false,
 });
 
+const SUB_TRIGGER_DISABLED = new WeakMap<object, () => boolean>();
+
+function readSubTriggerDisabled(trigger: JSX.Element | undefined): boolean {
+  if (
+    trigger !== null &&
+    trigger !== undefined &&
+    (typeof trigger === "object" || typeof trigger === "function")
+  ) {
+    return SUB_TRIGGER_DISABLED.get(trigger as object)?.() ?? false;
+  }
+  return false;
+}
+
 export interface MenuSubProps extends BaseSubmenuProps {}
+
+function MenuSubInner(props: MenuSubProps) {
+  const [own, rest] = split(props, ["offset", "disabled", "trigger", "children"]);
+  const resolvedTrigger = computed(() => own.trigger);
+  const isDisabled = () =>
+    Boolean(own.disabled || readSubTriggerDisabled(resolvedTrigger()));
+
+  return (
+    <BaseSubmenu
+      {...rest}
+      disabled={isDisabled()}
+      offset={own.offset ?? 6}
+      trigger={resolvedTrigger()}
+    >
+      {own.children}
+    </BaseSubmenu>
+  );
+}
 
 /** Cascading submenu wrapping `nsh/base` `Submenu`; inherits popup chrome from its parent menu. */
 export function MenuSub(props: MenuSubProps) {
-  const [own, rest] = split(props, ["offset", "disabled", "trigger", "children"]);
-
   return (
-    <MenuSubContext.Provider value={{ disabled: () => Boolean(own.disabled) }}>
-      <BaseSubmenu
-        {...rest}
-        disabled={own.disabled}
-        offset={own.offset ?? 6}
-        trigger={own.trigger}
-      >
-        {own.children}
-      </BaseSubmenu>
+    <MenuSubContext.Provider value={{ disabled: () => Boolean(props.disabled) }}>
+      <MenuSubInner {...props} />
     </MenuSubContext.Provider>
   );
 }
@@ -370,10 +393,11 @@ export function MenuSubTrigger(props: MenuSubTriggerProps) {
     "children",
   ]);
 
+  const ownDisabled = () => Boolean(own.disabled);
   const subCtx = MenuSubContext();
-  const isDisabled = () => Boolean(own.disabled || subCtx.disabled());
+  const isDisabled = () => Boolean(ownDisabled() || subCtx.disabled());
 
-  return (
+  const element = (
     <View
       {...rest}
       accessibilityState={
@@ -399,6 +423,12 @@ export function MenuSubTrigger(props: MenuSubTriggerProps) {
       </View>
     </View>
   );
+
+  if (element !== null && (typeof element === "object" || typeof element === "function")) {
+    SUB_TRIGGER_DISABLED.set(element as object, ownDisabled);
+  }
+
+  return element;
 }
 
 export interface MenuSubContentProps extends ViewProps {}

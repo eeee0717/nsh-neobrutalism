@@ -200,6 +200,24 @@ function ContextMenuFixture() {
                 Should Not Show
               </ContextMenuItem>
             </ContextMenuSub>
+            <ContextMenuSub
+              testID="sub-trigger-disabled"
+              trigger={
+                <ContextMenuSubTrigger
+                  testID="sub-trigger-disabled-trigger"
+                  disabled
+                >
+                  Trigger Disabled Sub
+                </ContextMenuSubTrigger>
+              }
+            >
+              <ContextMenuItem
+                testID="sub-trigger-disabled-item"
+                onSelect={() => lastAction.set("sub-trigger-disabled")}
+              >
+                Should Not Open
+              </ContextMenuItem>
+            </ContextMenuSub>
             <ContextMenuSeparator />
             <ContextMenuItem
               testID="item-delete"

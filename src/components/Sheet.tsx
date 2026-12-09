@@ -1,7 +1,5 @@
 import {
-  cleanup,
   context,
-  effect,
   signal,
   split,
   Text,
@@ -12,15 +10,19 @@ import {
   type ViewStyle,
 } from "nsh";
 import {
-  Button as BaseButton,
   Sheet as BaseSheet,
   type OpenChangeReason,
   type SheetDetent,
   type SheetProps as BaseSheetProps,
 } from "nsh/base";
-import { Icon } from "nsh-icon";
-import { X } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import {
+  createModalState,
+  DEFAULT_MODAL_CONTEXT_VALUE,
+  ModalCloseButton,
+  useModalTextRegistration,
+  type ModalContextValue,
+} from "../internal/modal";
 import { mergeStyleProps } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 
@@ -59,25 +61,11 @@ export interface SheetFooterProps extends ViewProps {}
 export interface SheetTitleProps extends TextProps {}
 export interface SheetDescriptionProps extends TextProps {}
 
-interface SheetContextValue {
-  managed: boolean;
-  open: () => boolean;
-  setOpen: (next: boolean) => void;
-  title: () => string | undefined;
-  setTitle: (next: string | undefined) => void;
-}
-
 interface SheetContentContextValue {
   showCloseButton: () => boolean;
 }
 
-const SheetContext = context<SheetContextValue>({
-  managed: false,
-  open: () => false,
-  setOpen: () => {},
-  title: () => undefined,
-  setTitle: () => {},
-});
+const SheetContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
 
 const SheetContentContext = context<SheetContentContextValue>({
   showCloseButton: () => false,
@@ -93,33 +81,10 @@ const SIDE_CLASSES: Record<SheetSide, string> = {
   bottom: "border-t-2 w-full",
 };
 
-const CLOSE_BUTTON_CLASSES =
-  "absolute top-4 end-4 flex size-8 items-center justify-center rounded-(--radius) border-2 border-border bg-secondary text-foreground shadow-[2px_2px_0_0_var(--border)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
-
-// Scope displacement transitions away from `background-color` so palette switches snap immediately,
-// and keep the top-right close button above content while matching top-to-bottom Tab order.
-const CLOSE_BUTTON_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
+// Keep the top-right close button above sheet content while matching top-to-bottom Tab order.
+const SHEET_CLOSE_BUTTON_Z_STYLE: ViewStyle = {
   zIndex: 10,
 };
-
-function extractTextContent(children: JSX.Element): string | undefined {
-  if (typeof children === "string" || typeof children === "number") {
-    const text = String(children).trim();
-    return text.length > 0 ? text : undefined;
-  }
-  if (Array.isArray(children)) {
-    const parts = children
-      .map((child) => extractTextContent(child))
-      .filter((part): part is string => Boolean(part));
-    return parts.length > 0 ? parts.join(" ") : undefined;
-  }
-  if (typeof children === "function") {
-    return extractTextContent((children as () => JSX.Element)());
-  }
-  return undefined;
-}
 
 /** Compute Neobrutalism `SheetContent` panel Tailwind classes for a given edge side. */
 export function sheetContentVariants(options?: {
@@ -139,30 +104,14 @@ export function Sheet(props: SheetProps) {
     "class",
     "children",
   ]);
-  const internalOpen = signal<boolean>(own.defaultOpen ?? false);
-  const titleText = signal<string | undefined>(undefined);
-  const isOpen = () => (own.open !== undefined ? own.open : internalOpen());
-
-  const setOpen = (next: boolean) => {
-    if (next === isOpen()) {
-      return;
-    }
-    if (own.open === undefined) {
-      internalOpen.set(next);
-    }
-    own.onOpenChange?.(next);
-  };
+  const state = createModalState({
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    onOpenChange: (next) => own.onOpenChange?.(next),
+  });
 
   return (
-    <SheetContext.Provider
-      value={{
-        managed: true,
-        open: isOpen,
-        setOpen,
-        title: titleText,
-        setTitle: (next) => titleText.set(next),
-      }}
-    >
+    <SheetContext.Provider value={state}>
       <View {...rest} class={cn(own.class)}>
         {own.children}
       </View>
@@ -242,60 +191,125 @@ export function SheetContent(props: SheetContentProps) {
     "children",
   ]);
   const ctx = SheetContext();
+  const localOpen = signal<boolean>(own.defaultOpen ?? false);
+  const localTitle = signal<string | undefined>(undefined);
 
   const side = (): SheetSide => own.side ?? "right";
   const showCloseButton = () => own.showCloseButton ?? true;
-  const isManagedByRoot = () => ctx.managed && own.open === undefined;
-  const resolvedOpen = () => (isManagedByRoot() ? ctx.open() : own.open);
+  const isControlledOnContent = () => own.open !== undefined && own.open !== null;
+
+  const resolvedOpen = (): boolean => {
+    if (isControlledOnContent()) {
+      return Boolean(own.open);
+    }
+    if (ctx.managed) {
+      return ctx.open();
+    }
+    return localOpen();
+  };
+
   const resolvedAccessibilityLabel = () =>
-    own.accessibilityLabel !== undefined ? own.accessibilityLabel : ctx.title();
+    own.accessibilityLabel !== undefined
+      ? own.accessibilityLabel
+      : ctx.managed
+        ? ctx.titleText()
+        : localTitle();
+
+  const requestClose = () => {
+    if (isControlledOnContent()) {
+      own.onOpenChange?.({ open: false, reason: "cancel" });
+      return;
+    }
+    if (ctx.managed) {
+      ctx.setOpen(false);
+      return;
+    }
+    if (localOpen()) {
+      localOpen.set(false);
+      own.onOpenChange?.({ open: false, reason: "cancel" });
+    }
+  };
 
   const handleOpenChange = (event: { open: boolean; reason: OpenChangeReason }) => {
-    if (isManagedByRoot()) {
+    if (isControlledOnContent()) {
+      own.onOpenChange?.(event);
+      return;
+    }
+    if (ctx.managed) {
       ctx.setOpen(event.open);
+    } else {
+      localOpen.set(event.open);
     }
     own.onOpenChange?.(event);
   };
 
+  const contentSheetCtx: ModalContextValue = {
+    managed: true,
+    open: resolvedOpen,
+    setOpen: (next) => {
+      if (!next) {
+        requestClose();
+        return;
+      }
+      if (isControlledOnContent()) {
+        own.onOpenChange?.({ open: true, reason: "triggerPress" });
+        return;
+      }
+      if (ctx.managed) {
+        ctx.setOpen(true);
+        return;
+      }
+      if (!localOpen()) {
+        localOpen.set(true);
+        own.onOpenChange?.({ open: true, reason: "triggerPress" });
+      }
+    },
+    titleText: () => (ctx.managed ? ctx.titleText() : localTitle()),
+    setTitleText: (next) => {
+      if (ctx.managed) {
+        ctx.setTitleText(next);
+      } else {
+        localTitle.set(next);
+      }
+    },
+    descriptionText: ctx.descriptionText,
+    setDescriptionText: ctx.setDescriptionText,
+  };
+
   return (
-    <SheetContentContext.Provider value={{ showCloseButton }}>
-      <BaseSheet
-        {...rest}
-        open={resolvedOpen()}
-        defaultOpen={isManagedByRoot() ? undefined : own.defaultOpen}
-        side={side()}
-        autoFocus={own.autoFocus ?? true}
-        accessibilityLabel={resolvedAccessibilityLabel()}
-        backdropClass={
-          own.backdropClass === null ? null : cn("bg-black/80", own.backdropClass)
-        }
-        popupClass={sheetContentVariants({
-          side: side(),
-          class: cn(own.class, own.popupClass),
-        })}
-        popupStyle={mergeStyleProps(own.style, own.popupStyle)}
-        onOpenChange={handleOpenChange}
-      >
-        <If when={showCloseButton()}>
-          <BaseButton
-            testID={own.closeButtonTestID}
-            accessibilityLabel={own.closeButtonAccessibilityLabel ?? "Close"}
-            style={CLOSE_BUTTON_STYLE}
-            class={cn(CLOSE_BUTTON_CLASSES, own.closeButtonClass)}
-            onPress={() => {
-              if (isManagedByRoot()) {
-                ctx.setOpen(false);
-              } else {
-                own.onOpenChange?.({ open: false, reason: "cancel" });
-              }
-            }}
-          >
-            {own.closeIcon ?? <Icon icon={X} size={16} />}
-          </BaseButton>
-        </If>
-        {own.children}
-      </BaseSheet>
-    </SheetContentContext.Provider>
+    <SheetContext.Provider value={contentSheetCtx}>
+      <SheetContentContext.Provider value={{ showCloseButton }}>
+        <BaseSheet
+          {...rest}
+          open={resolvedOpen()}
+          defaultOpen={undefined}
+          side={side()}
+          autoFocus={own.autoFocus ?? true}
+          accessibilityLabel={resolvedAccessibilityLabel()}
+          backdropClass={
+            own.backdropClass === null ? null : cn("bg-black/80", own.backdropClass)
+          }
+          popupClass={sheetContentVariants({
+            side: side(),
+            class: cn(own.class, own.popupClass),
+          })}
+          popupStyle={mergeStyleProps(own.style, own.popupStyle)}
+          onOpenChange={handleOpenChange}
+        >
+          <If when={showCloseButton()}>
+            <ModalCloseButton
+              testID={own.closeButtonTestID}
+              accessibilityLabel={own.closeButtonAccessibilityLabel}
+              icon={own.closeIcon}
+              style={SHEET_CLOSE_BUTTON_Z_STYLE}
+              class={own.closeButtonClass}
+              onPress={requestClose}
+            />
+          </If>
+          {own.children}
+        </BaseSheet>
+      </SheetContentContext.Provider>
+    </SheetContext.Provider>
   );
 }
 
@@ -336,12 +350,7 @@ export function SheetTitle(props: SheetTitleProps) {
   const [own, rest] = split(props, ["class", "children"]);
   const ctx = SheetContext();
 
-  effect(() => {
-    ctx.setTitle(extractTextContent(own.children));
-  });
-  cleanup(() => {
-    ctx.setTitle(undefined);
-  });
+  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
 
   return (
     <Text

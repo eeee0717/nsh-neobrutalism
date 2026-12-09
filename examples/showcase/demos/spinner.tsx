@@ -12,7 +12,7 @@ import {
   Spinner,
 } from "nsh-neobrutalism";
 
-/** Isolated showcase demo for `Spinner` covering sizes, currentColor tinting, and custom icon overrides. */
+/** Isolated showcase demo for `Spinner` covering sizes, currentColor tinting, and Chrome Icon overrides. */
 export function SpinnerDemo() {
   return (
     <View testID="demo-spinner" class="gap-6">
@@ -62,7 +62,7 @@ export function SpinnerDemo() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Custom Chrome Icon Override</CardTitle>
+          <CardTitle>Chrome Icon Override</CardTitle>
           <CardDescription>
             Replace the default LoaderCircle Chrome Icon via the optional JSX.Element icon prop.
           </CardDescription>
@@ -75,7 +75,7 @@ export function SpinnerDemo() {
             icon={<Icon icon={RefreshCw} size={28} class="animate-spin" />}
           />
           <Text class="text-sm font-medium text-foreground">
-            Custom RefreshCw Chrome Icon override
+            RefreshCw Chrome Icon override
           </Text>
         </CardContent>
       </Card>

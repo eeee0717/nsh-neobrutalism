@@ -145,12 +145,13 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
  * never leak spacing or borders.
  */
 export function AccordionContent(props: AccordionContentProps) {
-  const [own, rest] = split(props, ["class", "style", "children"]);
+  const [own, rest] = split(props, ["class", "classList", "style", "children"]);
 
   return (
     <BaseAccordionPanel {...rest}>
       <View
         style={own.style}
+        classList={own.classList}
         class={cn(
           "border-t-2 border-border bg-secondary text-foreground px-4 py-3 text-sm",
           own.class,

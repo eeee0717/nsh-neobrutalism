@@ -1,7 +1,7 @@
-import { split, Text, type ViewStyle } from "nsh";
+import { split, Text } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
 import { cn } from "../cn";
-import { mergeStyleProps } from "../internal/style";
+import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
 export type ButtonSize =
@@ -44,12 +44,6 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   "icon-lg": "size-11",
 };
 
-// Scope displacement transitions away from `background-color` so palette switches snap immediately.
-const SCOPED_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
-};
-
 /** Compute Neobrutalism button Tailwind classes for a given variant and size. */
 export function buttonVariants(options?: {
   variant?: ButtonVariant;
@@ -68,7 +62,7 @@ export function Button(props: ButtonProps) {
   return (
     <BaseButton
       {...rest}
-      style={mergeStyleProps(SCOPED_TRANSITION_STYLE, own.style)}
+      style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={buttonVariants({
         variant: own.variant,
         size: own.size,

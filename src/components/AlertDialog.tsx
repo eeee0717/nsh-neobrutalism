@@ -1,7 +1,5 @@
 import {
   context,
-  effect,
-  signal,
   split,
   Text,
   View,
@@ -11,7 +9,12 @@ import {
 } from "nsh";
 import { Dialog as BaseDialog, type DialogProps as BaseDialogProps } from "nsh/base";
 import { cn } from "../cn";
-import { extractPlainText } from "../internal/text";
+import {
+  createModalState,
+  DEFAULT_MODAL_CONTEXT_VALUE,
+  useModalTextRegistration,
+  type ModalContextValue,
+} from "../internal/modal";
 import { Button, type ButtonProps } from "./Button";
 
 export type AlertDialogSize = "default" | "sm";
@@ -46,23 +49,7 @@ export interface AlertDialogActionProps extends ButtonProps {
 
 export interface AlertDialogCancelProps extends ButtonProps {}
 
-interface AlertDialogContextValue {
-  open: () => boolean;
-  setOpen: (next: boolean) => void;
-  titleText: () => string | undefined;
-  setTitleText: (next: string | undefined) => void;
-  descriptionText: () => string | undefined;
-  setDescriptionText: (next: string | undefined) => void;
-}
-
-const AlertDialogContext = context<AlertDialogContextValue>({
-  open: () => false,
-  setOpen: () => {},
-  titleText: () => undefined,
-  setTitleText: () => {},
-  descriptionText: () => undefined,
-  setDescriptionText: () => {},
-});
+const AlertDialogContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
 
 const AlertDialogSizeContext = context<() => AlertDialogSize>(() => "default");
 
@@ -89,33 +76,14 @@ export function alertDialogContentVariants(options?: {
  */
 export function AlertDialog(props: AlertDialogProps) {
   const [own] = split(props, ["open", "defaultOpen", "onOpenChange", "children"]);
-  const internalOpen = signal<boolean>(own.defaultOpen ?? false);
-  const titleText = signal<string | undefined>(undefined);
-  const descriptionText = signal<string | undefined>(undefined);
-
-  const isOpen = () => (own.open !== undefined ? own.open : internalOpen());
-
-  const setOpen = (next: boolean) => {
-    if (next === isOpen()) {
-      return;
-    }
-    if (own.open === undefined) {
-      internalOpen.set(next);
-    }
-    own.onOpenChange?.(next);
-  };
+  const state = createModalState({
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    onOpenChange: (next) => own.onOpenChange?.(next),
+  });
 
   return (
-    <AlertDialogContext.Provider
-      value={{
-        open: isOpen,
-        setOpen,
-        titleText,
-        setTitleText: (next) => titleText.set(next),
-        descriptionText,
-        setDescriptionText: (next) => descriptionText.set(next),
-      }}
-    >
+    <AlertDialogContext.Provider value={state}>
       {own.children}
     </AlertDialogContext.Provider>
   );
@@ -230,15 +198,7 @@ export function AlertDialogTitle(props: AlertDialogTitleProps) {
   const ctx = AlertDialogContext();
   const size = AlertDialogSizeContext();
 
-  effect(() => {
-    const text = extractPlainText(own.children);
-    ctx.setTitleText(text);
-    return () => {
-      if (ctx.titleText() === text) {
-        ctx.setTitleText(undefined);
-      }
-    };
-  });
+  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
 
   return (
     <Text
@@ -260,15 +220,11 @@ export function AlertDialogDescription(props: AlertDialogDescriptionProps) {
   const ctx = AlertDialogContext();
   const size = AlertDialogSizeContext();
 
-  effect(() => {
-    const text = extractPlainText(own.children);
-    ctx.setDescriptionText(text);
-    return () => {
-      if (ctx.descriptionText() === text) {
-        ctx.setDescriptionText(undefined);
-      }
-    };
-  });
+  useModalTextRegistration(
+    () => own.children,
+    ctx.descriptionText,
+    ctx.setDescriptionText,
+  );
 
   return (
     <Text

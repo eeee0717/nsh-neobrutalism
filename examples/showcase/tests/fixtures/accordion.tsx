@@ -37,7 +37,7 @@ function AccordionFixture() {
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-6">
       <View class="gap-6 max-w-2xl">
-        {/* 1. Uncontrolled single mode with defaultValue, custom headerLevel, item disabled, and custom icon */}
+        {/* 1. Uncontrolled single mode with defaultValue, custom headerLevel, item disabled, and Chrome Icon override */}
         <Accordion
           testID="acc-single"
           defaultValue={["s1"]}
@@ -66,6 +66,7 @@ function AccordionFixture() {
               testID="acc-s2-content"
               accessibilityLabel="Can I override the chevron icon?"
               keepMounted
+              classList={{ "py-8": true }}
             >
               <KeepMountedCounter />
             </AccordionContent>
@@ -122,6 +123,7 @@ function AccordionFixture() {
               <AccordionContent
                 testID="acc-c2-content"
                 reveal
+                classList={{ "px-4 py-3 border-t-2 border-border": true }}
                 accessibilityLabel="Multi section two"
               >
                 Second controlled multi panel.

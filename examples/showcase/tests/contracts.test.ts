@@ -1,4 +1,4 @@
-import { token } from "nsh";
+import { mount, token } from "nsh";
 import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
@@ -20,7 +20,6 @@ import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
 import * as collapsibleSubpath from "nsh-neobrutalism/collapsible";
 import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
-import { menuItemVariants as contextMenuItemVariants } from "nsh-neobrutalism/context-menu";
 import * as dialogSubpath from "nsh-neobrutalism/dialog";
 import { dialogContentVariants } from "nsh-neobrutalism/dialog";
 import * as dropdownMenuSubpath from "nsh-neobrutalism/dropdown-menu";
@@ -50,7 +49,9 @@ import * as toastSubpath from "nsh-neobrutalism/toast";
 import {
   createToastManager,
   toast,
+  Toaster,
   toastVariants,
+  useToastManager,
 } from "nsh-neobrutalism/toast";
 import * as tooltipSubpath from "nsh-neobrutalism/tooltip";
 import * as themeSubpath from "nsh-neobrutalism/theme";
@@ -346,8 +347,8 @@ test("root barrel matches every runtime export across all 31 component subpaths,
   // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 31 component subpaths
   expect(Object.keys(barrel).sort()).toEqual([...seenBarrelKeys].sort());
 
-  // Shared menu item variants identity across DropdownMenu and ContextMenu
-  expect(contextMenuItemVariants).toBe(menuItemVariants);
+  // menuItemVariants belongs on /dropdown-menu and root barrel only (not /context-menu per Spec #22)
+  expect("menuItemVariants" in contextMenuSubpath).toBe(false);
   expect(rootBarrel.menuItemVariants).toBe(menuItemVariants);
 
   // Explicit theme value sanity checks
@@ -736,7 +737,8 @@ test("toastVariants uses zero-warning built-in tokens, no transition-all, and ap
   }
 });
 
-test("createToastManager supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
+test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
+  expect(createToastManager.length).toBe(1);
   const manager = createToastManager({ timeout: 4000, limit: 2 });
 
   try {
@@ -870,4 +872,57 @@ test("top-level toast helper delegates lazily to default manager without import-
   expect(typeof id).toBe("string");
   expect(toast.dismiss(id)).toBe(true);
   toast.dismissAll();
+  useToastManager().dispose();
+});
+
+test("Toaster applies its motion prop and migrates active entries even when toast() instantiated the default manager pre-mount", () => {
+  let unmount: (() => void) | undefined;
+  try {
+    // Instantiate the shared default manager before <Toaster> mounts (default Sonner motion: 400ms enter / 200ms exit)
+    const activeId = toast.info({
+      id: "pre-mount-active",
+      title: "Queued before mount",
+      description: "Must survive Toaster motion reconfiguration",
+      timeout: 5000,
+    });
+    const endingId = toast.warning({
+      id: "pre-mount-ending",
+      title: "Dismissed before mount",
+      timeout: 5000,
+    });
+    expect(toast.dismiss(endingId)).toBe(true);
+
+    // Mount Toaster with instant 0ms enter/exit motion
+    unmount = mount(() =>
+      Toaster({
+        motion: { duration: 0, exitDuration: 0 },
+      }),
+    );
+
+    const mgr = useToastManager();
+    // Both pre-mount entries must be migrated intact with their statuses preserved
+    expect(mgr.get(activeId)).toMatchObject({
+      id: activeId,
+      title: "Queued before mount",
+      description: "Must survive Toaster motion reconfiguration",
+      variant: "info",
+    });
+    expect(mgr.entries().find((e) => e.id === endingId)?.status).toBe("ending");
+
+    // With duration=0 and exitDuration=0 applied to the underlying Rust ToastManager,
+    // advancing at t=0 immediately removes the ending toast and presents the active toast
+    const step1 = mgr.advance(false);
+    expect(step1.presented).toContain(activeId);
+    expect(step1.removed.map((e) => e.id)).toContain(endingId);
+    expect(mgr.entries().find((e) => e.id === activeId)?.status).toBe("present");
+
+    // Dismissing the active toast now exits immediately under exitDuration=0
+    expect(toast.dismiss(activeId)).toBe(true);
+    const step2 = mgr.advance(false);
+    expect(step2.removed.map((e) => e.id)).toContain(activeId);
+    expect(mgr.isEmpty()).toBe(true);
+  } finally {
+    unmount?.();
+    useToastManager().dispose();
+  }
 });
