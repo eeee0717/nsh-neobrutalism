@@ -63,6 +63,20 @@ export {
 } from "./components/Select";
 
 export {
+  Tabs,
+  TabsContent,
+  TabsList,
+  tabsListVariants,
+  TabsTrigger,
+  type TabsContentProps,
+  type TabsListProps,
+  type TabsListVariant,
+  type TabsOrientation,
+  type TabsProps,
+  type TabsTriggerProps,
+} from "./components/Tabs";
+
+export {
   applyPalette,
   applyTheme,
   colorModes,

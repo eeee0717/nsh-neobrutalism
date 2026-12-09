@@ -36,6 +36,7 @@
         "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
         "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
+        "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
       "dependencies": [

@@ -6,6 +6,7 @@ import { buttonVariants } from "nsh-neobrutalism/button";
 import { emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
+import { tabsListVariants } from "nsh-neobrutalism/tabs";
 import {
   applyPalette,
   applyTheme,
@@ -163,6 +164,11 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.KbdGroup).toBe("function");
   expect(typeof rootBarrel.Select).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
+  expect(typeof rootBarrel.Tabs).toBe("function");
+  expect(typeof rootBarrel.TabsList).toBe("function");
+  expect(typeof rootBarrel.TabsTrigger).toBe("function");
+  expect(typeof rootBarrel.TabsContent).toBe("function");
+  expect(typeof rootBarrel.tabsListVariants).toBe("function");
   expect("Icon" in rootBarrel).toBe(false);
 });
 
@@ -200,4 +206,26 @@ test("emptyMediaVariants uses zero-warning built-in tokens, no transition-all, a
   expect(icon).toContain("rounded-(--radius)");
   expect(icon).toContain("shadow-[4px_4px_0_0_var(--border)]");
   expect(icon.endsWith("size-12")).toBe(true);
+});
+
+test("tabsListVariants uses zero-warning built-in tokens, supports default/line & horizontal/vertical, and appends class last", () => {
+  const def = tabsListVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("flex-row");
+  expect(def).toContain("border-2");
+  expect(def).toContain("border-border");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("bg-secondary");
+  expect(def).toContain("p-1");
+
+  const line = tabsListVariants({ variant: "line", orientation: "vertical", class: "gap-2" });
+  expect(line).toContain("flex-col");
+  expect(line).toContain("border-b-2");
+  expect(line).toContain("border-border");
+  expect(line).toContain("bg-transparent");
+  expect(line.endsWith("gap-2")).toBe(true);
 });
