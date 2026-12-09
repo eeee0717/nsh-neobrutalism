@@ -45,7 +45,10 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
 
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBeGreaterThanOrEqual(2);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
-  expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual(["card"]);
+  expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
+    "card",
+    "image-card",
+  ]);
 });
 
 test("navigates Overview, Button, and Card demos with isolated canvas mounting", async () => {
