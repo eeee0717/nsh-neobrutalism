@@ -129,6 +129,13 @@ export {
   type EmptyTitleProps,
 } from "./components/Empty";
 
+export {
+  HoverCard,
+  HoverCardContent,
+  type HoverCardContentProps,
+  type HoverCardProps,
+} from "./components/HoverCard";
+
 export { ImageCard, type ImageCardProps } from "./components/ImageCard";
 
 export {
@@ -149,6 +156,19 @@ export {
   type LabelProps,
   type LabelTarget,
 } from "./components/Label";
+
+export {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  type PopoverContentProps,
+  type PopoverDescriptionProps,
+  type PopoverHeaderProps,
+  type PopoverProps,
+  type PopoverTitleProps,
+} from "./components/Popover";
 
 export {
   Progress,
@@ -216,6 +236,15 @@ export {
   Textarea,
   type TextareaProps,
 } from "./components/Textarea";
+
+export {
+  Tooltip,
+  TooltipProvider,
+  TooltipTrigger,
+  type TooltipProps,
+  type TooltipProviderProps,
+  type TooltipTriggerProps,
+} from "./components/Tooltip";
 
 export {
   applyPalette,

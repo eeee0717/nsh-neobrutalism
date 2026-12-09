@@ -43,10 +43,21 @@ import {
   menuItemVariants,
 } from "nsh-neobrutalism/dropdown-menu";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
+import {
+  HoverCard as SubpathHoverCard,
+  HoverCardContent as SubpathHoverCardContent,
+} from "nsh-neobrutalism/hover-card";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
 import { Kbd as SubpathKbd } from "nsh-neobrutalism/kbd";
 import { Label as SubpathLabel } from "nsh-neobrutalism/label";
+import {
+  Popover as SubpathPopover,
+  PopoverContent as SubpathPopoverContent,
+  PopoverDescription as SubpathPopoverDescription,
+  PopoverHeader as SubpathPopoverHeader,
+  PopoverTitle as SubpathPopoverTitle,
+} from "nsh-neobrutalism/popover";
 import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
 import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
@@ -59,6 +70,11 @@ import {
 import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
 import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
 import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
+import {
+  Tooltip as SubpathTooltip,
+  TooltipProvider as SubpathTooltipProvider,
+  TooltipTrigger as SubpathTooltipTrigger,
+} from "nsh-neobrutalism/tooltip";
 import {
   applyPalette,
   applyTheme,
@@ -216,7 +232,10 @@ const V02_COMPONENT_IDS = [
   "avatar",
   "collapsible",
   "dropdown-menu",
+  "hover-card",
+  "popover",
   "spinner",
+  "tooltip",
 ] as const;
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
@@ -312,11 +331,20 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.EmptyContent).toBe("function");
   expect(rootBarrel.emptyMediaVariants).toBe(emptyMediaVariants);
 
+  expect(rootBarrel.HoverCard).toBe(SubpathHoverCard);
+  expect(rootBarrel.HoverCardContent).toBe(SubpathHoverCardContent);
+
   expect(rootBarrel.ImageCard).toBe(SubpathImageCard);
   expect(rootBarrel.Input).toBe(SubpathInput);
   expect(rootBarrel.Kbd).toBe(SubpathKbd);
   expect(typeof rootBarrel.KbdGroup).toBe("function");
   expect(rootBarrel.Label).toBe(SubpathLabel);
+
+  expect(rootBarrel.Popover).toBe(SubpathPopover);
+  expect(rootBarrel.PopoverContent).toBe(SubpathPopoverContent);
+  expect(rootBarrel.PopoverHeader).toBe(SubpathPopoverHeader);
+  expect(rootBarrel.PopoverTitle).toBe(SubpathPopoverTitle);
+  expect(rootBarrel.PopoverDescription).toBe(SubpathPopoverDescription);
 
   expect(rootBarrel.Progress).toBe(SubpathProgress);
   expect(typeof rootBarrel.ProgressTrack).toBe("function");
@@ -340,6 +368,10 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.tabsListVariants).toBe(tabsListVariants);
 
   expect(rootBarrel.Textarea).toBe(SubpathTextarea);
+
+  expect(rootBarrel.Tooltip).toBe(SubpathTooltip);
+  expect(rootBarrel.TooltipProvider).toBe(SubpathTooltipProvider);
+  expect(rootBarrel.TooltipTrigger).toBe(SubpathTooltipTrigger);
 
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);

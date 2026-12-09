@@ -40,10 +40,12 @@
         "nsh-neobrutalism/collapsible": "src/components/Collapsible.tsx",
         "nsh-neobrutalism/dropdown-menu": "src/components/DropdownMenu.tsx",
         "nsh-neobrutalism/empty": "src/components/Empty.tsx",
+        "nsh-neobrutalism/hover-card": "src/components/HoverCard.tsx",
         "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
         "nsh-neobrutalism/input": "src/components/Input.tsx",
         "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
         "nsh-neobrutalism/label": "src/components/Label.tsx",
+        "nsh-neobrutalism/popover": "src/components/Popover.tsx",
         "nsh-neobrutalism/progress": "src/components/Progress.tsx",
         "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
@@ -53,7 +55,8 @@
         "nsh-neobrutalism/switch": "src/components/Switch.tsx",
         "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",
         "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
-        "nsh-neobrutalism/theme": "src/theme.ts"
+        "nsh-neobrutalism/theme": "src/theme.ts",
+        "nsh-neobrutalism/tooltip": "src/components/Tooltip.tsx"
       },
       "dependencies": [
         "nsh-icon",

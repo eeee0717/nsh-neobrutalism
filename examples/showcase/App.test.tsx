@@ -78,10 +78,14 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(v02Ids).toContain("avatar");
   expect(v02Ids).toContain("collapsible");
   expect(v02Ids).toContain("dropdown-menu");
+  expect(v02Ids).toContain("hover-card");
+  expect(v02Ids).toContain("popover");
   expect(v02Ids).toContain("spinner");
+  expect(v02Ids).toContain("tooltip");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
+    "hover-card",
     "image-card",
   ]);
 
@@ -167,6 +171,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   // Keyword search narrows matching entries
   await app.type("id:sidebar-search", "car");
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
   expect(app.shows("id:nav-button")).toBe(false);
 
   // Non-matching search shows empty state
@@ -191,7 +196,10 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
+  expect(app.shows("id:nav-popover")).toBe(true);
   expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-tooltip")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
 
   // Navigate to v0.2 demos from the filtered sidebar
@@ -216,11 +224,16 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-avatar")).toBe(true);
   expect(app.shows("id:demo-spinner")).toBe(false);
 
+  await app.press("id:nav-popover");
+  expect(app.shows("id:demo-popover")).toBe(true);
+  expect(app.shows("id:demo-avatar")).toBe(false);
+
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(false);
   expect(app.shows("id:nav-avatar")).toBe(false);
   expect(app.shows("id:nav-dropdown-menu")).toBe(false);
+  expect(app.shows("id:nav-popover")).toBe(false);
   expect(app.shows("id:nav-spinner")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
@@ -231,7 +244,10 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
+  expect(app.shows("id:nav-popover")).toBe(true);
   expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-tooltip")).toBe(true);
 });
 
 test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {
