@@ -58,8 +58,25 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
     expect(typeof entry?.demo).toBe("function");
   }
 
+  for (const [id, name] of [
+    ["accordion", "Accordion"],
+    ["collapsible", "Collapsible"],
+  ] as const) {
+    const entry = DEMO_REGISTRY.find((item) => item.id === id);
+    expect(entry).toMatchObject({
+      id,
+      name,
+      category: "Layout",
+      milestone: "v0.2",
+    });
+    expect(typeof entry?.demo).toBe("function");
+  }
+
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
+  const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
+  expect(v02Ids).toContain("accordion");
+  expect(v02Ids).toContain("collapsible");
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
     "image-card",
@@ -148,11 +165,29 @@ test("filters sidebar components by keyword search and milestone", async () => {
 
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-accordion")).toBe(true);
+  expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:sidebar-empty")).toBe(false);
+
+  // Navigate to v0.2 disclosure demos from the filtered sidebar
+  await app.press("id:nav-accordion");
+  expect(app.shows("id:demo-accordion")).toBe(true);
+  expect(app.shows("id:demo-collapsible")).toBe(false);
+
+  await app.press("id:nav-collapsible");
+  expect(app.shows("id:demo-collapsible")).toBe(true);
+  expect(app.shows("id:demo-accordion")).toBe(false);
+
+  await app.press("id:filter-v0.3");
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-accordion")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-accordion")).toBe(true);
+  expect(app.shows("id:nav-collapsible")).toBe(true);
 });
 
 test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {

@@ -1,9 +1,11 @@
 import type { JSX } from "nsh";
+import { AccordionDemo } from "./accordion";
 import { AlertDemo } from "./alert";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
+import { CollapsibleDemo } from "./collapsible";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
@@ -61,6 +63,14 @@ export interface DemoEntry {
 /** Central registry of all Showcase component demos. */
 export const DEMO_REGISTRY: readonly DemoEntry[] = [
   {
+    id: "accordion",
+    name: "Accordion",
+    category: "Layout",
+    milestone: "v0.2",
+    description: "Stacked disclosure sections with single/multiple modes, rotating chevron, and reveal springs.",
+    demo: AccordionDemo,
+  },
+  {
     id: "alert",
     name: "Alert",
     category: "Feedback",
@@ -99,6 +109,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Tri-state toggle box supporting checked, unchecked, and indeterminate states.",
     demo: CheckboxDemo,
+  },
+  {
+    id: "collapsible",
+    name: "Collapsible",
+    category: "Layout",
+    milestone: "v0.2",
+    description: "Context-wired disclosure trigger and content region supporting controlled state and reveal springs.",
+    demo: CollapsibleDemo,
   },
   {
     id: "empty",
