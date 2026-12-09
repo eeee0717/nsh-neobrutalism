@@ -5,6 +5,7 @@ import * as rootBarrel from "nsh-neobrutalism";
 import { buttonVariants } from "nsh-neobrutalism/button";
 import { emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import { Select as SubpathSelect } from "nsh-neobrutalism/select";
 import {
   applyPalette,
   applyTheme,
@@ -160,6 +161,8 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.ImageCard).toBe("function");
   expect(typeof rootBarrel.Kbd).toBe("function");
   expect(typeof rootBarrel.KbdGroup).toBe("function");
+  expect(typeof rootBarrel.Select).toBe("function");
+  expect(rootBarrel.Select).toBe(SubpathSelect);
   expect("Icon" in rootBarrel).toBe(false);
 });
 

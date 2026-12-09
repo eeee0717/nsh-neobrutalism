@@ -4,6 +4,7 @@ import { CardDemo } from "./card";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { KbdDemo } from "./kbd";
+import { SelectDemo } from "./select";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -86,6 +87,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Accessible keyboard shortcut keycaps and grouped key combinations.",
     demo: KbdDemo,
+  },
+  {
+    id: "select",
+    name: "Select",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
+    demo: SelectDemo,
   },
 ];
 
