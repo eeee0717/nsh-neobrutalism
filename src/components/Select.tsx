@@ -93,13 +93,13 @@ export function Select(props: SelectProps) {
         "flex flex-row items-center justify-between gap-2 w-full border-2 rounded-(--radius) bg-primary text-primary-foreground font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
         own.invalid ? "border-destructive" : "border-border",
         TRIGGER_SIZE_CLASSES[own.size ?? "default"],
-        own.cleanable && selectedItem() !== undefined ? "pe-14" : undefined,
       )}
     >
       <Text
         class={cn(
           "flex-1 text-sm font-medium text-primary-foreground",
           selectedItem() === undefined ? "opacity-75" : undefined,
+          own.cleanable && selectedItem() !== undefined ? "pe-8" : undefined,
         )}
       >
         {selectedItem()?.title ?? own.placeholder ?? ""}

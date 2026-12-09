@@ -18,34 +18,40 @@ function SelectFixture() {
   const controlledOpen = signal(false);
   const searchQueryLog = signal("");
   const cleanableValue = signal<string | null>("apple");
+  const overridesValue = signal<string | null>("apple");
   const customTriggerValue = signal<string | null>(null);
   const invalidFlag = signal(true);
   const paletteLabel = signal("blue");
 
   return (
-    <Scroll class="flex-1 bg-secondary p-6">
-      <View class="gap-4 max-w-xl">
-        <Text testID="uncontrolled-log" class="text-sm font-bold text-foreground">
-          {`Uncontrolled: ${uncontrolledLog()}`}
-        </Text>
-        <Text testID="controlled-log" class="text-sm font-bold text-foreground">
-          {`Controlled: ${controlledValue() ?? "none"}`}
-        </Text>
-        <Text testID="open-log" class="text-sm font-bold text-foreground">
-          {`ControlledOpen: ${controlledOpen() ? "open" : "closed"}`}
-        </Text>
-        <Text testID="query-log" class="text-sm font-bold text-foreground">
-          {`Query: ${searchQueryLog()}`}
-        </Text>
-        <Text testID="cleanable-log" class="text-sm font-bold text-foreground">
-          {`Cleanable: ${cleanableValue() ?? "none"}`}
-        </Text>
-        <Text testID="custom-trigger-log" class="text-sm font-bold text-foreground">
-          {`CustomTrigger: ${customTriggerValue() ?? "none"}`}
-        </Text>
-        <Text testID="palette-log" class="text-sm text-foreground">
-          {`Palette: ${paletteLabel()}`}
-        </Text>
+    <Scroll class="flex-1 bg-secondary p-4">
+      <View class="gap-2.5 max-w-xl">
+        <View class="flex flex-row flex-wrap gap-x-4 gap-y-1">
+          <Text testID="uncontrolled-log" class="text-xs font-bold text-foreground">
+            {`Uncontrolled: ${uncontrolledLog()}`}
+          </Text>
+          <Text testID="controlled-log" class="text-xs font-bold text-foreground">
+            {`Controlled: ${controlledValue() ?? "none"}`}
+          </Text>
+          <Text testID="open-log" class="text-xs font-bold text-foreground">
+            {`ControlledOpen: ${controlledOpen() ? "open" : "closed"}`}
+          </Text>
+          <Text testID="query-log" class="text-xs font-bold text-foreground">
+            {`Query: ${searchQueryLog()}`}
+          </Text>
+          <Text testID="cleanable-log" class="text-xs font-bold text-foreground">
+            {`Cleanable: ${cleanableValue() ?? "none"}`}
+          </Text>
+          <Text testID="overrides-log" class="text-xs font-bold text-foreground">
+            {`Overrides: ${overridesValue() ?? "none"}`}
+          </Text>
+          <Text testID="custom-trigger-log" class="text-xs font-bold text-foreground">
+            {`CustomTrigger: ${customTriggerValue() ?? "none"}`}
+          </Text>
+          <Text testID="palette-log" class="text-xs text-foreground">
+            {`Palette: ${paletteLabel()}`}
+          </Text>
+        </View>
 
         <Select
           testID="select-uncontrolled"
@@ -121,10 +127,21 @@ function SelectFixture() {
           clearButtonAccessibilityLabel="Clear fruit choice"
           items={FRUIT_ITEMS}
           value={cleanableValue()}
+          onChange={({ value }) => cleanableValue.set(value)}
+        />
+
+        <Select
+          testID="select-overrides"
+          accessibilityLabel="Override icons fruit"
+          placeholder="Custom icons"
+          cleanable
+          clearButtonAccessibilityLabel="Clear override choice"
+          items={FRUIT_ITEMS}
+          value={overridesValue()}
           triggerIcon={<Icon icon={ChevronUp} size={16} />}
           checkIcon={<Icon icon={Heart} size={14} />}
           clearButton={<Icon icon={Trash2} size={14} />}
-          onChange={({ value }) => cleanableValue.set(value)}
+          onChange={({ value }) => overridesValue.set(value)}
         />
 
         <Select
