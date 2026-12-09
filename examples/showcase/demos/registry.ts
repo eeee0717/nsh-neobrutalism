@@ -5,10 +5,12 @@ import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { EmptyDemo } from "./empty";
+import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
@@ -17,6 +19,7 @@ import { SliderDemo } from "./slider";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
+import { TooltipDemo } from "./tooltip";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -109,6 +112,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: EmptyDemo,
   },
   {
+    id: "hover-card",
+    name: "HoverCard",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Pointer hover preview card with open/close delays and interactive content.",
+    demo: HoverCardDemo,
+  },
+  {
     id: "image-card",
     name: "ImageCard",
     category: "Data Display",
@@ -139,6 +150,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
     demo: LabelDemo,
+  },
+  {
+    id: "popover",
+    name: "Popover",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Anchored bordered popover with structured header slots and Escape/outside dismissal.",
+    demo: PopoverDemo,
   },
   {
     id: "progress",
@@ -203,6 +222,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Multi-line text area with configurable minHeight and invalid state.",
     demo: TextareaDemo,
+  },
+  {
+    id: "tooltip",
+    name: "Tooltip",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Non-interactive floating hint bubble with TooltipProvider defaults and TooltipTrigger.",
+    demo: TooltipDemo,
   },
 ];
 

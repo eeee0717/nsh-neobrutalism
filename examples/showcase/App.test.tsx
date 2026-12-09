@@ -59,9 +59,14 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   }
 
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
+  const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
+  expect(v02Ids).toContain("hover-card");
+  expect(v02Ids).toContain("popover");
+  expect(v02Ids).toContain("tooltip");
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
+    "hover-card",
     "image-card",
   ]);
 });
@@ -128,6 +133,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   // Keyword search narrows matching entries
   await app.type("id:sidebar-search", "car");
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
   expect(app.shows("id:nav-button")).toBe(false);
 
   // Non-matching search shows empty state
@@ -148,6 +154,19 @@ test("filters sidebar components by keyword search and milestone", async () => {
 
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
+  expect(app.shows("id:nav-popover")).toBe(true);
+  expect(app.shows("id:nav-tooltip")).toBe(true);
+  expect(app.shows("id:sidebar-empty")).toBe(false);
+
+  // Navigate to a v0.2 Overlays demo directly from the filtered list
+  await app.press("id:nav-popover");
+  expect(app.shows("id:demo-popover")).toBe(true);
+  expect(app.shows("id:demo-overview")).toBe(false);
+
+  await app.press("id:filter-v0.3");
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-popover")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
