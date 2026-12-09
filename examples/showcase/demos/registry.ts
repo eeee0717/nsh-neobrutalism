@@ -5,6 +5,7 @@ import { AlertDialogDemo } from "./alert-dialog";
 import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
+import { CalendarDemo } from "./calendar";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
@@ -16,6 +17,7 @@ import { EmptyDemo } from "./empty";
 import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
+import { InputOTPDemo } from "./input-otp";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
 import { PopoverDemo } from "./popover";
@@ -123,6 +125,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: ButtonDemo,
   },
   {
+    id: "calendar",
+    name: "Calendar",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Single and range date picker with month/year views, disabled matchers, and keyboard navigation.",
+    demo: CalendarDemo,
+  },
+  {
     id: "card",
     name: "Card",
     category: "Layout",
@@ -209,6 +219,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Single-line text input with focus-visible offset ring and invalid state.",
     demo: InputDemo,
+  },
+  {
+    id: "input-otp",
+    name: "InputOTP",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "One-time verification code input with grouped cells, masking, and alphanumeric validation.",
+    demo: InputOTPDemo,
   },
   {
     id: "kbd",
