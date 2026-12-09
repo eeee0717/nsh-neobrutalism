@@ -12,6 +12,7 @@ import * as avatarSubpath from "nsh-neobrutalism/avatar";
 import { avatarVariants } from "nsh-neobrutalism/avatar";
 import * as badgeSubpath from "nsh-neobrutalism/badge";
 import { badgeVariants } from "nsh-neobrutalism/badge";
+import * as breadcrumbSubpath from "nsh-neobrutalism/breadcrumb";
 import * as buttonSubpath from "nsh-neobrutalism/button";
 import { buttonVariants } from "nsh-neobrutalism/button";
 import * as buttonGroupSubpath from "nsh-neobrutalism/button-group";
@@ -47,6 +48,7 @@ import * as itemSubpath from "nsh-neobrutalism/item";
 import { itemMediaVariants, itemVariants } from "nsh-neobrutalism/item";
 import * as kbdSubpath from "nsh-neobrutalism/kbd";
 import * as labelSubpath from "nsh-neobrutalism/label";
+import * as paginationSubpath from "nsh-neobrutalism/pagination";
 import * as popoverSubpath from "nsh-neobrutalism/popover";
 import * as progressSubpath from "nsh-neobrutalism/progress";
 import * as radioGroupSubpath from "nsh-neobrutalism/radio-group";
@@ -245,6 +247,7 @@ const V02_COMPONENT_IDS = [
 ] as const;
 
 const V03_COMPONENT_IDS = [
+  "breadcrumb",
   "button-group",
   "calendar",
   "carousel",
@@ -254,6 +257,7 @@ const V03_COMPONENT_IDS = [
   "input-group",
   "input-otp",
   "item",
+  "pagination",
   "resizable",
   "scroll-area",
   "sidebar",
@@ -275,6 +279,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   "alert-dialog": alertDialogSubpath,
   avatar: avatarSubpath,
   badge: badgeSubpath,
+  breadcrumb: breadcrumbSubpath,
   button: buttonSubpath,
   "button-group": buttonGroupSubpath,
   calendar: calendarSubpath,
@@ -297,6 +302,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   item: itemSubpath,
   kbd: kbdSubpath,
   label: labelSubpath,
+  pagination: paginationSubpath,
   popover: popoverSubpath,
   progress: progressSubpath,
   "radio-group": radioGroupSubpath,

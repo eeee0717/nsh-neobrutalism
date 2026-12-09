@@ -4,6 +4,7 @@ import { AlertDemo } from "./alert";
 import { AlertDialogDemo } from "./alert-dialog";
 import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
+import { BreadcrumbDemo } from "./breadcrumb";
 import { ButtonDemo } from "./button";
 import { ButtonGroupDemo } from "./button-group";
 import { CalendarDemo } from "./calendar";
@@ -26,6 +27,7 @@ import { InputOTPDemo } from "./input-otp";
 import { ItemDemo } from "./item";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { PaginationDemo } from "./pagination";
 import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
@@ -125,6 +127,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Static or interactive status tag with button and link modes.",
     demo: BadgeDemo,
+  },
+  {
+    id: "breadcrumb",
+    name: "Breadcrumb",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "Navigation landmark trail with nsh/base Link items, current-page semantics, ellipsis, and custom separators.",
+    demo: BreadcrumbDemo,
   },
   {
     id: "button",
@@ -301,6 +311,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
     demo: LabelDemo,
+  },
+  {
+    id: "pagination",
+    name: "Pagination",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "Data-driven nsh/base Pagination and declarative sub-Components with compact mode, ellipses, and bound auto-disabling.",
+    demo: PaginationDemo,
   },
   {
     id: "popover",
