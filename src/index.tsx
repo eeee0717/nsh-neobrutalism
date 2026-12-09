@@ -24,6 +24,31 @@ export {
 } from "./components/Alert";
 
 export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  alertDialogContentVariants,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  type AlertDialogActionProps,
+  type AlertDialogCancelProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogFooterProps,
+  type AlertDialogHeaderProps,
+  type AlertDialogMediaProps,
+  type AlertDialogProps,
+  type AlertDialogSize,
+  type AlertDialogTitleProps,
+  type AlertDialogTriggerProps,
+} from "./components/AlertDialog";
+
+export {
   Avatar,
   AvatarBadge,
   AvatarGroup,
@@ -110,6 +135,26 @@ export {
 } from "./components/ContextMenu";
 
 export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  dialogContentVariants,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  type DialogCloseProps,
+  type DialogContentProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogProps,
+  type DialogTitleProps,
+  type DialogTriggerProps,
+} from "./components/Dialog";
+
+export {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuGroup,
@@ -156,6 +201,13 @@ export {
   type EmptyTitleProps,
 } from "./components/Empty";
 
+export {
+  HoverCard,
+  HoverCardContent,
+  type HoverCardContentProps,
+  type HoverCardProps,
+} from "./components/HoverCard";
+
 export { ImageCard, type ImageCardProps } from "./components/ImageCard";
 
 export {
@@ -176,6 +228,19 @@ export {
   type LabelProps,
   type LabelTarget,
 } from "./components/Label";
+
+export {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  type PopoverContentProps,
+  type PopoverDescriptionProps,
+  type PopoverHeaderProps,
+  type PopoverProps,
+  type PopoverTitleProps,
+} from "./components/Popover";
 
 export {
   Progress,
@@ -243,6 +308,45 @@ export {
   Textarea,
   type TextareaProps,
 } from "./components/Textarea";
+
+export {
+  createToastManager,
+  toast,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  Toaster,
+  ToastTitle,
+  toastVariants,
+  useToastManager,
+  type ManagedToastEntry,
+  type NeobrutalismToastManager,
+  type ToastActionConfig,
+  type ToastActionProps,
+  type ToastCloseProps,
+  type ToastData,
+  type ToastDescriptionProps,
+  type ToastFunction,
+  type ToastIcons,
+  type ToastInput,
+  type ToastManagerOptions,
+  type ToastPosition,
+  type ToastPromiseOptions,
+  type ToastProps,
+  type ToasterProps,
+  type ToastTitleProps,
+  type ToastVariant,
+} from "./components/Toast";
+
+export {
+  Tooltip,
+  TooltipProvider,
+  TooltipTrigger,
+  type TooltipProps,
+  type TooltipProviderProps,
+  type TooltipTriggerProps,
+} from "./components/Tooltip";
 
 export {
   applyPalette,

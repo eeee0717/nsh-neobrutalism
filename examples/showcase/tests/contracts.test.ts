@@ -11,6 +11,19 @@ import {
 } from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
 import {
+  AlertDialog as SubpathAlertDialog,
+  AlertDialogAction as SubpathAlertDialogAction,
+  AlertDialogCancel as SubpathAlertDialogCancel,
+  AlertDialogContent as SubpathAlertDialogContent,
+  alertDialogContentVariants,
+  AlertDialogDescription as SubpathAlertDialogDescription,
+  AlertDialogFooter as SubpathAlertDialogFooter,
+  AlertDialogHeader as SubpathAlertDialogHeader,
+  AlertDialogMedia as SubpathAlertDialogMedia,
+  AlertDialogTitle as SubpathAlertDialogTitle,
+  AlertDialogTrigger as SubpathAlertDialogTrigger,
+} from "nsh-neobrutalism/alert-dialog";
+import {
   Avatar as SubpathAvatar,
   AvatarBadge as SubpathAvatarBadge,
   AvatarGroup as SubpathAvatarGroup,
@@ -43,6 +56,17 @@ import {
   menuItemVariants as contextMenuItemVariants,
 } from "nsh-neobrutalism/context-menu";
 import {
+  Dialog as SubpathDialog,
+  DialogClose as SubpathDialogClose,
+  DialogContent as SubpathDialogContent,
+  dialogContentVariants,
+  DialogDescription as SubpathDialogDescription,
+  DialogFooter as SubpathDialogFooter,
+  DialogHeader as SubpathDialogHeader,
+  DialogTitle as SubpathDialogTitle,
+  DialogTrigger as SubpathDialogTrigger,
+} from "nsh-neobrutalism/dialog";
+import {
   DropdownMenu as SubpathDropdownMenu,
   DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
   DropdownMenuGroup as SubpathDropdownMenuGroup,
@@ -58,10 +82,21 @@ import {
   menuItemVariants,
 } from "nsh-neobrutalism/dropdown-menu";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
+import {
+  HoverCard as SubpathHoverCard,
+  HoverCardContent as SubpathHoverCardContent,
+} from "nsh-neobrutalism/hover-card";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
 import { Kbd as SubpathKbd } from "nsh-neobrutalism/kbd";
 import { Label as SubpathLabel } from "nsh-neobrutalism/label";
+import {
+  Popover as SubpathPopover,
+  PopoverContent as SubpathPopoverContent,
+  PopoverDescription as SubpathPopoverDescription,
+  PopoverHeader as SubpathPopoverHeader,
+  PopoverTitle as SubpathPopoverTitle,
+} from "nsh-neobrutalism/popover";
 import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
 import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
@@ -74,6 +109,23 @@ import {
 import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
 import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
 import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
+import {
+  createToastManager,
+  toast,
+  Toast as SubpathToast,
+  ToastAction as SubpathToastAction,
+  ToastClose as SubpathToastClose,
+  ToastDescription as SubpathToastDescription,
+  Toaster as SubpathToaster,
+  ToastTitle as SubpathToastTitle,
+  toastVariants,
+  useToastManager,
+} from "nsh-neobrutalism/toast";
+import {
+  Tooltip as SubpathTooltip,
+  TooltipProvider as SubpathTooltipProvider,
+  TooltipTrigger as SubpathTooltipTrigger,
+} from "nsh-neobrutalism/tooltip";
 import {
   applyPalette,
   applyTheme,
@@ -228,11 +280,17 @@ const V01_COMPONENT_IDS = [
 
 const V02_COMPONENT_IDS = [
   "accordion",
+  "alert-dialog",
   "avatar",
   "collapsible",
   "context-menu",
+  "dialog",
   "dropdown-menu",
+  "hover-card",
+  "popover",
   "spinner",
+  "toast",
+  "tooltip",
 ] as const;
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
@@ -280,6 +338,18 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.AlertDescription).toBe("function");
   expect(rootBarrel.alertVariants).toBe(alertVariants);
 
+  expect(rootBarrel.AlertDialog).toBe(SubpathAlertDialog);
+  expect(rootBarrel.AlertDialogTrigger).toBe(SubpathAlertDialogTrigger);
+  expect(rootBarrel.AlertDialogContent).toBe(SubpathAlertDialogContent);
+  expect(rootBarrel.AlertDialogHeader).toBe(SubpathAlertDialogHeader);
+  expect(rootBarrel.AlertDialogFooter).toBe(SubpathAlertDialogFooter);
+  expect(rootBarrel.AlertDialogMedia).toBe(SubpathAlertDialogMedia);
+  expect(rootBarrel.AlertDialogTitle).toBe(SubpathAlertDialogTitle);
+  expect(rootBarrel.AlertDialogDescription).toBe(SubpathAlertDialogDescription);
+  expect(rootBarrel.AlertDialogAction).toBe(SubpathAlertDialogAction);
+  expect(rootBarrel.AlertDialogCancel).toBe(SubpathAlertDialogCancel);
+  expect(rootBarrel.alertDialogContentVariants).toBe(alertDialogContentVariants);
+
   expect(rootBarrel.Avatar).toBe(SubpathAvatar);
   expect(rootBarrel.AvatarBadge).toBe(SubpathAvatarBadge);
   expect(rootBarrel.AvatarGroup).toBe(SubpathAvatarGroup);
@@ -320,6 +390,16 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.ContextMenuSubContent).toBe(SubpathContextMenuSubContent);
   expect(contextMenuItemVariants).toBe(menuItemVariants);
 
+  expect(rootBarrel.Dialog).toBe(SubpathDialog);
+  expect(rootBarrel.DialogTrigger).toBe(SubpathDialogTrigger);
+  expect(rootBarrel.DialogContent).toBe(SubpathDialogContent);
+  expect(rootBarrel.DialogHeader).toBe(SubpathDialogHeader);
+  expect(rootBarrel.DialogFooter).toBe(SubpathDialogFooter);
+  expect(rootBarrel.DialogTitle).toBe(SubpathDialogTitle);
+  expect(rootBarrel.DialogDescription).toBe(SubpathDialogDescription);
+  expect(rootBarrel.DialogClose).toBe(SubpathDialogClose);
+  expect(rootBarrel.dialogContentVariants).toBe(dialogContentVariants);
+
   expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
   expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);
   expect(rootBarrel.DropdownMenuLabel).toBe(SubpathDropdownMenuLabel);
@@ -342,11 +422,20 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.EmptyContent).toBe("function");
   expect(rootBarrel.emptyMediaVariants).toBe(emptyMediaVariants);
 
+  expect(rootBarrel.HoverCard).toBe(SubpathHoverCard);
+  expect(rootBarrel.HoverCardContent).toBe(SubpathHoverCardContent);
+
   expect(rootBarrel.ImageCard).toBe(SubpathImageCard);
   expect(rootBarrel.Input).toBe(SubpathInput);
   expect(rootBarrel.Kbd).toBe(SubpathKbd);
   expect(typeof rootBarrel.KbdGroup).toBe("function");
   expect(rootBarrel.Label).toBe(SubpathLabel);
+
+  expect(rootBarrel.Popover).toBe(SubpathPopover);
+  expect(rootBarrel.PopoverContent).toBe(SubpathPopoverContent);
+  expect(rootBarrel.PopoverHeader).toBe(SubpathPopoverHeader);
+  expect(rootBarrel.PopoverTitle).toBe(SubpathPopoverTitle);
+  expect(rootBarrel.PopoverDescription).toBe(SubpathPopoverDescription);
 
   expect(rootBarrel.Progress).toBe(SubpathProgress);
   expect(typeof rootBarrel.ProgressTrack).toBe("function");
@@ -371,10 +460,26 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
 
   expect(rootBarrel.Textarea).toBe(SubpathTextarea);
 
+  expect(rootBarrel.Toaster).toBe(SubpathToaster);
+  expect(rootBarrel.Toast).toBe(SubpathToast);
+  expect(rootBarrel.ToastTitle).toBe(SubpathToastTitle);
+  expect(rootBarrel.ToastDescription).toBe(SubpathToastDescription);
+  expect(rootBarrel.ToastAction).toBe(SubpathToastAction);
+  expect(rootBarrel.ToastClose).toBe(SubpathToastClose);
+  expect(rootBarrel.toastVariants).toBe(toastVariants);
+  expect(rootBarrel.createToastManager).toBe(createToastManager);
+  expect(rootBarrel.useToastManager).toBe(useToastManager);
+  expect(rootBarrel.toast).toBe(toast);
+
+  expect(rootBarrel.Tooltip).toBe(SubpathTooltip);
+  expect(rootBarrel.TooltipProvider).toBe(SubpathTooltipProvider);
+  expect(rootBarrel.TooltipTrigger).toBe(SubpathTooltipTrigger);
+
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
   expect("ChevronRight" in rootBarrel).toBe(false);
+  expect("CircleCheck" in rootBarrel).toBe(false);
   expect("LoaderCircle" in rootBarrel).toBe(false);
   expect("Search" in rootBarrel).toBe(false);
   expect("X" in rootBarrel).toBe(false);
@@ -498,6 +603,43 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line.endsWith("gap-2")).toBe(true);
 });
 
+test("dialogContentVariants and alertDialogContentVariants use zero-warning built-in tokens, explicit centering, and append class last", () => {
+  const dialogDef = dialogContentVariants({ class: "max-w-xl" });
+  expect(dialogDef).not.toContain("transition-all");
+  expect(dialogDef).not.toContain("bg-main");
+  expect(dialogDef).not.toContain("bg-secondary-background");
+  expect(dialogDef).not.toContain("bg-overlay");
+  expect(dialogDef).not.toContain("rounded-(--radius-base)");
+  expect(dialogDef).not.toContain("#000000");
+  expect(dialogDef).toContain("m-auto");
+  expect(dialogDef).toContain("w-full");
+  expect(dialogDef).toContain("max-w-lg");
+  expect(dialogDef).toContain("border-2");
+  expect(dialogDef).toContain("border-border");
+  expect(dialogDef).toContain("rounded-(--radius)");
+  expect(dialogDef).toContain("bg-background");
+  expect(dialogDef).toContain("text-foreground");
+  expect(dialogDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(dialogDef.endsWith("max-w-xl")).toBe(true);
+
+  const alertDef = alertDialogContentVariants();
+  expect(alertDef).not.toContain("transition-all");
+  expect(alertDef).not.toContain("bg-main");
+  expect(alertDef).not.toContain("bg-overlay");
+  expect(alertDef).not.toContain("rounded-(--radius-base)");
+  expect(alertDef).not.toContain("#000000");
+  expect(alertDef).toContain("m-auto");
+  expect(alertDef).toContain("w-full");
+  expect(alertDef).toContain("max-w-lg");
+  expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+
+  const alertSm = alertDialogContentVariants({ size: "sm", class: "p-8" });
+  expect(alertSm).toContain("w-full");
+  expect(alertSm).toContain("max-w-sm");
+  expect(alertSm).not.toContain("max-w-lg");
+  expect(alertSm.endsWith("p-8")).toBe(true);
+});
+
 test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support sm/default/lg sizes, and append class last", () => {
   const spinDef = spinnerVariants();
   expect(spinDef).not.toContain("transition-all");
@@ -558,4 +700,172 @@ test("menuItemVariants uses zero-warning built-in tokens, ring-offset-2, no tran
   expect(destructive).toContain("data-destructive:bg-destructive");
   expect(destructive).toContain("data-destructive:text-foreground");
   expect(destructive.endsWith("mt-1")).toBe(true);
+});
+
+test("toastVariants uses zero-warning built-in tokens, no transition-all, and appends class last across all 6 variants", () => {
+  for (const variant of [
+    "default",
+    "success",
+    "info",
+    "warning",
+    "error",
+    "loading",
+  ] as const) {
+    const classes = toastVariants({ variant, class: "max-w-md" });
+    expect(classes).not.toContain("transition-all");
+    expect(classes).not.toContain("bg-main");
+    expect(classes).not.toContain("bg-secondary-background");
+    expect(classes).not.toContain("rounded-(--radius-base)");
+    expect(classes).not.toContain("text-destructive-foreground");
+    expect(classes).not.toContain("#000000");
+    expect(classes).toContain("border-2");
+    expect(classes).toContain("border-border");
+    expect(classes).toContain("rounded-(--radius)");
+    expect(classes).toContain("shadow-[4px_4px_0_0_var(--border)]");
+    expect(classes.endsWith("max-w-md")).toBe(true);
+
+    if (variant === "error") {
+      expect(classes).toContain("bg-destructive");
+      expect(classes).toContain("text-foreground");
+    } else {
+      expect(classes).toContain("bg-primary");
+      expect(classes).toContain("text-primary-foreground");
+    }
+  }
+});
+
+test("createToastManager supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
+  const manager = createToastManager({ timeout: 4000, limit: 2 });
+
+  try {
+    expect(manager.isEmpty()).toBe(true);
+    expect(manager.len()).toBe(0);
+    expect(manager.entries()).toEqual([]);
+
+    const id1 = manager.add({ id: "t1", title: "First" });
+    expect(id1).toBe("t1");
+    expect(manager.isEmpty()).toBe(false);
+    expect(manager.len()).toBe(1);
+    expect(manager.get("t1")).toMatchObject({
+      id: "t1",
+      variant: "default",
+      title: "First",
+      timeout: 4000,
+    });
+
+    // Duplicate-id push replaces existing toast in place without growing count & preserves callbacks
+    const onUndo = () => {};
+    manager.push({
+      id: "t1",
+      title: "First replaced",
+      description: "Updated body",
+      action: { label: "Undo", onPress: onUndo },
+    });
+    expect(manager.len()).toBe(1);
+    expect(manager.get("t1")).toMatchObject({
+      id: "t1",
+      title: "First replaced",
+      description: "Updated body",
+    });
+    expect(manager.get("t1")?.action?.onPress).toBe(onUndo);
+
+    // Shorthand variant helpers & default loading timeout = Infinity
+    const id2 = manager.success("Saved");
+    const id3 = manager.loading("Syncing...");
+    expect(manager.len()).toBe(3);
+    expect(manager.get(id2)).toMatchObject({ variant: "success", title: "Saved", timeout: 4000 });
+    expect(manager.get(id3)).toMatchObject({
+      variant: "loading",
+      title: "Syncing...",
+      timeout: Infinity,
+    });
+
+    // Visible limit caps non-ending toasts to newest `limit` (oldest first)
+    const vis2 = manager.visible(2);
+    expect(vis2.map((entry) => entry.id)).toEqual([id2, id3]);
+    expect(manager.visible().map((entry) => entry.id)).toEqual([id2, id3]);
+
+    // Update transitions variant & restores finite timeout when leaving loading
+    expect(manager.update(id3, { variant: "info", title: "Sync queued" })).toBe(true);
+    expect(manager.update("nonexistent", { title: "Nope" })).toBe(false);
+    expect(manager.get(id3)).toMatchObject({
+      variant: "info",
+      title: "Sync queued",
+      timeout: 4000,
+    });
+
+    // Dismiss transitions target to ending
+    let dismissedCount = 0;
+    const id4 = manager.warning({
+      title: "Careful",
+      onDismiss: () => {
+        dismissedCount += 1;
+      },
+    });
+    expect(manager.dismiss(id4)).toBe(true);
+    expect(manager.dismiss(id4)).toBe(false);
+    expect(dismissedCount).toBe(1);
+    const endingEntry = manager.entries().find((e) => e.id === id4);
+    expect(endingEntry?.status).toBe("ending");
+
+    // dismissAll transitions all remaining non-ending toasts
+    const dismissedAll = manager.dismissAll();
+    expect(dismissedAll.sort()).toEqual(["t1", id2, id3].sort());
+    expect(manager.dismissAll()).toEqual([]);
+
+    // promise() transitions loading -> success and loading -> error
+    let resolveWork!: (value: string) => void;
+    const workOk = new Promise<string>((resolve) => {
+      resolveWork = resolve;
+    });
+    const okPromise = manager.promise(workOk, {
+      loading: { id: "p-ok", title: "Uploading..." },
+      success: (val) => ({ title: `Uploaded ${val}` }),
+      error: "Upload failed",
+    });
+    expect(manager.get("p-ok")).toMatchObject({
+      variant: "loading",
+      title: "Uploading...",
+      timeout: Infinity,
+    });
+    resolveWork("report.pdf");
+    await expect(okPromise).resolves.toBe("report.pdf");
+    expect(manager.get("p-ok")).toMatchObject({
+      variant: "success",
+      title: "Uploaded report.pdf",
+      timeout: 4000,
+    });
+
+    let rejectWork!: (err: Error) => void;
+    const workErr = new Promise<string>((_, reject) => {
+      rejectWork = reject;
+    });
+    const errPromise = manager.promise(workErr, {
+      loading: { id: "p-err", title: "Deleting..." },
+      success: "Deleted",
+      error: (err) => ({ title: `Failed: ${(err as Error).message}` }),
+    });
+    expect(manager.get("p-err")).toMatchObject({
+      variant: "loading",
+      title: "Deleting...",
+      timeout: Infinity,
+    });
+    rejectWork(new Error("timeout"));
+    await expect(errPromise).rejects.toThrow("timeout");
+    expect(manager.get("p-err")).toMatchObject({
+      variant: "error",
+      title: "Failed: timeout",
+      timeout: 4000,
+    });
+  } finally {
+    manager.dispose();
+    expect(manager.isEmpty()).toBe(true);
+  }
+});
+
+test("top-level toast helper delegates lazily to default manager without import-time side effects", () => {
+  const id = toast.info("Lazy default toast");
+  expect(typeof id).toBe("string");
+  expect(toast.dismiss(id)).toBe(true);
+  toast.dismissAll();
 });
