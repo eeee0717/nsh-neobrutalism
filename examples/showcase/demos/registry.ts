@@ -1,8 +1,12 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { EmptyDemo } from "./empty";
+import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
+import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { SelectDemo } from "./select";
 import { TextareaDemo } from "./textarea";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
@@ -64,6 +68,22 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: CardDemo,
   },
   {
+    id: "empty",
+    name: "Empty",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Dashed-border empty state with media variants and action slots.",
+    demo: EmptyDemo,
+  },
+  {
+    id: "image-card",
+    name: "ImageCard",
+    category: "Data Display",
+    milestone: "v0.1",
+    description: "Bordered media frame with aspect-[4/3] image and caption strip.",
+    demo: ImageCardDemo,
+  },
+  {
     id: "input",
     name: "Input",
     category: "Inputs",
@@ -72,12 +92,28 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: InputDemo,
   },
   {
+    id: "kbd",
+    name: "Kbd",
+    category: "Data Display",
+    milestone: "v0.1",
+    description: "Accessible keyboard shortcut keycaps and grouped key combinations.",
+    demo: KbdDemo,
+  },
+  {
     id: "label",
     name: "Label",
     category: "Inputs",
     milestone: "v0.1",
     description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
     demo: LabelDemo,
+  },
+  {
+    id: "select",
+    name: "Select",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
+    demo: SelectDemo,
   },
   {
     id: "textarea",

@@ -3,7 +3,9 @@ import { expect, test } from "nsh/test";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
 import { buttonVariants } from "nsh-neobrutalism/button";
+import { emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import { Select as SubpathSelect } from "nsh-neobrutalism/select";
 import {
   applyPalette,
   applyTheme,
@@ -149,8 +151,20 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.CardAction).toBe("function");
   expect(typeof rootBarrel.CardContent).toBe("function");
   expect(typeof rootBarrel.CardFooter).toBe("function");
+  expect(typeof rootBarrel.Empty).toBe("function");
+  expect(typeof rootBarrel.EmptyHeader).toBe("function");
+  expect(typeof rootBarrel.EmptyMedia).toBe("function");
+  expect(typeof rootBarrel.EmptyTitle).toBe("function");
+  expect(typeof rootBarrel.EmptyDescription).toBe("function");
+  expect(typeof rootBarrel.EmptyContent).toBe("function");
+  expect(typeof rootBarrel.emptyMediaVariants).toBe("function");
+  expect(typeof rootBarrel.ImageCard).toBe("function");
   expect(typeof rootBarrel.Input).toBe("function");
+  expect(typeof rootBarrel.Kbd).toBe("function");
+  expect(typeof rootBarrel.KbdGroup).toBe("function");
   expect(typeof rootBarrel.Label).toBe("function");
+  expect(typeof rootBarrel.Select).toBe("function");
+  expect(rootBarrel.Select).toBe(SubpathSelect);
   expect(typeof rootBarrel.Textarea).toBe("function");
   expect("Icon" in rootBarrel).toBe(false);
 });
@@ -173,4 +187,20 @@ test("buttonVariants uses zero-warning built-in tokens, ring-offset-2, and no tr
   expect(neutral).not.toContain("bg-secondary-background");
   expect(neutral).toContain("bg-secondary");
   expect(neutral.endsWith("px-10")).toBe(true);
+});
+
+test("emptyMediaVariants uses zero-warning built-in tokens, no transition-all, and forwards class last", () => {
+  const def = emptyMediaVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).toContain("bg-transparent");
+
+  const icon = emptyMediaVariants({ variant: "icon", class: "size-12" });
+  expect(icon).not.toContain("transition-all");
+  expect(icon).not.toContain("bg-main");
+  expect(icon).not.toContain("#000000");
+  expect(icon).toContain("bg-primary");
+  expect(icon).toContain("text-primary-foreground");
+  expect(icon).toContain("rounded-(--radius)");
+  expect(icon).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(icon.endsWith("size-12")).toBe(true);
 });

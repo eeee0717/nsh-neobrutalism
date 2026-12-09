@@ -32,8 +32,12 @@
         "nsh-neobrutalism/button": "src/components/Button.tsx",
         "nsh-neobrutalism/card": "src/components/Card.tsx",
         "nsh-neobrutalism/cn": "src/cn.ts",
+        "nsh-neobrutalism/empty": "src/components/Empty.tsx",
+        "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
         "nsh-neobrutalism/input": "src/components/Input.tsx",
+        "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
         "nsh-neobrutalism/label": "src/components/Label.tsx",
+        "nsh-neobrutalism/select": "src/components/Select.tsx",
         "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
