@@ -8,7 +8,7 @@ import {
 } from "./demos/registry";
 import { snap } from "./tests/helpers/visual";
 
-test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 demos", () => {
+test("registry defines ordered categories, milestones, and all 48 v0.1 + v0.2 + v0.3 demos", () => {
   expect(CATEGORIES).toEqual([
     "Core",
     "Inputs",
@@ -72,8 +72,7 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
     expect(typeof entry?.demo).toBe("function");
   }
 
-  const v03Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.3" }).map((e) => e.id);
-  expect(DEMO_REGISTRY.length).toBe(31 + v03Ids.length);
+  expect(DEMO_REGISTRY.length).toBe(48);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
   expect(v02Ids.length).toBe(13);
@@ -92,23 +91,27 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
     "toast",
     "tooltip",
   ]);
-  expect(v03Ids).toContain("breadcrumb");
-  expect(v03Ids).toContain("button-group");
-  expect(v03Ids).toContain("calendar");
-  expect(v03Ids).toContain("carousel");
-  expect(v03Ids).toContain("combobox");
-  expect(v03Ids).toContain("command");
-  expect(v03Ids).toContain("field");
-  expect(v03Ids).toContain("input-group");
-  expect(v03Ids).toContain("input-otp");
-  expect(v03Ids).toContain("item");
-  expect(v03Ids).toContain("pagination");
-  expect(v03Ids).toContain("resizable");
-  expect(v03Ids).toContain("scroll-area");
-  expect(v03Ids).toContain("sidebar");
-  expect(v03Ids).toContain("table");
-  expect(v03Ids).toContain("toggle");
-  expect(v03Ids).toContain("toggle-group");
+  const v03Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.3" }).map((e) => e.id);
+  expect(v03Ids.length).toBe(17);
+  expect([...v03Ids].sort()).toEqual([
+    "breadcrumb",
+    "button-group",
+    "calendar",
+    "carousel",
+    "combobox",
+    "command",
+    "field",
+    "input-group",
+    "input-otp",
+    "item",
+    "pagination",
+    "resizable",
+    "scroll-area",
+    "sidebar",
+    "table",
+    "toggle",
+    "toggle-group",
+  ]);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
   expect(DEMO_REGISTRY.find((entry) => entry.id === "field")).toMatchObject({
     id: "field",
@@ -209,9 +212,9 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
 
   expect(app.texts()).toContain("NSH Neobrutalism");
   expect(app.shows("id:header-milestone-badge")).toBe(true);
-  expect(app.shows("id:header-milestone-badge >> text:v0.2")).toBe(true);
+  expect(app.shows("id:header-milestone-badge >> text:v0.3")).toBe(true);
   expect(app.texts()).toContain(
-    `${DEMO_REGISTRY.length} components registered (18 v0.1 + 13 v0.2) across functional categories.`,
+    "48 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
   );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
@@ -397,6 +400,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-toggle")).toBe(true);
   expect(app.shows("id:nav-toggle-group")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
+  await snap(app, "showcase", "v03-filter");
 
   await app.press("id:nav-breadcrumb");
   expect(app.shows("id:demo-breadcrumb")).toBe(true);
@@ -470,8 +474,15 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-toggle-group")).toBe(true);
   expect(app.shows("id:demo-toggle")).toBe(false);
 
+  await app.press("id:filter-v1.0");
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-breadcrumb")).toBe(false);
+  expect(app.shows("id:sidebar-empty")).toBe(true);
+
   await app.press("id:filter-all");
+  expect(app.shows("id:sidebar-empty")).toBe(false);
   expect(app.shows("id:nav-button")).toBe(true);
+  expect(app.shows("id:nav-button-group")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
   expect(app.shows("id:nav-accordion")).toBe(true);
   expect(app.shows("id:nav-alert-dialog")).toBe(true);
