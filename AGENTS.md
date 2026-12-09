@@ -13,3 +13,7 @@ Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `re
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at repo root). See `docs/agents/domain.md`.
+
+## Upstream NSH feedback
+
+When you hit an upstream `longbridge/nsh` bug, platform discrepancy, or primitive gap that we work around locally, log it in `docs/upstream-nsh-issues.md` and highlight it in your summary so the maintainer can prepare an upstream PR.

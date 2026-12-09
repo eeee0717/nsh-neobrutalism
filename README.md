@@ -81,7 +81,7 @@ mount(App);
 
 To get typed `token("main")` / `token("secondary-background")` lookups in your own app code, copy [`theme.json`](./theme.json) into your app and reference `"theme": "theme.json"` in `nsh.json`. You can also customize any palette with `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
 
-## v0.1.0 Components & Exports
+## Components & Exports (v0.2.0 — 31 Components)
 
 ### Package Entry Points (`nsh.json`)
 
@@ -89,14 +89,16 @@ To get typed `token("main")` / `token("secondary-background")` lookups in your o
 - Utilities & Theme: `nsh-neobrutalism/theme`, `nsh-neobrutalism/cn`
 - Per-component subpaths: `nsh-neobrutalism/<component-kebab>`
 
-### Core Foundation (18 Components)
+### Exported Components
 
 | Category | Components & Subpath |
 |---|---|
-| Layout & Display | `Alert` (`/alert`), `Badge` (`/badge`), `Card` (`/card`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Kbd` (`/kbd`), `Skeleton` (`/skeleton`) |
-| Actions & Navigation | `Button` (`/button`), `Tabs` (`/tabs`) |
+| Layout & Display | `Alert` (`/alert`), `Avatar` (`/avatar`), `Badge` (`/badge`), `Card` (`/card`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Kbd` (`/kbd`), `Skeleton` (`/skeleton`) |
+| Actions, Navigation & Disclosure | `Accordion` (`/accordion`), `Button` (`/button`), `Collapsible` (`/collapsible`), `Tabs` (`/tabs`) |
+| Overlays & Dialogs | `AlertDialog` (`/alert-dialog`), `Dialog` (`/dialog`), `HoverCard` (`/hover-card`), `Popover` (`/popover`), `Sheet` (`/sheet`), `Tooltip` (`/tooltip`) |
+| Menus | `ContextMenu` (`/context-menu`), `DropdownMenu` (`/dropdown-menu`) |
 | Form Inputs & Selection | `Checkbox` (`/checkbox`), `Input` (`/input`), `Label` (`/label`), `RadioGroup` (`/radio-group`), `Select` (`/select`), `Slider` (`/slider`), `Switch` (`/switch`), `Textarea` (`/textarea`) |
-| Feedback | `Progress` (`/progress`) |
+| Feedback | `Progress` (`/progress`), `Spinner` (`/spinner`), `Toast` (`/toast`) |
 
 ## Showcase & Development
 
@@ -104,7 +106,7 @@ The `examples/showcase` app is a registry-driven multi-component workbench featu
 
 ```sh
 make check        # Type-check root tsconfig.json + examples/showcase
-make test         # Run headless nsh/test suite (38 tests)
+make test         # Run headless nsh/test suite
 make dev-macos    # Launch macOS native showcase with hot reload
 make preview-web  # Build & serve static Web showcase (nsh package --target web --run)
 make dev-web      # Launch Web dev server (note: blocked on nsh 0.9.0 upstream nsh-testing wasm32 bug; use preview-web)
