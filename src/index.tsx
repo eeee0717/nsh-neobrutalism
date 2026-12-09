@@ -108,6 +108,33 @@ export {
 } from "./components/Collapsible";
 
 export {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  type ContextMenuCheckboxItemProps,
+  type ContextMenuGroupProps,
+  type ContextMenuItemProps,
+  type ContextMenuLabelProps,
+  type ContextMenuProps,
+  type ContextMenuRadioGroupProps,
+  type ContextMenuRadioItemProps,
+  type ContextMenuSeparatorProps,
+  type ContextMenuShortcutProps,
+  type ContextMenuSubContentProps,
+  type ContextMenuSubProps,
+  type ContextMenuSubTriggerProps,
+} from "./components/ContextMenu";
+
+export {
   Dialog,
   DialogClose,
   DialogContent,

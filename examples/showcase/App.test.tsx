@@ -78,6 +78,7 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(v02Ids).toContain("alert-dialog");
   expect(v02Ids).toContain("avatar");
   expect(v02Ids).toContain("collapsible");
+  expect(v02Ids).toContain("context-menu");
   expect(v02Ids).toContain("dialog");
   expect(v02Ids).toContain("dropdown-menu");
   expect(v02Ids).toContain("hover-card");
@@ -109,6 +110,12 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
     id: "avatar",
     name: "Avatar",
     category: "Data Display",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "context-menu")).toMatchObject({
+    id: "context-menu",
+    name: "ContextMenu",
+    category: "Overlays",
     milestone: "v0.2",
   });
   expect(DEMO_REGISTRY.find((entry) => entry.id === "dropdown-menu")).toMatchObject({
@@ -218,6 +225,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-alert-dialog")).toBe(true);
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:nav-context-menu")).toBe(true);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
   expect(app.shows("id:nav-hover-card")).toBe(true);
@@ -236,9 +244,13 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-collapsible")).toBe(true);
   expect(app.shows("id:demo-accordion")).toBe(false);
 
+  await app.press("id:nav-context-menu");
+  expect(app.shows("id:demo-context-menu")).toBe(true);
+  expect(app.shows("id:demo-collapsible")).toBe(false);
+
   await app.press("id:nav-dropdown-menu");
   expect(app.shows("id:demo-dropdown-menu")).toBe(true);
-  expect(app.shows("id:demo-collapsible")).toBe(false);
+  expect(app.shows("id:demo-context-menu")).toBe(false);
 
   await app.press("id:nav-spinner");
   expect(app.shows("id:demo-spinner")).toBe(true);
@@ -270,6 +282,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-accordion")).toBe(false);
   expect(app.shows("id:nav-alert-dialog")).toBe(false);
   expect(app.shows("id:nav-avatar")).toBe(false);
+  expect(app.shows("id:nav-context-menu")).toBe(false);
   expect(app.shows("id:nav-dialog")).toBe(false);
   expect(app.shows("id:nav-dropdown-menu")).toBe(false);
   expect(app.shows("id:nav-popover")).toBe(false);
@@ -284,6 +297,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-alert-dialog")).toBe(true);
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:nav-context-menu")).toBe(true);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
   expect(app.shows("id:nav-hover-card")).toBe(true);
