@@ -27,6 +27,26 @@ export {
 } from "./components/Card";
 
 export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressProps,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+} from "./components/Progress";
+
+export {
+  Slider,
+  type SliderOrientation,
+  type SliderProps,
+  type SliderValue,
+} from "./components/Slider";
+
+export {
   applyPalette,
   applyTheme,
   colorModes,

@@ -32,6 +32,8 @@
         "nsh-neobrutalism/button": "src/components/Button.tsx",
         "nsh-neobrutalism/card": "src/components/Card.tsx",
         "nsh-neobrutalism/cn": "src/cn.ts",
+        "nsh-neobrutalism/progress": "src/components/Progress.tsx",
+        "nsh-neobrutalism/slider": "src/components/Slider.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
       "dependencies": [

@@ -1,6 +1,8 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { ProgressDemo } from "./progress";
+import { SliderDemo } from "./slider";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -59,6 +61,22 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "progress",
+    name: "Progress",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Determinate and indeterminate progress bar with header-above-track composition.",
+    demo: ProgressDemo,
+  },
+  {
+    id: "slider",
+    name: "Slider",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Single-value and two-thumb range slider in horizontal and vertical orientations.",
+    demo: SliderDemo,
   },
 ];
 
