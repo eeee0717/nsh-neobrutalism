@@ -1,12 +1,10 @@
 import {
   split,
-  Text,
   View,
   type AccessibilityRole,
   type ComponentHostProps,
   type Edges,
   type JSX,
-  type ViewStyle,
 } from "nsh";
 import {
   Button as BaseButton,
@@ -14,6 +12,7 @@ import {
   type LinkOpenWith,
 } from "nsh/base";
 import { cn } from "../cn";
+import { wrapPrimitiveTextChildren } from "../internal/children";
 
 export type BadgeVariant = "default" | "neutral";
 
@@ -48,12 +47,6 @@ const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral: "bg-secondary text-foreground",
 };
 
-// Scope transitions away from `background-color` so palette switches snap immediately.
-const SCOPED_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
-};
-
 /** Compute Neobrutalism badge Tailwind classes for a given variant and interactivity. */
 export function badgeVariants(options?: {
   variant?: BadgeVariant;
@@ -67,20 +60,6 @@ export function badgeVariants(options?: {
     options?.interactive ? INTERACTIVE_CLASSES : undefined,
     options?.class,
   );
-}
-
-function normalizeBadgeChildren(children: JSX.Element): JSX.Element {
-  if (typeof children === "string" || typeof children === "number") {
-    return <Text>{String(children)}</Text>;
-  }
-  if (Array.isArray(children)) {
-    return children.map(normalizeBadgeChildren);
-  }
-  if (typeof children === "function") {
-    const fn = children as () => JSX.Element;
-    return () => normalizeBadgeChildren(fn());
-  }
-  return children;
 }
 
 /** Neobrutalist status badge supporting static display and interactive button/link modes. */
@@ -99,14 +78,8 @@ export function Badge(props: BadgeProps) {
     "onPress",
     "onOpen",
     "class",
-    "style",
     "children",
   ]);
-
-  const interactiveStyle =
-    own.style !== undefined
-      ? [SCOPED_TRANSITION_STYLE, own.style]
-      : SCOPED_TRANSITION_STYLE;
 
   if (own.href !== undefined && own.href !== null) {
     return (
@@ -123,14 +96,13 @@ export function Badge(props: BadgeProps) {
         hitSlop={own.hitSlop}
         onOpen={own.onOpen}
         onPress={own.onPress}
-        style={interactiveStyle}
         class={badgeVariants({
           variant: own.variant,
           interactive: true,
           class: own.class,
         })}
       >
-        {normalizeBadgeChildren(own.children)}
+        {wrapPrimitiveTextChildren(own.children, "")}
       </BaseLink>
     );
   }
@@ -145,14 +117,13 @@ export function Badge(props: BadgeProps) {
         role={own.role}
         hitSlop={own.hitSlop}
         onPress={own.onPress}
-        style={interactiveStyle}
         class={badgeVariants({
           variant: own.variant,
           interactive: true,
           class: own.class,
         })}
       >
-        {normalizeBadgeChildren(own.children)}
+        {wrapPrimitiveTextChildren(own.children, "")}
       </BaseButton>
     );
   }
@@ -164,14 +135,13 @@ export function Badge(props: BadgeProps) {
       accessibilityLabel={own.accessibilityLabel ?? undefined}
       accessibilityHint={own.accessibilityHint ?? undefined}
       role={own.role ?? undefined}
-      style={own.style}
       class={badgeVariants({
         variant: own.variant,
         interactive: false,
         class: own.class,
       })}
     >
-      {normalizeBadgeChildren(own.children)}
+      {wrapPrimitiveTextChildren(own.children, "")}
     </View>
   );
 }

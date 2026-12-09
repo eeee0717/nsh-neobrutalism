@@ -36,7 +36,7 @@ export type DuotoneColorName =
   | "fuchsia"
   | "rose";
 
-/** Color palette preset defining main, background, and chart colors. */
+/** Neobrutalism theme palette defining main, background, and chart colors. */
 export type Palette = {
   name: string;
   main: string;

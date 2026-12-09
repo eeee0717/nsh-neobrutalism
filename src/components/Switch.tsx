@@ -1,6 +1,7 @@
 import { signal, split, Text, type ViewStyle } from "nsh";
 import { Switch as BaseSwitch, type SwitchProps as BaseSwitchProps } from "nsh/base";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 export type SwitchSize = "default" | "sm";
 
@@ -81,11 +82,7 @@ export function Switch(props: SwitchProps) {
         own.trackClass,
       )}
       thumbClass={cn(THUMB_BASE_CLASSES, THUMB_SIZE_CLASSES[size()], own.thumbClass)}
-      thumbStyle={
-        own.thumbStyle !== undefined
-          ? [THUMB_TRANSITION_STYLE, own.thumbStyle]
-          : THUMB_TRANSITION_STYLE
-      }
+      thumbStyle={mergeStyleProps(THUMB_TRANSITION_STYLE, own.thumbStyle)}
     >
       {typeof own.children === "string" || typeof own.children === "number" ? (
         <Text class="text-sm font-medium text-foreground">{own.children}</Text>

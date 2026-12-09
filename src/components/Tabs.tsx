@@ -1,4 +1,4 @@
-import { context, signal, split, Text, View, type JSX, type ViewProps } from "nsh";
+import { context, signal, split, View, type ViewProps, type ViewStyle } from "nsh";
 import {
   Tab as BaseTab,
   Tabs as BaseTabs,
@@ -6,6 +6,8 @@ import {
   type TabsProps as BaseTabsProps,
 } from "nsh/base";
 import { cn } from "../cn";
+import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeStyleProps } from "../internal/style";
 
 export type TabsOrientation = "horizontal" | "vertical";
 export type TabsListVariant = "default" | "line";
@@ -153,19 +155,6 @@ export function TabsList(props: TabsListProps) {
 const TRIGGER_TEXT_CLASSES =
   "text-sm font-semibold leading-none text-foreground group-selected:text-primary-foreground";
 
-function renderTriggerChildren(children: JSX.Element): JSX.Element {
-  if (typeof children === "string" || typeof children === "number") {
-    return <Text class={TRIGGER_TEXT_CLASSES}>{String(children)}</Text>;
-  }
-  if (Array.isArray(children)) {
-    return children.map((child) => renderTriggerChildren(child));
-  }
-  if (typeof children === "function") {
-    return () => renderTriggerChildren((children as () => JSX.Element)());
-  }
-  return children;
-}
-
 /** Interactive tab button over `nsh/base` `Tab` synchronized with `TabsContext`. */
 export function TabsTrigger(props: TabsTriggerProps) {
   const [own, rest] = split(props, ["value", "disabled", "onPress", "class", "children"]);
@@ -189,7 +178,7 @@ export function TabsTrigger(props: TabsTriggerProps) {
         own.class,
       )}
     >
-      {renderTriggerChildren(own.children)}
+      {wrapPrimitiveTextChildren(own.children, TRIGGER_TEXT_CLASSES)}
     </BaseTab>
   );
 }
@@ -222,9 +211,7 @@ export function TabsContent(props: TabsContentProps) {
         }
         style={
           !isActive()
-            ? own.style !== undefined
-              ? [{ display: "none" }, own.style]
-              : { display: "none" }
+            ? mergeStyleProps<ViewStyle>({ display: "none" }, own.style)
             : own.style
         }
         class={cn(

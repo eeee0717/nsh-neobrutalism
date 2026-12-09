@@ -1,5 +1,6 @@
-import { split, Text, View, type JSX, type ViewProps } from "nsh";
+import { split, View, type ViewProps } from "nsh";
 import { cn } from "../cn";
+import { wrapPrimitiveTextChildren } from "../internal/children";
 
 export type KbdVariant = "default" | "inverted";
 
@@ -17,19 +18,6 @@ const VARIANT_CLASSES: Record<KbdVariant, string> = {
 
 const TEXT_CLASSES = "font-mono text-xs font-bold leading-none";
 
-function renderKbdChildren(children: JSX.Element): JSX.Element {
-  if (typeof children === "string" || typeof children === "number") {
-    return <Text class={TEXT_CLASSES}>{String(children)}</Text>;
-  }
-  if (Array.isArray(children)) {
-    return children.map((child) => renderKbdChildren(child));
-  }
-  if (typeof children === "function") {
-    return () => renderKbdChildren((children as () => JSX.Element)());
-  }
-  return children;
-}
-
 /** Accessible keyboard shortcut badge (`role="keyboardkey"`) with `default` and `inverted` variants. */
 export function Kbd(props: KbdProps) {
   const [own, rest] = split(props, ["variant", "class", "children"]);
@@ -45,7 +33,7 @@ export function Kbd(props: KbdProps) {
         own.class,
       )}
     >
-      {renderKbdChildren(own.children)}
+      {wrapPrimitiveTextChildren(own.children, TEXT_CLASSES)}
     </View>
   );
 }

@@ -45,7 +45,7 @@ const DEFAULT_SEARCH_CLASS =
   "mx-2 mt-2 mb-1 h-9 rounded-(--radius) border-2 border-border bg-secondary px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 const DEFAULT_CLEAR_BUTTON_CLASS =
-  "absolute end-8 top-0 bottom-0 flex items-center justify-center px-1.5 text-primary-foreground rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
+  "absolute end-8 top-0 bottom-0 flex items-center justify-center px-1.5 text-primary-foreground rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 /** Neobrutalist data-driven Select wrapping `nsh/base` `Select`. */
 export function Select(props: SelectProps) {

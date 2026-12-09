@@ -1,6 +1,7 @@
 import { split } from "nsh";
 import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 export interface TextareaProps extends Omit<BaseInputProps, "multiline"> {
   /** Minimum height in points, applied via `LayoutStyle.minHeight`. */
@@ -33,7 +34,7 @@ export function Textarea(props: TextareaProps) {
       readonly={own.readonly || own.disabled}
       style={
         own.minHeight !== undefined
-          ? [{ minHeight: own.minHeight }, own.style]
+          ? mergeStyleProps({ minHeight: own.minHeight }, own.style)
           : own.style
       }
       accessibilityState={
