@@ -53,6 +53,7 @@
         "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
         "nsh-neobrutalism/sheet": "src/components/Sheet.tsx",
+        "nsh-neobrutalism/sidebar": "src/components/Sidebar.tsx",
         "nsh-neobrutalism/skeleton": "src/components/Skeleton.tsx",
         "nsh-neobrutalism/slider": "src/components/Slider.tsx",
         "nsh-neobrutalism/spinner": "src/components/Spinner.tsx",

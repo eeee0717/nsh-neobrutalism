@@ -72,7 +72,7 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
     expect(typeof entry?.demo).toBe("function");
   }
 
-  expect(DEMO_REGISTRY.length).toBe(31);
+  expect(DEMO_REGISTRY.length).toBeGreaterThanOrEqual(32);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
   expect(v02Ids.length).toBe(13);
@@ -91,8 +91,17 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
     "toast",
     "tooltip",
   ]);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
+  const v03Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.3" }).map((e) => e.id);
+  expect(v03Ids).toContain("sidebar");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
+  const sidebar = DEMO_REGISTRY.find((entry) => entry.id === "sidebar");
+  expect(sidebar).toMatchObject({
+    id: "sidebar",
+    name: "Sidebar",
+    category: "Navigation",
+    milestone: "v0.3",
+  });
+  expect(typeof sidebar?.demo).toBe("function");
   const sheet = DEMO_REGISTRY.find((entry) => entry.id === "sheet");
   expect(sheet).toMatchObject({
     id: "sheet",
@@ -163,7 +172,7 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
   expect(app.shows("id:header-milestone-badge")).toBe(true);
   expect(app.shows("id:header-milestone-badge >> text:v0.2")).toBe(true);
   expect(app.texts()).toContain(
-    "31 components registered (18 v0.1 + 13 v0.2) across functional categories.",
+    `${DEMO_REGISTRY.length} components registered (18 v0.1 + 13 v0.2) across functional categories.`,
   );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
@@ -329,7 +338,12 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-spinner")).toBe(false);
   expect(app.shows("id:nav-toast")).toBe(false);
   expect(app.shows("id:nav-tooltip")).toBe(false);
-  expect(app.shows("id:sidebar-empty")).toBe(true);
+  expect(app.shows("id:nav-sidebar")).toBe(true);
+  expect(app.shows("id:sidebar-empty")).toBe(false);
+
+  await app.press("id:nav-sidebar");
+  expect(app.shows("id:demo-sidebar")).toBe(true);
+  expect(app.shows("id:demo-tooltip")).toBe(false);
 
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
