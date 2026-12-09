@@ -1,0 +1,9 @@
+{
+  "name": "nsh-neobrutalism",
+  "version": "0.1.0",
+  "nsh": ">=0.8",
+  "exports": {
+    "nsh-neobrutalism": "src/index.tsx",
+    "nsh-neobrutalism/theme": "src/theme.ts"
+  }
+}

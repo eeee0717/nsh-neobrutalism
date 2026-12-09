@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "nsh-neobrutalism",
+      "version": "0.1.0",
+      "path": "../..",
+      "exports": {
+        "nsh-neobrutalism": "src/index.tsx",
+        "nsh-neobrutalism/theme": "src/theme.ts"
+      }
+    }
+  ]
+}

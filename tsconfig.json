@@ -1,0 +1,11 @@
+{
+  "extends": "./examples/showcase/.nsh/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "nsh": ["./examples/showcase/.nsh/types/nsh/index.d.ts"],
+      "nsh/*": ["./examples/showcase/.nsh/types/nsh/*.d.ts"],
+      "*": ["./examples/showcase/.nsh/types/*.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}
