@@ -4,6 +4,7 @@ import { AlertDemo } from "./alert";
 import { AlertDialogDemo } from "./alert-dialog";
 import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
+import { BreadcrumbDemo } from "./breadcrumb";
 import { ButtonDemo } from "./button";
 import { ButtonGroupDemo } from "./button-group";
 import { CalendarDemo } from "./calendar";
@@ -26,9 +27,12 @@ import { InputOTPDemo } from "./input-otp";
 import { ItemDemo } from "./item";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { PaginationDemo } from "./pagination";
 import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
+import { ResizableDemo } from "./resizable";
+import { ScrollAreaDemo } from "./scroll-area";
 import { SelectDemo } from "./select";
 import { SheetDemo } from "./sheet";
 import { SidebarDemo } from "./sidebar";
@@ -125,6 +129,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Static or interactive status tag with button and link modes.",
     demo: BadgeDemo,
+  },
+  {
+    id: "breadcrumb",
+    name: "Breadcrumb",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "Navigation landmark trail with nsh/base Link items, current-page semantics, ellipsis, and custom separators.",
+    demo: BreadcrumbDemo,
   },
   {
     id: "button",
@@ -303,6 +315,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: LabelDemo,
   },
   {
+    id: "pagination",
+    name: "Pagination",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "Data-driven nsh/base Pagination and declarative sub-Components with compact mode, ellipses, and bound auto-disabling.",
+    demo: PaginationDemo,
+  },
+  {
     id: "popover",
     name: "Popover",
     category: "Overlays",
@@ -325,6 +345,22 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Exclusive option group with filled dot indicators and arrow roving focus.",
     demo: RadioGroupDemo,
+  },
+  {
+    id: "resizable",
+    name: "Resizable",
+    category: "Layout",
+    milestone: "v0.3",
+    description: "Drag-resizable split panes with 2px dividers, GripVertical handles, min/max bounds, and disabled lock.",
+    demo: ResizableDemo,
+  },
+  {
+    id: "scroll-area",
+    name: "ScrollArea",
+    category: "Layout",
+    milestone: "v0.3",
+    description: "Vertical and horizontal scrollable containers with linked ScrollBar and >= 4px shadow clearance.",
+    demo: ScrollAreaDemo,
   },
   {
     id: "select",

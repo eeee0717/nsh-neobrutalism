@@ -70,6 +70,23 @@ export {
 } from "./components/Badge";
 
 export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  type BreadcrumbEllipsisProps,
+  type BreadcrumbItemProps,
+  type BreadcrumbLinkProps,
+  type BreadcrumbListProps,
+  type BreadcrumbPageProps,
+  type BreadcrumbProps,
+  type BreadcrumbSeparatorProps,
+} from "./components/Breadcrumb";
+
+export {
   Button,
   buttonVariants,
   type ButtonProps,
@@ -374,6 +391,26 @@ export {
 } from "./components/Label";
 
 export {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+  type PaginationContentProps,
+  type PaginationEllipsisProps,
+  type PaginationItemKind,
+  type PaginationItemProps,
+  type PaginationItemState,
+  type PaginationLinkProps,
+  type PaginationLinkSize,
+  type PaginationNextProps,
+  type PaginationPreviousProps,
+  type PaginationProps,
+} from "./components/Pagination";
+
+export {
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -406,6 +443,28 @@ export {
   type RadioGroupOrientation,
   type RadioGroupProps,
 } from "./components/RadioGroup";
+
+export {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  type ResizableHandleProps,
+  type ResizableOrientation,
+  type ResizablePanelGroupProps,
+  type ResizablePanelProps,
+  type ResizeHandleContext,
+  type ResizeHandleState,
+} from "./components/Resizable";
+
+export {
+  ScrollArea,
+  ScrollBar,
+  type ScrollAreaOrientation,
+  type ScrollAreaProps,
+  type ScrollbarMode,
+  type ScrollBarProps,
+  type ScrollbarTheme,
+} from "./components/ScrollArea";
 
 export {
   Select,

@@ -153,7 +153,23 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Proposed upstream fix**: Dispatch `onBlur` before `onFocus` on focus transitions between `Carousel` instances, and align pointer-press focus retention across headless `nsh test` and `nsh-platform-macos`.
 - **Local workaround**: Track per-carousel focus signals in `examples/showcase/tests/fixtures/carousel.tsx` and assert slide index / disabled bounds after `app.press("id:car-rtl-next")` without assuming focus-blur vs focus-retain parity across targets.
 
-### 16. `nsh/test` `app.layout()` reflects `translate-x`/`translate-y` transforms on real macOS but not in headless mode
+### 16. `nsh/base` `Pagination` unused item pool slots become visible if `itemClass` includes `flex`
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Pagination`)
+- **Symptom / Repro**: Passing a Tailwind display utility such as `flex` or `flex-row` inside `Pagination`'s `itemClass` (for example `"flex items-center justify-center border-2 ..."`) overrides `display: none` on unused slots in `nsh/base` `Pagination`'s internal 15-slot item pool, rendering empty bordered boxes for truncated pages and `compact` mode.
+- **Proposed upstream fix**: Apply `display: none` / visibility hiding after `itemClass` (or omit rendering unused pool slots) in `nsh/base` `Pagination`.
+- **Local workaround**: `DATA_ITEM_CLASSES` in `src/components/Pagination.tsx` omits `flex` / `flex-row` (relying on `nsh/base`'s default flex layout on visible slots while keeping `items-center justify-center`).
+
+### 17. `nsh/base` `Link` overwrites `accessibilityState` and `nsh/test` `AccessibilityNode` omits `current`
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Link`, `nsh/test` `AccessibilityNode`)
+- **Symptom / Repro**: Passing `accessibilityState={{ selected: true, current: "page" }}` alongside `href` and `current={true}` on `nsh/base` `Link` results in `app.accessibility(...)` reporting `selected: false` because `Link` overwrites `accessibilityState` instead of merging caller `accessibilityState`. Additionally, `nsh/test` `AccessibilityNode` does not expose `AccessibilityState.current` (`aria-current="page"`), so `current="page"` on `Link` or `View` cannot be inspected directly in `nsh/test`.
+- **Proposed upstream fix**: Merge caller `accessibilityState` into `nsh/base` `Link`'s computed accessibility state, and expose `current?: boolean | string | null` on `nsh/test` `AccessibilityNode`.
+- **Local workaround**: `PaginationLink` in `src/components/Pagination.tsx` explicitly applies active Neobrutalism classes when `isActive` is true (in addition to `selected:` and `current={isActive()}`), and `tests/pagination.test.tsx` / `tests/breadcrumb.test.tsx` assert `role: "link"`, `disabled`, and `selected` (on button items) alongside visual `snap()` checks.
+
+### 18. `nsh/test` `app.layout()` reflects `translate-x`/`translate-y` transforms on real macOS but not in headless mode
 
 - **Status**: Candidate
 - **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
