@@ -1,12 +1,15 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { CheckboxDemo } from "./checkbox";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { KbdDemo } from "./kbd";
 import { ProgressDemo } from "./progress";
+import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
 import { SliderDemo } from "./slider";
+import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
@@ -68,6 +71,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: CardDemo,
   },
   {
+    id: "checkbox",
+    name: "Checkbox",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Tri-state toggle box supporting checked, unchecked, and indeterminate states.",
+    demo: CheckboxDemo,
+  },
+  {
     id: "empty",
     name: "Empty",
     category: "Feedback",
@@ -100,6 +111,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: ProgressDemo,
   },
   {
+    id: "radio-group",
+    name: "RadioGroup",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Exclusive option group with filled dot indicators and arrow roving focus.",
+    demo: RadioGroupDemo,
+  },
+  {
     id: "select",
     name: "Select",
     category: "Inputs",
@@ -114,6 +133,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Single-value and two-thumb range slider in horizontal and vertical orientations.",
     demo: SliderDemo,
+  },
+  {
+    id: "switch",
+    name: "Switch",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Binary settings toggle with default and compact sm sizes.",
+    demo: SwitchDemo,
   },
   {
     id: "tabs",

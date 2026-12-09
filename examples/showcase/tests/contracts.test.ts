@@ -152,6 +152,7 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.CardAction).toBe("function");
   expect(typeof rootBarrel.CardContent).toBe("function");
   expect(typeof rootBarrel.CardFooter).toBe("function");
+  expect(typeof rootBarrel.Checkbox).toBe("function");
   expect(typeof rootBarrel.Empty).toBe("function");
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
   expect(typeof rootBarrel.EmptyMedia).toBe("function");
@@ -167,9 +168,12 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.ProgressIndicator).toBe("function");
   expect(typeof rootBarrel.ProgressLabel).toBe("function");
   expect(typeof rootBarrel.ProgressValue).toBe("function");
+  expect(typeof rootBarrel.RadioGroup).toBe("function");
+  expect(typeof rootBarrel.RadioGroupItem).toBe("function");
   expect(typeof rootBarrel.Select).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
   expect(typeof rootBarrel.Slider).toBe("function");
+  expect(typeof rootBarrel.Switch).toBe("function");
   expect(typeof rootBarrel.Tabs).toBe("function");
   expect(typeof rootBarrel.TabsList).toBe("function");
   expect(typeof rootBarrel.TabsTrigger).toBe("function");
