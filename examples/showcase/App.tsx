@@ -144,6 +144,7 @@ function App() {
                 testID="palette-trigger"
                 size="sm"
                 variant="neutral"
+                class="w-68 justify-between"
                 accessibilityLabel="Open palette switcher"
               >
                 <View class="flex-row items-center gap-2">
@@ -181,24 +182,24 @@ function App() {
               </View>
 
               <View class="flex-row flex-wrap gap-1.5">
-                {() =>
-                  colors[mode()].map((palette) => (
+                <Each of={colors[mode()]} key={(palette) => palette.name}>
+                  {(palette) => (
                     <Button
-                      testID={`palette-color-${palette.name}`}
+                      testID={`palette-color-${palette().name}`}
                       size="xs"
-                      variant={paletteName() === palette.name ? "default" : "neutral"}
-                      onPress={() => selectPalette(palette.name)}
+                      variant={paletteName() === palette().name ? "default" : "neutral"}
+                      onPress={() => selectPalette(palette().name)}
                     >
                       <View class="flex-row items-center gap-1.5">
                         <View
                           class="w-2.5 h-2.5 rounded-full border border-border"
-                          style={{ backgroundColor: palette.main }}
+                          style={{ backgroundColor: palette().main }}
                         />
-                        <Text class="text-xs font-medium">{palette.name}</Text>
+                        <Text class="text-xs font-medium">{palette().name}</Text>
                       </View>
                     </Button>
-                  ))
-                }
+                  )}
+                </Each>
               </View>
             </View>
           </Popover>
