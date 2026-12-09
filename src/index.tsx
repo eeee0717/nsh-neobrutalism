@@ -108,6 +108,12 @@ export {
 } from "./components/Collapsible";
 
 export {
+  Combobox,
+  type ComboboxProps,
+  type OpenChangeReason,
+} from "./components/Combobox";
+
+export {
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuGroup,
