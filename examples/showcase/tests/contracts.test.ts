@@ -14,6 +14,7 @@ import * as badgeSubpath from "nsh-neobrutalism/badge";
 import { badgeVariants } from "nsh-neobrutalism/badge";
 import * as buttonSubpath from "nsh-neobrutalism/button";
 import { buttonVariants } from "nsh-neobrutalism/button";
+import * as calendarSubpath from "nsh-neobrutalism/calendar";
 import * as cardSubpath from "nsh-neobrutalism/card";
 import * as checkboxSubpath from "nsh-neobrutalism/checkbox";
 import * as cnSubpath from "nsh-neobrutalism/cn";
@@ -30,6 +31,7 @@ import { emptyMediaVariants } from "nsh-neobrutalism/empty";
 import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
 import * as imageCardSubpath from "nsh-neobrutalism/image-card";
 import * as inputSubpath from "nsh-neobrutalism/input";
+import * as inputOtpSubpath from "nsh-neobrutalism/input-otp";
 import * as kbdSubpath from "nsh-neobrutalism/kbd";
 import * as labelSubpath from "nsh-neobrutalism/label";
 import * as popoverSubpath from "nsh-neobrutalism/popover";
@@ -227,7 +229,9 @@ const V02_COMPONENT_IDS = [
 ] as const;
 
 const V03_COMPONENT_IDS = [
+  "calendar",
   "combobox",
+  "input-otp",
   "sidebar",
 ] as const;
 
@@ -247,6 +251,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   avatar: avatarSubpath,
   badge: badgeSubpath,
   button: buttonSubpath,
+  calendar: calendarSubpath,
   card: cardSubpath,
   checkbox: checkboxSubpath,
   collapsible: collapsibleSubpath,
@@ -258,6 +263,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   "hover-card": hoverCardSubpath,
   "image-card": imageCardSubpath,
   input: inputSubpath,
+  "input-otp": inputOtpSubpath,
   kbd: kbdSubpath,
   label: labelSubpath,
   popover: popoverSubpath,
@@ -280,9 +286,11 @@ const FORBIDDEN_ICON_EXPORTS = [
   "Icon",
   "Check",
   "ChevronDown",
+  "ChevronLeft",
   "ChevronRight",
   "Circle",
   "CircleCheck",
+  "Dot",
   "Info",
   "LoaderCircle",
   "OctagonX",
@@ -304,7 +312,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.2.0, official icon-only dependencies, and exact exports", () => {
+test("nsh.json declares version 0.2.0, official icon-only dependencies, and exact exports for all registered components", () => {
   expect(pkgManifest.version).toBe("0.2.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
@@ -317,7 +325,7 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
 
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
-  expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
+  expect(V03_COMPONENT_IDS.length).toBe(3);
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
   );
