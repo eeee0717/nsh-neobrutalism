@@ -78,6 +78,17 @@ export {
 } from "./components/Button";
 
 export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+  buttonGroupVariants,
+  type ButtonGroupOrientation,
+  type ButtonGroupProps,
+  type ButtonGroupSeparatorProps,
+  type ButtonGroupTextProps,
+} from "./components/ButtonGroup";
+
+export {
   Calendar,
   type CalendarEntry,
   type CalendarItemKind,
@@ -248,6 +259,34 @@ export {
 } from "./components/Empty";
 
 export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  fieldVariants,
+  type FieldContentProps,
+  type FieldDescriptionProps,
+  type FieldErrorEntry,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
+  type FieldLegendProps,
+  type FieldLegendVariant,
+  type FieldOrientation,
+  type FieldProps,
+  type FieldSeparatorProps,
+  type FieldSetProps,
+  type FieldTitleProps,
+  type FieldVariantsOptions,
+} from "./components/Field";
+
+export {
   HoverCard,
   HoverCardContent,
   type HoverCardContentProps,
@@ -260,6 +299,25 @@ export {
   Input,
   type InputProps,
 } from "./components/Input";
+
+export {
+  InputGroup,
+  InputGroupAddon,
+  inputGroupAddonVariants,
+  InputGroupButton,
+  inputGroupButtonVariants,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupAddonAlign,
+  type InputGroupAddonProps,
+  type InputGroupButtonProps,
+  type InputGroupButtonSize,
+  type InputGroupInputProps,
+  type InputGroupProps,
+  type InputGroupTextareaProps,
+  type InputGroupTextProps,
+} from "./components/InputGroup";
 
 export {
   InputOTP,

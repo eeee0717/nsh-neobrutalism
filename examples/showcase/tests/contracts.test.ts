@@ -14,6 +14,8 @@ import * as badgeSubpath from "nsh-neobrutalism/badge";
 import { badgeVariants } from "nsh-neobrutalism/badge";
 import * as buttonSubpath from "nsh-neobrutalism/button";
 import { buttonVariants } from "nsh-neobrutalism/button";
+import * as buttonGroupSubpath from "nsh-neobrutalism/button-group";
+import { buttonGroupVariants } from "nsh-neobrutalism/button-group";
 import * as calendarSubpath from "nsh-neobrutalism/calendar";
 import * as cardSubpath from "nsh-neobrutalism/card";
 import * as carouselSubpath from "nsh-neobrutalism/carousel";
@@ -30,9 +32,16 @@ import * as dropdownMenuSubpath from "nsh-neobrutalism/dropdown-menu";
 import { menuItemVariants } from "nsh-neobrutalism/dropdown-menu";
 import * as emptySubpath from "nsh-neobrutalism/empty";
 import { emptyMediaVariants } from "nsh-neobrutalism/empty";
+import * as fieldSubpath from "nsh-neobrutalism/field";
+import { fieldVariants } from "nsh-neobrutalism/field";
 import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
 import * as imageCardSubpath from "nsh-neobrutalism/image-card";
 import * as inputSubpath from "nsh-neobrutalism/input";
+import * as inputGroupSubpath from "nsh-neobrutalism/input-group";
+import {
+  inputGroupAddonVariants,
+  inputGroupButtonVariants,
+} from "nsh-neobrutalism/input-group";
 import * as inputOtpSubpath from "nsh-neobrutalism/input-otp";
 import * as itemSubpath from "nsh-neobrutalism/item";
 import { itemMediaVariants, itemVariants } from "nsh-neobrutalism/item";
@@ -234,10 +243,13 @@ const V02_COMPONENT_IDS = [
 ] as const;
 
 const V03_COMPONENT_IDS = [
+  "button-group",
   "calendar",
   "carousel",
   "combobox",
   "command",
+  "field",
+  "input-group",
   "input-otp",
   "item",
   "sidebar",
@@ -260,6 +272,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   avatar: avatarSubpath,
   badge: badgeSubpath,
   button: buttonSubpath,
+  "button-group": buttonGroupSubpath,
   calendar: calendarSubpath,
   card: cardSubpath,
   carousel: carouselSubpath,
@@ -271,9 +284,11 @@ const COMPONENT_SUBPATH_MODULES: Record<
   dialog: dialogSubpath,
   "dropdown-menu": dropdownMenuSubpath,
   empty: emptySubpath,
+  field: fieldSubpath,
   "hover-card": hoverCardSubpath,
   "image-card": imageCardSubpath,
   input: inputSubpath,
+  "input-group": inputGroupSubpath,
   "input-otp": inputOtpSubpath,
   item: itemSubpath,
   kbd: kbdSubpath,
@@ -341,6 +356,7 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
   expect(V03_COMPONENT_IDS).toContain("carousel");
   expect(V03_COMPONENT_IDS).toContain("command");
+  expect(V03_COMPONENT_IDS).toContain("field");
   expect(V03_COMPONENT_IDS).toContain("item");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(V03_COMPONENT_IDS).toContain("table");
@@ -448,9 +464,13 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "alertVariants",
     "avatarVariants",
     "badgeVariants",
+    "buttonGroupVariants",
     "buttonVariants",
     "dialogContentVariants",
     "emptyMediaVariants",
+    "fieldVariants",
+    "inputGroupAddonVariants",
+    "inputGroupButtonVariants",
     "itemMediaVariants",
     "itemVariants",
     "menuItemVariants",
@@ -476,6 +496,9 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
         badgeVariants({ variant, interactive }),
       ),
     ),
+    ...(["horizontal", "vertical"] as const).map((orientation) =>
+      buttonGroupVariants({ orientation }),
+    ),
     ...(["default", "noShadow", "neutral", "reverse"] as const).flatMap(
       (variant) =>
         (["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const).map(
@@ -485,6 +508,17 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     dialogContentVariants(),
     ...(["default", "icon"] as const).map((variant) =>
       emptyMediaVariants({ variant }),
+    ),
+    ...(["vertical", "horizontal", "responsive"] as const).flatMap((orientation) =>
+      ([false, true] as const).map((invalid) =>
+        fieldVariants({ orientation, invalid }),
+      ),
+    ),
+    ...(["inline-start", "inline-end", "block-start", "block-end"] as const).map(
+      (align) => inputGroupAddonVariants({ align }),
+    ),
+    ...(["xs", "sm", "icon-xs", "icon-sm"] as const).map((size) =>
+      inputGroupButtonVariants({ size }),
     ),
     ...(["default", "icon", "image"] as const).flatMap((variant) =>
       (["default", "sm", "xs"] as const).map((size) =>
@@ -613,6 +647,34 @@ test("emptyMediaVariants uses zero-warning built-in tokens, no transition-all, a
   expect(icon).toContain("rounded-(--radius)");
   expect(icon).toContain("shadow-[4px_4px_0_0_var(--border)]");
   expect(icon.endsWith("size-12")).toBe(true);
+});
+
+test("fieldVariants uses zero-warning built-in tokens, supports vertical/horizontal/responsive & invalid, and appends class last", () => {
+  const def = fieldVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("group");
+  expect(def).toContain("flex-col");
+  expect(def).toContain("gap-2");
+  expect(def).not.toContain("text-destructive");
+
+  const horiz = fieldVariants({
+    orientation: "horizontal",
+    invalid: true,
+    class: "items-start",
+  });
+  expect(horiz).toContain("flex-row");
+  expect(horiz).toContain("justify-between");
+  expect(horiz).toContain("gap-4");
+  expect(horiz).toContain("text-destructive");
+  expect(horiz.endsWith("items-start")).toBe(true);
+
+  const resp = fieldVariants({ orientation: "responsive", class: "mt-2" });
+  expect(resp).toContain("flex-col");
+  expect(resp.endsWith("mt-2")).toBe(true);
 });
 
 test("tabsListVariants uses zero-warning built-in tokens, supports default/line & horizontal/vertical, and appends class last", () => {
@@ -882,6 +944,39 @@ test("itemVariants and itemMediaVariants use zero-warning built-in tokens, ring-
   expect(mediaIcon).toContain("shadow-[4px_4px_0_0_var(--border)]");
   expect(mediaIcon).toContain("size-7");
   expect(mediaIcon.endsWith("me-1")).toBe(true);
+});
+
+test("buttonGroupVariants, inputGroupAddonVariants, and inputGroupButtonVariants use zero-warning built-in tokens, no transition-all, and append class last", () => {
+  const bgHoriz = buttonGroupVariants();
+  expect(bgHoriz).toContain("flex-row");
+  expect(bgHoriz).toContain("border-2");
+  expect(bgHoriz).toContain("border-border");
+  expect(bgHoriz).toContain("rounded-(--radius)");
+  expect(bgHoriz).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+    expect(bgHoriz).not.toContain(forbidden);
+  }
+
+  const bgVert = buttonGroupVariants({ orientation: "vertical", class: "w-full" });
+  expect(bgVert).toContain("flex-col");
+  expect(bgVert.endsWith("w-full")).toBe(true);
+
+  const igStart = inputGroupAddonVariants();
+  expect(igStart).toContain("ps-3");
+  const igEnd = inputGroupAddonVariants({ align: "inline-end", class: "gap-2" });
+  expect(igEnd).toContain("pe-3");
+  expect(igEnd.endsWith("gap-2")).toBe(true);
+  const igBlockStart = inputGroupAddonVariants({ align: "block-start" });
+  expect(igBlockStart).toContain("w-full");
+  const igBlockEnd = inputGroupAddonVariants({ align: "block-end" });
+  expect(igBlockEnd).toContain("w-full");
+
+  const igBtnXs = inputGroupButtonVariants();
+  expect(igBtnXs).toContain("h-7");
+  expect(igBtnXs).toContain("shadow-none");
+  const igBtnIconSm = inputGroupButtonVariants({ size: "icon-sm", class: "ms-auto" });
+  expect(igBtnIconSm).toContain("size-8");
+  expect(igBtnIconSm.endsWith("ms-auto")).toBe(true);
 });
 
 test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
