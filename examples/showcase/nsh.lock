@@ -29,9 +29,12 @@
       "path": "../..",
       "exports": {
         "nsh-neobrutalism": "src/index.tsx",
+        "nsh-neobrutalism/alert": "src/components/Alert.tsx",
+        "nsh-neobrutalism/badge": "src/components/Badge.tsx",
         "nsh-neobrutalism/button": "src/components/Button.tsx",
         "nsh-neobrutalism/card": "src/components/Card.tsx",
         "nsh-neobrutalism/cn": "src/cn.ts",
+        "nsh-neobrutalism/skeleton": "src/components/Skeleton.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
       "dependencies": [

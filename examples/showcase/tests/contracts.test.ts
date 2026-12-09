@@ -2,6 +2,8 @@ import { token } from "nsh";
 import { expect, test } from "nsh/test";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
+import { alertVariants } from "nsh-neobrutalism/alert";
+import { badgeVariants } from "nsh-neobrutalism/badge";
 import { buttonVariants } from "nsh-neobrutalism/button";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
 import {
@@ -142,6 +144,13 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.getPalette).toBe("function");
   expect(typeof rootBarrel.Button).toBe("function");
   expect(typeof rootBarrel.buttonVariants).toBe("function");
+  expect(typeof rootBarrel.Alert).toBe("function");
+  expect(typeof rootBarrel.AlertTitle).toBe("function");
+  expect(typeof rootBarrel.AlertDescription).toBe("function");
+  expect(typeof rootBarrel.alertVariants).toBe("function");
+  expect(typeof rootBarrel.Badge).toBe("function");
+  expect(typeof rootBarrel.badgeVariants).toBe("function");
+  expect(typeof rootBarrel.Skeleton).toBe("function");
   expect(typeof rootBarrel.Card).toBe("function");
   expect(typeof rootBarrel.CardHeader).toBe("function");
   expect(typeof rootBarrel.CardTitle).toBe("function");
@@ -170,4 +179,40 @@ test("buttonVariants uses zero-warning built-in tokens, ring-offset-2, and no tr
   expect(neutral).not.toContain("bg-secondary-background");
   expect(neutral).toContain("bg-secondary");
   expect(neutral.endsWith("px-10")).toBe(true);
+});
+
+test("alertVariants and badgeVariants use zero-warning built-in tokens, ring-offset-2 when interactive, and no transition-all", () => {
+  const alertDef = alertVariants();
+  expect(alertDef).not.toContain("transition-all");
+  expect(alertDef).not.toContain("bg-main");
+  expect(alertDef).not.toContain("rounded-(--radius-base)");
+  expect(alertDef).toContain("bg-primary");
+  expect(alertDef).toContain("text-primary-foreground");
+  expect(alertDef).toContain("rounded-(--radius)");
+  expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+
+  const alertDestructive = alertVariants({ variant: "destructive", class: "mt-2" });
+  expect(alertDestructive).toContain("bg-destructive");
+  expect(alertDestructive).toContain("text-foreground");
+  expect(alertDestructive).not.toContain("text-destructive-foreground");
+  expect(alertDestructive.endsWith("mt-2")).toBe(true);
+
+  const badgeStatic = badgeVariants();
+  expect(badgeStatic).not.toContain("transition-all");
+  expect(badgeStatic).not.toContain("bg-main");
+  expect(badgeStatic).toContain("bg-primary");
+  expect(badgeStatic).toContain("text-primary-foreground");
+  expect(badgeStatic).toContain("rounded-(--radius)");
+
+  const badgeInteractive = badgeVariants({
+    variant: "neutral",
+    interactive: true,
+    class: "px-4",
+  });
+  expect(badgeInteractive).toContain("bg-secondary");
+  expect(badgeInteractive).toContain("text-foreground");
+  expect(badgeInteractive).toContain("focus-visible:ring-2");
+  expect(badgeInteractive).toContain("focus-visible:ring-ring");
+  expect(badgeInteractive).toContain("focus-visible:ring-offset-2");
+  expect(badgeInteractive.endsWith("px-4")).toBe(true);
 });
