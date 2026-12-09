@@ -136,3 +136,19 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: `nsh/base` `Combobox` JSDoc documents `"The keys move the highlight (Up, Down, Home, End, Page Up and Down)"`, but when the popup list is open with focus inside the `Combobox` `<Input>`, pressing `Home` or `End` is consumed by the input's line-cursor editing keymap and leaves the highlighted list item unchanged (whereas `PageUp` and `PageDown` move the highlight to the first/last enabled item).
 - **Proposed upstream fix**: Allow `Home` and `End` to jump the highlighted list item in `nsh/base` `Combobox` while the popup is open (at least when the query is empty or before falling through to text cursor movement), or update JSDoc if `PageUp`/`PageDown` are the intended bound jumps while editing.
 - **Local workaround**: In `examples/showcase/tests/combobox.test.tsx`, assert `PageDown` (jumps to last item) and `PageUp` (jumps to first item) alongside `ArrowUp`, `ArrowDown`, `Enter`, `Cmd+Enter`, and `Escape`.
+
+### 14. `nsh/base` `Carousel` RTL `ArrowLeft`/`ArrowRight` key mapping does not reverse to match JSDoc
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Carousel`, headless `nsh test` & `nsh test --target macos`)
+- **Symptom / Repro**: Under `style={{ direction: "rtl" }}`, `Carousel` reverses slide layout (`rtl1.x < rtl0.x`) and control order (`CarouselPrevious` to the right of `CarouselNext`), and `base.d.ts` JSDoc documents `"in a right-to-left layout, where the slides run from the right, Right and Left"` move to previous and next slide. However, on both headless `nsh test` and `nsh test --target macos`, `ArrowRight` still advances `0 -> 1` (next) and `ArrowLeft` still decrements `1 -> 0` (previous).
+- **Proposed upstream fix**: Flip `ArrowLeft`/`ArrowRight` slide stepping in `nsh/base` `Carousel` when the carousel layout direction is RTL (matching its JSDoc and native horizontal RTL scroll semantics), or update the JSDoc if logical-order keys were intended.
+- **Local workaround**: `src/components/Carousel.tsx` forwards native RTL styles unchanged; `examples/showcase/tests/carousel.test.tsx` verifies reversed RTL slide/control geometry alongside `ArrowRight`/`ArrowLeft` stepping.
+
+### 15. `nsh/base` `Carousel` `onBlur` fires after adjacent `Carousel` `onFocus` and `app.press` focus differs between headless and macOS
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Carousel`, `nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: When tabbing directly from one `Carousel` into another, the previous `Carousel`'s `onBlur` callback can fire after the next `Carousel`'s `onFocus` callback. Additionally, pressing a `CarouselNext` control via `app.press()` blurs the `Carousel` in headless `nsh test` (`onBlur` fires), whereas on `nsh test --target macos` focus remains inside the `Carousel` (`onBlur` does not fire).
+- **Proposed upstream fix**: Dispatch `onBlur` before `onFocus` on focus transitions between `Carousel` instances, and align pointer-press focus retention across headless `nsh test` and `nsh-platform-macos`.
+- **Local workaround**: Track per-carousel focus signals in `examples/showcase/tests/fixtures/carousel.tsx` and assert slide index / disabled bounds after `app.press("id:car-rtl-next")` without assuming focus-blur vs focus-retain parity across targets.

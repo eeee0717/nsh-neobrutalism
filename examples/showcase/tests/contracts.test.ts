@@ -14,8 +14,11 @@ import * as badgeSubpath from "nsh-neobrutalism/badge";
 import { badgeVariants } from "nsh-neobrutalism/badge";
 import * as buttonSubpath from "nsh-neobrutalism/button";
 import { buttonVariants } from "nsh-neobrutalism/button";
+import * as buttonGroupSubpath from "nsh-neobrutalism/button-group";
+import { buttonGroupVariants } from "nsh-neobrutalism/button-group";
 import * as calendarSubpath from "nsh-neobrutalism/calendar";
 import * as cardSubpath from "nsh-neobrutalism/card";
+import * as carouselSubpath from "nsh-neobrutalism/carousel";
 import * as checkboxSubpath from "nsh-neobrutalism/checkbox";
 import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
@@ -34,6 +37,11 @@ import { fieldVariants } from "nsh-neobrutalism/field";
 import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
 import * as imageCardSubpath from "nsh-neobrutalism/image-card";
 import * as inputSubpath from "nsh-neobrutalism/input";
+import * as inputGroupSubpath from "nsh-neobrutalism/input-group";
+import {
+  inputGroupAddonVariants,
+  inputGroupButtonVariants,
+} from "nsh-neobrutalism/input-group";
 import * as inputOtpSubpath from "nsh-neobrutalism/input-otp";
 import * as kbdSubpath from "nsh-neobrutalism/kbd";
 import * as labelSubpath from "nsh-neobrutalism/label";
@@ -232,10 +240,13 @@ const V02_COMPONENT_IDS = [
 ] as const;
 
 const V03_COMPONENT_IDS = [
+  "button-group",
   "calendar",
+  "carousel",
   "combobox",
   "command",
   "field",
+  "input-group",
   "input-otp",
   "sidebar",
 ] as const;
@@ -256,8 +267,10 @@ const COMPONENT_SUBPATH_MODULES: Record<
   avatar: avatarSubpath,
   badge: badgeSubpath,
   button: buttonSubpath,
+  "button-group": buttonGroupSubpath,
   calendar: calendarSubpath,
   card: cardSubpath,
+  carousel: carouselSubpath,
   checkbox: checkboxSubpath,
   collapsible: collapsibleSubpath,
   combobox: comboboxSubpath,
@@ -270,6 +283,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   "hover-card": hoverCardSubpath,
   "image-card": imageCardSubpath,
   input: inputSubpath,
+  "input-group": inputGroupSubpath,
   "input-otp": inputOtpSubpath,
   kbd: kbdSubpath,
   label: labelSubpath,
@@ -333,6 +347,7 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
+  expect(V03_COMPONENT_IDS).toContain("carousel");
   expect(V03_COMPONENT_IDS).toContain("command");
   expect(V03_COMPONENT_IDS).toContain("field");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
@@ -440,10 +455,13 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "alertVariants",
     "avatarVariants",
     "badgeVariants",
+    "buttonGroupVariants",
     "buttonVariants",
     "dialogContentVariants",
     "emptyMediaVariants",
     "fieldVariants",
+    "inputGroupAddonVariants",
+    "inputGroupButtonVariants",
     "menuItemVariants",
     "sheetContentVariants",
     "sidebarMenuButtonVariants",
@@ -467,6 +485,9 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
         badgeVariants({ variant, interactive }),
       ),
     ),
+    ...(["horizontal", "vertical"] as const).map((orientation) =>
+      buttonGroupVariants({ orientation }),
+    ),
     ...(["default", "noShadow", "neutral", "reverse"] as const).flatMap(
       (variant) =>
         (["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const).map(
@@ -481,6 +502,12 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
       ([false, true] as const).map((invalid) =>
         fieldVariants({ orientation, invalid }),
       ),
+    ),
+    ...(["inline-start", "inline-end", "block-start", "block-end"] as const).map(
+      (align) => inputGroupAddonVariants({ align }),
+    ),
+    ...(["xs", "sm", "icon-xs", "icon-sm"] as const).map((size) =>
+      inputGroupButtonVariants({ size }),
     ),
     ...(["default", "destructive"] as const).flatMap((variant) =>
       ([false, true] as const).map((inset) =>
@@ -851,6 +878,39 @@ test("sidebarMenuButtonVariants uses zero-warning built-in tokens, ring-offset-2
   expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
 
   expect(() => useSidebar()).toThrow("useSidebar must be used within a SidebarProvider.");
+});
+
+test("buttonGroupVariants, inputGroupAddonVariants, and inputGroupButtonVariants use zero-warning built-in tokens, no transition-all, and append class last", () => {
+  const bgHoriz = buttonGroupVariants();
+  expect(bgHoriz).toContain("flex-row");
+  expect(bgHoriz).toContain("border-2");
+  expect(bgHoriz).toContain("border-border");
+  expect(bgHoriz).toContain("rounded-(--radius)");
+  expect(bgHoriz).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+    expect(bgHoriz).not.toContain(forbidden);
+  }
+
+  const bgVert = buttonGroupVariants({ orientation: "vertical", class: "w-full" });
+  expect(bgVert).toContain("flex-col");
+  expect(bgVert.endsWith("w-full")).toBe(true);
+
+  const igStart = inputGroupAddonVariants();
+  expect(igStart).toContain("ps-3");
+  const igEnd = inputGroupAddonVariants({ align: "inline-end", class: "gap-2" });
+  expect(igEnd).toContain("pe-3");
+  expect(igEnd.endsWith("gap-2")).toBe(true);
+  const igBlockStart = inputGroupAddonVariants({ align: "block-start" });
+  expect(igBlockStart).toContain("w-full");
+  const igBlockEnd = inputGroupAddonVariants({ align: "block-end" });
+  expect(igBlockEnd).toContain("w-full");
+
+  const igBtnXs = inputGroupButtonVariants();
+  expect(igBtnXs).toContain("h-7");
+  expect(igBtnXs).toContain("shadow-none");
+  const igBtnIconSm = inputGroupButtonVariants({ size: "icon-sm", class: "ms-auto" });
+  expect(igBtnIconSm).toContain("size-8");
+  expect(igBtnIconSm.endsWith("ms-auto")).toBe(true);
 });
 
 test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
