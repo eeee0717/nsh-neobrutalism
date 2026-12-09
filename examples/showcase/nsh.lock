@@ -58,6 +58,8 @@
         "nsh-neobrutalism/popover": "src/components/Popover.tsx",
         "nsh-neobrutalism/progress": "src/components/Progress.tsx",
         "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
+        "nsh-neobrutalism/resizable": "src/components/Resizable.tsx",
+        "nsh-neobrutalism/scroll-area": "src/components/ScrollArea.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
         "nsh-neobrutalism/sheet": "src/components/Sheet.tsx",
         "nsh-neobrutalism/sidebar": "src/components/Sidebar.tsx",

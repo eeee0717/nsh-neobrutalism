@@ -46,6 +46,8 @@ import * as labelSubpath from "nsh-neobrutalism/label";
 import * as popoverSubpath from "nsh-neobrutalism/popover";
 import * as progressSubpath from "nsh-neobrutalism/progress";
 import * as radioGroupSubpath from "nsh-neobrutalism/radio-group";
+import * as resizableSubpath from "nsh-neobrutalism/resizable";
+import * as scrollAreaSubpath from "nsh-neobrutalism/scroll-area";
 import * as selectSubpath from "nsh-neobrutalism/select";
 import * as sheetSubpath from "nsh-neobrutalism/sheet";
 import { sheetContentVariants } from "nsh-neobrutalism/sheet";
@@ -245,6 +247,8 @@ const V03_COMPONENT_IDS = [
   "command",
   "input-group",
   "input-otp",
+  "resizable",
+  "scroll-area",
   "sidebar",
 ] as const;
 
@@ -286,6 +290,8 @@ const COMPONENT_SUBPATH_MODULES: Record<
   popover: popoverSubpath,
   progress: progressSubpath,
   "radio-group": radioGroupSubpath,
+  resizable: resizableSubpath,
+  "scroll-area": scrollAreaSubpath,
   select: selectSubpath,
   sheet: sheetSubpath,
   sidebar: sidebarSubpath,
@@ -345,6 +351,8 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
   expect(V03_COMPONENT_IDS).toContain("carousel");
   expect(V03_COMPONENT_IDS).toContain("command");
+  expect(V03_COMPONENT_IDS).toContain("resizable");
+  expect(V03_COMPONENT_IDS).toContain("scroll-area");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,

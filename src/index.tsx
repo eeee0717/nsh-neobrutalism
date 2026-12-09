@@ -350,6 +350,28 @@ export {
 } from "./components/RadioGroup";
 
 export {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  type ResizableHandleProps,
+  type ResizableOrientation,
+  type ResizablePanelGroupProps,
+  type ResizablePanelProps,
+  type ResizeHandleContext,
+  type ResizeHandleState,
+} from "./components/Resizable";
+
+export {
+  ScrollArea,
+  ScrollBar,
+  type ScrollAreaOrientation,
+  type ScrollAreaProps,
+  type ScrollbarMode,
+  type ScrollBarProps,
+  type ScrollbarTheme,
+} from "./components/ScrollArea";
+
+export {
   Select,
   type SelectEntry,
   type SelectGroup,
