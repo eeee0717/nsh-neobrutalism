@@ -3,12 +3,23 @@ import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
+import {
+  Accordion as SubpathAccordion,
+  AccordionContent as SubpathAccordionContent,
+  AccordionItem as SubpathAccordionItem,
+  AccordionTrigger as SubpathAccordionTrigger,
+} from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
 import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
 import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
 import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import {
+  Collapsible as SubpathCollapsible,
+  CollapsibleContent as SubpathCollapsibleContent,
+  CollapsibleTrigger as SubpathCollapsibleTrigger,
+} from "nsh-neobrutalism/collapsible";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import {
   HoverCard as SubpathHoverCard,
@@ -191,15 +202,14 @@ const V01_COMPONENT_IDS = [
 ] as const;
 
 const V02_COMPONENT_IDS = [
+  "accordion",
+  "collapsible",
   "hover-card",
   "popover",
   "tooltip",
 ] as const;
 
-const ALL_COMPONENT_IDS = [
-  ...V01_COMPONENT_IDS,
-  ...V02_COMPONENT_IDS,
-] as const;
+const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
 
 test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
   expect(pkgManifest.dependencies).toMatchObject({
@@ -220,7 +230,7 @@ test("nsh.json declares official icon dependencies and exact root & kebab-case s
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel exports foundation and v0.2 symbols, matches all subpath exports, and does not re-export icons", () => {
+test("root barrel exports foundation & v0.2 symbols, matches all subpath exports, and does not re-export icons", () => {
   expect(typeof rootBarrel.cn).toBe("function");
   expect(rootBarrel.cn).toBe(cn);
   expect(typeof rootBarrel.applyPalette).toBe("function");
@@ -233,6 +243,11 @@ test("root barrel exports foundation and v0.2 symbols, matches all subpath expor
   expect(rootBarrel.DEFAULT_COLOR_NAME).toBe("blue");
   expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
   expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
+
+  expect(rootBarrel.Accordion).toBe(SubpathAccordion);
+  expect(rootBarrel.AccordionItem).toBe(SubpathAccordionItem);
+  expect(rootBarrel.AccordionTrigger).toBe(SubpathAccordionTrigger);
+  expect(rootBarrel.AccordionContent).toBe(SubpathAccordionContent);
 
   expect(rootBarrel.Alert).toBe(SubpathAlert);
   expect(typeof rootBarrel.AlertTitle).toBe("function");
@@ -254,6 +269,10 @@ test("root barrel exports foundation and v0.2 symbols, matches all subpath expor
   expect(typeof rootBarrel.CardFooter).toBe("function");
 
   expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
+
+  expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
+  expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
+  expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
 
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
@@ -310,20 +329,14 @@ test("root barrel exports foundation and v0.2 symbols, matches all subpath expor
   expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all v0.1 and v0.2 components with valid categories and milestones", () => {
+test("Showcase DEMO_REGISTRY registers all components with valid categories and milestones", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
-  const v01Set = new Set<string>(V01_COMPONENT_IDS);
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
-
   for (const entry of DEMO_REGISTRY) {
-    if (v01Set.has(entry.id)) {
-      expect(entry.milestone).toBe("v0.1");
-    } else if (v02Set.has(entry.id)) {
-      expect(entry.milestone).toBe("v0.2");
-    }
+    expect(entry.milestone).toBe(v02Set.has(entry.id) ? "v0.2" : "v0.1");
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }

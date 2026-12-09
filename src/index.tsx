@@ -1,6 +1,18 @@
 export { cn, type ClassValue } from "./cn";
 
 export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionRevealSpring,
+  type AccordionTriggerProps,
+} from "./components/Accordion";
+
+export {
   Alert,
   AlertDescription,
   AlertTitle,
@@ -45,6 +57,16 @@ export {
 } from "./components/Card";
 
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
+
+export {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  type CollapsibleRevealSpring,
+  type CollapsibleTriggerProps,
+} from "./components/Collapsible";
 
 export {
   Empty,
