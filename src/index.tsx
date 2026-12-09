@@ -78,6 +78,17 @@ export {
 } from "./components/Button";
 
 export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+  buttonGroupVariants,
+  type ButtonGroupOrientation,
+  type ButtonGroupProps,
+  type ButtonGroupSeparatorProps,
+  type ButtonGroupTextProps,
+} from "./components/ButtonGroup";
+
+export {
   Calendar,
   type CalendarEntry,
   type CalendarItemKind,
@@ -260,6 +271,25 @@ export {
   Input,
   type InputProps,
 } from "./components/Input";
+
+export {
+  InputGroup,
+  InputGroupAddon,
+  inputGroupAddonVariants,
+  InputGroupButton,
+  inputGroupButtonVariants,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupAddonAlign,
+  type InputGroupAddonProps,
+  type InputGroupButtonProps,
+  type InputGroupButtonSize,
+  type InputGroupInputProps,
+  type InputGroupProps,
+  type InputGroupTextareaProps,
+  type InputGroupTextProps,
+} from "./components/InputGroup";
 
 export {
   InputOTP,

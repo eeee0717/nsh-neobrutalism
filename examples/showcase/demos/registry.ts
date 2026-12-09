@@ -5,6 +5,7 @@ import { AlertDialogDemo } from "./alert-dialog";
 import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
+import { ButtonGroupDemo } from "./button-group";
 import { CalendarDemo } from "./calendar";
 import { CardDemo } from "./card";
 import { CarouselDemo } from "./carousel";
@@ -19,6 +20,7 @@ import { EmptyDemo } from "./empty";
 import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
+import { InputGroupDemo } from "./input-group";
 import { InputOTPDemo } from "./input-otp";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
@@ -126,6 +128,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Pressable Neobrutalist button with 4 variants and 8 sizes.",
     demo: ButtonDemo,
+  },
+  {
+    id: "button-group",
+    name: "ButtonGroup",
+    category: "Core",
+    milestone: "v0.3",
+    description: "Grouped Neobrutalist action bar with horizontal/vertical orientations, dividers, and text slots.",
+    demo: ButtonGroupDemo,
   },
   {
     id: "calendar",
@@ -238,6 +248,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Single-line text input with focus-visible offset ring and invalid state.",
     demo: InputDemo,
+  },
+  {
+    id: "input-group",
+    name: "InputGroup",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Unified Neobrutalist input container with inline/block addons, focus forwarding, and action buttons.",
+    demo: InputGroupDemo,
   },
   {
     id: "input-otp",

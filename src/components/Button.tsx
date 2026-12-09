@@ -1,6 +1,7 @@
 import { split, Text } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
 import { cn } from "../cn";
+import { ButtonGroupContext } from "../internal/button-group";
 import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
@@ -58,16 +59,21 @@ export function buttonVariants(options?: {
 /** Neobrutalist pressable button ported from `ekmas/neobrutalism-components` over `nsh/base`. */
 export function Button(props: ButtonProps) {
   const [own, rest] = split(props, ["variant", "size", "label", "class", "style", "children"]);
+  const groupCtx = ButtonGroupContext();
 
   return (
     <BaseButton
       {...rest}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
-      class={buttonVariants({
-        variant: own.variant,
-        size: own.size,
-        class: own.class,
-      })}
+      class={cn(
+        buttonVariants({
+          variant: own.variant,
+          size: own.size,
+        }),
+        groupCtx.inGroup() &&
+          "border-0 rounded-none shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none hover:opacity-90 active:opacity-80",
+        own.class,
+      )}
     >
       {own.label !== undefined ? <Text>{own.label}</Text> : own.children}
     </BaseButton>
