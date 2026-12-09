@@ -54,6 +54,19 @@ export {
 } from "./components/Kbd";
 
 export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressProps,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+} from "./components/Progress";
+
+export {
   Select,
   type SelectEntry,
   type SelectGroup,
@@ -61,6 +74,13 @@ export {
   type SelectProps,
   type SelectSize,
 } from "./components/Select";
+
+export {
+  Slider,
+  type SliderOrientation,
+  type SliderProps,
+  type SliderValue,
+} from "./components/Slider";
 
 export {
   Tabs,

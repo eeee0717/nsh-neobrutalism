@@ -4,7 +4,9 @@ import { CardDemo } from "./card";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { KbdDemo } from "./kbd";
+import { ProgressDemo } from "./progress";
 import { SelectDemo } from "./select";
+import { SliderDemo } from "./slider";
 import { TabsDemo } from "./tabs";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
@@ -90,12 +92,28 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: KbdDemo,
   },
   {
+    id: "progress",
+    name: "Progress",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Determinate and indeterminate progress bar with header-above-track composition.",
+    demo: ProgressDemo,
+  },
+  {
     id: "select",
     name: "Select",
     category: "Inputs",
     milestone: "v0.1",
     description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
     demo: SelectDemo,
+  },
+  {
+    id: "slider",
+    name: "Slider",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Single-value and two-thumb range slider in horizontal and vertical orientations.",
+    demo: SliderDemo,
   },
   {
     id: "tabs",

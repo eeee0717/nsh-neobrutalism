@@ -162,8 +162,14 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.ImageCard).toBe("function");
   expect(typeof rootBarrel.Kbd).toBe("function");
   expect(typeof rootBarrel.KbdGroup).toBe("function");
+  expect(typeof rootBarrel.Progress).toBe("function");
+  expect(typeof rootBarrel.ProgressTrack).toBe("function");
+  expect(typeof rootBarrel.ProgressIndicator).toBe("function");
+  expect(typeof rootBarrel.ProgressLabel).toBe("function");
+  expect(typeof rootBarrel.ProgressValue).toBe("function");
   expect(typeof rootBarrel.Select).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
+  expect(typeof rootBarrel.Slider).toBe("function");
   expect(typeof rootBarrel.Tabs).toBe("function");
   expect(typeof rootBarrel.TabsList).toBe("function");
   expect(typeof rootBarrel.TabsTrigger).toBe("function");
