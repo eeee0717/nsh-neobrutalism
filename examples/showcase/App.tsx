@@ -1,7 +1,8 @@
 import { computed, mount, Scroll, signal, Text, View } from "nsh";
-import { Input, Popover } from "nsh/base";
+import { Popover } from "nsh/base";
 import {
   applyPalette,
+  Badge,
   Button,
   Card,
   CardContent,
@@ -14,6 +15,12 @@ import {
   DEFAULT_COLOR_MODE,
   DEFAULT_COLOR_NAME,
   getPalette,
+  Input,
+  Label,
+  Switch,
+  Tabs,
+  TabsList,
+  TabsTrigger,
   type ColorMode,
 } from "nsh-neobrutalism";
 import {
@@ -124,17 +131,17 @@ function App() {
           <Text class="text-xl font-bold text-foreground">
             NSH Neobrutalism
           </Text>
-          <View class="rounded-(--radius) border-2 border-border bg-primary px-2 py-0.5">
-            <Text class="text-xs font-bold text-primary-foreground">
-              v0.1
-            </Text>
-          </View>
+          <Badge testID="header-milestone-badge" class="font-bold">
+            v0.1
+          </Badge>
         </View>
 
         <View class="flex-row items-center gap-2">
           <Popover
             open={paletteOpen()}
             onOpenChange={({ open }) => paletteOpen.set(open)}
+            // Keep popup open across rapid 30-palette theme updates on macOS; Escape and trigger still close it.
+            closeOnPressOutside={false}
             placement="bottom"
             align="end"
             offset={8}
@@ -169,17 +176,22 @@ function App() {
                 </Text>
               </View>
 
-              <View class="flex-row gap-2">
-                {colorModes.map((item) => (
-                  <Button
-                    testID={`palette-mode-${item.value}`}
-                    label={item.label}
-                    size="xs"
-                    variant={mode() === item.value ? "default" : "neutral"}
-                    onPress={() => selectMode(item.value)}
-                  />
-                ))}
-              </View>
+              <Tabs
+                value={mode()}
+                onValueChange={(next) => selectMode(next as ColorMode)}
+              >
+                <TabsList class="w-full">
+                  {colorModes.map((item) => (
+                    <TabsTrigger
+                      testID={`palette-mode-${item.value}`}
+                      value={item.value}
+                      class="flex-1"
+                    >
+                      {item.label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
 
               <View class="flex-row flex-wrap gap-1.5">
                 <Each of={colors[mode()]} key={(palette) => palette.name}>
@@ -204,13 +216,19 @@ function App() {
             </View>
           </Popover>
 
-          <Button
-            testID="rtl-toggle"
-            size="sm"
-            variant={isRtl() ? "default" : "neutral"}
-            label={isRtl() ? "RTL: On" : "RTL: Off"}
-            onPress={() => isRtl.update((v) => !v)}
-          />
+          <View class="flex-row items-center rounded-(--radius) border-2 border-border bg-secondary px-2.5 h-9">
+            <Switch
+              testID="rtl-toggle"
+              size="sm"
+              checked={isRtl()}
+              onChange={({ checked }) => isRtl.set(checked)}
+              accessibilityLabel="Toggle RTL layout"
+            >
+              <Label class="text-xs font-bold">
+                {isRtl() ? "RTL: On" : "RTL: Off"}
+              </Label>
+            </Switch>
+          </View>
         </View>
       </View>
 
@@ -225,7 +243,7 @@ function App() {
               placeholder="Search components..."
               value={searchQuery()}
               onChange={(e) => searchQuery.set(e.value)}
-              class="h-9 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-1.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              class="h-9"
             />
 
             <View class="flex-row flex-wrap gap-1.5">
@@ -282,11 +300,9 @@ function App() {
                       >
                         <View class="flex-row items-center justify-between w-full gap-2">
                           <Text class="text-sm font-bold">{entry.name}</Text>
-                          <View class="rounded-(--radius) border border-border bg-secondary px-1.5 py-0.5">
-                            <Text class="text-xs font-bold text-foreground">
-                              {entry.milestone}
-                            </Text>
-                          </View>
+                          <Badge variant="neutral" class="px-1.5 py-0 font-bold">
+                            {entry.milestone}
+                          </Badge>
                         </View>
                       </Button>
                     ))}
@@ -329,11 +345,9 @@ function App() {
                       >
                         {entry.name}
                       </Text>
-                      <View class="rounded-(--radius) border-2 border-border bg-primary px-2 py-0.5">
-                        <Text class="text-xs font-bold text-primary-foreground">
-                          {entry.milestone}
-                        </Text>
-                      </View>
+                      <Badge class="font-bold">
+                        {entry.milestone}
+                      </Badge>
                     </View>
                     {entry.description ? (
                       <Text

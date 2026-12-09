@@ -1,14 +1,27 @@
 import { token } from "nsh";
 import { expect, test } from "nsh/test";
+import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
-import { alertVariants } from "nsh-neobrutalism/alert";
-import { badgeVariants } from "nsh-neobrutalism/badge";
-import { buttonVariants } from "nsh-neobrutalism/button";
-import { emptyMediaVariants } from "nsh-neobrutalism/empty";
+import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
+import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
+import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
+import { Card as SubpathCard } from "nsh-neobrutalism/card";
+import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
+import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
+import { Input as SubpathInput } from "nsh-neobrutalism/input";
+import { Kbd as SubpathKbd } from "nsh-neobrutalism/kbd";
+import { Label as SubpathLabel } from "nsh-neobrutalism/label";
+import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
+import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
-import { tabsListVariants } from "nsh-neobrutalism/tabs";
+import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
+import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
+import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
+import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
+import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
 import {
   applyPalette,
   applyTheme,
@@ -20,6 +33,7 @@ import {
   type PaletteInput,
   type ThemeOverrides,
 } from "nsh-neobrutalism/theme";
+import { CATEGORIES, DEMO_REGISTRY } from "../demos/registry";
 
 test("cn merges strings, falsy values, conditional maps, and nested arrays in order", () => {
   const inputs: ClassValue[] = [
@@ -139,59 +153,133 @@ test("canonical root theme.json matches createNeobrutalismTheme() key-for-key an
   expect(canonicalTheme).toEqual(createNeobrutalismTheme());
 });
 
-test("root barrel exports v0.1 foundation symbols without re-exporting icons", () => {
+const V01_COMPONENT_IDS = [
+  "alert",
+  "badge",
+  "button",
+  "card",
+  "checkbox",
+  "empty",
+  "image-card",
+  "input",
+  "kbd",
+  "label",
+  "progress",
+  "radio-group",
+  "select",
+  "skeleton",
+  "slider",
+  "switch",
+  "tabs",
+  "textarea",
+] as const;
+
+test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-case subpath exports", () => {
+  expect(pkgManifest.dependencies).toMatchObject({
+    "nsh-icon": "^0.2",
+    "nsh-icon-lucide": "^0.2",
+  });
+
+  const expectedExports = [
+    "nsh-neobrutalism",
+    "nsh-neobrutalism/theme",
+    "nsh-neobrutalism/cn",
+    ...V01_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
+  ].sort();
+
+  const actualExports = Object.keys(pkgManifest.exports).sort();
+  expect(actualExports).toEqual(expectedExports);
+  expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
+  expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
+});
+
+test("root barrel exports v0.1 foundation symbols, matches all 18 subpath exports, and does not re-export icons", () => {
   expect(typeof rootBarrel.cn).toBe("function");
+  expect(rootBarrel.cn).toBe(cn);
   expect(typeof rootBarrel.applyPalette).toBe("function");
   expect(typeof rootBarrel.applyTheme).toBe("function");
   expect(typeof rootBarrel.createNeobrutalismTheme).toBe("function");
   expect(typeof rootBarrel.getPalette).toBe("function");
-  expect(typeof rootBarrel.Button).toBe("function");
-  expect(typeof rootBarrel.buttonVariants).toBe("function");
-  expect(typeof rootBarrel.Alert).toBe("function");
+  expect(Array.isArray(rootBarrel.colorModes)).toBe(true);
+  expect(typeof rootBarrel.colors).toBe("object");
+  expect(rootBarrel.DEFAULT_COLOR_MODE).toBe("monochromatic");
+  expect(rootBarrel.DEFAULT_COLOR_NAME).toBe("blue");
+  expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
+  expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
+
+  expect(rootBarrel.Alert).toBe(SubpathAlert);
   expect(typeof rootBarrel.AlertTitle).toBe("function");
   expect(typeof rootBarrel.AlertDescription).toBe("function");
-  expect(typeof rootBarrel.alertVariants).toBe("function");
-  expect(typeof rootBarrel.Badge).toBe("function");
-  expect(typeof rootBarrel.badgeVariants).toBe("function");
-  expect(typeof rootBarrel.Skeleton).toBe("function");
-  expect(typeof rootBarrel.Card).toBe("function");
+  expect(rootBarrel.alertVariants).toBe(alertVariants);
+
+  expect(rootBarrel.Badge).toBe(SubpathBadge);
+  expect(rootBarrel.badgeVariants).toBe(badgeVariants);
+
+  expect(rootBarrel.Button).toBe(SubpathButton);
+  expect(rootBarrel.buttonVariants).toBe(buttonVariants);
+
+  expect(rootBarrel.Card).toBe(SubpathCard);
   expect(typeof rootBarrel.CardHeader).toBe("function");
   expect(typeof rootBarrel.CardTitle).toBe("function");
   expect(typeof rootBarrel.CardDescription).toBe("function");
   expect(typeof rootBarrel.CardAction).toBe("function");
   expect(typeof rootBarrel.CardContent).toBe("function");
   expect(typeof rootBarrel.CardFooter).toBe("function");
-  expect(typeof rootBarrel.Checkbox).toBe("function");
-  expect(typeof rootBarrel.Empty).toBe("function");
+
+  expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
+
+  expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
   expect(typeof rootBarrel.EmptyMedia).toBe("function");
   expect(typeof rootBarrel.EmptyTitle).toBe("function");
   expect(typeof rootBarrel.EmptyDescription).toBe("function");
   expect(typeof rootBarrel.EmptyContent).toBe("function");
-  expect(typeof rootBarrel.emptyMediaVariants).toBe("function");
-  expect(typeof rootBarrel.ImageCard).toBe("function");
-  expect(typeof rootBarrel.Input).toBe("function");
-  expect(typeof rootBarrel.Kbd).toBe("function");
+  expect(rootBarrel.emptyMediaVariants).toBe(emptyMediaVariants);
+
+  expect(rootBarrel.ImageCard).toBe(SubpathImageCard);
+  expect(rootBarrel.Input).toBe(SubpathInput);
+  expect(rootBarrel.Kbd).toBe(SubpathKbd);
   expect(typeof rootBarrel.KbdGroup).toBe("function");
-  expect(typeof rootBarrel.Label).toBe("function");
-  expect(typeof rootBarrel.Progress).toBe("function");
+  expect(rootBarrel.Label).toBe(SubpathLabel);
+
+  expect(rootBarrel.Progress).toBe(SubpathProgress);
   expect(typeof rootBarrel.ProgressTrack).toBe("function");
   expect(typeof rootBarrel.ProgressIndicator).toBe("function");
   expect(typeof rootBarrel.ProgressLabel).toBe("function");
   expect(typeof rootBarrel.ProgressValue).toBe("function");
-  expect(typeof rootBarrel.RadioGroup).toBe("function");
+
+  expect(rootBarrel.RadioGroup).toBe(SubpathRadioGroup);
   expect(typeof rootBarrel.RadioGroupItem).toBe("function");
-  expect(typeof rootBarrel.Select).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
-  expect(typeof rootBarrel.Slider).toBe("function");
-  expect(typeof rootBarrel.Switch).toBe("function");
-  expect(typeof rootBarrel.Tabs).toBe("function");
+  expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
+  expect(rootBarrel.Slider).toBe(SubpathSlider);
+  expect(rootBarrel.Switch).toBe(SubpathSwitch);
+
+  expect(rootBarrel.Tabs).toBe(SubpathTabs);
   expect(typeof rootBarrel.TabsList).toBe("function");
   expect(typeof rootBarrel.TabsTrigger).toBe("function");
   expect(typeof rootBarrel.TabsContent).toBe("function");
-  expect(typeof rootBarrel.tabsListVariants).toBe("function");
-  expect(typeof rootBarrel.Textarea).toBe("function");
+  expect(rootBarrel.tabsListVariants).toBe(tabsListVariants);
+
+  expect(rootBarrel.Textarea).toBe(SubpathTextarea);
+
   expect("Icon" in rootBarrel).toBe(false);
+  expect("Check" in rootBarrel).toBe(false);
+  expect("ChevronDown" in rootBarrel).toBe(false);
+  expect("Search" in rootBarrel).toBe(false);
+  expect("X" in rootBarrel).toBe(false);
+});
+
+test("Showcase DEMO_REGISTRY registers all 18 v0.1 components with valid categories", () => {
+  const ids = DEMO_REGISTRY.map((entry) => entry.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect([...ids].sort()).toEqual([...V01_COMPONENT_IDS].sort());
+
+  for (const entry of DEMO_REGISTRY) {
+    expect(entry.milestone).toBe("v0.1");
+    expect(CATEGORIES).toContain(entry.category);
+    expect(typeof entry.demo).toBe("function");
+  }
 });
 
 test("buttonVariants uses zero-warning built-in tokens, ring-offset-2, and no transition-all", () => {
@@ -212,6 +300,16 @@ test("buttonVariants uses zero-warning built-in tokens, ring-offset-2, and no tr
   expect(neutral).not.toContain("bg-secondary-background");
   expect(neutral).toContain("bg-secondary");
   expect(neutral.endsWith("px-10")).toBe(true);
+
+  for (const variant of ["default", "noShadow", "neutral", "reverse"] as const) {
+    const classes = buttonVariants({ variant });
+    expect(classes).not.toContain("transition-all");
+    expect(classes).not.toContain("bg-main");
+    expect(classes).not.toContain("bg-secondary-background");
+    expect(classes).not.toContain("rounded-(--radius-base)");
+    expect(classes).not.toContain("#000000");
+    expect(classes).toContain("focus-visible:ring-offset-2");
+  }
 });
 
 test("alertVariants and badgeVariants use zero-warning built-in tokens, ring-offset-2 when interactive, and no transition-all", () => {
