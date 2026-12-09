@@ -119,8 +119,20 @@ test("Tabs supports uncontrolled/controlled state, variants, orientations, disab
   expect(vGenLayout!.y).toBeLessThan(vSecLayout!.y);
   expect(vListLayout!.x).toBeLessThan(vPanelLayout!.x);
 
-  // Move keyboard focus to vertical tablist (4th Tab stop: default -> line -> forcemount btn -> vertical)
-  await app.keyboard.press("Tab");
+  // Live applyPalette() updates cleanly
+  await app.press("id:tabs-palette-amber");
+  expect(app.texts()).toContain("Palette: amber");
+  await snap(app, "tabs", "palette-amber");
+});
+
+test("Tabs vertical orientation supports Up/Down arrow-key roving selection", async () => {
+  const app = await open("./fixtures/tabs.tsx", {
+    platform: "macos",
+    width: 760,
+    height: 680,
+  });
+
+  // 3rd Tab stop from initial state: default -> line -> vertical
   await app.keyboard.press("Tab");
   await app.keyboard.press("Tab");
   await app.keyboard.press("Tab");
@@ -134,9 +146,4 @@ test("Tabs supports uncontrolled/controlled state, variants, orientations, disab
   expect(app.accessibility("id:tabs-vertical-security")?.selected).toBe(true);
   expect(app.shows("id:tabs-vertical-panel-security")).toBe(true);
   await snap(app, "tabs", "vertical");
-
-  // Live applyPalette() updates cleanly
-  await app.press("id:tabs-palette-amber");
-  expect(app.texts()).toContain("Palette: amber");
-  await snap(app, "tabs", "palette-amber");
 });

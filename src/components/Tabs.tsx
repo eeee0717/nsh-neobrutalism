@@ -1,4 +1,4 @@
-import { context, signal, split, View, type ViewProps } from "nsh";
+import { context, signal, split, Text, View, type JSX, type ViewProps } from "nsh";
 import {
   Tab as BaseTab,
   Tabs as BaseTabs,
@@ -150,6 +150,22 @@ export function TabsList(props: TabsListProps) {
   );
 }
 
+const TRIGGER_TEXT_CLASSES =
+  "text-sm font-semibold leading-none text-foreground group-selected:text-primary-foreground";
+
+function renderTriggerChildren(children: JSX.Element): JSX.Element {
+  if (typeof children === "string" || typeof children === "number") {
+    return <Text class={TRIGGER_TEXT_CLASSES}>{String(children)}</Text>;
+  }
+  if (Array.isArray(children)) {
+    return children.map((child) => renderTriggerChildren(child));
+  }
+  if (typeof children === "function") {
+    return () => renderTriggerChildren((children as () => JSX.Element)());
+  }
+  return children;
+}
+
 /** Interactive tab button over `nsh/base` `Tab` synchronized with `TabsContext`. */
 export function TabsTrigger(props: TabsTriggerProps) {
   const [own, rest] = split(props, ["value", "disabled", "onPress", "class", "children"]);
@@ -169,11 +185,11 @@ export function TabsTrigger(props: TabsTriggerProps) {
         own.onPress?.();
       }}
       class={cn(
-        "flex flex-row items-center justify-center gap-1.5 rounded-(--radius) border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-foreground selected:bg-primary selected:text-primary-foreground selected:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        "group flex flex-row items-center justify-center gap-1.5 rounded-(--radius) border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-foreground selected:bg-primary selected:text-primary-foreground selected:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
         own.class,
       )}
     >
-      {own.children}
+      {renderTriggerChildren(own.children)}
     </BaseTab>
   );
 }
