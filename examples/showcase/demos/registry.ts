@@ -1,12 +1,14 @@
 import type { JSX } from "nsh";
 import { AccordionDemo } from "./accordion";
 import { AlertDemo } from "./alert";
+import { AlertDialogDemo } from "./alert-dialog";
 import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
+import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
 import { HoverCardDemo } from "./hover-card";
@@ -85,6 +87,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: AlertDemo,
   },
   {
+    id: "alert-dialog",
+    name: "AlertDialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Blocking confirmation modal with role=alertdialog, default/sm sizes, and media slot.",
+    demo: AlertDialogDemo,
+  },
+  {
     id: "avatar",
     name: "Avatar",
     category: "Data Display",
@@ -131,6 +141,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Context-wired disclosure trigger and content region supporting controlled state and reveal springs.",
     demo: CollapsibleDemo,
+  },
+  {
+    id: "dialog",
+    name: "Dialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Centered modal dialog with bg-black/80 backdrop, focus trap, and close button.",
+    demo: DialogDemo,
   },
   {
     id: "dropdown-menu",

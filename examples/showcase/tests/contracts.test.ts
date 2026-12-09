@@ -11,6 +11,19 @@ import {
 } from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
 import {
+  AlertDialog as SubpathAlertDialog,
+  AlertDialogAction as SubpathAlertDialogAction,
+  AlertDialogCancel as SubpathAlertDialogCancel,
+  AlertDialogContent as SubpathAlertDialogContent,
+  alertDialogContentVariants,
+  AlertDialogDescription as SubpathAlertDialogDescription,
+  AlertDialogFooter as SubpathAlertDialogFooter,
+  AlertDialogHeader as SubpathAlertDialogHeader,
+  AlertDialogMedia as SubpathAlertDialogMedia,
+  AlertDialogTitle as SubpathAlertDialogTitle,
+  AlertDialogTrigger as SubpathAlertDialogTrigger,
+} from "nsh-neobrutalism/alert-dialog";
+import {
   Avatar as SubpathAvatar,
   AvatarBadge as SubpathAvatarBadge,
   AvatarGroup as SubpathAvatarGroup,
@@ -27,6 +40,17 @@ import {
   CollapsibleContent as SubpathCollapsibleContent,
   CollapsibleTrigger as SubpathCollapsibleTrigger,
 } from "nsh-neobrutalism/collapsible";
+import {
+  Dialog as SubpathDialog,
+  DialogClose as SubpathDialogClose,
+  DialogContent as SubpathDialogContent,
+  dialogContentVariants,
+  DialogDescription as SubpathDialogDescription,
+  DialogFooter as SubpathDialogFooter,
+  DialogHeader as SubpathDialogHeader,
+  DialogTitle as SubpathDialogTitle,
+  DialogTrigger as SubpathDialogTrigger,
+} from "nsh-neobrutalism/dialog";
 import {
   DropdownMenu as SubpathDropdownMenu,
   DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
@@ -229,8 +253,10 @@ const V01_COMPONENT_IDS = [
 
 const V02_COMPONENT_IDS = [
   "accordion",
+  "alert-dialog",
   "avatar",
   "collapsible",
+  "dialog",
   "dropdown-menu",
   "hover-card",
   "popover",
@@ -283,6 +309,18 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.AlertDescription).toBe("function");
   expect(rootBarrel.alertVariants).toBe(alertVariants);
 
+  expect(rootBarrel.AlertDialog).toBe(SubpathAlertDialog);
+  expect(rootBarrel.AlertDialogTrigger).toBe(SubpathAlertDialogTrigger);
+  expect(rootBarrel.AlertDialogContent).toBe(SubpathAlertDialogContent);
+  expect(rootBarrel.AlertDialogHeader).toBe(SubpathAlertDialogHeader);
+  expect(rootBarrel.AlertDialogFooter).toBe(SubpathAlertDialogFooter);
+  expect(rootBarrel.AlertDialogMedia).toBe(SubpathAlertDialogMedia);
+  expect(rootBarrel.AlertDialogTitle).toBe(SubpathAlertDialogTitle);
+  expect(rootBarrel.AlertDialogDescription).toBe(SubpathAlertDialogDescription);
+  expect(rootBarrel.AlertDialogAction).toBe(SubpathAlertDialogAction);
+  expect(rootBarrel.AlertDialogCancel).toBe(SubpathAlertDialogCancel);
+  expect(rootBarrel.alertDialogContentVariants).toBe(alertDialogContentVariants);
+
   expect(rootBarrel.Avatar).toBe(SubpathAvatar);
   expect(rootBarrel.AvatarBadge).toBe(SubpathAvatarBadge);
   expect(rootBarrel.AvatarGroup).toBe(SubpathAvatarGroup);
@@ -308,6 +346,16 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
   expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
   expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
+
+  expect(rootBarrel.Dialog).toBe(SubpathDialog);
+  expect(rootBarrel.DialogTrigger).toBe(SubpathDialogTrigger);
+  expect(rootBarrel.DialogContent).toBe(SubpathDialogContent);
+  expect(rootBarrel.DialogHeader).toBe(SubpathDialogHeader);
+  expect(rootBarrel.DialogFooter).toBe(SubpathDialogFooter);
+  expect(rootBarrel.DialogTitle).toBe(SubpathDialogTitle);
+  expect(rootBarrel.DialogDescription).toBe(SubpathDialogDescription);
+  expect(rootBarrel.DialogClose).toBe(SubpathDialogClose);
+  expect(rootBarrel.dialogContentVariants).toBe(dialogContentVariants);
 
   expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
   expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);
@@ -498,6 +546,43 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("dialogContentVariants and alertDialogContentVariants use zero-warning built-in tokens, explicit centering, and append class last", () => {
+  const dialogDef = dialogContentVariants({ class: "max-w-xl" });
+  expect(dialogDef).not.toContain("transition-all");
+  expect(dialogDef).not.toContain("bg-main");
+  expect(dialogDef).not.toContain("bg-secondary-background");
+  expect(dialogDef).not.toContain("bg-overlay");
+  expect(dialogDef).not.toContain("rounded-(--radius-base)");
+  expect(dialogDef).not.toContain("#000000");
+  expect(dialogDef).toContain("m-auto");
+  expect(dialogDef).toContain("w-full");
+  expect(dialogDef).toContain("max-w-lg");
+  expect(dialogDef).toContain("border-2");
+  expect(dialogDef).toContain("border-border");
+  expect(dialogDef).toContain("rounded-(--radius)");
+  expect(dialogDef).toContain("bg-background");
+  expect(dialogDef).toContain("text-foreground");
+  expect(dialogDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(dialogDef.endsWith("max-w-xl")).toBe(true);
+
+  const alertDef = alertDialogContentVariants();
+  expect(alertDef).not.toContain("transition-all");
+  expect(alertDef).not.toContain("bg-main");
+  expect(alertDef).not.toContain("bg-overlay");
+  expect(alertDef).not.toContain("rounded-(--radius-base)");
+  expect(alertDef).not.toContain("#000000");
+  expect(alertDef).toContain("m-auto");
+  expect(alertDef).toContain("w-full");
+  expect(alertDef).toContain("max-w-lg");
+  expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
+
+  const alertSm = alertDialogContentVariants({ size: "sm", class: "p-8" });
+  expect(alertSm).toContain("w-full");
+  expect(alertSm).toContain("max-w-sm");
+  expect(alertSm).not.toContain("max-w-lg");
+  expect(alertSm.endsWith("p-8")).toBe(true);
 });
 
 test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support sm/default/lg sizes, and append class last", () => {
