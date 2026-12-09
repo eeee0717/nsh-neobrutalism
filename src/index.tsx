@@ -272,6 +272,36 @@ export {
 } from "./components/InputOTP";
 
 export {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  itemMediaVariants,
+  ItemSeparator,
+  ItemTitle,
+  itemVariants,
+  type ItemActionsProps,
+  type ItemContentProps,
+  type ItemDescriptionProps,
+  type ItemFooterProps,
+  type ItemGroupProps,
+  type ItemHeaderProps,
+  type ItemMediaProps,
+  type ItemMediaVariant,
+  type ItemMediaVariantsOptions,
+  type ItemProps,
+  type ItemSeparatorProps,
+  type ItemSize,
+  type ItemTitleProps,
+  type ItemVariant,
+  type ItemVariantsOptions,
+} from "./components/Item";
+
+export {
   Kbd,
   KbdGroup,
   type KbdGroupProps,
@@ -426,6 +456,25 @@ export {
 } from "./components/Spinner";
 
 export { Switch, type SwitchProps, type SwitchSize } from "./components/Switch";
+
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  type TableBodyProps,
+  type TableCaptionProps,
+  type TableCellProps,
+  type TableFooterProps,
+  type TableHeaderProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from "./components/Table";
 
 export {
   Tabs,

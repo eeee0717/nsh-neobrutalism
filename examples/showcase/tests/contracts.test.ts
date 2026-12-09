@@ -34,6 +34,8 @@ import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
 import * as imageCardSubpath from "nsh-neobrutalism/image-card";
 import * as inputSubpath from "nsh-neobrutalism/input";
 import * as inputOtpSubpath from "nsh-neobrutalism/input-otp";
+import * as itemSubpath from "nsh-neobrutalism/item";
+import { itemMediaVariants, itemVariants } from "nsh-neobrutalism/item";
 import * as kbdSubpath from "nsh-neobrutalism/kbd";
 import * as labelSubpath from "nsh-neobrutalism/label";
 import * as popoverSubpath from "nsh-neobrutalism/popover";
@@ -49,6 +51,7 @@ import * as sliderSubpath from "nsh-neobrutalism/slider";
 import * as spinnerSubpath from "nsh-neobrutalism/spinner";
 import { spinnerVariants } from "nsh-neobrutalism/spinner";
 import * as switchSubpath from "nsh-neobrutalism/switch";
+import * as tableSubpath from "nsh-neobrutalism/table";
 import * as tabsSubpath from "nsh-neobrutalism/tabs";
 import { tabsListVariants } from "nsh-neobrutalism/tabs";
 import * as textareaSubpath from "nsh-neobrutalism/textarea";
@@ -236,7 +239,9 @@ const V03_COMPONENT_IDS = [
   "combobox",
   "command",
   "input-otp",
+  "item",
   "sidebar",
+  "table",
 ] as const;
 
 const ALL_COMPONENT_IDS = [
@@ -270,6 +275,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   "image-card": imageCardSubpath,
   input: inputSubpath,
   "input-otp": inputOtpSubpath,
+  item: itemSubpath,
   kbd: kbdSubpath,
   label: labelSubpath,
   popover: popoverSubpath,
@@ -282,6 +288,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   slider: sliderSubpath,
   spinner: spinnerSubpath,
   switch: switchSubpath,
+  table: tableSubpath,
   tabs: tabsSubpath,
   textarea: textareaSubpath,
   toast: toastSubpath,
@@ -334,7 +341,9 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
   expect(V03_COMPONENT_IDS).toContain("carousel");
   expect(V03_COMPONENT_IDS).toContain("command");
+  expect(V03_COMPONENT_IDS).toContain("item");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
+  expect(V03_COMPONENT_IDS).toContain("table");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
   );
@@ -442,6 +451,8 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "buttonVariants",
     "dialogContentVariants",
     "emptyMediaVariants",
+    "itemMediaVariants",
+    "itemVariants",
     "menuItemVariants",
     "sheetContentVariants",
     "sidebarMenuButtonVariants",
@@ -474,6 +485,18 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     dialogContentVariants(),
     ...(["default", "icon"] as const).map((variant) =>
       emptyMediaVariants({ variant }),
+    ),
+    ...(["default", "icon", "image"] as const).flatMap((variant) =>
+      (["default", "sm", "xs"] as const).map((size) =>
+        itemMediaVariants({ variant, size }),
+      ),
+    ),
+    ...(["default", "outline", "muted"] as const).flatMap((variant) =>
+      (["default", "sm", "xs"] as const).flatMap((size) =>
+        ([false, true] as const).map((interactive) =>
+          itemVariants({ variant, size, interactive }),
+        ),
+      ),
     ),
     ...(["default", "destructive"] as const).flatMap((variant) =>
       ([false, true] as const).map((inset) =>
@@ -816,6 +839,49 @@ test("sidebarMenuButtonVariants uses zero-warning built-in tokens, ring-offset-2
   expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
 
   expect(() => useSidebar()).toThrow("useSidebar must be used within a SidebarProvider.");
+});
+
+test("itemVariants and itemMediaVariants use zero-warning built-in tokens, ring-offset-2 when interactive, and zero transition-all", () => {
+  const def = itemVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("border-2");
+  expect(def).toContain("p-4");
+
+  const outline = itemVariants({
+    variant: "outline",
+    size: "sm",
+    interactive: true,
+    class: "mt-2",
+  });
+  expect(outline).toContain("border-border");
+  expect(outline).toContain("bg-secondary");
+  expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(outline).toContain("py-3");
+  expect(outline).toContain("focus-visible:ring-2");
+  expect(outline).toContain("focus-visible:ring-ring");
+  expect(outline).toContain("focus-visible:ring-offset-2");
+  expect(outline.endsWith("mt-2")).toBe(true);
+
+  const muted = itemVariants({ variant: "muted", size: "xs" });
+  expect(muted).toContain("border-border");
+  expect(muted).toContain("bg-background");
+  expect(muted).toContain("py-2.5");
+
+  const mediaDef = itemMediaVariants();
+  expect(mediaDef).toContain("bg-transparent");
+  const mediaIcon = itemMediaVariants({ variant: "icon", size: "xs", class: "me-1" });
+  expect(mediaIcon).toContain("bg-primary");
+  expect(mediaIcon).toContain("text-primary-foreground");
+  expect(mediaIcon).toContain("border-2");
+  expect(mediaIcon).toContain("border-border");
+  expect(mediaIcon).toContain("rounded-(--radius)");
+  expect(mediaIcon).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(mediaIcon).toContain("size-7");
+  expect(mediaIcon.endsWith("me-1")).toBe(true);
 });
 
 test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
