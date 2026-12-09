@@ -8,7 +8,7 @@ import {
 } from "./demos/registry";
 import { snap } from "./tests/helpers/visual";
 
-test("registry defines ordered categories, milestones, and v0.1 Button & Card demos", () => {
+test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 demos", () => {
   expect(CATEGORIES).toEqual([
     "Core",
     "Inputs",
@@ -72,22 +72,27 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
     expect(typeof entry?.demo).toBe("function");
   }
 
+  expect(DEMO_REGISTRY.length).toBe(31);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
-  expect(v02Ids).toContain("accordion");
-  expect(v02Ids).toContain("alert-dialog");
-  expect(v02Ids).toContain("avatar");
-  expect(v02Ids).toContain("collapsible");
-  expect(v02Ids).toContain("context-menu");
-  expect(v02Ids).toContain("dialog");
-  expect(v02Ids).toContain("dropdown-menu");
-  expect(v02Ids).toContain("hover-card");
-  expect(v02Ids).toContain("popover");
-  expect(v02Ids).toContain("sheet");
-  expect(v02Ids).toContain("spinner");
-  expect(v02Ids).toContain("toast");
-  expect(v02Ids).toContain("tooltip");
+  expect(v02Ids.length).toBe(13);
+  expect([...v02Ids].sort()).toEqual([
+    "accordion",
+    "alert-dialog",
+    "avatar",
+    "collapsible",
+    "context-menu",
+    "dialog",
+    "dropdown-menu",
+    "hover-card",
+    "popover",
+    "sheet",
+    "spinner",
+    "toast",
+    "tooltip",
+  ]);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
   const sheet = DEMO_REGISTRY.find((entry) => entry.id === "sheet");
   expect(sheet).toMatchObject({
     id: "sheet",
@@ -156,6 +161,10 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
 
   expect(app.texts()).toContain("NSH Neobrutalism");
   expect(app.shows("id:header-milestone-badge")).toBe(true);
+  expect(app.shows("id:header-milestone-badge >> text:v0.2")).toBe(true);
+  expect(app.texts()).toContain(
+    "31 components registered (18 v0.1 + 13 v0.2) across functional categories.",
+  );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
   });
@@ -227,9 +236,12 @@ test("filters sidebar components by keyword search and milestone", async () => {
   await app.press("id:filter-v0.1");
   expect(app.shows("id:nav-button")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-dialog")).toBe(false);
+  expect(app.shows("id:nav-popover")).toBe(false);
 
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-card")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(true);
   expect(app.shows("id:nav-alert-dialog")).toBe(true);
   expect(app.shows("id:nav-avatar")).toBe(true);
@@ -244,8 +256,9 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-toast")).toBe(true);
   expect(app.shows("id:nav-tooltip")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
+  await snap(app, "showcase", "v02-filter");
 
-  // Navigate to v0.2 demos from the filtered sidebar
+  // Navigate to v0.2 demos from the filtered sidebar (isolated mounting)
   await app.press("id:nav-accordion");
   expect(app.shows("id:demo-accordion")).toBe(true);
   expect(app.shows("id:demo-collapsible")).toBe(false);
@@ -262,9 +275,13 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-dropdown-menu")).toBe(true);
   expect(app.shows("id:demo-context-menu")).toBe(false);
 
+  await app.press("id:nav-hover-card");
+  expect(app.shows("id:demo-hover-card")).toBe(true);
+  expect(app.shows("id:demo-dropdown-menu")).toBe(false);
+
   await app.press("id:nav-spinner");
   expect(app.shows("id:demo-spinner")).toBe(true);
-  expect(app.shows("id:demo-dropdown-menu")).toBe(false);
+  expect(app.shows("id:demo-hover-card")).toBe(false);
   expect(app.shows("id:demo-avatar")).toBe(false);
 
   await app.press("id:nav-avatar");
@@ -292,18 +309,26 @@ test("filters sidebar components by keyword search and milestone", async () => {
   await app.press("id:nav-toast");
   expect(app.shows("id:demo-toast")).toBe(true);
   expect(app.shows("id:demo-sheet")).toBe(false);
+
+  await app.press("id:nav-tooltip");
+  expect(app.shows("id:demo-tooltip")).toBe(true);
+  expect(app.shows("id:demo-toast")).toBe(false);
+
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(false);
   expect(app.shows("id:nav-alert-dialog")).toBe(false);
   expect(app.shows("id:nav-avatar")).toBe(false);
+  expect(app.shows("id:nav-collapsible")).toBe(false);
   expect(app.shows("id:nav-context-menu")).toBe(false);
   expect(app.shows("id:nav-dialog")).toBe(false);
   expect(app.shows("id:nav-dropdown-menu")).toBe(false);
+  expect(app.shows("id:nav-hover-card")).toBe(false);
   expect(app.shows("id:nav-popover")).toBe(false);
   expect(app.shows("id:nav-sheet")).toBe(false);
   expect(app.shows("id:nav-spinner")).toBe(false);
   expect(app.shows("id:nav-toast")).toBe(false);
+  expect(app.shows("id:nav-tooltip")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
@@ -374,8 +399,14 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
     app.layout("id:demo-btn-neutral")!.x,
   );
 
-  // Open compact 30-Palette switcher in persistent top bar
+  // Open compact 30-Palette switcher (dogfooding nsh-neobrutalism Popover) in persistent top bar
+  expect(app.shows("id:palette-popover-content")).toBe(false);
   await app.press("id:palette-trigger");
+  expect(app.shows("id:palette-popover-content")).toBe(true);
+  const popoverLayout = app.layout("id:palette-popover-content");
+  expect(popoverLayout).not.toBeNull();
+  expect(popoverLayout!.clipped).toBe(false);
+  expect(app.texts()).toContain("30 Built-in Palettes");
   expect(app.shows("id:palette-mode-monochromatic")).toBe(true);
   expect(app.shows("id:palette-mode-duotone")).toBe(true);
   expect(app.accessibility("id:palette-mode-monochromatic")).toMatchObject({
@@ -386,6 +417,7 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
     role: "tab",
     selected: false,
   });
+  await snap(app, "showcase", "palette-popover-open");
 
   expect(colors.monochromatic.length).toBe(17);
   expect(colors.duotone.length).toBe(13);
@@ -408,9 +440,17 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
     expect(app.texts()).toContain(`Palette: duotone / ${palette.name}`);
   }
 
-  // Leave on duotone violet for screenshot inspection
+  // Leave on duotone violet, dismiss via Escape, and verify trigger toggle also closes cleanly
   await app.press("id:palette-color-violet");
   expect(app.texts()).toContain("Palette: duotone / violet");
   await app.keyboard.press("Escape");
+  expect(app.shows("id:palette-popover-content")).toBe(false);
+
+  // Verify trigger toggles open and closed cleanly
+  await app.press("id:palette-trigger");
+  expect(app.shows("id:palette-popover-content")).toBe(true);
+  await app.press("id:palette-trigger");
+  expect(app.shows("id:palette-popover-content")).toBe(false);
+
   await snap(app, "showcase", "palette-duotone-violet");
 });

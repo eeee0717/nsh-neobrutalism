@@ -3,140 +3,57 @@ import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
-import {
-  Accordion as SubpathAccordion,
-  AccordionContent as SubpathAccordionContent,
-  AccordionItem as SubpathAccordionItem,
-  AccordionTrigger as SubpathAccordionTrigger,
-} from "nsh-neobrutalism/accordion";
-import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
-import {
-  AlertDialog as SubpathAlertDialog,
-  AlertDialogAction as SubpathAlertDialogAction,
-  AlertDialogCancel as SubpathAlertDialogCancel,
-  AlertDialogContent as SubpathAlertDialogContent,
-  alertDialogContentVariants,
-  AlertDialogDescription as SubpathAlertDialogDescription,
-  AlertDialogFooter as SubpathAlertDialogFooter,
-  AlertDialogHeader as SubpathAlertDialogHeader,
-  AlertDialogMedia as SubpathAlertDialogMedia,
-  AlertDialogTitle as SubpathAlertDialogTitle,
-  AlertDialogTrigger as SubpathAlertDialogTrigger,
-} from "nsh-neobrutalism/alert-dialog";
-import {
-  Avatar as SubpathAvatar,
-  AvatarBadge as SubpathAvatarBadge,
-  AvatarGroup as SubpathAvatarGroup,
-  AvatarGroupCount as SubpathAvatarGroupCount,
-  avatarVariants,
-} from "nsh-neobrutalism/avatar";
-import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
-import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
-import { Card as SubpathCard } from "nsh-neobrutalism/card";
-import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
+import * as accordionSubpath from "nsh-neobrutalism/accordion";
+import * as alertSubpath from "nsh-neobrutalism/alert";
+import { alertVariants } from "nsh-neobrutalism/alert";
+import * as alertDialogSubpath from "nsh-neobrutalism/alert-dialog";
+import { alertDialogContentVariants } from "nsh-neobrutalism/alert-dialog";
+import * as avatarSubpath from "nsh-neobrutalism/avatar";
+import { avatarVariants } from "nsh-neobrutalism/avatar";
+import * as badgeSubpath from "nsh-neobrutalism/badge";
+import { badgeVariants } from "nsh-neobrutalism/badge";
+import * as buttonSubpath from "nsh-neobrutalism/button";
+import { buttonVariants } from "nsh-neobrutalism/button";
+import * as cardSubpath from "nsh-neobrutalism/card";
+import * as checkboxSubpath from "nsh-neobrutalism/checkbox";
+import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
-import {
-  Collapsible as SubpathCollapsible,
-  CollapsibleContent as SubpathCollapsibleContent,
-  CollapsibleTrigger as SubpathCollapsibleTrigger,
-} from "nsh-neobrutalism/collapsible";
-import {
-  ContextMenu as SubpathContextMenu,
-  ContextMenuCheckboxItem as SubpathContextMenuCheckboxItem,
-  ContextMenuGroup as SubpathContextMenuGroup,
-  ContextMenuItem as SubpathContextMenuItem,
-  ContextMenuLabel as SubpathContextMenuLabel,
-  ContextMenuRadioGroup as SubpathContextMenuRadioGroup,
-  ContextMenuRadioItem as SubpathContextMenuRadioItem,
-  ContextMenuSeparator as SubpathContextMenuSeparator,
-  ContextMenuShortcut as SubpathContextMenuShortcut,
-  ContextMenuSub as SubpathContextMenuSub,
-  ContextMenuSubContent as SubpathContextMenuSubContent,
-  ContextMenuSubTrigger as SubpathContextMenuSubTrigger,
-  menuItemVariants as contextMenuItemVariants,
-} from "nsh-neobrutalism/context-menu";
-import {
-  Dialog as SubpathDialog,
-  DialogClose as SubpathDialogClose,
-  DialogContent as SubpathDialogContent,
-  dialogContentVariants,
-  DialogDescription as SubpathDialogDescription,
-  DialogFooter as SubpathDialogFooter,
-  DialogHeader as SubpathDialogHeader,
-  DialogTitle as SubpathDialogTitle,
-  DialogTrigger as SubpathDialogTrigger,
-} from "nsh-neobrutalism/dialog";
-import {
-  DropdownMenu as SubpathDropdownMenu,
-  DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
-  DropdownMenuGroup as SubpathDropdownMenuGroup,
-  DropdownMenuItem as SubpathDropdownMenuItem,
-  DropdownMenuLabel as SubpathDropdownMenuLabel,
-  DropdownMenuRadioGroup as SubpathDropdownMenuRadioGroup,
-  DropdownMenuRadioItem as SubpathDropdownMenuRadioItem,
-  DropdownMenuSeparator as SubpathDropdownMenuSeparator,
-  DropdownMenuShortcut as SubpathDropdownMenuShortcut,
-  DropdownMenuSub as SubpathDropdownMenuSub,
-  DropdownMenuSubContent as SubpathDropdownMenuSubContent,
-  DropdownMenuSubTrigger as SubpathDropdownMenuSubTrigger,
-  menuItemVariants,
-} from "nsh-neobrutalism/dropdown-menu";
-import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
-import {
-  HoverCard as SubpathHoverCard,
-  HoverCardContent as SubpathHoverCardContent,
-} from "nsh-neobrutalism/hover-card";
-import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
-import { Input as SubpathInput } from "nsh-neobrutalism/input";
-import { Kbd as SubpathKbd } from "nsh-neobrutalism/kbd";
-import { Label as SubpathLabel } from "nsh-neobrutalism/label";
-import {
-  Popover as SubpathPopover,
-  PopoverContent as SubpathPopoverContent,
-  PopoverDescription as SubpathPopoverDescription,
-  PopoverHeader as SubpathPopoverHeader,
-  PopoverTitle as SubpathPopoverTitle,
-} from "nsh-neobrutalism/popover";
-import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
-import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
-import { Select as SubpathSelect } from "nsh-neobrutalism/select";
-import {
-  Sheet as SubpathSheet,
-  SheetClose as SubpathSheetClose,
-  SheetContent as SubpathSheetContent,
-  SheetDescription as SubpathSheetDescription,
-  SheetFooter as SubpathSheetFooter,
-  SheetHeader as SubpathSheetHeader,
-  SheetTitle as SubpathSheetTitle,
-  SheetTrigger as SubpathSheetTrigger,
-  sheetContentVariants,
-} from "nsh-neobrutalism/sheet";
-import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
-import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
-import {
-  Spinner as SubpathSpinner,
-  spinnerVariants,
-} from "nsh-neobrutalism/spinner";
-import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
-import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
-import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
+import * as collapsibleSubpath from "nsh-neobrutalism/collapsible";
+import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
+import { menuItemVariants as contextMenuItemVariants } from "nsh-neobrutalism/context-menu";
+import * as dialogSubpath from "nsh-neobrutalism/dialog";
+import { dialogContentVariants } from "nsh-neobrutalism/dialog";
+import * as dropdownMenuSubpath from "nsh-neobrutalism/dropdown-menu";
+import { menuItemVariants } from "nsh-neobrutalism/dropdown-menu";
+import * as emptySubpath from "nsh-neobrutalism/empty";
+import { emptyMediaVariants } from "nsh-neobrutalism/empty";
+import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
+import * as imageCardSubpath from "nsh-neobrutalism/image-card";
+import * as inputSubpath from "nsh-neobrutalism/input";
+import * as kbdSubpath from "nsh-neobrutalism/kbd";
+import * as labelSubpath from "nsh-neobrutalism/label";
+import * as popoverSubpath from "nsh-neobrutalism/popover";
+import * as progressSubpath from "nsh-neobrutalism/progress";
+import * as radioGroupSubpath from "nsh-neobrutalism/radio-group";
+import * as selectSubpath from "nsh-neobrutalism/select";
+import * as sheetSubpath from "nsh-neobrutalism/sheet";
+import { sheetContentVariants } from "nsh-neobrutalism/sheet";
+import * as skeletonSubpath from "nsh-neobrutalism/skeleton";
+import * as sliderSubpath from "nsh-neobrutalism/slider";
+import * as spinnerSubpath from "nsh-neobrutalism/spinner";
+import { spinnerVariants } from "nsh-neobrutalism/spinner";
+import * as switchSubpath from "nsh-neobrutalism/switch";
+import * as tabsSubpath from "nsh-neobrutalism/tabs";
+import { tabsListVariants } from "nsh-neobrutalism/tabs";
+import * as textareaSubpath from "nsh-neobrutalism/textarea";
+import * as toastSubpath from "nsh-neobrutalism/toast";
 import {
   createToastManager,
   toast,
-  Toast as SubpathToast,
-  ToastAction as SubpathToastAction,
-  ToastClose as SubpathToastClose,
-  ToastDescription as SubpathToastDescription,
-  Toaster as SubpathToaster,
-  ToastTitle as SubpathToastTitle,
   toastVariants,
-  useToastManager,
 } from "nsh-neobrutalism/toast";
-import {
-  Tooltip as SubpathTooltip,
-  TooltipProvider as SubpathTooltipProvider,
-  TooltipTrigger as SubpathTooltipTrigger,
-} from "nsh-neobrutalism/tooltip";
+import * as tooltipSubpath from "nsh-neobrutalism/tooltip";
+import * as themeSubpath from "nsh-neobrutalism/theme";
 import {
   applyPalette,
   applyTheme,
@@ -307,11 +224,85 @@ const V02_COMPONENT_IDS = [
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
 
-test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
-  expect(pkgManifest.dependencies).toMatchObject({
+const COMPONENT_SUBPATH_MODULES: Record<
+  (typeof ALL_COMPONENT_IDS)[number],
+  Record<string, unknown>
+> = {
+  accordion: accordionSubpath,
+  alert: alertSubpath,
+  "alert-dialog": alertDialogSubpath,
+  avatar: avatarSubpath,
+  badge: badgeSubpath,
+  button: buttonSubpath,
+  card: cardSubpath,
+  checkbox: checkboxSubpath,
+  collapsible: collapsibleSubpath,
+  "context-menu": contextMenuSubpath,
+  dialog: dialogSubpath,
+  "dropdown-menu": dropdownMenuSubpath,
+  empty: emptySubpath,
+  "hover-card": hoverCardSubpath,
+  "image-card": imageCardSubpath,
+  input: inputSubpath,
+  kbd: kbdSubpath,
+  label: labelSubpath,
+  popover: popoverSubpath,
+  progress: progressSubpath,
+  "radio-group": radioGroupSubpath,
+  select: selectSubpath,
+  sheet: sheetSubpath,
+  skeleton: skeletonSubpath,
+  slider: sliderSubpath,
+  spinner: spinnerSubpath,
+  switch: switchSubpath,
+  tabs: tabsSubpath,
+  textarea: textareaSubpath,
+  toast: toastSubpath,
+  tooltip: tooltipSubpath,
+};
+
+const FORBIDDEN_ICON_EXPORTS = [
+  "Icon",
+  "Check",
+  "ChevronDown",
+  "ChevronRight",
+  "Circle",
+  "CircleCheck",
+  "Info",
+  "LoaderCircle",
+  "OctagonX",
+  "Search",
+  "TriangleAlert",
+  "X",
+] as const;
+
+const FORBIDDEN_CLASS_TOKENS = [
+  "transition-all",
+  "bg-main",
+  "text-main-foreground",
+  "bg-secondary-background",
+  "rounded-(--radius-base)",
+  "bg-overlay",
+  "text-destructive-foreground",
+  "--box-shadow-x",
+  "--box-shadow-y",
+  "#000000",
+] as const;
+
+test("nsh.json declares version 0.2.0, official icon-only dependencies, and exact 34 exports (31 components)", () => {
+  expect(pkgManifest.version).toBe("0.2.0");
+  expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
+    "nsh-icon",
+    "nsh-icon-lucide",
+  ]);
+  expect(pkgManifest.dependencies).toEqual({
     "nsh-icon": "^0.2",
     "nsh-icon-lucide": "^0.2",
   });
+
+  expect(V01_COMPONENT_IDS.length).toBe(18);
+  expect(V02_COMPONENT_IDS.length).toBe(13);
+  expect(ALL_COMPONENT_IDS.length).toBe(31);
 
   const expectedExports = [
     "nsh-neobrutalism",
@@ -321,202 +312,149 @@ test("nsh.json declares official icon dependencies and exact root & kebab-case s
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
+  expect(actualExports.length).toBe(34);
   expect(actualExports).toEqual(expectedExports);
   expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel exports foundation & v0.2 symbols, matches all subpath exports, and does not re-export icons", () => {
-  expect(typeof rootBarrel.cn).toBe("function");
-  expect(rootBarrel.cn).toBe(cn);
-  expect(typeof rootBarrel.applyPalette).toBe("function");
-  expect(typeof rootBarrel.applyTheme).toBe("function");
-  expect(typeof rootBarrel.createNeobrutalismTheme).toBe("function");
-  expect(typeof rootBarrel.getPalette).toBe("function");
-  expect(Array.isArray(rootBarrel.colorModes)).toBe(true);
-  expect(typeof rootBarrel.colors).toBe("object");
+test("root barrel matches every runtime export across all 31 component subpaths, /theme, and /cn, and never re-exports icons", () => {
+  const barrel = rootBarrel as Record<string, unknown>;
+  const subpathIds = Object.keys(COMPONENT_SUBPATH_MODULES).sort();
+  expect(subpathIds).toEqual([...ALL_COMPONENT_IDS].sort());
+
+  const seenBarrelKeys = new Set<string>();
+  const allSubpathEntries: Array<[string, Record<string, unknown>]> = [
+    ["cn", cnSubpath],
+    ["theme", themeSubpath],
+    ...Object.entries(COMPONENT_SUBPATH_MODULES),
+  ];
+
+  for (const [, mod] of allSubpathEntries) {
+    const entries = Object.entries(mod);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const [exportName, exportValue] of entries) {
+      expect(exportName in barrel).toBe(true);
+      expect(barrel[exportName]).toBe(exportValue);
+      seenBarrelKeys.add(exportName);
+    }
+    for (const iconName of FORBIDDEN_ICON_EXPORTS) {
+      expect(iconName in mod).toBe(false);
+    }
+  }
+
+  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 31 component subpaths
+  expect(Object.keys(barrel).sort()).toEqual([...seenBarrelKeys].sort());
+
+  // Shared menu item variants identity across DropdownMenu and ContextMenu
+  expect(contextMenuItemVariants).toBe(menuItemVariants);
+  expect(rootBarrel.menuItemVariants).toBe(menuItemVariants);
+
+  // Explicit theme value sanity checks
   expect(rootBarrel.DEFAULT_COLOR_MODE).toBe("monochromatic");
   expect(rootBarrel.DEFAULT_COLOR_NAME).toBe("blue");
   expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
   expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
 
-  expect(rootBarrel.Accordion).toBe(SubpathAccordion);
-  expect(rootBarrel.AccordionItem).toBe(SubpathAccordionItem);
-  expect(rootBarrel.AccordionTrigger).toBe(SubpathAccordionTrigger);
-  expect(rootBarrel.AccordionContent).toBe(SubpathAccordionContent);
-
-  expect(rootBarrel.Alert).toBe(SubpathAlert);
-  expect(typeof rootBarrel.AlertTitle).toBe("function");
-  expect(typeof rootBarrel.AlertDescription).toBe("function");
-  expect(rootBarrel.alertVariants).toBe(alertVariants);
-
-  expect(rootBarrel.AlertDialog).toBe(SubpathAlertDialog);
-  expect(rootBarrel.AlertDialogTrigger).toBe(SubpathAlertDialogTrigger);
-  expect(rootBarrel.AlertDialogContent).toBe(SubpathAlertDialogContent);
-  expect(rootBarrel.AlertDialogHeader).toBe(SubpathAlertDialogHeader);
-  expect(rootBarrel.AlertDialogFooter).toBe(SubpathAlertDialogFooter);
-  expect(rootBarrel.AlertDialogMedia).toBe(SubpathAlertDialogMedia);
-  expect(rootBarrel.AlertDialogTitle).toBe(SubpathAlertDialogTitle);
-  expect(rootBarrel.AlertDialogDescription).toBe(SubpathAlertDialogDescription);
-  expect(rootBarrel.AlertDialogAction).toBe(SubpathAlertDialogAction);
-  expect(rootBarrel.AlertDialogCancel).toBe(SubpathAlertDialogCancel);
-  expect(rootBarrel.alertDialogContentVariants).toBe(alertDialogContentVariants);
-
-  expect(rootBarrel.Avatar).toBe(SubpathAvatar);
-  expect(rootBarrel.AvatarBadge).toBe(SubpathAvatarBadge);
-  expect(rootBarrel.AvatarGroup).toBe(SubpathAvatarGroup);
-  expect(rootBarrel.AvatarGroupCount).toBe(SubpathAvatarGroupCount);
-  expect(rootBarrel.avatarVariants).toBe(avatarVariants);
-
-  expect(rootBarrel.Badge).toBe(SubpathBadge);
-  expect(rootBarrel.badgeVariants).toBe(badgeVariants);
-
-  expect(rootBarrel.Button).toBe(SubpathButton);
-  expect(rootBarrel.buttonVariants).toBe(buttonVariants);
-
-  expect(rootBarrel.Card).toBe(SubpathCard);
-  expect(typeof rootBarrel.CardHeader).toBe("function");
-  expect(typeof rootBarrel.CardTitle).toBe("function");
-  expect(typeof rootBarrel.CardDescription).toBe("function");
-  expect(typeof rootBarrel.CardAction).toBe("function");
-  expect(typeof rootBarrel.CardContent).toBe("function");
-  expect(typeof rootBarrel.CardFooter).toBe("function");
-
-  expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
-
-  expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
-  expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
-  expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
-
-  expect(rootBarrel.ContextMenu).toBe(SubpathContextMenu);
-  expect(rootBarrel.ContextMenuGroup).toBe(SubpathContextMenuGroup);
-  expect(rootBarrel.ContextMenuLabel).toBe(SubpathContextMenuLabel);
-  expect(rootBarrel.ContextMenuItem).toBe(SubpathContextMenuItem);
-  expect(rootBarrel.ContextMenuCheckboxItem).toBe(SubpathContextMenuCheckboxItem);
-  expect(rootBarrel.ContextMenuRadioGroup).toBe(SubpathContextMenuRadioGroup);
-  expect(rootBarrel.ContextMenuRadioItem).toBe(SubpathContextMenuRadioItem);
-  expect(rootBarrel.ContextMenuSeparator).toBe(SubpathContextMenuSeparator);
-  expect(rootBarrel.ContextMenuShortcut).toBe(SubpathContextMenuShortcut);
-  expect(rootBarrel.ContextMenuSub).toBe(SubpathContextMenuSub);
-  expect(rootBarrel.ContextMenuSubTrigger).toBe(SubpathContextMenuSubTrigger);
-  expect(rootBarrel.ContextMenuSubContent).toBe(SubpathContextMenuSubContent);
-  expect(contextMenuItemVariants).toBe(menuItemVariants);
-
-  expect(rootBarrel.Dialog).toBe(SubpathDialog);
-  expect(rootBarrel.DialogTrigger).toBe(SubpathDialogTrigger);
-  expect(rootBarrel.DialogContent).toBe(SubpathDialogContent);
-  expect(rootBarrel.DialogHeader).toBe(SubpathDialogHeader);
-  expect(rootBarrel.DialogFooter).toBe(SubpathDialogFooter);
-  expect(rootBarrel.DialogTitle).toBe(SubpathDialogTitle);
-  expect(rootBarrel.DialogDescription).toBe(SubpathDialogDescription);
-  expect(rootBarrel.DialogClose).toBe(SubpathDialogClose);
-  expect(rootBarrel.dialogContentVariants).toBe(dialogContentVariants);
-
-  expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
-  expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);
-  expect(rootBarrel.DropdownMenuLabel).toBe(SubpathDropdownMenuLabel);
-  expect(rootBarrel.DropdownMenuItem).toBe(SubpathDropdownMenuItem);
-  expect(rootBarrel.DropdownMenuCheckboxItem).toBe(SubpathDropdownMenuCheckboxItem);
-  expect(rootBarrel.DropdownMenuRadioGroup).toBe(SubpathDropdownMenuRadioGroup);
-  expect(rootBarrel.DropdownMenuRadioItem).toBe(SubpathDropdownMenuRadioItem);
-  expect(rootBarrel.DropdownMenuSeparator).toBe(SubpathDropdownMenuSeparator);
-  expect(rootBarrel.DropdownMenuShortcut).toBe(SubpathDropdownMenuShortcut);
-  expect(rootBarrel.DropdownMenuSub).toBe(SubpathDropdownMenuSub);
-  expect(rootBarrel.DropdownMenuSubTrigger).toBe(SubpathDropdownMenuSubTrigger);
-  expect(rootBarrel.DropdownMenuSubContent).toBe(SubpathDropdownMenuSubContent);
-  expect(rootBarrel.menuItemVariants).toBe(menuItemVariants);
-
-  expect(rootBarrel.Empty).toBe(SubpathEmpty);
-  expect(typeof rootBarrel.EmptyHeader).toBe("function");
-  expect(typeof rootBarrel.EmptyMedia).toBe("function");
-  expect(typeof rootBarrel.EmptyTitle).toBe("function");
-  expect(typeof rootBarrel.EmptyDescription).toBe("function");
-  expect(typeof rootBarrel.EmptyContent).toBe("function");
-  expect(rootBarrel.emptyMediaVariants).toBe(emptyMediaVariants);
-
-  expect(rootBarrel.HoverCard).toBe(SubpathHoverCard);
-  expect(rootBarrel.HoverCardContent).toBe(SubpathHoverCardContent);
-
-  expect(rootBarrel.ImageCard).toBe(SubpathImageCard);
-  expect(rootBarrel.Input).toBe(SubpathInput);
-  expect(rootBarrel.Kbd).toBe(SubpathKbd);
-  expect(typeof rootBarrel.KbdGroup).toBe("function");
-  expect(rootBarrel.Label).toBe(SubpathLabel);
-
-  expect(rootBarrel.Popover).toBe(SubpathPopover);
-  expect(rootBarrel.PopoverContent).toBe(SubpathPopoverContent);
-  expect(rootBarrel.PopoverHeader).toBe(SubpathPopoverHeader);
-  expect(rootBarrel.PopoverTitle).toBe(SubpathPopoverTitle);
-  expect(rootBarrel.PopoverDescription).toBe(SubpathPopoverDescription);
-
-  expect(rootBarrel.Progress).toBe(SubpathProgress);
-  expect(typeof rootBarrel.ProgressTrack).toBe("function");
-  expect(typeof rootBarrel.ProgressIndicator).toBe("function");
-  expect(typeof rootBarrel.ProgressLabel).toBe("function");
-  expect(typeof rootBarrel.ProgressValue).toBe("function");
-
-  expect(rootBarrel.RadioGroup).toBe(SubpathRadioGroup);
-  expect(typeof rootBarrel.RadioGroupItem).toBe("function");
-  expect(rootBarrel.Select).toBe(SubpathSelect);
-  expect(rootBarrel.Sheet).toBe(SubpathSheet);
-  expect(rootBarrel.SheetTrigger).toBe(SubpathSheetTrigger);
-  expect(rootBarrel.SheetClose).toBe(SubpathSheetClose);
-  expect(rootBarrel.SheetContent).toBe(SubpathSheetContent);
-  expect(rootBarrel.SheetHeader).toBe(SubpathSheetHeader);
-  expect(rootBarrel.SheetFooter).toBe(SubpathSheetFooter);
-  expect(rootBarrel.SheetTitle).toBe(SubpathSheetTitle);
-  expect(rootBarrel.SheetDescription).toBe(SubpathSheetDescription);
-  expect(rootBarrel.sheetContentVariants).toBe(sheetContentVariants);
-  expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
-  expect(rootBarrel.Slider).toBe(SubpathSlider);
-  expect(rootBarrel.Spinner).toBe(SubpathSpinner);
-  expect(rootBarrel.spinnerVariants).toBe(spinnerVariants);
-  expect(rootBarrel.Switch).toBe(SubpathSwitch);
-
-  expect(rootBarrel.Tabs).toBe(SubpathTabs);
-  expect(typeof rootBarrel.TabsList).toBe("function");
-  expect(typeof rootBarrel.TabsTrigger).toBe("function");
-  expect(typeof rootBarrel.TabsContent).toBe("function");
-  expect(rootBarrel.tabsListVariants).toBe(tabsListVariants);
-
-  expect(rootBarrel.Textarea).toBe(SubpathTextarea);
-
-  expect(rootBarrel.Toaster).toBe(SubpathToaster);
-  expect(rootBarrel.Toast).toBe(SubpathToast);
-  expect(rootBarrel.ToastTitle).toBe(SubpathToastTitle);
-  expect(rootBarrel.ToastDescription).toBe(SubpathToastDescription);
-  expect(rootBarrel.ToastAction).toBe(SubpathToastAction);
-  expect(rootBarrel.ToastClose).toBe(SubpathToastClose);
-  expect(rootBarrel.toastVariants).toBe(toastVariants);
-  expect(rootBarrel.createToastManager).toBe(createToastManager);
-  expect(rootBarrel.useToastManager).toBe(useToastManager);
-  expect(rootBarrel.toast).toBe(toast);
-
-  expect(rootBarrel.Tooltip).toBe(SubpathTooltip);
-  expect(rootBarrel.TooltipProvider).toBe(SubpathTooltipProvider);
-  expect(rootBarrel.TooltipTrigger).toBe(SubpathTooltipTrigger);
-
-  expect("Icon" in rootBarrel).toBe(false);
-  expect("Check" in rootBarrel).toBe(false);
-  expect("ChevronDown" in rootBarrel).toBe(false);
-  expect("ChevronRight" in rootBarrel).toBe(false);
-  expect("CircleCheck" in rootBarrel).toBe(false);
-  expect("LoaderCircle" in rootBarrel).toBe(false);
-  expect("Search" in rootBarrel).toBe(false);
-  expect("X" in rootBarrel).toBe(false);
+  for (const iconName of FORBIDDEN_ICON_EXPORTS) {
+    expect(iconName in barrel).toBe(false);
+  }
 });
 
-test("Showcase DEMO_REGISTRY registers all components with valid categories and milestones", () => {
+test("Showcase DEMO_REGISTRY registers all 31 components (18 v0.1 + 13 v0.2) with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
 
-  expect(new Set(ids).size).toBe(ids.length);
+  expect(DEMO_REGISTRY.length).toBe(31);
+  expect(new Set(ids).size).toBe(31);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
+  let v01Count = 0;
+  let v02Count = 0;
   for (const entry of DEMO_REGISTRY) {
-    expect(entry.milestone).toBe(v02Set.has(entry.id) ? "v0.2" : "v0.1");
+    const expectedMilestone = v02Set.has(entry.id) ? "v0.2" : "v0.1";
+    expect(entry.milestone).toBe(expectedMilestone);
+    if (entry.milestone === "v0.1") {
+      v01Count += 1;
+    } else if (entry.milestone === "v0.2") {
+      v02Count += 1;
+    }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
+  }
+  expect(v01Count).toBe(18);
+  expect(v02Count).toBe(13);
+});
+
+test("every v0.1 and v0.2 *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
+  const exportedVariantHelpers = Object.keys(rootBarrel)
+    .filter((key) => key.endsWith("Variants"))
+    .sort();
+  expect(exportedVariantHelpers).toEqual([
+    "alertDialogContentVariants",
+    "alertVariants",
+    "avatarVariants",
+    "badgeVariants",
+    "buttonVariants",
+    "dialogContentVariants",
+    "emptyMediaVariants",
+    "menuItemVariants",
+    "sheetContentVariants",
+    "spinnerVariants",
+    "tabsListVariants",
+    "toastVariants",
+  ]);
+
+  const samples: string[] = [
+    ...(["default", "destructive"] as const).map((variant) =>
+      alertVariants({ variant }),
+    ),
+    ...(["default", "sm"] as const).map((size) =>
+      alertDialogContentVariants({ size }),
+    ),
+    ...(["sm", "default", "lg"] as const).map((size) =>
+      avatarVariants({ size }),
+    ),
+    ...(["default", "neutral"] as const).flatMap((variant) =>
+      ([false, true] as const).map((interactive) =>
+        badgeVariants({ variant, interactive }),
+      ),
+    ),
+    ...(["default", "noShadow", "neutral", "reverse"] as const).flatMap(
+      (variant) =>
+        (["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const).map(
+          (size) => buttonVariants({ variant, size }),
+        ),
+    ),
+    dialogContentVariants(),
+    ...(["default", "icon"] as const).map((variant) =>
+      emptyMediaVariants({ variant }),
+    ),
+    ...(["default", "destructive"] as const).flatMap((variant) =>
+      ([false, true] as const).map((inset) =>
+        menuItemVariants({ variant, inset }),
+      ),
+    ),
+    ...(["top", "bottom", "left", "right"] as const).map((side) =>
+      sheetContentVariants({ side }),
+    ),
+    ...(["sm", "default", "lg"] as const).map((size) =>
+      spinnerVariants({ size }),
+    ),
+    ...(["default", "line"] as const).flatMap((variant) =>
+      (["horizontal", "vertical"] as const).map((orientation) =>
+        tabsListVariants({ variant, orientation }),
+      ),
+    ),
+    ...(["default", "success", "info", "warning", "error", "loading"] as const).map(
+      (variant) => toastVariants({ variant }),
+    ),
+  ];
+
+  for (const output of samples) {
+    for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+      expect(output).not.toContain(forbidden);
+    }
   }
 });
 
