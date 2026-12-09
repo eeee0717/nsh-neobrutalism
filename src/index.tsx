@@ -259,6 +259,34 @@ export {
 } from "./components/Empty";
 
 export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  fieldVariants,
+  type FieldContentProps,
+  type FieldDescriptionProps,
+  type FieldErrorEntry,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
+  type FieldLegendProps,
+  type FieldLegendVariant,
+  type FieldOrientation,
+  type FieldProps,
+  type FieldSeparatorProps,
+  type FieldSetProps,
+  type FieldTitleProps,
+  type FieldVariantsOptions,
+} from "./components/Field";
+
+export {
   HoverCard,
   HoverCardContent,
   type HoverCardContentProps,
@@ -300,6 +328,36 @@ export {
   type OtpInputRef,
   type OtpInputValidationType,
 } from "./components/InputOTP";
+
+export {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  itemMediaVariants,
+  ItemSeparator,
+  ItemTitle,
+  itemVariants,
+  type ItemActionsProps,
+  type ItemContentProps,
+  type ItemDescriptionProps,
+  type ItemFooterProps,
+  type ItemGroupProps,
+  type ItemHeaderProps,
+  type ItemMediaProps,
+  type ItemMediaVariant,
+  type ItemMediaVariantsOptions,
+  type ItemProps,
+  type ItemSeparatorProps,
+  type ItemSize,
+  type ItemTitleProps,
+  type ItemVariant,
+  type ItemVariantsOptions,
+} from "./components/Item";
 
 export {
   Kbd,
@@ -478,6 +536,25 @@ export {
 } from "./components/Spinner";
 
 export { Switch, type SwitchProps, type SwitchSize } from "./components/Switch";
+
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  type TableBodyProps,
+  type TableCaptionProps,
+  type TableCellProps,
+  type TableFooterProps,
+  type TableHeaderProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from "./components/Table";
 
 export {
   Tabs,
