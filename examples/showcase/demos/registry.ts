@@ -1,6 +1,9 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { EmptyDemo } from "./empty";
+import { ImageCardDemo } from "./image-card";
+import { KbdDemo } from "./kbd";
 import { TabsDemo } from "./tabs";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
@@ -60,6 +63,30 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "empty",
+    name: "Empty",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Dashed-border empty state with media variants and action slots.",
+    demo: EmptyDemo,
+  },
+  {
+    id: "image-card",
+    name: "ImageCard",
+    category: "Data Display",
+    milestone: "v0.1",
+    description: "Bordered media frame with aspect-[4/3] image and caption strip.",
+    demo: ImageCardDemo,
+  },
+  {
+    id: "kbd",
+    name: "Kbd",
+    category: "Data Display",
+    milestone: "v0.1",
+    description: "Accessible keyboard shortcut keycaps and grouped key combinations.",
+    demo: KbdDemo,
   },
   {
     id: "tabs",
