@@ -58,10 +58,34 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
     expect(typeof entry?.demo).toBe("function");
   }
 
+  for (const [id, name] of [
+    ["accordion", "Accordion"],
+    ["collapsible", "Collapsible"],
+  ] as const) {
+    const entry = DEMO_REGISTRY.find((item) => item.id === id);
+    expect(entry).toMatchObject({
+      id,
+      name,
+      category: "Layout",
+      milestone: "v0.2",
+    });
+    expect(typeof entry?.demo).toBe("function");
+  }
+
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id)).toContain(
-    "sheet",
-  );
+  const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
+  expect(v02Ids).toContain("accordion");
+  expect(v02Ids).toContain("alert-dialog");
+  expect(v02Ids).toContain("avatar");
+  expect(v02Ids).toContain("collapsible");
+  expect(v02Ids).toContain("dialog");
+  expect(v02Ids).toContain("dropdown-menu");
+  expect(v02Ids).toContain("hover-card");
+  expect(v02Ids).toContain("popover");
+  expect(v02Ids).toContain("sheet");
+  expect(v02Ids).toContain("spinner");
+  expect(v02Ids).toContain("toast");
+  expect(v02Ids).toContain("tooltip");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   const sheet = DEMO_REGISTRY.find((entry) => entry.id === "sheet");
   expect(sheet).toMatchObject({
@@ -73,8 +97,47 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(typeof sheet?.demo).toBe("function");
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
+    "hover-card",
     "image-card",
   ]);
+
+  for (const [id, name] of [
+    ["alert-dialog", "AlertDialog"],
+    ["dialog", "Dialog"],
+  ] as const) {
+    const entry = DEMO_REGISTRY.find((item) => item.id === id);
+    expect(entry).toMatchObject({
+      id,
+      name,
+      category: "Overlays",
+      milestone: "v0.2",
+    });
+    expect(typeof entry?.demo).toBe("function");
+  }
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "avatar")).toMatchObject({
+    id: "avatar",
+    name: "Avatar",
+    category: "Data Display",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "dropdown-menu")).toMatchObject({
+    id: "dropdown-menu",
+    name: "DropdownMenu",
+    category: "Overlays",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "spinner")).toMatchObject({
+    id: "spinner",
+    name: "Spinner",
+    category: "Feedback",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "toast")).toMatchObject({
+    id: "toast",
+    name: "Toast",
+    category: "Feedback",
+    milestone: "v0.2",
+  });
 });
 
 test("navigates Overview, Button, and Card demos with isolated canvas mounting", async () => {
@@ -139,6 +202,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   // Keyword search narrows matching entries
   await app.type("id:sidebar-search", "car");
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
   expect(app.shows("id:nav-button")).toBe(false);
 
   // Non-matching search shows empty state
@@ -159,22 +223,91 @@ test("filters sidebar components by keyword search and milestone", async () => {
 
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-accordion")).toBe(true);
+  expect(app.shows("id:nav-alert-dialog")).toBe(true);
+  expect(app.shows("id:nav-avatar")).toBe(true);
+  expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:nav-dialog")).toBe(true);
+  expect(app.shows("id:nav-dropdown-menu")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
+  expect(app.shows("id:nav-popover")).toBe(true);
   expect(app.shows("id:nav-sheet")).toBe(true);
+  expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-toast")).toBe(true);
+  expect(app.shows("id:nav-tooltip")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
 
-  // Navigate to v0.2 Sheet demo from filtered sidebar
+  // Navigate to v0.2 demos from the filtered sidebar
+  await app.press("id:nav-accordion");
+  expect(app.shows("id:demo-accordion")).toBe(true);
+  expect(app.shows("id:demo-collapsible")).toBe(false);
+
+  await app.press("id:nav-collapsible");
+  expect(app.shows("id:demo-collapsible")).toBe(true);
+  expect(app.shows("id:demo-accordion")).toBe(false);
+
+  await app.press("id:nav-dropdown-menu");
+  expect(app.shows("id:demo-dropdown-menu")).toBe(true);
+  expect(app.shows("id:demo-collapsible")).toBe(false);
+
+  await app.press("id:nav-spinner");
+  expect(app.shows("id:demo-spinner")).toBe(true);
+  expect(app.shows("id:demo-dropdown-menu")).toBe(false);
+  expect(app.shows("id:demo-avatar")).toBe(false);
+
+  await app.press("id:nav-avatar");
+  expect(app.shows("id:demo-avatar")).toBe(true);
+  expect(app.shows("id:demo-spinner")).toBe(false);
+
+  await app.press("id:nav-popover");
+  expect(app.shows("id:demo-popover")).toBe(true);
+  expect(app.shows("id:demo-avatar")).toBe(false);
+
+  await app.press("id:nav-dialog");
+  expect(app.shows("id:demo-dialog")).toBe(true);
+  expect(app.shows("id:demo-popover")).toBe(false);
+  expect(app.shows("id:demo-alert-dialog")).toBe(false);
+
+  await app.press("id:nav-alert-dialog");
+  expect(app.shows("id:demo-alert-dialog")).toBe(true);
+  expect(app.shows("id:demo-dialog")).toBe(false);
+
   await app.press("id:nav-sheet");
   expect(app.shows("id:demo-sheet")).toBe(true);
   expect(app.shows("id:demo-sheet-side-right")).toBe(true);
+  expect(app.shows("id:demo-alert-dialog")).toBe(false);
 
+  await app.press("id:nav-toast");
+  expect(app.shows("id:demo-toast")).toBe(true);
+  expect(app.shows("id:demo-sheet")).toBe(false);
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-accordion")).toBe(false);
+  expect(app.shows("id:nav-alert-dialog")).toBe(false);
+  expect(app.shows("id:nav-avatar")).toBe(false);
+  expect(app.shows("id:nav-dialog")).toBe(false);
+  expect(app.shows("id:nav-dropdown-menu")).toBe(false);
+  expect(app.shows("id:nav-popover")).toBe(false);
   expect(app.shows("id:nav-sheet")).toBe(false);
+  expect(app.shows("id:nav-spinner")).toBe(false);
+  expect(app.shows("id:nav-toast")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
+  expect(app.shows("id:nav-accordion")).toBe(true);
+  expect(app.shows("id:nav-alert-dialog")).toBe(true);
+  expect(app.shows("id:nav-avatar")).toBe(true);
+  expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:nav-dialog")).toBe(true);
+  expect(app.shows("id:nav-dropdown-menu")).toBe(true);
+  expect(app.shows("id:nav-hover-card")).toBe(true);
+  expect(app.shows("id:nav-popover")).toBe(true);
+  expect(app.shows("id:nav-sheet")).toBe(true);
+  expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-toast")).toBe(true);
+  expect(app.shows("id:nav-tooltip")).toBe(true);
 });
 
 test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {

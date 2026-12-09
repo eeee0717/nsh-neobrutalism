@@ -1,23 +1,34 @@
 import type { JSX } from "nsh";
+import { AccordionDemo } from "./accordion";
 import { AlertDemo } from "./alert";
+import { AlertDialogDemo } from "./alert-dialog";
+import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
+import { CollapsibleDemo } from "./collapsible";
+import { DialogDemo } from "./dialog";
+import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
+import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
 import { SheetDemo } from "./sheet";
 import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
+import { SpinnerDemo } from "./spinner";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
+import { ToastDemo } from "./toast";
+import { TooltipDemo } from "./tooltip";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -62,12 +73,36 @@ export interface DemoEntry {
 /** Central registry of all Showcase component demos. */
 export const DEMO_REGISTRY: readonly DemoEntry[] = [
   {
+    id: "accordion",
+    name: "Accordion",
+    category: "Layout",
+    milestone: "v0.2",
+    description: "Stacked disclosure sections with single/multiple modes, rotating chevron, and reveal springs.",
+    demo: AccordionDemo,
+  },
+  {
     id: "alert",
     name: "Alert",
     category: "Feedback",
     milestone: "v0.1",
     description: "Status banner with role=alert, 4px shadow, and optional icon.",
     demo: AlertDemo,
+  },
+  {
+    id: "alert-dialog",
+    name: "AlertDialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Blocking confirmation modal with role=alertdialog, default/sm sizes, and media slot.",
+    demo: AlertDialogDemo,
+  },
+  {
+    id: "avatar",
+    name: "Avatar",
+    category: "Data Display",
+    milestone: "v0.2",
+    description: "Circular profile frame with image fallback, status badges, and overflow groups.",
+    demo: AvatarDemo,
   },
   {
     id: "badge",
@@ -102,12 +137,44 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: CheckboxDemo,
   },
   {
+    id: "collapsible",
+    name: "Collapsible",
+    category: "Layout",
+    milestone: "v0.2",
+    description: "Context-wired disclosure trigger and content region supporting controlled state and reveal springs.",
+    demo: CollapsibleDemo,
+  },
+  {
+    id: "dialog",
+    name: "Dialog",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Centered modal dialog with bg-black/80 backdrop, focus trap, and close button.",
+    demo: DialogDemo,
+  },
+  {
+    id: "dropdown-menu",
+    name: "DropdownMenu",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Trigger-anchored menu with items, checkboxes, radio groups, shortcuts, and cascading submenus.",
+    demo: DropdownMenuDemo,
+  },
+  {
     id: "empty",
     name: "Empty",
     category: "Feedback",
     milestone: "v0.1",
     description: "Dashed-border empty state with media variants and action slots.",
     demo: EmptyDemo,
+  },
+  {
+    id: "hover-card",
+    name: "HoverCard",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Pointer hover preview card with open/close delays and interactive content.",
+    demo: HoverCardDemo,
   },
   {
     id: "image-card",
@@ -140,6 +207,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
     demo: LabelDemo,
+  },
+  {
+    id: "popover",
+    name: "Popover",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Anchored bordered popover with structured header slots and Escape/outside dismissal.",
+    demo: PopoverDemo,
   },
   {
     id: "progress",
@@ -190,6 +265,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: SliderDemo,
   },
   {
+    id: "spinner",
+    name: "Spinner",
+    category: "Feedback",
+    milestone: "v0.2",
+    description: "Animated loading spinner with size presets, currentColor tinting, and icon override.",
+    demo: SpinnerDemo,
+  },
+  {
     id: "switch",
     name: "Switch",
     category: "Inputs",
@@ -212,6 +295,22 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Multi-line text area with configurable minHeight and invalid state.",
     demo: TextareaDemo,
+  },
+  {
+    id: "toast",
+    name: "Toast",
+    category: "Feedback",
+    milestone: "v0.2",
+    description: "Stacked overlay notifications with variants, promise lifecycle, hover pause, Escape, and swipe.",
+    demo: ToastDemo,
+  },
+  {
+    id: "tooltip",
+    name: "Tooltip",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Non-interactive floating hint bubble with TooltipProvider defaults and TooltipTrigger.",
+    demo: TooltipDemo,
   },
 ];
 
