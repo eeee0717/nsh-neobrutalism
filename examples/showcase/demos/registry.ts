@@ -10,6 +10,7 @@ import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
 import { ComboboxDemo } from "./combobox";
+import { CommandDemo } from "./command";
 import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
@@ -163,6 +164,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.3",
     description: "Searchable single and multi-select input with live filtering, clear button, and shadowed popup.",
     demo: ComboboxDemo,
+  },
+  {
+    id: "command",
+    name: "Command",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Searchable command menu and centered CommandDialog modal with shortcuts, loading, and keyboard navigation.",
+    demo: CommandDemo,
   },
   {
     id: "context-menu",

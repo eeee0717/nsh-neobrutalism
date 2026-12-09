@@ -94,6 +94,7 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
   ]);
   expect(v03Ids).toContain("calendar");
   expect(v03Ids).toContain("combobox");
+  expect(v03Ids).toContain("command");
   expect(v03Ids).toContain("input-otp");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
   const sheet = DEMO_REGISTRY.find((entry) => entry.id === "sheet");
@@ -325,6 +326,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-calendar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(false);
   expect(app.shows("id:nav-combobox")).toBe(true);
+  expect(app.shows("id:nav-command")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(false);
   expect(app.shows("id:nav-dialog")).toBe(false);
   expect(app.shows("id:nav-dropdown-menu")).toBe(false);
@@ -346,9 +348,13 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-combobox")).toBe(true);
   expect(app.shows("id:demo-calendar")).toBe(false);
 
+  await app.press("id:nav-command");
+  expect(app.shows("id:demo-command")).toBe(true);
+  expect(app.shows("id:demo-combobox")).toBe(false);
+
   await app.press("id:nav-input-otp");
   expect(app.shows("id:demo-input-otp")).toBe(true);
-  expect(app.shows("id:demo-combobox")).toBe(false);
+  expect(app.shows("id:demo-command")).toBe(false);
 
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
@@ -359,6 +365,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-calendar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-combobox")).toBe(true);
+  expect(app.shows("id:nav-command")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(true);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
