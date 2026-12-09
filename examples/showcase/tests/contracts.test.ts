@@ -19,6 +19,7 @@ import * as checkboxSubpath from "nsh-neobrutalism/checkbox";
 import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
 import * as collapsibleSubpath from "nsh-neobrutalism/collapsible";
+import * as comboboxSubpath from "nsh-neobrutalism/combobox";
 import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
 import * as dialogSubpath from "nsh-neobrutalism/dialog";
 import { dialogContentVariants } from "nsh-neobrutalism/dialog";
@@ -226,6 +227,7 @@ const V02_COMPONENT_IDS = [
 ] as const;
 
 const V03_COMPONENT_IDS = [
+  "combobox",
   "sidebar",
 ] as const;
 
@@ -248,6 +250,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   card: cardSubpath,
   checkbox: checkboxSubpath,
   collapsible: collapsibleSubpath,
+  combobox: comboboxSubpath,
   "context-menu": contextMenuSubpath,
   dialog: dialogSubpath,
   "dropdown-menu": dropdownMenuSubpath,
@@ -301,7 +304,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.2.0, official icon-only dependencies, and exact 34 exports (31 components)", () => {
+test("nsh.json declares version 0.2.0, official icon-only dependencies, and exact exports", () => {
   expect(pkgManifest.version).toBe("0.2.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
