@@ -24,6 +24,20 @@ export {
 } from "./components/Alert";
 
 export {
+  Avatar,
+  AvatarBadge,
+  AvatarGroup,
+  AvatarGroupCount,
+  avatarVariants,
+  type AvatarBadgeProps,
+  type AvatarGroupCountProps,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarStatus,
+} from "./components/Avatar";
+
+export {
   Badge,
   badgeVariants,
   type BadgeProps,
@@ -144,6 +158,13 @@ export {
   type SliderProps,
   type SliderValue,
 } from "./components/Slider";
+
+export {
+  Spinner,
+  spinnerVariants,
+  type SpinnerProps,
+  type SpinnerSize,
+} from "./components/Spinner";
 
 export { Switch, type SwitchProps, type SwitchSize } from "./components/Switch";
 

@@ -1,6 +1,7 @@
 import type { JSX } from "nsh";
 import { AccordionDemo } from "./accordion";
 import { AlertDemo } from "./alert";
+import { AvatarDemo } from "./avatar";
 import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
@@ -16,6 +17,7 @@ import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
 import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
+import { SpinnerDemo } from "./spinner";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
@@ -77,6 +79,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Status banner with role=alert, 4px shadow, and optional icon.",
     demo: AlertDemo,
+  },
+  {
+    id: "avatar",
+    name: "Avatar",
+    category: "Data Display",
+    milestone: "v0.2",
+    description: "Circular profile frame with image fallback, status badges, and overflow groups.",
+    demo: AvatarDemo,
   },
   {
     id: "badge",
@@ -197,6 +207,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Single-value and two-thumb range slider in horizontal and vertical orientations.",
     demo: SliderDemo,
+  },
+  {
+    id: "spinner",
+    name: "Spinner",
+    category: "Feedback",
+    milestone: "v0.2",
+    description: "Animated loading spinner with size presets, currentColor tinting, and icon override.",
+    demo: SpinnerDemo,
   },
   {
     id: "switch",

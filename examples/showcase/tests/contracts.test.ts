@@ -10,6 +10,13 @@ import {
   AccordionTrigger as SubpathAccordionTrigger,
 } from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
+import {
+  Avatar as SubpathAvatar,
+  AvatarBadge as SubpathAvatarBadge,
+  AvatarGroup as SubpathAvatarGroup,
+  AvatarGroupCount as SubpathAvatarGroupCount,
+  avatarVariants,
+} from "nsh-neobrutalism/avatar";
 import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
 import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
@@ -30,6 +37,10 @@ import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
 import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
 import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
+import {
+  Spinner as SubpathSpinner,
+  spinnerVariants,
+} from "nsh-neobrutalism/spinner";
 import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
 import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
 import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
@@ -185,7 +196,12 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-const V02_COMPONENT_IDS = ["accordion", "collapsible"] as const;
+const V02_COMPONENT_IDS = [
+  "accordion",
+  "avatar",
+  "collapsible",
+  "spinner",
+] as const;
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
 
@@ -232,6 +248,12 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(typeof rootBarrel.AlertDescription).toBe("function");
   expect(rootBarrel.alertVariants).toBe(alertVariants);
 
+  expect(rootBarrel.Avatar).toBe(SubpathAvatar);
+  expect(rootBarrel.AvatarBadge).toBe(SubpathAvatarBadge);
+  expect(rootBarrel.AvatarGroup).toBe(SubpathAvatarGroup);
+  expect(rootBarrel.AvatarGroupCount).toBe(SubpathAvatarGroupCount);
+  expect(rootBarrel.avatarVariants).toBe(avatarVariants);
+
   expect(rootBarrel.Badge).toBe(SubpathBadge);
   expect(rootBarrel.badgeVariants).toBe(badgeVariants);
 
@@ -277,6 +299,8 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.Select).toBe(SubpathSelect);
   expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
   expect(rootBarrel.Slider).toBe(SubpathSlider);
+  expect(rootBarrel.Spinner).toBe(SubpathSpinner);
+  expect(rootBarrel.spinnerVariants).toBe(spinnerVariants);
   expect(rootBarrel.Switch).toBe(SubpathSwitch);
 
   expect(rootBarrel.Tabs).toBe(SubpathTabs);
@@ -290,6 +314,7 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
+  expect("LoaderCircle" in rootBarrel).toBe(false);
   expect("Search" in rootBarrel).toBe(false);
   expect("X" in rootBarrel).toBe(false);
 });
@@ -409,4 +434,36 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support sm/default/lg sizes, and append class last", () => {
+  const spinDef = spinnerVariants();
+  expect(spinDef).not.toContain("transition-all");
+  expect(spinDef).not.toContain("bg-main");
+  expect(spinDef).not.toContain("bg-secondary-background");
+  expect(spinDef).not.toContain("rounded-(--radius-base)");
+  expect(spinDef).not.toContain("#000000");
+  expect(spinDef).toContain("size-5");
+
+  expect(spinnerVariants({ size: "sm" })).toContain("size-4");
+  const spinLg = spinnerVariants({ size: "lg", class: "text-primary" });
+  expect(spinLg).toContain("size-8");
+  expect(spinLg.endsWith("text-primary")).toBe(true);
+
+  const avDef = avatarVariants();
+  expect(avDef).not.toContain("transition-all");
+  expect(avDef).not.toContain("bg-main");
+  expect(avDef).not.toContain("bg-secondary-background");
+  expect(avDef).not.toContain("rounded-(--radius-base)");
+  expect(avDef).not.toContain("#000000");
+  expect(avDef).toContain("size-10");
+  expect(avDef).toContain("rounded-full");
+  expect(avDef).toContain("border-2");
+  expect(avDef).toContain("border-border");
+  expect(avDef).toContain("bg-secondary");
+
+  expect(avatarVariants({ size: "sm" })).toContain("size-8");
+  const avLg = avatarVariants({ size: "lg", class: "bg-primary" });
+  expect(avLg).toContain("size-12");
+  expect(avLg.endsWith("bg-primary")).toBe(true);
 });

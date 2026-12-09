@@ -75,12 +75,27 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
   expect(v02Ids).toContain("accordion");
+  expect(v02Ids).toContain("avatar");
   expect(v02Ids).toContain("collapsible");
+  expect(v02Ids).toContain("spinner");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
     "image-card",
   ]);
+
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "avatar")).toMatchObject({
+    id: "avatar",
+    name: "Avatar",
+    category: "Data Display",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "spinner")).toMatchObject({
+    id: "spinner",
+    name: "Spinner",
+    category: "Feedback",
+    milestone: "v0.2",
+  });
 });
 
 test("navigates Overview, Button, and Card demos with isolated canvas mounting", async () => {
@@ -166,10 +181,12 @@ test("filters sidebar components by keyword search and milestone", async () => {
   await app.press("id:filter-v0.2");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(true);
+  expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
+  expect(app.shows("id:nav-spinner")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
 
-  // Navigate to v0.2 disclosure demos from the filtered sidebar
+  // Navigate to v0.2 demos from the filtered sidebar
   await app.press("id:nav-accordion");
   expect(app.shows("id:demo-accordion")).toBe(true);
   expect(app.shows("id:demo-collapsible")).toBe(false);
@@ -178,9 +195,19 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-collapsible")).toBe(true);
   expect(app.shows("id:demo-accordion")).toBe(false);
 
+  await app.press("id:nav-spinner");
+  expect(app.shows("id:demo-spinner")).toBe(true);
+  expect(app.shows("id:demo-avatar")).toBe(false);
+
+  await app.press("id:nav-avatar");
+  expect(app.shows("id:demo-avatar")).toBe(true);
+  expect(app.shows("id:demo-spinner")).toBe(false);
+
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(false);
+  expect(app.shows("id:nav-avatar")).toBe(false);
+  expect(app.shows("id:nav-spinner")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
