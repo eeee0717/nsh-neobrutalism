@@ -78,6 +78,15 @@ export {
 } from "./components/Button";
 
 export {
+  Calendar,
+  type CalendarEntry,
+  type CalendarItemKind,
+  type CalendarProps,
+  type CalendarValue,
+  type DateMatcher,
+} from "./components/Calendar";
+
+export {
   Card,
   CardAction,
   CardContent,
@@ -214,6 +223,16 @@ export {
   Input,
   type InputProps,
 } from "./components/Input";
+
+export {
+  InputOTP,
+  InputOTPSeparator,
+  type InputOTPProps,
+  type InputOTPSeparatorProps,
+  type OtpInputCompleteEvent,
+  type OtpInputRef,
+  type OtpInputValidationType,
+} from "./components/InputOTP";
 
 export {
   Kbd,
