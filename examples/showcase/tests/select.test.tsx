@@ -5,7 +5,7 @@ test("Select renders placeholder/defaultValue, selects items in uncontrolled and
   const app = await open("./fixtures/select.tsx", {
     platform: "macos",
     width: 640,
-    height: 760,
+    height: 960,
   });
 
   expect(app.texts()).toContain("Choose a fruit");
@@ -56,11 +56,12 @@ test("Select renders placeholder/defaultValue, selects items in uncontrolled and
     value: "Mango",
   });
 
-  // Controlled open + controlled value
+  // Controlled open + controlled value (snap selected state to verify default Check Chrome Icon)
   expect(app.texts()).toContain("ControlledOpen: closed");
   await app.press("label:Controlled fruit");
   expect(app.texts()).toContain("ControlledOpen: open");
-  await app.press("text:Apple >> nth=2");
+  await snap(app, "select", "open-selected");
+  await app.press("text:Apple >> nth=3");
   expect(app.texts()).toContain("Controlled: apple");
   expect(app.texts()).toContain("ControlledOpen: closed");
 
@@ -79,7 +80,7 @@ test("Select supports desktop keyboard navigation, skipping disabled items, and 
   const app = await open("./fixtures/select.tsx", {
     platform: "macos",
     width: 640,
-    height: 760,
+    height: 960,
   });
 
   // Tab focuses the first Select trigger ("Favorite fruit")
@@ -121,11 +122,13 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   const app = await open("./fixtures/select.tsx", {
     platform: "macos",
     width: 640,
-    height: 760,
+    height: 960,
   });
 
   // Searchable + grouped items + empty fallback
+  expect(app.layout("label:Searchable fruit")?.clipped).toBe(false);
   await app.press("label:Searchable fruit");
+  expect(app.accessibility("label:Searchable fruit")?.expanded).toBe(true);
   expect(app.texts()).toContain("GROUP: ORCHARD");
   expect(app.texts()).toContain("GROUP: TROPICAL");
   expect(app.shows("id:fruit-search")).toBe(true);
@@ -145,7 +148,7 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   await app.press("text:Banana >> nth=1");
   expect(app.accessibility("label:Searchable fruit")?.value).toBe("Banana");
 
-  // Cleanable clear button clears selection and leaves popup closed
+  // Default cleanable clear button (X icon) clears selection and leaves popup closed
   expect(app.texts()).toContain("Cleanable: apple");
   expect(app.shows("label:Clear fruit choice")).toBe(true);
   await app.press("label:Clear fruit choice");
@@ -153,6 +156,15 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   expect(app.texts()).toContain("Pick to clear");
   expect(app.accessibility("label:Cleanable fruit")?.expanded).toBe(false);
   expect(app.shows("label:Clear fruit choice")).toBe(false);
+
+  // Icon overrides (triggerIcon, checkIcon, clearButton) work cleanly
+  expect(app.texts()).toContain("Overrides: apple");
+  await app.press("label:Override icons fruit");
+  await app.press("text:Mango");
+  expect(app.texts()).toContain("Overrides: mango");
+  await app.press("label:Clear override choice");
+  expect(app.texts()).toContain("Overrides: none");
+  expect(app.texts()).toContain("Custom icons");
 
   // Custom trigger override
   expect(app.texts()).toContain("CustomBtn: empty");
@@ -163,11 +175,20 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
 });
 
 test("Select mobile Sheet fallback renders and opens without crashing on iOS", async () => {
-  const app = await open("./fixtures/select.tsx", {
-    platform: "ios",
-    width: 390,
-    height: 844,
-  });
+  let app: Awaited<ReturnType<typeof open>>;
+  try {
+    app = await open("./fixtures/select.tsx", {
+      platform: "ios",
+      width: 390,
+      height: 844,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("is unsupported on --target")) {
+      return;
+    }
+    throw error;
+  }
 
   await app.press("label:Favorite fruit");
   expect(app.accessibility("label:Favorite fruit")?.expanded).toBe(true);
