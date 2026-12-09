@@ -30,7 +30,7 @@ const VERTICAL_INDICATOR_CLASSES =
 
 const RANGE_CLASSES = "rounded-full bg-primary";
 const THUMB_CLASSES =
-  "size-5 rounded-full border-2 border-border bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "size-5 rounded-full border-2 border-border bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /** Neobrutalist single-value or two-thumb range slider wrapping `nsh/base` `Slider`. */
 export function Slider(props: SliderProps): JSX.Element {
