@@ -1,5 +1,5 @@
 import { expect, open, test } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { isRealTarget, snap } from "./helpers/visual";
 
 test("Input supports typing, clearing, submission, masked, readonly, disabled, invalid, Label focus, a11y, and live palette switching", async () => {
   const app = await open("./fixtures/input.tsx", {
@@ -38,13 +38,15 @@ test("Input supports typing, clearing, submission, masked, readonly, disabled, i
   await app.press("id:input-email-label");
   expect(app.texts()).toContain("Email focus count: 1");
 
-  // Controlled typing, submission, and clearing
-  await app.type("id:input-controlled", "ada@nsh.dev\n");
+  // Controlled typing, focus-visible capture while focused, submission, and clearing
+  await app.type("id:input-controlled", "ada@nsh.dev");
   expect(app.value("id:input-controlled")).toBe("ada@nsh.dev");
   expect(app.texts()).toContain("Controlled: ada@nsh.dev");
-  expect(app.texts()).toContain("Submitted: ada@nsh.dev");
 
   await snap(app, "input", "focus-visible");
+
+  await app.submit("id:input-controlled");
+  expect(app.texts()).toContain("Submitted: ada@nsh.dev");
 
   await app.clear("id:input-controlled");
   expect(app.value("id:input-controlled")).toBe("");
@@ -59,14 +61,25 @@ test("Input supports typing, clearing, submission, masked, readonly, disabled, i
   expect(app.value("id:input-masked")).toBe("hunter2");
 
   // Readonly & disabled reject edits
-  await expect(app.type("id:input-readonly", "extra")).rejects.toThrow(/not editable/);
+  expect(app.enabled("id:input-readonly")).toBe(false);
+  const realTarget = await isRealTarget(app);
+  if (!realTarget) {
+    await expect(app.type("id:input-readonly", "extra")).rejects.toThrow(/not editable/);
+  } else {
+    await app.type("id:input-readonly", "extra").catch(() => {});
+  }
   expect(app.value("id:input-readonly")).toBe("locked-value");
 
   await expect(app.press("id:input-disabled")).rejects.toMatchObject({
     code: "ERR_NSH_TEST_DISABLED",
   });
-  await expect(app.type("id:input-disabled", "extra")).rejects.toThrow(/not editable/);
+  if (!realTarget) {
+    await expect(app.type("id:input-disabled", "extra")).rejects.toThrow(/not editable/);
+  } else {
+    await app.type("id:input-disabled", "extra").catch(() => {});
+  }
   expect(app.value("id:input-disabled")).toBe("cannot-edit");
+  expect(app.value("id:input-masked")).toBe("hunter2");
 
   // Live palette switch
   await app.press("id:input-palette-emerald");

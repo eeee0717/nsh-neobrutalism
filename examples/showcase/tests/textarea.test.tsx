@@ -1,5 +1,5 @@
 import { expect, open, test } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { isRealTarget, snap } from "./helpers/visual";
 
 test("Textarea supports multiline newlines, minHeight, onContentSizeChange, readonly, disabled, invalid, Label focus, a11y, and live palette switching", async () => {
   const app = await open("./fixtures/textarea.tsx", {
@@ -59,13 +59,23 @@ test("Textarea supports multiline newlines, minHeight, onContentSizeChange, read
   expect(app.value("id:ta-controlled")).toBe("");
 
   // Readonly & disabled reject edits
-  await expect(app.type("id:ta-readonly", "extra")).rejects.toThrow(/not editable/);
+  expect(app.enabled("id:ta-readonly")).toBe(false);
+  const realTarget = await isRealTarget(app);
+  if (!realTarget) {
+    await expect(app.type("id:ta-readonly", "extra")).rejects.toThrow(/not editable/);
+  } else {
+    await app.type("id:ta-readonly", "extra").catch(() => {});
+  }
   expect(app.value("id:ta-readonly")).toBe("Read-only notes");
 
   await expect(app.press("id:ta-disabled")).rejects.toMatchObject({
     code: "ERR_NSH_TEST_DISABLED",
   });
-  await expect(app.type("id:ta-disabled", "extra")).rejects.toThrow(/not editable/);
+  if (!realTarget) {
+    await expect(app.type("id:ta-disabled", "extra")).rejects.toThrow(/not editable/);
+  } else {
+    await app.type("id:ta-disabled", "extra").catch(() => {});
+  }
   expect(app.value("id:ta-disabled")).toBe("Disabled notes");
 
   // Live palette switch

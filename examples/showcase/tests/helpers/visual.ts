@@ -18,6 +18,20 @@ async function detectRealTarget(app: App): Promise<string> {
   return platform() || "real";
 }
 
+/** Returns true when running against a real platform target rather than headless `nsh test`. */
+export async function isRealTarget(app: App): Promise<boolean> {
+  try {
+    await app.screenshot(null);
+    return true;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("needs a real platform")) {
+      return false;
+    }
+    throw error;
+  }
+}
+
 /**
  * Capture a screenshot for real-target visual inspection (`--target macos` / `--target web`).
  * Silently no-ops under headless `nsh test`.
@@ -27,14 +41,8 @@ export async function snap(
   component: string,
   name: string,
 ): Promise<void> {
-  try {
-    await app.screenshot(null);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (message.includes("needs a real platform")) {
-      return;
-    }
-    throw error;
+  if (!(await isRealTarget(app))) {
+    return;
   }
 
   const target = await detectRealTarget(app);
