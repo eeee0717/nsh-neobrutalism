@@ -104,6 +104,24 @@ export {
   type CardTitleProps,
 } from "./components/Card";
 
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPagination,
+  CarouselPaginationItem,
+  CarouselPrevious,
+  type CarouselContentProps,
+  type CarouselItemProps,
+  type CarouselNextProps,
+  type CarouselOrientation,
+  type CarouselPaginationItemProps,
+  type CarouselPaginationProps,
+  type CarouselPreviousProps,
+  type CarouselProps,
+} from "./components/Carousel";
+
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 
 export {

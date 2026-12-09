@@ -18,6 +18,7 @@
     "nsh-neobrutalism/button": "src/components/Button.tsx",
     "nsh-neobrutalism/calendar": "src/components/Calendar.tsx",
     "nsh-neobrutalism/card": "src/components/Card.tsx",
+    "nsh-neobrutalism/carousel": "src/components/Carousel.tsx",
     "nsh-neobrutalism/checkbox": "src/components/Checkbox.tsx",
     "nsh-neobrutalism/collapsible": "src/components/Collapsible.tsx",
     "nsh-neobrutalism/combobox": "src/components/Combobox.tsx",
