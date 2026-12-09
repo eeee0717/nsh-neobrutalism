@@ -9,6 +9,21 @@ import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
 import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import {
+  DropdownMenu as SubpathDropdownMenu,
+  DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
+  DropdownMenuGroup as SubpathDropdownMenuGroup,
+  DropdownMenuItem as SubpathDropdownMenuItem,
+  DropdownMenuLabel as SubpathDropdownMenuLabel,
+  DropdownMenuRadioGroup as SubpathDropdownMenuRadioGroup,
+  DropdownMenuRadioItem as SubpathDropdownMenuRadioItem,
+  DropdownMenuSeparator as SubpathDropdownMenuSeparator,
+  DropdownMenuShortcut as SubpathDropdownMenuShortcut,
+  DropdownMenuSub as SubpathDropdownMenuSub,
+  DropdownMenuSubContent as SubpathDropdownMenuSubContent,
+  DropdownMenuSubTrigger as SubpathDropdownMenuSubTrigger,
+  menuItemVariants,
+} from "nsh-neobrutalism/dropdown-menu";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
@@ -174,7 +189,11 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-case subpath exports", () => {
+const V02_COMPONENT_IDS = [
+  "dropdown-menu",
+] as const;
+
+test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
   expect(pkgManifest.dependencies).toMatchObject({
     "nsh-icon": "^0.2",
     "nsh-icon-lucide": "^0.2",
@@ -185,6 +204,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
     "nsh-neobrutalism/theme",
     "nsh-neobrutalism/cn",
     ...V01_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
+    ...V02_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
@@ -228,6 +248,20 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
 
   expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
 
+  expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
+  expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);
+  expect(rootBarrel.DropdownMenuLabel).toBe(SubpathDropdownMenuLabel);
+  expect(rootBarrel.DropdownMenuItem).toBe(SubpathDropdownMenuItem);
+  expect(rootBarrel.DropdownMenuCheckboxItem).toBe(SubpathDropdownMenuCheckboxItem);
+  expect(rootBarrel.DropdownMenuRadioGroup).toBe(SubpathDropdownMenuRadioGroup);
+  expect(rootBarrel.DropdownMenuRadioItem).toBe(SubpathDropdownMenuRadioItem);
+  expect(rootBarrel.DropdownMenuSeparator).toBe(SubpathDropdownMenuSeparator);
+  expect(rootBarrel.DropdownMenuShortcut).toBe(SubpathDropdownMenuShortcut);
+  expect(rootBarrel.DropdownMenuSub).toBe(SubpathDropdownMenuSub);
+  expect(rootBarrel.DropdownMenuSubTrigger).toBe(SubpathDropdownMenuSubTrigger);
+  expect(rootBarrel.DropdownMenuSubContent).toBe(SubpathDropdownMenuSubContent);
+  expect(rootBarrel.menuItemVariants).toBe(menuItemVariants);
+
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
   expect(typeof rootBarrel.EmptyMedia).toBe("function");
@@ -266,17 +300,21 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
+  expect("ChevronRight" in rootBarrel).toBe(false);
   expect("Search" in rootBarrel).toBe(false);
   expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all 18 v0.1 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all v0.1 and implemented v0.2 components with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
+  const expectedIds = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS];
+  const v02Set = new Set<string>(V02_COMPONENT_IDS);
+
   expect(new Set(ids).size).toBe(ids.length);
-  expect([...ids].sort()).toEqual([...V01_COMPONENT_IDS].sort());
+  expect([...ids].sort()).toEqual([...expectedIds].sort());
 
   for (const entry of DEMO_REGISTRY) {
-    expect(entry.milestone).toBe("v0.1");
+    expect(entry.milestone).toBe(v02Set.has(entry.id) ? "v0.2" : "v0.1");
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }
@@ -384,4 +422,34 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("menuItemVariants uses zero-warning built-in tokens, ring-offset-2, no transition-all, supports destructive & inset, and appends class last", () => {
+  const def = menuItemVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("text-destructive-foreground");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("text-primary-foreground");
+  expect(def).toContain("focus:border-border");
+  expect(def).toContain("focus:bg-secondary");
+  expect(def).toContain("focus:text-foreground");
+  expect(def).toContain("focus-visible:ring-2");
+  expect(def).toContain("focus-visible:ring-ring");
+  expect(def).toContain("focus-visible:ring-offset-2");
+  expect(def).not.toContain("ps-8");
+
+  const insetItem = menuItemVariants({ inset: true, class: "py-2" });
+  expect(insetItem).toContain("ps-8");
+  expect(insetItem.endsWith("py-2")).toBe(true);
+
+  const destructive = menuItemVariants({ variant: "destructive", class: "mt-1" });
+  expect(destructive).not.toContain("transition-all");
+  expect(destructive).not.toContain("text-destructive-foreground");
+  expect(destructive).toContain("data-destructive:bg-destructive");
+  expect(destructive).toContain("data-destructive:text-foreground");
+  expect(destructive.endsWith("mt-1")).toBe(true);
 });

@@ -4,6 +4,7 @@ import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
+import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
@@ -99,6 +100,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Tri-state toggle box supporting checked, unchecked, and indeterminate states.",
     demo: CheckboxDemo,
+  },
+  {
+    id: "dropdown-menu",
+    name: "DropdownMenu",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Trigger-anchored menu with items, checkboxes, radio groups, shortcuts, and cascading submenus.",
+    demo: DropdownMenuDemo,
   },
   {
     id: "empty",

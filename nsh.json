@@ -15,6 +15,7 @@
     "nsh-neobrutalism/button": "src/components/Button.tsx",
     "nsh-neobrutalism/card": "src/components/Card.tsx",
     "nsh-neobrutalism/checkbox": "src/components/Checkbox.tsx",
+    "nsh-neobrutalism/dropdown-menu": "src/components/DropdownMenu.tsx",
     "nsh-neobrutalism/empty": "src/components/Empty.tsx",
     "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
     "nsh-neobrutalism/input": "src/components/Input.tsx",
