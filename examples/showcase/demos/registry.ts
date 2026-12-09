@@ -17,6 +17,7 @@ import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
+import { FieldDemo } from "./field";
 import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
@@ -224,6 +225,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Dashed-border empty state with media variants and action slots.",
     demo: EmptyDemo,
+  },
+  {
+    id: "field",
+    name: "Field",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "10-part accessible form field composition with responsive orientation, invalid context, and alert errors.",
+    demo: FieldDemo,
   },
   {
     id: "hover-card",
