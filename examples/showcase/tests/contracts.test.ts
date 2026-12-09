@@ -149,6 +149,10 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.CardAction).toBe("function");
   expect(typeof rootBarrel.CardContent).toBe("function");
   expect(typeof rootBarrel.CardFooter).toBe("function");
+  expect(typeof rootBarrel.Checkbox).toBe("function");
+  expect(typeof rootBarrel.RadioGroup).toBe("function");
+  expect(typeof rootBarrel.RadioGroupItem).toBe("function");
+  expect(typeof rootBarrel.Switch).toBe("function");
   expect("Icon" in rootBarrel).toBe(false);
 });
 

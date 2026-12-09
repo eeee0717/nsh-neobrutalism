@@ -26,6 +26,18 @@ export {
   type CardTitleProps,
 } from "./components/Card";
 
+export { Checkbox, type CheckboxProps } from "./components/Checkbox";
+
+export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupOrientation,
+  type RadioGroupProps,
+} from "./components/RadioGroup";
+
+export { Switch, type SwitchProps, type SwitchSize } from "./components/Switch";
+
 export {
   applyPalette,
   applyTheme,

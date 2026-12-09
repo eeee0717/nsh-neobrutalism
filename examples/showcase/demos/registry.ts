@@ -1,6 +1,9 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { CheckboxDemo } from "./checkbox";
+import { RadioGroupDemo } from "./radio-group";
+import { SwitchDemo } from "./switch";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -59,6 +62,30 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "checkbox",
+    name: "Checkbox",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Tri-state toggle box supporting checked, unchecked, and indeterminate states.",
+    demo: CheckboxDemo,
+  },
+  {
+    id: "radio-group",
+    name: "RadioGroup",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Exclusive option group with filled dot indicators and arrow roving focus.",
+    demo: RadioGroupDemo,
+  },
+  {
+    id: "switch",
+    name: "Switch",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Binary settings toggle with default and compact sm sizes.",
+    demo: SwitchDemo,
   },
 ];
 

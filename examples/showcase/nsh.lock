@@ -31,7 +31,10 @@
         "nsh-neobrutalism": "src/index.tsx",
         "nsh-neobrutalism/button": "src/components/Button.tsx",
         "nsh-neobrutalism/card": "src/components/Card.tsx",
+        "nsh-neobrutalism/checkbox": "src/components/Checkbox.tsx",
         "nsh-neobrutalism/cn": "src/cn.ts",
+        "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
+        "nsh-neobrutalism/switch": "src/components/Switch.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
       "dependencies": [
