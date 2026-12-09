@@ -23,6 +23,7 @@ import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
 import * as collapsibleSubpath from "nsh-neobrutalism/collapsible";
 import * as comboboxSubpath from "nsh-neobrutalism/combobox";
+import * as commandSubpath from "nsh-neobrutalism/command";
 import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
 import * as dialogSubpath from "nsh-neobrutalism/dialog";
 import { dialogContentVariants } from "nsh-neobrutalism/dialog";
@@ -239,6 +240,7 @@ const V03_COMPONENT_IDS = [
   "button-group",
   "calendar",
   "combobox",
+  "command",
   "input-group",
   "input-otp",
   "sidebar",
@@ -266,6 +268,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   checkbox: checkboxSubpath,
   collapsible: collapsibleSubpath,
   combobox: comboboxSubpath,
+  command: commandSubpath,
   "context-menu": contextMenuSubpath,
   dialog: dialogSubpath,
   "dropdown-menu": dropdownMenuSubpath,
@@ -337,6 +340,7 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
+  expect(V03_COMPONENT_IDS).toContain("command");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
