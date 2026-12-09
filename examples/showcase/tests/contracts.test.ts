@@ -3,12 +3,30 @@ import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
 import * as rootBarrel from "nsh-neobrutalism";
+import {
+  Accordion as SubpathAccordion,
+  AccordionContent as SubpathAccordionContent,
+  AccordionItem as SubpathAccordionItem,
+  AccordionTrigger as SubpathAccordionTrigger,
+} from "nsh-neobrutalism/accordion";
 import { Alert as SubpathAlert, alertVariants } from "nsh-neobrutalism/alert";
+import {
+  Avatar as SubpathAvatar,
+  AvatarBadge as SubpathAvatarBadge,
+  AvatarGroup as SubpathAvatarGroup,
+  AvatarGroupCount as SubpathAvatarGroupCount,
+  avatarVariants,
+} from "nsh-neobrutalism/avatar";
 import { Badge as SubpathBadge, badgeVariants } from "nsh-neobrutalism/badge";
 import { Button as SubpathButton, buttonVariants } from "nsh-neobrutalism/button";
 import { Card as SubpathCard } from "nsh-neobrutalism/card";
 import { Checkbox as SubpathCheckbox } from "nsh-neobrutalism/checkbox";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
+import {
+  Collapsible as SubpathCollapsible,
+  CollapsibleContent as SubpathCollapsibleContent,
+  CollapsibleTrigger as SubpathCollapsibleTrigger,
+} from "nsh-neobrutalism/collapsible";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
@@ -19,6 +37,10 @@ import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
 import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
 import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
+import {
+  Spinner as SubpathSpinner,
+  spinnerVariants,
+} from "nsh-neobrutalism/spinner";
 import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
 import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
 import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
@@ -186,7 +208,13 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-const V02_COMPONENT_IDS = ["toast"] as const;
+const V02_COMPONENT_IDS = [
+  "accordion",
+  "avatar",
+  "collapsible",
+  "spinner",
+  "toast",
+] as const;
 
 const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
 
@@ -209,7 +237,7 @@ test("nsh.json declares official icon dependencies and exact root & kebab-case s
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel exports v0.1 foundation symbols, matches all 18 subpath exports, and does not re-export icons", () => {
+test("root barrel exports foundation & v0.2 symbols, matches all subpath exports, and does not re-export icons", () => {
   expect(typeof rootBarrel.cn).toBe("function");
   expect(rootBarrel.cn).toBe(cn);
   expect(typeof rootBarrel.applyPalette).toBe("function");
@@ -223,10 +251,21 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
   expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
 
+  expect(rootBarrel.Accordion).toBe(SubpathAccordion);
+  expect(rootBarrel.AccordionItem).toBe(SubpathAccordionItem);
+  expect(rootBarrel.AccordionTrigger).toBe(SubpathAccordionTrigger);
+  expect(rootBarrel.AccordionContent).toBe(SubpathAccordionContent);
+
   expect(rootBarrel.Alert).toBe(SubpathAlert);
   expect(typeof rootBarrel.AlertTitle).toBe("function");
   expect(typeof rootBarrel.AlertDescription).toBe("function");
   expect(rootBarrel.alertVariants).toBe(alertVariants);
+
+  expect(rootBarrel.Avatar).toBe(SubpathAvatar);
+  expect(rootBarrel.AvatarBadge).toBe(SubpathAvatarBadge);
+  expect(rootBarrel.AvatarGroup).toBe(SubpathAvatarGroup);
+  expect(rootBarrel.AvatarGroupCount).toBe(SubpathAvatarGroupCount);
+  expect(rootBarrel.avatarVariants).toBe(avatarVariants);
 
   expect(rootBarrel.Badge).toBe(SubpathBadge);
   expect(rootBarrel.badgeVariants).toBe(badgeVariants);
@@ -243,6 +282,10 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(typeof rootBarrel.CardFooter).toBe("function");
 
   expect(rootBarrel.Checkbox).toBe(SubpathCheckbox);
+
+  expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
+  expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
+  expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
 
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
@@ -269,6 +312,8 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(rootBarrel.Select).toBe(SubpathSelect);
   expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
   expect(rootBarrel.Slider).toBe(SubpathSlider);
+  expect(rootBarrel.Spinner).toBe(SubpathSpinner);
+  expect(rootBarrel.spinnerVariants).toBe(spinnerVariants);
   expect(rootBarrel.Switch).toBe(SubpathSwitch);
 
   expect(rootBarrel.Tabs).toBe(SubpathTabs);
@@ -293,26 +338,20 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
-  expect("Search" in rootBarrel).toBe(false);
-  expect("X" in rootBarrel).toBe(false);
   expect("CircleCheck" in rootBarrel).toBe(false);
   expect("LoaderCircle" in rootBarrel).toBe(false);
+  expect("Search" in rootBarrel).toBe(false);
+  expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all v0.1 and v0.2 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all components with valid categories and milestones", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
-  const v01Set = new Set<string>(V01_COMPONENT_IDS);
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
-
   for (const entry of DEMO_REGISTRY) {
-    if (v01Set.has(entry.id)) {
-      expect(entry.milestone).toBe("v0.1");
-    } else if (v02Set.has(entry.id)) {
-      expect(entry.milestone).toBe("v0.2");
-    }
+    expect(entry.milestone).toBe(v02Set.has(entry.id) ? "v0.2" : "v0.1");
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }
@@ -420,6 +459,38 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support sm/default/lg sizes, and append class last", () => {
+  const spinDef = spinnerVariants();
+  expect(spinDef).not.toContain("transition-all");
+  expect(spinDef).not.toContain("bg-main");
+  expect(spinDef).not.toContain("bg-secondary-background");
+  expect(spinDef).not.toContain("rounded-(--radius-base)");
+  expect(spinDef).not.toContain("#000000");
+  expect(spinDef).toContain("size-5");
+
+  expect(spinnerVariants({ size: "sm" })).toContain("size-4");
+  const spinLg = spinnerVariants({ size: "lg", class: "text-primary" });
+  expect(spinLg).toContain("size-8");
+  expect(spinLg.endsWith("text-primary")).toBe(true);
+
+  const avDef = avatarVariants();
+  expect(avDef).not.toContain("transition-all");
+  expect(avDef).not.toContain("bg-main");
+  expect(avDef).not.toContain("bg-secondary-background");
+  expect(avDef).not.toContain("rounded-(--radius-base)");
+  expect(avDef).not.toContain("#000000");
+  expect(avDef).toContain("size-10");
+  expect(avDef).toContain("rounded-full");
+  expect(avDef).toContain("border-2");
+  expect(avDef).toContain("border-border");
+  expect(avDef).toContain("bg-secondary");
+
+  expect(avatarVariants({ size: "sm" })).toContain("size-8");
+  const avLg = avatarVariants({ size: "lg", class: "bg-primary" });
+  expect(avLg).toContain("size-12");
+  expect(avLg.endsWith("bg-primary")).toBe(true);
 });
 
 test("toastVariants uses zero-warning built-in tokens, no transition-all, and appends class last across all 6 variants", () => {

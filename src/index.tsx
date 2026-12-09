@@ -1,6 +1,18 @@
 export { cn, type ClassValue } from "./cn";
 
 export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionRevealSpring,
+  type AccordionTriggerProps,
+} from "./components/Accordion";
+
+export {
   Alert,
   AlertDescription,
   AlertTitle,
@@ -10,6 +22,20 @@ export {
   type AlertTitleProps,
   type AlertVariant,
 } from "./components/Alert";
+
+export {
+  Avatar,
+  AvatarBadge,
+  AvatarGroup,
+  AvatarGroupCount,
+  avatarVariants,
+  type AvatarBadgeProps,
+  type AvatarGroupCountProps,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarStatus,
+} from "./components/Avatar";
 
 export {
   Badge,
@@ -45,6 +71,16 @@ export {
 } from "./components/Card";
 
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
+
+export {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  type CollapsibleRevealSpring,
+  type CollapsibleTriggerProps,
+} from "./components/Collapsible";
 
 export {
   Empty,
@@ -122,6 +158,13 @@ export {
   type SliderProps,
   type SliderValue,
 } from "./components/Slider";
+
+export {
+  Spinner,
+  spinnerVariants,
+  type SpinnerProps,
+  type SpinnerSize,
+} from "./components/Spinner";
 
 export { Switch, type SwitchProps, type SwitchSize } from "./components/Switch";
 
