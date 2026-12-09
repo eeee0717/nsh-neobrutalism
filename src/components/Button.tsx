@@ -1,6 +1,7 @@
 import { split, Text, type ViewStyle } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
 export type ButtonSize =
@@ -67,7 +68,7 @@ export function Button(props: ButtonProps) {
   return (
     <BaseButton
       {...rest}
-      style={own.style !== undefined ? [SCOPED_TRANSITION_STYLE, own.style] : SCOPED_TRANSITION_STYLE}
+      style={mergeStyleProps(SCOPED_TRANSITION_STYLE, own.style)}
       class={buttonVariants({
         variant: own.variant,
         size: own.size,

@@ -1,18 +1,5 @@
-import { expect, open, test, type App } from "nsh/test";
-import { snap } from "./helpers/visual";
-
-async function isHeadless(app: App): Promise<boolean> {
-  try {
-    await app.screenshot(null);
-    return false;
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (message.includes("needs a real platform")) {
-      return true;
-    }
-    throw error;
-  }
-}
+import { expect, open, test } from "nsh/test";
+import { isRealTarget, snap } from "./helpers/visual";
 
 test("Select renders placeholder/defaultValue, selects items in uncontrolled and controlled modes, and respects disabled/invalid", async () => {
   const app = await open("./fixtures/select.tsx", {
@@ -150,7 +137,7 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   // `nsh-platform-macos 0.9.0` mounts Select popups in a NonactivatingPanel where synthetic
   // `app.type` keystrokes drop before reaching the FieldEditor; run live search filtering
   // assertions in headless mode while verifying open popup + selection on both modes.
-  if (await isHeadless(app)) {
+  if (!(await isRealTarget(app))) {
     await app.type("id:fruit-search", "man");
     expect(app.texts()).toContain("Query: man");
     expect(app.texts()).toContain("Mango");

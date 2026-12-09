@@ -14,6 +14,7 @@ import {
 } from "nsh";
 import { Progress as BaseProgress, type ProgressProps as BaseProgressProps } from "nsh/base";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 export interface ProgressProps extends BaseProgressProps {
   /** Minimum value for progress normalization (default `0`). */
@@ -65,15 +66,6 @@ function indicatorBorderClass(percentage: number, indeterminate: boolean): strin
     return "border-r-2 border-border";
   }
   return percentage > 0 && percentage < 100 ? "border-r-2 border-border" : "";
-}
-
-function mergeViewStyles(
-  base: StyleProp<ViewStyle> | undefined,
-  override: StyleProp<ViewStyle> | undefined,
-): StyleProp<ViewStyle> | undefined {
-  if (base === undefined) return override;
-  if (override === undefined) return base;
-  return [base, override];
 }
 
 const ProgressContext = context<ProgressContextValue>({
@@ -221,7 +213,7 @@ export function ProgressTrack(props: ProgressTrackProps): JSX.Element {
     <View
       {...rest}
       class={cn(TRACK_BASE_CLASSES, ctx.trackClass(), own.class)}
-      style={mergeViewStyles(ctx.trackStyle(), own.style)}
+      style={mergeStyleProps(ctx.trackStyle(), own.style)}
     >
       {own.children !== undefined ? own.children : <ProgressIndicator />}
     </View>
@@ -247,9 +239,9 @@ export function ProgressIndicator(props: ProgressIndicatorProps): JSX.Element {
         ctx.indicatorClass(),
         own.class,
       )}
-      style={mergeViewStyles(
+      style={mergeStyleProps(
         widthStyle(),
-        mergeViewStyles(ctx.indicatorStyle(), own.style),
+        mergeStyleProps(ctx.indicatorStyle(), own.style),
       )}
     />
   );
