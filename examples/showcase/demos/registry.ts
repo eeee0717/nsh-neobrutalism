@@ -11,6 +11,7 @@ import { CarouselDemo } from "./carousel";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
 import { ComboboxDemo } from "./combobox";
+import { CommandDemo } from "./command";
 import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
@@ -26,6 +27,7 @@ import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
 import { SheetDemo } from "./sheet";
+import { SidebarDemo } from "./sidebar";
 import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SpinnerDemo } from "./spinner";
@@ -174,6 +176,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: ComboboxDemo,
   },
   {
+    id: "command",
+    name: "Command",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Searchable command menu and centered CommandDialog modal with shortcuts, loading, and keyboard navigation.",
+    demo: CommandDemo,
+  },
+  {
     id: "context-menu",
     name: "ContextMenu",
     category: "Overlays",
@@ -292,6 +302,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Edge-docked modal panel supporting all four sides, focus trapping, and detents.",
     demo: SheetDemo,
+  },
+  {
+    id: "sidebar",
+    name: "Sidebar",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "23-part collapsible application shell with left/right sides, variants, Mod+B shortcut, and mobile Sheet fallback.",
+    demo: SidebarDemo,
   },
   {
     id: "skeleton",
