@@ -29,6 +29,8 @@
       "path": "../..",
       "exports": {
         "nsh-neobrutalism": "src/index.tsx",
+        "nsh-neobrutalism/alert": "src/components/Alert.tsx",
+        "nsh-neobrutalism/badge": "src/components/Badge.tsx",
         "nsh-neobrutalism/button": "src/components/Button.tsx",
         "nsh-neobrutalism/card": "src/components/Card.tsx",
         "nsh-neobrutalism/checkbox": "src/components/Checkbox.tsx",
@@ -39,6 +41,7 @@
         "nsh-neobrutalism/progress": "src/components/Progress.tsx",
         "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
+        "nsh-neobrutalism/skeleton": "src/components/Skeleton.tsx",
         "nsh-neobrutalism/slider": "src/components/Slider.tsx",
         "nsh-neobrutalism/switch": "src/components/Switch.tsx",
         "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",

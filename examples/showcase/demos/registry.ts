@@ -1,4 +1,6 @@
 import type { JSX } from "nsh";
+import { AlertDemo } from "./alert";
+import { BadgeDemo } from "./badge";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
@@ -8,6 +10,7 @@ import { KbdDemo } from "./kbd";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
+import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
@@ -54,6 +57,22 @@ export interface DemoEntry {
 
 /** Central registry of all Showcase component demos. */
 export const DEMO_REGISTRY: readonly DemoEntry[] = [
+  {
+    id: "alert",
+    name: "Alert",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Status banner with role=alert, 4px shadow, and optional icon.",
+    demo: AlertDemo,
+  },
+  {
+    id: "badge",
+    name: "Badge",
+    category: "Data Display",
+    milestone: "v0.1",
+    description: "Static or interactive status tag with button and link modes.",
+    demo: BadgeDemo,
+  },
   {
     id: "button",
     name: "Button",
@@ -125,6 +144,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
     demo: SelectDemo,
+  },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    category: "Feedback",
+    milestone: "v0.1",
+    description: "Animated pulse placeholder hidden from assistive technologies.",
+    demo: SkeletonDemo,
   },
   {
     id: "slider",
