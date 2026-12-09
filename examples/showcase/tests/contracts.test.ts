@@ -100,6 +100,17 @@ import {
 import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
 import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
+import {
+  Sheet as SubpathSheet,
+  SheetClose as SubpathSheetClose,
+  SheetContent as SubpathSheetContent,
+  SheetDescription as SubpathSheetDescription,
+  SheetFooter as SubpathSheetFooter,
+  SheetHeader as SubpathSheetHeader,
+  SheetTitle as SubpathSheetTitle,
+  SheetTrigger as SubpathSheetTrigger,
+  sheetContentVariants,
+} from "nsh-neobrutalism/sheet";
 import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
 import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
 import {
@@ -288,6 +299,7 @@ const V02_COMPONENT_IDS = [
   "dropdown-menu",
   "hover-card",
   "popover",
+  "sheet",
   "spinner",
   "toast",
   "tooltip",
@@ -446,6 +458,15 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.RadioGroup).toBe(SubpathRadioGroup);
   expect(typeof rootBarrel.RadioGroupItem).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
+  expect(rootBarrel.Sheet).toBe(SubpathSheet);
+  expect(rootBarrel.SheetTrigger).toBe(SubpathSheetTrigger);
+  expect(rootBarrel.SheetClose).toBe(SubpathSheetClose);
+  expect(rootBarrel.SheetContent).toBe(SubpathSheetContent);
+  expect(rootBarrel.SheetHeader).toBe(SubpathSheetHeader);
+  expect(rootBarrel.SheetFooter).toBe(SubpathSheetFooter);
+  expect(rootBarrel.SheetTitle).toBe(SubpathSheetTitle);
+  expect(rootBarrel.SheetDescription).toBe(SubpathSheetDescription);
+  expect(rootBarrel.sheetContentVariants).toBe(sheetContentVariants);
   expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
   expect(rootBarrel.Slider).toBe(SubpathSlider);
   expect(rootBarrel.Spinner).toBe(SubpathSpinner);
@@ -601,6 +622,49 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("sheetContentVariants defaults to right, maps all four edges with 2px inner borders, uses zero-warning tokens, and appends class last", () => {
+  const def = sheetContentVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("bg-overlay");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("bg-background");
+  expect(def).toContain("text-foreground");
+  expect(def).toContain("border-border");
+  expect(def).toContain("border-l-2");
+  expect(def).toContain("w-80");
+  expect(def).toContain("max-w-full");
+  expect(def).toContain("p-6");
+  expect(def).toContain("gap-4");
+
+  const left = sheetContentVariants({ side: "left", class: "w-96" });
+  expect(left).toContain("border-r-2");
+  expect(left).toContain("w-80");
+  expect(left).toContain("max-w-full");
+  expect(left.endsWith("w-96")).toBe(true);
+
+  const top = sheetContentVariants({ side: "top", class: "p-8" });
+  expect(top).toContain("border-b-2");
+  expect(top).toContain("w-full");
+  expect(top.endsWith("p-8")).toBe(true);
+
+  const bottom = sheetContentVariants({ side: "bottom", class: "gap-6" });
+  expect(bottom).toContain("border-t-2");
+  expect(bottom).toContain("w-full");
+  expect(bottom.endsWith("gap-6")).toBe(true);
+
+  for (const side of ["top", "bottom", "left", "right"] as const) {
+    const classes = sheetContentVariants({ side });
+    expect(classes).not.toContain("transition-all");
+    expect(classes).not.toContain("bg-main");
+    expect(classes).not.toContain("bg-secondary-background");
+    expect(classes).not.toContain("bg-overlay");
+    expect(classes).not.toContain("#000000");
+  }
 });
 
 test("dialogContentVariants and alertDialogContentVariants use zero-warning built-in tokens, explicit centering, and append class last", () => {

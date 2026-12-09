@@ -1,0 +1,122 @@
+# Upstream `longbridge/nsh` Issues & PR Candidates
+
+Tracks bugs, platform discrepancies, and primitive gaps in `longbridge/nsh` (and `nsh-icon`) discovered while building `nsh-neobrutalism`, so the maintainer can upstream clean fixes and retire local workarounds.
+
+## Logging Protocol (for Agents)
+
+Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test` defect that requires a local workaround:
+
+1. Append a new entry under the matching section below (or update an existing entry if new evidence arrives).
+2. Include:
+   - **Status**: `Ready for PR` | `Candidate` | `Submitted` | `Fixed Upstream`
+   - **Affected `nsh` version**: exact version (e.g. `0.9.0`)
+   - **Symptom / Repro**: minimal command or TSX snippet
+   - **Upstream location & root cause**: crate/file/line if directly observed
+   - **Proposed upstream fix**: concrete change for `longbridge/nsh`
+   - **Local workaround**: where and how `nsh-neobrutalism` works around it today (so it can be cleaned up later)
+3. Highlight any newly added or updated entry in your final response to the user.
+
+---
+
+## Ready for PR
+
+### 1. `nsh-testing v0.9.0` fails to compile on `wasm32-unknown-unknown` (`nsh dev --target web` / `nsh test --target web`)
+
+- **Status**: Ready for PR
+- **Affected `nsh` version**: `0.9.0`
+- **Symptom / Repro**:
+  - In any app depending on a Rust `nshm` (e.g., `nsh-icon`), running `nsh dev --target web` or `nsh test --target web` enables `nsh-platform-web/dev`, which pulls in `nsh-testing 0.9.0` (`features = ["agent"]`) on `wasm32-unknown-unknown`.
+  - Fails with `error[E0599]: &screen::Screen is not an iterator` in `nsh-testing-0.9.0/src/screen.rs:2789:14` inside `hit_pointer_for`.
+- **Upstream location & root cause**:
+  - `nsh-testing/src/screen.rs` lines `3128-3129`: `Screen::chain(&self, id: NodeId) -> Vec<NodeId>` is gated with `#[cfg(not(target_arch = "wasm32"))]`, while `Screen::hit_pointer_for` (lines `2787-2793`) is compiled on `wasm32` and calls `self.chain(target)`.
+- **Proposed upstream fix**:
+  - Remove `#[cfg(not(target_arch = "wasm32"))]` from `Screen::chain` in `nsh-testing/src/screen.rs` (it is pure `self.nodes` tree traversal with no non-wasm dependencies).
+- **Local workaround**:
+  - Use `make preview-web` (`nsh package --target web --run`, which uses `nsh-platform-web/browser` without `nsh-testing`) and CI `pages.yml` (`nsh package --target web`). `make test-web` is temporarily waived on `nsh 0.9.0` in Spec `#22`.
+
+---
+
+## Submitted Upstream
+
+### 2. Scoped `transition` behavior on palette / property updates
+
+- **Status**: Submitted (PR opened upstream by maintainer)
+- **Affected `nsh` version**: `0.8.1` / `0.9.0`
+- **Symptom**: `transition-all` caused noticeable color lag during runtime palette switches (`setTheme`) and interacted poorly with Neobrutalist hard shadows.
+- **Local workaround**: Components scope transitions to `150ms` `transform, box-shadow` (or `transform`) via `ViewStyle` and avoid `transition-all` (`docs/adr/0004-visual-interaction-contract.md`).
+
+---
+
+## Candidates (Evaluate for Upstream Issue / PR)
+
+### 3. Unanchored `<Overlay>` with `self-center` left-aligns on macOS
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.8.1` / `0.9.0`
+- **Symptom / Repro**: Placing `class="self-center"` on a horizontally centered unanchored `<Overlay>` (e.g. `Toaster` at `topCenter` / `bottomCenter`) docks to the left edge on macOS.
+- **Proposed upstream fix**: Align macOS `Overlay` root cross-axis layout with Web/CSS fixed positioning so `self-center` centers horizontally.
+- **Local workaround**: Use `left-0 right-0 items-center` (`docs/adr/0004-visual-interaction-contract.md`).
+
+### 4. `nsh/base` `Dialog` panel docks to `(0, 0)` instead of centering in viewport
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.8.1` / `0.9.0`
+- **Symptom / Repro**: A bare `<Dialog>` panel renders at top-left `(0, 0)` unless wrapped in an explicit viewport-filling centering container.
+- **Proposed upstream fix**: Document or provide a default centered backdrop/container convention in `nsh/base` `Dialog`.
+- **Local workaround**: `Dialog` and `AlertDialog` wrap panel content in an explicit centering overlay container (`docs/adr/0004-visual-interaction-contract.md`, Spec `#22`).
+
+### 5. `AccessibilityRole` omits `"status"`
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0`
+- **Symptom / Repro**: NSH's `AccessibilityRole` union does not include `"status"` (ARIA live status region), preventing `Spinner` or live status banners from declaring `role="status"`.
+- **Proposed upstream fix**: Add `"status"` to `AccessibilityRole` and map it to platform accessibility traits (`NSAccessibilityGroupRole` / ARIA `role="status"`).
+- **Local workaround**: `Spinner` uses `role="progressbar"` with `accessibilityState={{ busy: true }}` and default `accessibilityLabel="Loading"` (Spec `#22`).
+
+### 6. Headless `nsh/test` `viewStyle()` omits border, shadow, and radius fields
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.8.1` / `0.9.0`
+- **Symptom / Repro**: `viewStyle()` in `nsh/test` does not expose `borderWidth`, `borderColor`, `boxShadow`, or `borderRadius`, preventing headless visual-contract assertions.
+- **Proposed upstream fix**: Expose resolved border/shadow/radius properties on `nsh/test` `viewStyle()`.
+- **Local workaround**: Test `*Variants()` class outputs in pure contract tests (`tests/contracts.test.ts`) and verify rendered borders/shadows via real-target `snap()` screenshots (`docs/adr/0005-showcase-and-verification-bar.md`).
+
+### 7. `nshm` cannot auto-register default theme tokens or augment `tokens.d.ts` on `nsh add`
+
+- **Status**: Candidate (RFC / enhancement)
+- **Affected `nsh` version**: `0.8.1` / `0.9.0`
+- **Symptom / Repro**: Installing a component library `nshm` via `nsh add` does not register its theme tokens into the host app's `.nsh/types/nsh/tokens.d.ts`, causing `unknown class` build warnings if the library references custom token names without the consumer manually adding `theme.json`.
+- **Proposed upstream fix**: Allow `nshm` manifests to declare default theme tokens / token schema or merge package `theme.json` defaults into `.nsh/types`.
+- **Local workaround**: Library components target built-in NSH theme slots (`bg-primary`, `bg-secondary`, `rounded-(--radius)`, `shadow-[4px_4px_0_0_var(--border)]`) while `applyPalette()`/`applyTheme()` dual-write both NSH and Neobrutalism tokens at runtime (`docs/adr/0002-package-theme-customization-contract.md`).
+
+### 8. `nsh/base` `Sheet`: `autoFocus={true}` discrepancy between headless and real macOS
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: When opening `<Sheet open={open()} autoFocus={true}>` from keyboard (`Tab` -> `Enter`), headless `nsh test` focuses the panel's first stop immediately on open, whereas real macOS (`nsh-platform-macos 0.9.0`) keeps `NSWindow` focus on the background trigger behind the dimmed backdrop until the user presses `Tab`. Once `Tab` is pressed on macOS, focus enters the sheet panel, traps strictly inside the modal stops, and restores cleanly to the trigger on `Escape`.
+- **Proposed upstream fix**: Move `NSWindow` first-responder focus into the `Sheet` panel's first focusable node immediately on open when `autoFocus={true}`, matching headless `nsh test` and `Dialog`.
+- **Local workaround**: Forward `autoFocus={own.autoFocus ?? true}` cleanly to `nsh/base` `Sheet`, render the top-right close button first in JSX (with `zIndex: 10`) so tree Tab order matches macOS AppKit's top-to-bottom spatial key-view loop, and guard the initial modal-entry `Tab` on real targets via `isRealTarget(app)` in `examples/showcase/tests/sheet.test.tsx`.
+
+### 9. `nsh/base` `Sheet`: `SheetProps` omits `backdropTestID`
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `SheetProps`)
+- **Symptom / Repro**: Unlike `nsh/base` `DialogProps` (which exposes `backdropTestID`), `SheetProps` exposes `backdropClass` and `backdropStyle` without a `backdropTestID` prop, and its backdrop view sets `accessibility_elements_hidden(true)` with no label or role. As a result, headless `nsh/test` has no direct selector for pressing the backdrop.
+- **Proposed upstream fix**: Add `backdropTestID?: string` to `nsh/base` `SheetProps` and forward it to the backdrop view, matching `DialogProps`.
+- **Local workaround**: In `examples/showcase/tests/sheet.test.tsx`, `pressSheetBackdrop()` attempts to press a covered background control; on real macOS the synthesized pointer click hits the backdrop directly, while in headless mode `ERR_NSH_TEST_COVERED` reports the covering `view:<id>` backdrop node, which is then pressed at an uncovered corner.
+
+### 10. `nsh/base` `ToastManager` serializes `value` across the JS/Rust boundary
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `ToastManager`)
+- **Symptom / Repro**: `ToastManager.push(id, value, opts)` serializes `value` across the JS/Rust boundary, dropping `Infinity` to `null` and stripping closures (`action.onPress`, `onDismiss`) and JSX elements (`title`, `description`, `icon`).
+- **Proposed upstream fix**: Store JS toast payloads in a JS-side map keyed by `id` inside `nsh/base` `ToastManager` (or document `value` as JSON-serializable data only).
+- **Local workaround**: `createToastManager()` in `src/components/Toast.tsx` keeps rich `ToastData` payloads in a JS-side `Map<string, ToastData>`, passes only `data.id` to Rust, and prunes entries in sync with `advance().removed` and `dispose()`.
+
+### 11. `nsh/base` `ContextMenu` `rightClick` auto-focus discrepancy between headless and real macOS
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: Opening `<ContextMenu>` via pointer `rightClick` leaves keyboard focus unset in headless `nsh test` until `Home` or `ArrowDown` is pressed, whereas real macOS (`nsh-platform-macos 0.9.0`) immediately focuses the first enabled item.
+- **Proposed upstream fix**: Align initial menu-item focus after pointer-triggered `ContextMenu` open across headless `nsh test` and `nsh-platform-macos`.
+- **Local workaround**: In `examples/showcase/tests/context-menu.test.tsx`, press `Home` after `rightClick` before `ArrowDown` so keyboard navigation starts deterministically on the first enabled item on both targets.
