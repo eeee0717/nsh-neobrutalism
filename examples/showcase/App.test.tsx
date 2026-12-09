@@ -83,6 +83,7 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(v02Ids).toContain("hover-card");
   expect(v02Ids).toContain("popover");
   expect(v02Ids).toContain("spinner");
+  expect(v02Ids).toContain("toast");
   expect(v02Ids).toContain("tooltip");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
@@ -119,6 +120,12 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   expect(DEMO_REGISTRY.find((entry) => entry.id === "spinner")).toMatchObject({
     id: "spinner",
     name: "Spinner",
+    category: "Feedback",
+    milestone: "v0.2",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "toast")).toMatchObject({
+    id: "toast",
+    name: "Toast",
     category: "Feedback",
     milestone: "v0.2",
   });
@@ -216,6 +223,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-hover-card")).toBe(true);
   expect(app.shows("id:nav-popover")).toBe(true);
   expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-toast")).toBe(true);
   expect(app.shows("id:nav-tooltip")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
 
@@ -254,6 +262,9 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-alert-dialog")).toBe(true);
   expect(app.shows("id:demo-dialog")).toBe(false);
 
+  await app.press("id:nav-toast");
+  expect(app.shows("id:demo-toast")).toBe(true);
+  expect(app.shows("id:demo-alert-dialog")).toBe(false);
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-accordion")).toBe(false);
@@ -263,6 +274,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-dropdown-menu")).toBe(false);
   expect(app.shows("id:nav-popover")).toBe(false);
   expect(app.shows("id:nav-spinner")).toBe(false);
+  expect(app.shows("id:nav-toast")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 
   await app.press("id:filter-all");
@@ -277,6 +289,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-hover-card")).toBe(true);
   expect(app.shows("id:nav-popover")).toBe(true);
   expect(app.shows("id:nav-spinner")).toBe(true);
+  expect(app.shows("id:nav-toast")).toBe(true);
   expect(app.shows("id:nav-tooltip")).toBe(true);
 });
 

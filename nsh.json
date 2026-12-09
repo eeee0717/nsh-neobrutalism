@@ -37,6 +37,7 @@
     "nsh-neobrutalism/switch": "src/components/Switch.tsx",
     "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",
     "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
+    "nsh-neobrutalism/toast": "src/components/Toast.tsx",
     "nsh-neobrutalism/tooltip": "src/components/Tooltip.tsx"
   }
 }
