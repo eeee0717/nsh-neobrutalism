@@ -1,14 +1,18 @@
 # nsh-neobrutalism
 
-A Native Shell (`longbridge/nsh`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) (`neobrutalism.dev`), layered on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
+A Native Shell (`longbridge/nsh`, `nsh >= 0.8`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) (`neobrutalism.dev`), layered on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
+
+- **Tier 1 Targets (`v0.1`–`v1.0`)**: Desktop (**macOS** primary) and **Web**
+- **Deferred (post-`v1.0`)**: Mobile (`iOS` / `Android`)
+- **Out of scope**: Terminal TUI
 
 ## Design System
 
-- **Light-only Neobrutalism**: Faithful to upstream `ekmas/neobrutalism-components`, using crisp `2px` `#000000` borders (`border-2 border-border`), `4px 4px 0px 0px #000000` hard offset shadows, `5px` base radius (`--radius-base`), and `4px` hover/press displacement.
-- **Semantic Tokens**: Uses upstream tokens `main`, `main-foreground`, `background`, `secondary-background`, `foreground`, `border`, `ring`, `overlay`, and `chart-1`–`chart-5` (plus compatibility aliases for `nsh/base`).
+- **Light-only Neobrutalism**: Faithful to upstream `ekmas/neobrutalism-components` with crisp `2px` `#000000` borders, `4px 4px 0px 0px #000000` zero-blur hard offset shadows (`shadow-[4px_4px_0_0_var(--border)]`), `5px` base radius, and `150ms` scoped `transform, box-shadow` press/hover displacement.
 - **30 Built-in Palettes**:
   - **17 Monochromatic palettes**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue` (default), `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`.
   - **13 Duotone palettes**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `violet`, `fuchsia`, `rose`.
+- **Zero-Warning Theme DX**: Components map internally to NSH's built-in `default-theme.json` slots (`primary`, `secondary`, `background`, `border`, `ring`, `radius`) while `applyPalette()` / `applyTheme()` dual-write both NSH and upstream Neobrutalism tokens (`main`, `main-foreground`, `secondary-background`, `radius-base`, etc.) at runtime with zero `unknown class` build warnings.
 
 ## Installation (`nshm`)
 
@@ -16,14 +20,11 @@ A Native Shell (`longbridge/nsh`) port of [ekmas/neobrutalism-components](https:
 nsh add github:eeee0717/nsh-neobrutalism
 ```
 
-For local development inside `examples/showcase`:
+`nsh-neobrutalism` depends on the official `nsh-icon` (`^0.2`) and `nsh-icon-lucide` (`^0.2`) packages. For Web builds on macOS, ensure Homebrew `llvm` is installed (`brew install llvm`) and source `scripts/web-env.sh` when cross-compiling `nsh-icon`.
 
-```sh
-cd examples/showcase
-nsh add --path ../..
-```
+## Quick Start
 
-## Usage
+Call `applyPalette()` before `mount()` for zero-config, zero-warning Neobrutalism styling (no `theme.json` required in your app):
 
 ```tsx
 import { mount, signal, Text, View } from "nsh";
@@ -39,16 +40,23 @@ import {
   CardTitle,
 } from "nsh-neobrutalism";
 
+applyPalette(); // defaults to "blue" ("monochromatic")
+
 function App() {
   const count = signal(0);
   return (
-    <View class="flex-1 bg-secondary-background p-6">
+    <View class="flex-1 bg-secondary p-6">
       <Card>
         <CardHeader>
           <CardTitle>Neobrutalism Card</CardTitle>
           <CardDescription>Ported from ekmas/neobrutalism-components</CardDescription>
           <CardAction>
-            <Button label="Emerald" size="xs" variant="neutral" onPress={() => applyPalette("emerald")} />
+            <Button
+              label="Emerald"
+              size="xs"
+              variant="neutral"
+              onPress={() => applyPalette("emerald")}
+            />
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -66,14 +74,41 @@ function App() {
 mount(App);
 ```
 
-## Components Implemented
+To get typed `token("main")` / `token("secondary-background")` lookups in your own app code, copy [`theme.json`](./theme.json) into your app and reference `"theme": "theme.json"` in `nsh.json`. You can also customize any palette with `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
 
-- `Button` (`default`, `neutral`, `noShadow`, `reverse` variants; `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` sizes; `buttonVariants` helper)
-- `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` (`default` and `sm` sizes)
-- `theme` (`colors`, `colorModes`, `getPalette`, `defaultPalette`, `createNeobrutalismTheme`, `defaultTheme`, `applyPalette`)
+## v0.1.0 Components & Exports
+
+### Package Entry Points (`nsh.json`)
+
+- Barrel: `nsh-neobrutalism`
+- Utilities & Theme: `nsh-neobrutalism/theme`, `nsh-neobrutalism/cn`
+- Per-component subpaths: `nsh-neobrutalism/<component-kebab>`
+
+### Core Foundation (18 Components)
+
+| Category | Components & Subpath |
+|---|---|
+| Layout & Display | `Alert` (`/alert`), `Badge` (`/badge`), `Card` (`/card`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Kbd` (`/kbd`), `Skeleton` (`/skeleton`) |
+| Actions & Navigation | `Button` (`/button`), `Tabs` (`/tabs`) |
+| Form Inputs & Selection | `Checkbox` (`/checkbox`), `Input` (`/input`), `Label` (`/label`), `RadioGroup` (`/radio-group`), `Select` (`/select`), `Slider` (`/slider`), `Switch` (`/switch`), `Textarea` (`/textarea`) |
+| Feedback | `Progress` (`/progress`) |
+
+## Showcase & Development
+
+The `examples/showcase` app is a registry-driven multi-component workbench featuring category/milestone filtering, a live 30-palette switcher, and RTL toggle.
+
+```sh
+make check        # Type-check root tsconfig.json + examples/showcase
+make test         # Run headless nsh/test suite (38 tests)
+make dev-macos    # Launch macOS native showcase with hot reload
+make preview-web  # Build & serve static Web showcase (nsh package --target web --run)
+make dev-web      # Launch Web dev server (note: blocked on nsh 0.9.0 upstream nsh-testing wasm32 bug; use preview-web)
+make test-macos   # Run tests + macOS screenshots
+make test-web     # Run tests + Web screenshots
+```
 
 ## License & Attribution
 
 MIT — see [LICENSE](./LICENSE).
 
-Ported from [neobrutalism.dev](https://www.neobrutalism.dev/) ([`ekmas/neobrutalism-components`](https://github.com/ekmas/neobrutalism-components), MIT, Copyright (c) 2023 Samuel Breznjak) for [Native Shell (`longbridge/nsh`)](https://github.com/longbridge/nsh).
+Ported from [neobrutalism.dev](https://www.neobrutalism.dev/) ([`ekmas/neobrutalism-components`](https://github.com/ekmas/neobrutalism-components), MIT, Copyright (c) 2023 Samuel Breznjak) and inspired by [shadcn/ui](https://ui.shadcn.com/) (MIT), built on [Native Shell (`longbridge/nsh`)](https://github.com/longbridge/nsh) and [`native-shell/nsh-icon`](https://github.com/native-shell/nsh-icon).

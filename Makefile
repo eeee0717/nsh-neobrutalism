@@ -1,12 +1,15 @@
 export PATH := $(HOME)/.local/share/mise/shims:/opt/homebrew/bin:$(PATH)
 
-.PHONY: dev-macos dev-web check test test-macos test-web
+.PHONY: dev-macos dev-web preview-web check test test-macos test-web
 
 dev-macos:
 	cd examples/showcase && nsh dev
 
 dev-web:
 	. ./scripts/web-env.sh && cd examples/showcase && nsh dev --target web
+
+preview-web:
+	. ./scripts/web-env.sh && cd examples/showcase && nsh package --target web --run
 
 check:
 	nsh check examples/showcase -- -p tsconfig.json
