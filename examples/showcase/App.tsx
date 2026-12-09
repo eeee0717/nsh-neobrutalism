@@ -44,6 +44,7 @@ function OverviewSection(props: {
   const writingDirection = () => (props.isRtl() ? "rtl" : "ltr") as "rtl" | "ltr";
   const v01Count = props.entries.filter((entry) => entry.milestone === "v0.1").length;
   const v02Count = props.entries.filter((entry) => entry.milestone === "v0.2").length;
+  const v03Count = props.entries.filter((entry) => entry.milestone === "v0.3").length;
 
   return (
     <View testID="demo-overview" class="gap-6">
@@ -61,7 +62,7 @@ function OverviewSection(props: {
             class="text-sm text-foreground"
             style={{ writingDirection: writingDirection() }}
           >
-            {`${props.entries.length} components registered (${v01Count} v0.1 + ${v02Count} v0.2) across functional categories.`}
+            {`${props.entries.length} components registered (${v01Count} v0.1 + ${v02Count} v0.2 + ${v03Count} v0.3) across functional categories.`}
           </Text>
           <Text
             class="text-sm font-medium text-foreground"
@@ -136,7 +137,7 @@ function App() {
             NSH Neobrutalism
           </Text>
           <Badge testID="header-milestone-badge" class="font-bold">
-            v0.2
+            v0.3
           </Badge>
         </View>
 
