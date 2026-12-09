@@ -1,5 +1,6 @@
-import { split, Text } from "nsh";
+import { split, Text, type ViewStyle } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
+import { cn } from "../cn";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
 export type ButtonSize =
@@ -19,16 +20,16 @@ export interface ButtonProps extends BaseButtonProps {
 }
 
 const BASE_CLASSES =
-  "flex flex-row items-center justify-center rounded-(--radius-base) font-medium transition-all gap-2 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
+  "flex flex-row items-center justify-center rounded-(--radius) font-medium gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   default:
-    "text-main-foreground bg-main border-2 border-border shadow-[4px_4px_0_0_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
-  noShadow: "text-main-foreground bg-main border-2 border-border",
+    "text-primary-foreground bg-primary border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+  noShadow: "text-primary-foreground bg-primary border-2 border-border",
   neutral:
-    "bg-secondary-background text-foreground border-2 border-border shadow-[4px_4px_0_0_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+    "bg-secondary text-foreground border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
   reverse:
-    "text-main-foreground bg-main border-2 border-border hover:-translate-x-[4px] hover:-translate-y-[4px] hover:shadow-[4px_4px_0_0_#000000] active:-translate-x-[4px] active:-translate-y-[4px] active:shadow-[4px_4px_0_0_#000000]",
+    "text-primary-foreground bg-primary border-2 border-border hover:-translate-x-[4px] hover:-translate-y-[4px] hover:shadow-[4px_4px_0_0_var(--border)] active:-translate-x-[4px] active:-translate-y-[4px] active:shadow-[4px_4px_0_0_var(--border)]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -42,6 +43,12 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   "icon-lg": "size-11",
 };
 
+// Scope displacement transitions away from `background-color` so palette switches snap immediately.
+const SCOPED_TRANSITION_STYLE: ViewStyle = {
+  transitionProperty: "transform, box-shadow",
+  transitionDuration: 150,
+};
+
 /** Compute Neobrutalism button Tailwind classes for a given variant and size. */
 export function buttonVariants(options?: {
   variant?: ButtonVariant;
@@ -50,16 +57,17 @@ export function buttonVariants(options?: {
 }): string {
   const variant = options?.variant ?? "default";
   const size = options?.size ?? "default";
-  return `${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${options?.class ?? ""}`.trim();
+  return cn(BASE_CLASSES, VARIANT_CLASSES[variant], SIZE_CLASSES[size], options?.class);
 }
 
 /** Neobrutalist pressable button ported from `ekmas/neobrutalism-components` over `nsh/base`. */
 export function Button(props: ButtonProps) {
-  const [own, rest] = split(props, ["variant", "size", "label", "class", "children"]);
+  const [own, rest] = split(props, ["variant", "size", "label", "class", "style", "children"]);
 
   return (
     <BaseButton
       {...rest}
+      style={own.style !== undefined ? [SCOPED_TRANSITION_STYLE, own.style] : SCOPED_TRANSITION_STYLE}
       class={buttonVariants({
         variant: own.variant,
         size: own.size,

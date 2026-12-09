@@ -36,7 +36,8 @@ export type DuotoneColorName =
   | "fuchsia"
   | "rose";
 
-export type ColorPalette = {
+/** Color palette preset defining main, background, and chart colors. */
+export type Palette = {
   name: string;
   main: string;
   bg: string;
@@ -47,6 +48,73 @@ export type ColorPalette = {
   chart5: string;
 };
 
+/** Minimal custom palette input; omitted chart colors default to the blue palette. */
+export type PaletteInput = {
+  main: string;
+  bg: string;
+  name?: string;
+  chart1?: string;
+  chart2?: string;
+  chart3?: string;
+  chart4?: string;
+  chart5?: string;
+};
+
+/** Optional global theme overrides applied on top of a palette. */
+export type ThemeOverrides = {
+  radius?: number | string;
+  border?: string;
+  foreground?: string;
+  mainForeground?: string;
+  secondaryBackground?: string;
+  overlay?: string;
+  destructive?: string;
+  fontSans?: string;
+  fontMono?: string;
+};
+
+declare module "nsh" {
+  interface Tokens {
+    background: string;
+    "secondary-background": string;
+    main: string;
+    foreground: string;
+    "main-foreground": string;
+    border: string;
+    ring: string;
+    overlay: string;
+    "chart-1": string;
+    "chart-2": string;
+    "chart-3": string;
+    "chart-4": string;
+    "chart-5": string;
+    "chart-active-dot": string;
+    primary: string;
+    "primary-foreground": string;
+    card: string;
+    "card-foreground": string;
+    secondary: string;
+    "secondary-foreground": string;
+    muted: string;
+    "muted-foreground": string;
+    accent: string;
+    "accent-foreground": string;
+    destructive: string;
+    "destructive-foreground": string;
+    input: string;
+    popover: string;
+    "popover-foreground": string;
+    "radius-base": number;
+    radius: number;
+    "box-shadow-x": number;
+    "box-shadow-y": number;
+    "reverse-box-shadow-x": number;
+    "reverse-box-shadow-y": number;
+    "font-sans": string;
+    "font-mono": string;
+  }
+}
+
 export const colorModes: { value: ColorMode; label: string }[] = [
   { value: "monochromatic", label: "Monochromatic" },
   { value: "duotone", label: "Duotone" },
@@ -56,7 +124,7 @@ export const DEFAULT_COLOR_MODE: ColorMode = "monochromatic";
 export const DEFAULT_COLOR_NAME = "blue";
 
 // Palettes ported from ekmas/neobrutalism-components (src/data/colors.ts).
-const monochromatic: ColorPalette[] = [
+const monochromatic: Palette[] = [
   {
     name: "red",
     main: "hsl(359, 100%, 69%)",
@@ -229,7 +297,7 @@ const monochromatic: ColorPalette[] = [
   },
 ];
 
-const duotone: ColorPalette[] = [
+const duotone: Palette[] = [
   {
     name: "red",
     main: "hsl(359, 100%, 69%)",
@@ -362,65 +430,106 @@ const duotone: ColorPalette[] = [
   },
 ];
 
-export const colors: Record<ColorMode, ColorPalette[]> = {
+export const colors: Record<ColorMode, Palette[]> = {
   monochromatic,
   duotone,
 };
 
-export function getPalette(mode: ColorMode, name: string): ColorPalette | undefined {
+/** Look up a built-in palette by color mode and name. */
+export function getPalette(mode: ColorMode, name: string): Palette | undefined {
   return colors[mode].find((palette) => palette.name === name);
 }
 
-export const defaultPalette: ColorPalette = getPalette(
+export const defaultPalette: Palette = getPalette(
   DEFAULT_COLOR_MODE,
   DEFAULT_COLOR_NAME,
 )!;
 
-/** Build an NSH light-only `Theme` object from a Neobrutalism `ColorPalette`. */
-export function createNeobrutalismTheme(palette: ColorPalette): Theme {
+function resolvePalette(input: Palette | PaletteInput): Palette {
+  return {
+    name: input.name ?? "custom",
+    main: input.main,
+    bg: input.bg,
+    chart1: input.chart1 ?? defaultPalette.chart1,
+    chart2: input.chart2 ?? defaultPalette.chart2,
+    chart3: input.chart3 ?? defaultPalette.chart3,
+    chart4: input.chart4 ?? defaultPalette.chart4,
+    chart5: input.chart5 ?? defaultPalette.chart5,
+  };
+}
+
+function normalizeRadius(radius: number | string | undefined): string {
+  if (radius === undefined) {
+    return "5px";
+  }
+  return typeof radius === "number" ? `${radius}px` : radius;
+}
+
+/** Build an NSH light-only `Theme` object from a Neobrutalism `Palette` or `PaletteInput`. */
+export function createNeobrutalismTheme(
+  paletteInput: Palette | PaletteInput = defaultPalette,
+  overrides?: ThemeOverrides,
+): Theme {
+  const palette = resolvePalette(paletteInput);
+  const border = overrides?.border ?? "#000000";
+  const foreground = overrides?.foreground ?? "#000000";
+  const mainForeground = overrides?.mainForeground ?? "#000000";
+  const secondaryBackground = overrides?.secondaryBackground ?? "#FFFFFF";
+  const overlay = overrides?.overlay ?? "rgba(0, 0, 0, 0.8)";
+  const destructive = overrides?.destructive ?? "#FF4D50";
+  const radius = normalizeRadius(overrides?.radius);
+
+  const themeVars: Record<string, string | number> = {
+    "radius-base": radius,
+    radius,
+    "box-shadow-x": "4px",
+    "box-shadow-y": "4px",
+    "reverse-box-shadow-x": "-4px",
+    "reverse-box-shadow-y": "-4px",
+  };
+  if (overrides?.fontSans !== undefined) {
+    themeVars["font-sans"] = overrides.fontSans;
+  }
+  if (overrides?.fontMono !== undefined) {
+    themeVars["font-mono"] = overrides.fontMono;
+  }
+
   const vars: Record<string, string | number> = {
     background: palette.bg,
-    "secondary-background": "#FFFFFF",
+    "secondary-background": secondaryBackground,
     main: palette.main,
-    foreground: "#000000",
-    "main-foreground": "#000000",
-    border: "#000000",
-    ring: "#000000",
-    overlay: "rgba(0, 0, 0, 0.8)",
+    foreground,
+    "main-foreground": mainForeground,
+    border,
+    ring: border,
+    overlay,
     "chart-1": palette.chart1,
     "chart-2": palette.chart2,
     "chart-3": palette.chart3,
     "chart-4": palette.chart4,
     "chart-5": palette.chart5,
-    "chart-active-dot": "#000000",
+    "chart-active-dot": border,
     // Compatibility aliases for shadcn/NSH base consumers
     primary: palette.main,
-    "primary-foreground": "#000000",
+    "primary-foreground": mainForeground,
     card: palette.bg,
-    "card-foreground": "#000000",
-    secondary: "#FFFFFF",
-    "secondary-foreground": "#000000",
-    muted: "#FFFFFF",
-    "muted-foreground": "#000000",
+    "card-foreground": foreground,
+    secondary: secondaryBackground,
+    "secondary-foreground": foreground,
+    muted: secondaryBackground,
+    "muted-foreground": foreground,
     accent: palette.main,
-    "accent-foreground": "#000000",
-    destructive: "#FF4D50",
+    "accent-foreground": mainForeground,
+    destructive,
     "destructive-foreground": "#000000",
-    input: "#000000",
-    popover: "#FFFFFF",
-    "popover-foreground": "#000000",
+    input: border,
+    popover: secondaryBackground,
+    "popover-foreground": foreground,
   };
 
   return {
     cssVars: {
-      theme: {
-        "radius-base": "5px",
-        radius: "5px",
-        "box-shadow-x": "4px",
-        "box-shadow-y": "4px",
-        "reverse-box-shadow-x": "-4px",
-        "reverse-box-shadow-y": "-4px",
-      },
+      theme: themeVars,
       light: vars,
       // Light-only design system: mirror light tokens into dark so system dark mode does not override them.
       dark: { ...vars },
@@ -432,13 +541,24 @@ export const defaultTheme: Theme = createNeobrutalismTheme(defaultPalette);
 
 /** Apply one of the 17 monochromatic or 13 duotone Neobrutalism palettes at runtime. */
 export function applyPalette(
-  name: string,
+  name: string = DEFAULT_COLOR_NAME,
   mode: ColorMode = DEFAULT_COLOR_MODE,
-): ColorPalette | undefined {
+  overrides?: ThemeOverrides,
+): Palette | undefined {
   const palette = getPalette(mode, name);
   if (!palette) {
     return undefined;
   }
-  setTheme(createNeobrutalismTheme(palette));
+  setTheme(createNeobrutalismTheme(palette, overrides));
   return palette;
+}
+
+/** Apply a built-in `Palette` or custom `PaletteInput` with optional `ThemeOverrides`. */
+export function applyTheme(
+  palette: Palette | PaletteInput = defaultPalette,
+  overrides?: ThemeOverrides,
+): Theme {
+  const theme = createNeobrutalismTheme(palette, overrides);
+  setTheme(theme);
+  return theme;
 }

@@ -1,4 +1,6 @@
 .nsh/
+.test-shots/
+examples/showcase/.test-shots/
 target/
 node_modules/
 .DS_Store

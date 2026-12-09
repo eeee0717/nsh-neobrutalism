@@ -2,8 +2,15 @@
   "name": "nsh-neobrutalism",
   "version": "0.1.0",
   "nsh": ">=0.8",
+  "dependencies": {
+    "nsh-icon": "^0.2",
+    "nsh-icon-lucide": "^0.2"
+  },
   "exports": {
     "nsh-neobrutalism": "src/index.tsx",
-    "nsh-neobrutalism/theme": "src/theme.ts"
+    "nsh-neobrutalism/theme": "src/theme.ts",
+    "nsh-neobrutalism/cn": "src/cn.ts",
+    "nsh-neobrutalism/button": "src/components/Button.tsx",
+    "nsh-neobrutalism/card": "src/components/Card.tsx"
   }
 }

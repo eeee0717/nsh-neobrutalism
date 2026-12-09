@@ -1,3 +1,5 @@
+export { cn, type ClassValue } from "./cn";
+
 export {
   Button,
   buttonVariants,
@@ -26,6 +28,7 @@ export {
 
 export {
   applyPalette,
+  applyTheme,
   colorModes,
   colors,
   createNeobrutalismTheme,
@@ -35,7 +38,9 @@ export {
   defaultTheme,
   getPalette,
   type ColorMode,
-  type ColorPalette,
   type DuotoneColorName,
   type MonochromaticColorName,
+  type Palette,
+  type PaletteInput,
+  type ThemeOverrides,
 } from "./theme";

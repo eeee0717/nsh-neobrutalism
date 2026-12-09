@@ -1,0 +1,23 @@
+export PATH := /Users/eeee/.local/share/mise/shims:/opt/homebrew/bin:$(PATH)
+
+.PHONY: dev-macos dev-web check test test-macos test-web
+
+dev-macos:
+	cd examples/showcase && nsh dev
+
+dev-web:
+	. ./scripts/web-env.sh && cd examples/showcase && nsh dev --target web
+
+check:
+	nsh check examples/showcase -- -p tsconfig.json
+	nsh check examples/showcase
+
+test:
+	cd examples/showcase && nsh test
+
+test-macos:
+	@for f in examples/showcase/tests/fixtures/*.tsx; do mkdir -p examples/showcase/.test-shots/macos/$$(basename $$f .tsx); done
+	cd examples/showcase && NSH_TEST_TARGET=macos nsh test --target macos
+
+test-web:
+	. ./scripts/web-env.sh && for f in examples/showcase/tests/fixtures/*.tsx; do mkdir -p examples/showcase/.test-shots/web/$$(basename $$f .tsx); done && cd examples/showcase && NSH_TEST_TARGET=web nsh test --target web
