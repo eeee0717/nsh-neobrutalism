@@ -1,5 +1,4 @@
 import { computed, mount, Scroll, signal, Text, View } from "nsh";
-import { Popover } from "nsh/base";
 import {
   applyPalette,
   Badge,
@@ -17,6 +16,9 @@ import {
   getPalette,
   Input,
   Label,
+  Popover,
+  PopoverContent,
+  PopoverTitle,
   Switch,
   Tabs,
   TabsList,
@@ -40,6 +42,8 @@ function OverviewSection(props: {
   onSelectDemo: (id: string) => void;
 }) {
   const writingDirection = () => (props.isRtl() ? "rtl" : "ltr") as "rtl" | "ltr";
+  const v01Count = props.entries.filter((entry) => entry.milestone === "v0.1").length;
+  const v02Count = props.entries.filter((entry) => entry.milestone === "v0.2").length;
 
   return (
     <View testID="demo-overview" class="gap-6">
@@ -57,7 +61,7 @@ function OverviewSection(props: {
             class="text-sm text-foreground"
             style={{ writingDirection: writingDirection() }}
           >
-            {`${props.entries.length} v0.1 components registered across functional categories.`}
+            {`${props.entries.length} components registered (${v01Count} v0.1 + ${v02Count} v0.2) across functional categories.`}
           </Text>
           <Text
             class="text-sm font-medium text-foreground"
@@ -132,7 +136,7 @@ function App() {
             NSH Neobrutalism
           </Text>
           <Badge testID="header-milestone-badge" class="font-bold">
-            v0.1
+            v0.2
           </Badge>
         </View>
 
@@ -145,7 +149,7 @@ function App() {
             placement="bottom"
             align="end"
             offset={8}
-            popupClass="border-2 border-border rounded-(--radius) bg-background text-foreground shadow-[4px_4px_0_0_var(--border)] p-4 w-80"
+            popupClass="bg-background text-foreground w-80"
             trigger={
               <Button
                 testID="palette-trigger"
@@ -166,11 +170,11 @@ function App() {
               </Button>
             }
           >
-            <View class="gap-3">
+            <PopoverContent testID="palette-popover-content">
               <View class="flex-row items-center justify-between gap-2">
-                <Text class="text-sm font-bold text-foreground">
+                <PopoverTitle class="text-foreground">
                   30 Built-in Palettes
-                </Text>
+                </PopoverTitle>
                 <Text class="text-xs font-medium text-foreground">
                   {`${mode()} / ${paletteName()}`}
                 </Text>
@@ -213,7 +217,7 @@ function App() {
                   )}
                 </Each>
               </View>
-            </View>
+            </PopoverContent>
           </Popover>
 
           <View class="flex-row items-center rounded-(--radius) border-2 border-border bg-secondary px-2.5 h-9">
