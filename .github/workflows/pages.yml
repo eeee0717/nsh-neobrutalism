@@ -1,0 +1,79 @@
+name: Deploy Showcase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Web Showcase
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install LLVM for wasm32 build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.nsh/builds
+            ~/.nsh/nshms
+          key: ${{ runner.os }}-pages-${{ hashFiles('nsh.json', 'examples/showcase/nsh.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pages-
+
+      - name: Install nsh
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Package Web Showcase
+        env:
+          CC_wasm32_unknown_unknown: clang
+          AR_wasm32_unknown_unknown: llvm-ar
+        run: |
+          cd examples/showcase
+          nsh package --target web -o .nsh/web-dist
+          SITE_DIR="$(dirname "$(find .nsh/web-dist -name 'index.html' -print -quit)")"
+          echo "SITE_DIR=$SITE_DIR"
+          test -f "$SITE_DIR/index.html"
+          touch "$SITE_DIR/.nojekyll"
+          echo "site_dir=examples/showcase/$SITE_DIR" >> "$GITHUB_OUTPUT"
+        id: package
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.package.outputs.site_dir }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

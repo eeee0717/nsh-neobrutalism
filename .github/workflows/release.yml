@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify Tag & Publish Release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag matches nsh.json version
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PKG_VERSION="$(jq -r '.version' nsh.json)"
+          if [ "$TAG" != "v${PKG_VERSION}" ]; then
+            echo "Error: tag '$TAG' does not match nsh.json version 'v${PKG_VERSION}'" >&2
+            exit 1
+          fi
+          echo "Verified tag $TAG matches nsh.json version $PKG_VERSION"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.nsh/builds
+            ~/.nsh/nshms
+          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/showcase/nsh.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ci-
+
+      - name: Install nsh
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Type-check & Test
+        run: |
+          nsh check examples/showcase -- -p tsconfig.json
+          nsh check examples/showcase
+          cd examples/showcase
+          nsh test
+
+      - name: Create GitHub Release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --generate-notes --title "$TAG"
+          fi

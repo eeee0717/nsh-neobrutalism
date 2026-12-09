@@ -1,5 +1,10 @@
 # nsh-neobrutalism
 
+[![CI](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml)
+[![Deploy Showcase](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml)
+
+**Live Web Showcase**: https://eeee0717.github.io/nsh-neobrutalism/
+
 A Native Shell (`longbridge/nsh`, `nsh >= 0.8`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) (`neobrutalism.dev`), layered on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
 
 - **Tier 1 Targets (`v0.1`–`v1.0`)**: Desktop (**macOS** primary) and **Web**

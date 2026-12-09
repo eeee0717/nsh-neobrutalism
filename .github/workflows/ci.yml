@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-and-test:
+    name: Check & Test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.nsh/builds
+            ~/.nsh/nshms
+          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/showcase/nsh.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ci-
+
+      - name: Install nsh
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Type-check
+        run: |
+          nsh --version
+          nsh check examples/showcase -- -p tsconfig.json
+          nsh check examples/showcase
+
+      - name: Run headless tests
+        run: |
+          cd examples/showcase
+          nsh test
