@@ -58,7 +58,7 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
     expect(typeof entry?.demo).toBe("function");
   }
 
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBeGreaterThanOrEqual(2);
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
@@ -74,6 +74,10 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
   });
 
   expect(app.texts()).toContain("NSH Neobrutalism");
+  expect(app.shows("id:header-milestone-badge")).toBe(true);
+  expect(app.accessibility("id:sidebar-search")).toMatchObject({
+    role: "textbox",
+  });
   expect(app.shows("id:demo-overview")).toBe(true);
   expect(app.shows("id:demo-button")).toBe(false);
   expect(app.shows("id:demo-card")).toBe(false);
@@ -162,6 +166,10 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
   await app.press("id:nav-button");
   expect(app.texts()).toContain("Palette: monochromatic / blue");
   expect(app.texts()).toContain("RTL: Off");
+  expect(app.accessibility("id:rtl-toggle")).toMatchObject({
+    role: "switch",
+    checked: "false",
+  });
 
   // Verify LTR horizontal order before RTL toggle
   const ltrFirst = app.layout("id:demo-btn-default");
@@ -174,6 +182,10 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
   // Toggle RTL On -> flex-row order flips cleanly inside demo canvas
   await app.press("id:rtl-toggle");
   expect(app.texts()).toContain("RTL: On");
+  expect(app.accessibility("id:rtl-toggle")).toMatchObject({
+    role: "switch",
+    checked: "true",
+  });
   const rtlFirst = app.layout("id:demo-btn-default");
   const rtlSecond = app.layout("id:demo-btn-neutral");
   expect(rtlFirst).not.toBeNull();
@@ -185,6 +197,10 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
   // Toggle RTL back Off -> restores LTR order
   await app.press("id:rtl-toggle");
   expect(app.texts()).toContain("RTL: Off");
+  expect(app.accessibility("id:rtl-toggle")).toMatchObject({
+    role: "switch",
+    checked: "false",
+  });
   expect(app.layout("id:demo-btn-default")!.x).toBeLessThan(
     app.layout("id:demo-btn-neutral")!.x,
   );
@@ -193,6 +209,14 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
   await app.press("id:palette-trigger");
   expect(app.shows("id:palette-mode-monochromatic")).toBe(true);
   expect(app.shows("id:palette-mode-duotone")).toBe(true);
+  expect(app.accessibility("id:palette-mode-monochromatic")).toMatchObject({
+    role: "tab",
+    selected: true,
+  });
+  expect(app.accessibility("id:palette-mode-duotone")).toMatchObject({
+    role: "tab",
+    selected: false,
+  });
 
   expect(colors.monochromatic.length).toBe(17);
   expect(colors.duotone.length).toBe(13);
@@ -206,6 +230,10 @@ test("switches all 30 palettes via top-bar switcher and toggles native RTL on ac
 
   // Switch across all 13 duotone palettes
   await app.press("id:palette-mode-duotone");
+  expect(app.accessibility("id:palette-mode-duotone")).toMatchObject({
+    role: "tab",
+    selected: true,
+  });
   for (const palette of colors.duotone) {
     await app.press(`id:palette-color-${palette.name}`);
     expect(app.texts()).toContain(`Palette: duotone / ${palette.name}`);
