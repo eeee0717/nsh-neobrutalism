@@ -230,6 +230,34 @@ export {
 } from "./components/Empty";
 
 export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  fieldVariants,
+  type FieldContentProps,
+  type FieldDescriptionProps,
+  type FieldErrorEntry,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
+  type FieldLegendProps,
+  type FieldLegendVariant,
+  type FieldOrientation,
+  type FieldProps,
+  type FieldSeparatorProps,
+  type FieldSetProps,
+  type FieldTitleProps,
+  type FieldVariantsOptions,
+} from "./components/Field";
+
+export {
   HoverCard,
   HoverCardContent,
   type HoverCardContentProps,

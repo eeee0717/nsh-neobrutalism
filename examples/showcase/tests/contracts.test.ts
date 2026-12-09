@@ -29,6 +29,8 @@ import * as dropdownMenuSubpath from "nsh-neobrutalism/dropdown-menu";
 import { menuItemVariants } from "nsh-neobrutalism/dropdown-menu";
 import * as emptySubpath from "nsh-neobrutalism/empty";
 import { emptyMediaVariants } from "nsh-neobrutalism/empty";
+import * as fieldSubpath from "nsh-neobrutalism/field";
+import { fieldVariants } from "nsh-neobrutalism/field";
 import * as hoverCardSubpath from "nsh-neobrutalism/hover-card";
 import * as imageCardSubpath from "nsh-neobrutalism/image-card";
 import * as inputSubpath from "nsh-neobrutalism/input";
@@ -233,6 +235,7 @@ const V03_COMPONENT_IDS = [
   "calendar",
   "combobox",
   "command",
+  "field",
   "input-otp",
   "sidebar",
 ] as const;
@@ -263,6 +266,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   dialog: dialogSubpath,
   "dropdown-menu": dropdownMenuSubpath,
   empty: emptySubpath,
+  field: fieldSubpath,
   "hover-card": hoverCardSubpath,
   "image-card": imageCardSubpath,
   input: inputSubpath,
@@ -330,6 +334,7 @@ test("nsh.json declares version 0.2.0, official icon-only dependencies, and exac
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBeGreaterThanOrEqual(1);
   expect(V03_COMPONENT_IDS).toContain("command");
+  expect(V03_COMPONENT_IDS).toContain("field");
   expect(V03_COMPONENT_IDS).toContain("sidebar");
   expect(ALL_COMPONENT_IDS.length).toBe(
     V01_COMPONENT_IDS.length + V02_COMPONENT_IDS.length + V03_COMPONENT_IDS.length,
@@ -438,6 +443,7 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "buttonVariants",
     "dialogContentVariants",
     "emptyMediaVariants",
+    "fieldVariants",
     "menuItemVariants",
     "sheetContentVariants",
     "sidebarMenuButtonVariants",
@@ -470,6 +476,11 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     dialogContentVariants(),
     ...(["default", "icon"] as const).map((variant) =>
       emptyMediaVariants({ variant }),
+    ),
+    ...(["vertical", "horizontal", "responsive"] as const).flatMap((orientation) =>
+      ([false, true] as const).map((invalid) =>
+        fieldVariants({ orientation, invalid }),
+      ),
     ),
     ...(["default", "destructive"] as const).flatMap((variant) =>
       ([false, true] as const).map((inset) =>
@@ -586,6 +597,34 @@ test("emptyMediaVariants uses zero-warning built-in tokens, no transition-all, a
   expect(icon).toContain("rounded-(--radius)");
   expect(icon).toContain("shadow-[4px_4px_0_0_var(--border)]");
   expect(icon.endsWith("size-12")).toBe(true);
+});
+
+test("fieldVariants uses zero-warning built-in tokens, supports vertical/horizontal/responsive & invalid, and appends class last", () => {
+  const def = fieldVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("group");
+  expect(def).toContain("flex-col");
+  expect(def).toContain("gap-2");
+  expect(def).not.toContain("text-destructive");
+
+  const horiz = fieldVariants({
+    orientation: "horizontal",
+    invalid: true,
+    class: "items-start",
+  });
+  expect(horiz).toContain("flex-row");
+  expect(horiz).toContain("justify-between");
+  expect(horiz).toContain("gap-4");
+  expect(horiz).toContain("text-destructive");
+  expect(horiz.endsWith("items-start")).toBe(true);
+
+  const resp = fieldVariants({ orientation: "responsive", class: "mt-2" });
+  expect(resp).toContain("flex-col");
+  expect(resp.endsWith("mt-2")).toBe(true);
 });
 
 test("tabsListVariants uses zero-warning built-in tokens, supports default/line & horizontal/vertical, and appends class last", () => {

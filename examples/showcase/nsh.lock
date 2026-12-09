@@ -46,6 +46,7 @@
         "nsh-neobrutalism/dialog": "src/components/Dialog.tsx",
         "nsh-neobrutalism/dropdown-menu": "src/components/DropdownMenu.tsx",
         "nsh-neobrutalism/empty": "src/components/Empty.tsx",
+        "nsh-neobrutalism/field": "src/components/Field.tsx",
         "nsh-neobrutalism/hover-card": "src/components/HoverCard.tsx",
         "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
         "nsh-neobrutalism/input": "src/components/Input.tsx",
