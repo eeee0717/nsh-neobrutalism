@@ -149,6 +149,9 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.CardAction).toBe("function");
   expect(typeof rootBarrel.CardContent).toBe("function");
   expect(typeof rootBarrel.CardFooter).toBe("function");
+  expect(typeof rootBarrel.Input).toBe("function");
+  expect(typeof rootBarrel.Label).toBe("function");
+  expect(typeof rootBarrel.Textarea).toBe("function");
   expect("Icon" in rootBarrel).toBe(false);
 });
 

@@ -1,6 +1,9 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { InputDemo } from "./input";
+import { LabelDemo } from "./label";
+import { TextareaDemo } from "./textarea";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -59,6 +62,30 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "input",
+    name: "Input",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Single-line text input with focus-visible offset ring and invalid state.",
+    demo: InputDemo,
+  },
+  {
+    id: "label",
+    name: "Label",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
+    demo: LabelDemo,
+  },
+  {
+    id: "textarea",
+    name: "Textarea",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Multi-line text area with configurable minHeight and invalid state.",
+    demo: TextareaDemo,
   },
 ];
 

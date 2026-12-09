@@ -27,6 +27,22 @@ export {
 } from "./components/Card";
 
 export {
+  Input,
+  type InputProps,
+} from "./components/Input";
+
+export {
+  Label,
+  type LabelProps,
+  type LabelTarget,
+} from "./components/Label";
+
+export {
+  Textarea,
+  type TextareaProps,
+} from "./components/Textarea";
+
+export {
   applyPalette,
   applyTheme,
   colorModes,
