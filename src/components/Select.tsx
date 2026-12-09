@@ -9,6 +9,7 @@ import {
 import { Icon } from "nsh-icon";
 import { Check, ChevronDown, X } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 
 export type SelectSize = "default" | "sm";
 
@@ -71,9 +72,14 @@ export function Select(props: SelectProps) {
     "cleanable",
     "offset",
     "accessibilityState",
+    "accessibilityDescribedBy",
     "class",
     "onChange",
   ]);
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
 
   const internalValue = signal<string | null>(own.defaultValue ?? null);
   const currentValue = computed(() =>
@@ -86,13 +92,13 @@ export function Select(props: SelectProps) {
   const defaultTrigger = () => (
     <View
       accessibilityState={
-        own.invalid
-          ? { ...own.accessibilityState, invalid: true }
+        field.invalid() !== undefined
+          ? { invalid: field.invalid(), ...own.accessibilityState }
           : own.accessibilityState
       }
       class={cn(
         "flex flex-row items-center justify-between gap-2 w-full border-2 rounded-(--radius) bg-primary text-primary-foreground font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
-        own.invalid ? "border-destructive" : "border-border",
+        field.invalid() ? "border-destructive" : "border-border",
         TRIGGER_SIZE_CLASSES[own.size ?? "default"],
       )}
     >
@@ -140,10 +146,11 @@ export function Select(props: SelectProps) {
       cleanable={own.cleanable}
       offset={own.offset ?? 6}
       accessibilityState={
-        own.invalid
-          ? { ...own.accessibilityState, invalid: true }
+        field.invalid() !== undefined
+          ? { invalid: field.invalid(), ...own.accessibilityState }
           : own.accessibilityState
       }
+      accessibilityDescribedBy={field.describedBy()}
       class={cn("relative", own.class)}
       popupClass={cn(DEFAULT_POPUP_CLASS, own.popupClass)}
       listClass={cn(DEFAULT_LIST_CLASS, own.listClass)}

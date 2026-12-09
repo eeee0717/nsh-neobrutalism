@@ -1,6 +1,7 @@
 import { split } from "nsh";
 import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 
 export interface InputProps extends Omit<BaseInputProps, "multiline"> {
   /** Applies destructive border styling and marks the input invalid for assistive technologies. */
@@ -18,7 +19,12 @@ export function Input(props: InputProps) {
     "readonly",
     "class",
     "accessibilityState",
+    "accessibilityDescribedBy",
   ]);
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
 
   return (
     <BaseInput
@@ -27,13 +33,14 @@ export function Input(props: InputProps) {
       disabled={own.disabled}
       readonly={own.readonly || own.disabled}
       accessibilityState={
-        own.invalid !== undefined
-          ? { invalid: own.invalid, ...own.accessibilityState }
+        field.invalid() !== undefined
+          ? { invalid: field.invalid(), ...own.accessibilityState }
           : own.accessibilityState
       }
+      accessibilityDescribedBy={field.describedBy()}
       class={cn(
         INPUT_BASE_CLASSES,
-        own.invalid && "border-destructive",
+        field.invalid() && "border-destructive",
         own.class,
       )}
     />

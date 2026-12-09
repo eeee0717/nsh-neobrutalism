@@ -127,6 +127,22 @@ function TableFixture() {
             </TableBody>
           </Table>
         </View>
+
+        {/* 3. Empty TableBody leaves TableHeader bottom border intact */}
+        <Table
+          testID="table-empty"
+          containerTestID="table-empty-scroll"
+          accessibilityLabel="Empty invoices table"
+        >
+          <TableHeader testID="table-empty-header">
+            <TableRow>
+              <TableHead class="w-28 flex-none">ID</TableHead>
+              <TableHead class="flex-1">Customer</TableHead>
+              <TableHead class="w-28 flex-none justify-end">Total</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody testID="table-empty-body" />
+        </Table>
       </View>
     </Scroll>
   );

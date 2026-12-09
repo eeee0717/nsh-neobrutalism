@@ -159,6 +159,29 @@ function InputGroupFixture() {
           />
         </InputGroup>
 
+        {/* Mixed block-start + inline-start + InputGroupInput + inline-end + block-end */}
+        <InputGroup testID="ig-mixed-group">
+          <InputGroupAddon testID="ig-mixed-block-start" align="block-start">
+            <InputGroupText>Endpoint</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupAddon testID="ig-mixed-inline-start" align="inline-start">
+            <InputGroupText>https://</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput
+            testID="ig-mixed-input"
+            accessibilityLabel="Endpoint host"
+            placeholder="api.nsh.dev"
+          />
+          <InputGroupAddon testID="ig-mixed-inline-end" align="inline-end">
+            <InputGroupButton testID="ig-mixed-btn" size="xs">
+              Ping
+            </InputGroupButton>
+          </InputGroupAddon>
+          <InputGroupAddon testID="ig-mixed-block-end" align="block-end">
+            <InputGroupText>Production cluster</InputGroupText>
+          </InputGroupAddon>
+        </InputGroup>
+
         {/* Disabled InputGroup */}
         <InputGroup testID="ig-disabled-group" disabled>
           <InputGroupAddon testID="ig-disabled-addon" align="inline-start">

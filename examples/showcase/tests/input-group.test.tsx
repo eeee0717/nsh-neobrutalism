@@ -5,7 +5,7 @@ test("InputGroup supports inline/block addons, addon-press focus forwarding, typ
   const app = await open("./fixtures/input-group.tsx", {
     platform: "macos",
     width: 640,
-    height: 760,
+    height: 960,
   });
 
   expect(app.texts()).toContain("Search:  | Focus: 0 | Submitted: none");
@@ -84,6 +84,24 @@ test("InputGroup supports inline/block addons, addon-press focus forwarding, typ
   expect(blockInput).not.toBeNull();
   expect(blockInputHeader!.y).toBeLessThan(blockInput!.y);
   expect(blockInput!.height).toBeGreaterThanOrEqual(32);
+
+  // Mixed block + inline addons: block-start above, inline-start + input + inline-end side-by-side, block-end below
+  const mixedBlockStart = app.layout("id:ig-mixed-block-start");
+  const mixedInlineStart = app.layout("id:ig-mixed-inline-start");
+  const mixedInput = app.layout("id:ig-mixed-input");
+  const mixedInlineEnd = app.layout("id:ig-mixed-inline-end");
+  const mixedBlockEnd = app.layout("id:ig-mixed-block-end");
+  expect(mixedBlockStart).not.toBeNull();
+  expect(mixedInlineStart).not.toBeNull();
+  expect(mixedInput).not.toBeNull();
+  expect(mixedInlineEnd).not.toBeNull();
+  expect(mixedBlockEnd).not.toBeNull();
+  expect(mixedBlockStart!.y).toBeLessThan(mixedInput!.y);
+  expect(mixedInput!.y).toBeLessThan(mixedBlockEnd!.y);
+  expect(mixedInlineStart!.x).toBeLessThan(mixedInput!.x);
+  expect(mixedInput!.x).toBeLessThan(mixedInlineEnd!.x);
+  expect(Math.abs(mixedInlineStart!.y - mixedInlineEnd!.y)).toBeLessThan(12);
+  expect(app.layout("id:ig-mixed-group")!.clipped).toBe(false);
 
   // Pressing block-start addon focuses InputGroupTextarea
   await app.press("id:ig-block-start");

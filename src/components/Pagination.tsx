@@ -133,6 +133,14 @@ const LINK_SIZE_CLASSES: Record<PaginationLinkSize, string> = {
   "icon-lg": "size-10",
 };
 
+function PaginationIconSlot(props: { icon?: JSX.Element; fallback: JSX.Element }) {
+  return (
+    <View class="flex items-center justify-center text-foreground group-hover:text-primary-foreground">
+      {props.icon !== undefined ? props.icon : props.fallback}
+    </View>
+  );
+}
+
 /**
  * Neobrutalist Pagination supporting both NSH-idiomatic data-driven mode
  * (`totalPages` provided, backed by `nsh/base` `Pagination`) and declarative
@@ -172,33 +180,24 @@ export function Pagination(props: PaginationProps) {
       switch (item.kind) {
         case "previous":
           return (
-            <View class="flex items-center justify-center text-foreground group-hover:text-primary-foreground">
-              {own.previousIcon !== undefined ? (
-                own.previousIcon
-              ) : (
-                <Icon icon={ChevronLeft} size={16} />
-              )}
-            </View>
+            <PaginationIconSlot
+              icon={own.previousIcon}
+              fallback={<Icon icon={ChevronLeft} size={16} />}
+            />
           );
         case "next":
           return (
-            <View class="flex items-center justify-center text-foreground group-hover:text-primary-foreground">
-              {own.nextIcon !== undefined ? (
-                own.nextIcon
-              ) : (
-                <Icon icon={ChevronRight} size={16} />
-              )}
-            </View>
+            <PaginationIconSlot
+              icon={own.nextIcon}
+              fallback={<Icon icon={ChevronRight} size={16} />}
+            />
           );
         case "ellipsis":
           return (
-            <View class="flex items-center justify-center text-foreground group-hover:text-primary-foreground">
-              {own.ellipsisIcon !== undefined ? (
-                own.ellipsisIcon
-              ) : (
-                <Icon icon={Ellipsis} size={16} />
-              )}
-            </View>
+            <PaginationIconSlot
+              icon={own.ellipsisIcon}
+              fallback={<Icon icon={Ellipsis} size={16} />}
+            />
           );
         case "page":
           return <Text class={ITEM_TEXT_CLASSES}>{String(item.page)}</Text>;
@@ -371,9 +370,11 @@ export function PaginationLink(props: PaginationLinkProps) {
   );
 }
 
-/** Previous-page button/link inside a declarative `Pagination` with `ChevronLeft` Chrome Icon. */
-export function PaginationPrevious(props: PaginationPreviousProps) {
+function PaginationDirectionalLink(
+  props: PaginationPreviousProps & { direction: "previous" | "next" },
+) {
   const [own, rest] = split(props, [
+    "direction",
     "icon",
     "label",
     "size",
@@ -381,6 +382,18 @@ export function PaginationPrevious(props: PaginationPreviousProps) {
     "class",
     "children",
   ]);
+  const isPrevious = own.direction === "previous";
+  const iconEl =
+    own.icon !== undefined ? (
+      own.icon
+    ) : (
+      <Icon icon={isPrevious ? ChevronLeft : ChevronRight} size={16} />
+    );
+  const labelEl = (
+    <Text class={ITEM_TEXT_CLASSES}>
+      {own.label ?? (isPrevious ? "Previous" : "Next")}
+    </Text>
+  );
 
   return (
     <PaginationLink
@@ -389,62 +402,32 @@ export function PaginationPrevious(props: PaginationPreviousProps) {
       accessibilityLabel={
         own.accessibilityLabel !== undefined
           ? own.accessibilityLabel
-          : "Go to previous page"
+          : isPrevious
+            ? "Go to previous page"
+            : "Go to next page"
       }
-      class={cn("ps-2.5 pe-3", own.class)}
+      class={cn(isPrevious ? "ps-2.5 pe-3" : "ps-3 pe-2.5", own.class)}
     >
       {own.children !== undefined ? (
         wrapPrimitiveTextChildren(own.children, ITEM_TEXT_CLASSES)
       ) : (
         <View class="flex flex-row items-center gap-1 text-foreground group-hover:text-primary-foreground">
-          {own.icon !== undefined ? (
-            own.icon
-          ) : (
-            <Icon icon={ChevronLeft} size={16} />
-          )}
-          <Text class={ITEM_TEXT_CLASSES}>{own.label ?? "Previous"}</Text>
+          {isPrevious ? iconEl : labelEl}
+          {isPrevious ? labelEl : iconEl}
         </View>
       )}
     </PaginationLink>
   );
 }
 
+/** Previous-page button/link inside a declarative `Pagination` with `ChevronLeft` Chrome Icon. */
+export function PaginationPrevious(props: PaginationPreviousProps) {
+  return <PaginationDirectionalLink {...props} direction="previous" />;
+}
+
 /** Next-page button/link inside a declarative `Pagination` with `ChevronRight` Chrome Icon. */
 export function PaginationNext(props: PaginationNextProps) {
-  const [own, rest] = split(props, [
-    "icon",
-    "label",
-    "size",
-    "accessibilityLabel",
-    "class",
-    "children",
-  ]);
-
-  return (
-    <PaginationLink
-      {...rest}
-      size={own.size ?? "default"}
-      accessibilityLabel={
-        own.accessibilityLabel !== undefined
-          ? own.accessibilityLabel
-          : "Go to next page"
-      }
-      class={cn("ps-3 pe-2.5", own.class)}
-    >
-      {own.children !== undefined ? (
-        wrapPrimitiveTextChildren(own.children, ITEM_TEXT_CLASSES)
-      ) : (
-        <View class="flex flex-row items-center gap-1 text-foreground group-hover:text-primary-foreground">
-          <Text class={ITEM_TEXT_CLASSES}>{own.label ?? "Next"}</Text>
-          {own.icon !== undefined ? (
-            own.icon
-          ) : (
-            <Icon icon={ChevronRight} size={16} />
-          )}
-        </View>
-      )}
-    </PaginationLink>
-  );
+  return <PaginationDirectionalLink {...props} direction="next" />;
 }
 
 /** Ellipsis indicator inside a declarative `Pagination` with `"More pages"` accessibility label. */

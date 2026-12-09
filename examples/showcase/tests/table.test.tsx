@@ -24,6 +24,13 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
     role: "table",
     label: "Wide metrics table",
   });
+  expect(app.accessibility("id:table-empty")).toMatchObject({
+    role: "table",
+    label: "Empty invoices table",
+  });
+  expect(app.shows("id:table-empty-header")).toBe(true);
+  expect(app.layout("id:table-empty")?.clipped).toBe(false);
+  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#5294ffff");
 
   // Header & Footer use primary (#5294ffff in default blue); unselected body row uses secondary (#ffffffff)
   expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#5294ffff");

@@ -10,6 +10,7 @@ import {
 } from "nsh";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { DISPLACEMENT_RESET_CLASSES } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 import { Input, type InputProps } from "./Input";
 import { Textarea, type TextareaProps } from "./Textarea";
@@ -53,20 +54,16 @@ export interface InputGroupTextareaProps extends TextareaProps {}
 interface InputGroupContextValue {
   disabled: () => boolean;
   invalid: () => boolean;
-  hasBlockAddon: () => boolean;
   registerInput: (ref: InputRef | undefined) => void;
   focusInput: () => void;
-  registerBlockAddon: () => () => void;
   registerChildInvalid: () => () => void;
 }
 
 const InputGroupContext = context<InputGroupContextValue>({
   disabled: () => false,
   invalid: () => false,
-  hasBlockAddon: () => false,
   registerInput: () => {},
   focusInput: () => {},
-  registerBlockAddon: () => () => {},
   registerChildInvalid: () => () => {},
 });
 
@@ -89,8 +86,10 @@ export function inputGroupAddonVariants(options?: {
   return cn(ADDON_BASE_CLASSES, ADDON_ALIGN_CLASSES[align], options?.class);
 }
 
-const BUTTON_BASE_CLASSES =
-  "shadow-none flex flex-row items-center justify-center rounded-(--radius) hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none hover:opacity-90 active:opacity-80";
+const BUTTON_BASE_CLASSES = cn(
+  "flex flex-row items-center justify-center rounded-(--radius) hover:opacity-90 active:opacity-80",
+  DISPLACEMENT_RESET_CLASSES,
+);
 
 const BUTTON_SIZE_CLASSES: Record<InputGroupButtonSize, string> = {
   xs: "h-7 gap-1 px-2 text-xs",
@@ -109,11 +108,11 @@ export function inputGroupButtonVariants(options?: {
 }
 
 const GROUP_BASE_CLASSES =
-  "flex w-full min-h-10 border-2 rounded-(--radius) bg-secondary text-foreground shadow-[4px_4px_0_0_var(--border)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:opacity-50";
+  "flex flex-row flex-wrap items-center w-full min-h-10 border-2 rounded-(--radius) bg-secondary text-foreground shadow-[4px_4px_0_0_var(--border)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:opacity-50";
 
 /**
  * Unified Neobrutalist input group container with `2px` border, `4px` hard shadow,
- * `context()` propagation for `disabled`/`invalid`/block layout, and `InputRef` focus registration.
+ * `context()` propagation for `disabled`/`invalid`, and `InputRef` focus registration.
  */
 export function InputGroup(props: InputGroupProps) {
   const [own, rest] = split(props, [
@@ -125,12 +124,10 @@ export function InputGroup(props: InputGroupProps) {
   ]);
 
   let inputRef: InputRef | undefined;
-  const blockAddonCount = signal(0);
   const childInvalidCount = signal(0);
 
   const isDisabled = () => Boolean(own.disabled);
   const isInvalid = () => Boolean(own.invalid) || childInvalidCount() > 0;
-  const hasBlockAddon = () => blockAddonCount() > 0;
 
   const registerInput = (ref: InputRef | undefined) => {
     inputRef = ref;
@@ -141,16 +138,6 @@ export function InputGroup(props: InputGroupProps) {
       return;
     }
     inputRef?.focus();
-  };
-
-  const registerBlockAddon = () => {
-    blockAddonCount.update((n) => n + 1);
-    let active = true;
-    return () => {
-      if (!active) return;
-      active = false;
-      blockAddonCount.update((n) => Math.max(0, n - 1));
-    };
   };
 
   const registerChildInvalid = () => {
@@ -168,10 +155,8 @@ export function InputGroup(props: InputGroupProps) {
       value={{
         disabled: isDisabled,
         invalid: isInvalid,
-        hasBlockAddon,
         registerInput,
         focusInput,
-        registerBlockAddon,
         registerChildInvalid,
       }}
     >
@@ -181,7 +166,6 @@ export function InputGroup(props: InputGroupProps) {
         {...rest}
         class={cn(
           GROUP_BASE_CLASSES,
-          hasBlockAddon() ? "flex-col items-stretch" : "flex-row items-center",
           isInvalid() ? "border-destructive" : "border-border",
           own.class,
         )}
@@ -208,15 +192,6 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
   const ctx = InputGroupContext();
   const align = (): InputGroupAddonAlign => own.align ?? "inline-start";
   const isDisabled = () => Boolean(own.disabled) || ctx.disabled();
-
-  effect(() => {
-    const currentAlign = align();
-    if (currentAlign === "block-start" || currentAlign === "block-end") {
-      const unregister = ctx.registerBlockAddon();
-      return unregister;
-    }
-    return undefined;
-  });
 
   return (
     <View
@@ -289,14 +264,15 @@ export function InputGroupText(props: InputGroupTextProps) {
   );
 }
 
-/** Single-line `Input` stripped of outer border/shadow so it sits flush inside `InputGroup`. */
-export function InputGroupInput(props: InputGroupInputProps) {
-  const [own, rest] = split(props, [
-    "ref",
-    "disabled",
-    "invalid",
-    "class",
-  ]);
+interface InputGroupControlProps {
+  ref?: InputRef | ((ref: InputRef) => void);
+  disabled?: boolean;
+  invalid?: boolean;
+  class?: string;
+}
+
+function useInputGroupControl<T extends InputGroupControlProps>(props: T) {
+  const [own, rest] = split(props, ["ref", "disabled", "invalid", "class"]);
   const ctx = InputGroupContext();
   const isDisabled = () => Boolean(own.disabled) || ctx.disabled();
   const isInvalid = () => Boolean(own.invalid) || ctx.invalid();
@@ -319,64 +295,47 @@ export function InputGroupInput(props: InputGroupInputProps) {
     }
   };
 
-  return (
-    <Input
-      {...rest}
-      ref={handleRef}
-      disabled={isDisabled()}
-      invalid={isInvalid()}
-      class={cn(
-        ctx.hasBlockAddon() ? "w-full" : "flex-1 min-w-0",
-        "h-9 border-0 rounded-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0",
+  return {
+    rest,
+    handleRef,
+    isDisabled,
+    isInvalid,
+    resolvedClass: (controlClasses: string) =>
+      cn(
+        "flex-1 min-w-0 border-0 rounded-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0",
+        controlClasses,
         ctx.disabled() && "disabled:opacity-100",
         own.class,
-      )}
+      ),
+  };
+}
+
+/** Single-line `Input` stripped of outer border/shadow so it sits flush inside `InputGroup`. */
+export function InputGroupInput(props: InputGroupInputProps) {
+  const control = useInputGroupControl(props);
+
+  return (
+    <Input
+      {...control.rest}
+      ref={control.handleRef}
+      disabled={control.isDisabled()}
+      invalid={control.isInvalid()}
+      class={control.resolvedClass("h-9")}
     />
   );
 }
 
 /** Multi-line `Textarea` stripped of outer border/shadow so it sits flush inside `InputGroup`. */
 export function InputGroupTextarea(props: InputGroupTextareaProps) {
-  const [own, rest] = split(props, [
-    "ref",
-    "disabled",
-    "invalid",
-    "class",
-  ]);
-  const ctx = InputGroupContext();
-  const isDisabled = () => Boolean(own.disabled) || ctx.disabled();
-  const isInvalid = () => Boolean(own.invalid) || ctx.invalid();
-
-  effect(() => {
-    if (own.invalid) {
-      return ctx.registerChildInvalid();
-    }
-    return undefined;
-  });
-
-  cleanup(() => {
-    ctx.registerInput(undefined);
-  });
-
-  const handleRef = (node: InputRef) => {
-    ctx.registerInput(node);
-    if (typeof own.ref === "function") {
-      own.ref(node);
-    }
-  };
+  const control = useInputGroupControl(props);
 
   return (
     <Textarea
-      {...rest}
-      ref={handleRef}
-      disabled={isDisabled()}
-      invalid={isInvalid()}
-      class={cn(
-        ctx.hasBlockAddon() ? "w-full" : "flex-1 min-w-0",
-        "min-h-20 border-0 rounded-none bg-transparent shadow-none py-2.5 focus-visible:ring-0 focus-visible:ring-offset-0",
-        ctx.disabled() && "disabled:opacity-100",
-        own.class,
-      )}
+      {...control.rest}
+      ref={control.handleRef}
+      disabled={control.isDisabled()}
+      invalid={control.isInvalid()}
+      class={control.resolvedClass("min-h-20 py-2.5")}
     />
   );
 }

@@ -14,7 +14,9 @@ import {
   FieldTitle,
 } from "nsh-neobrutalism/field";
 import { Input } from "nsh-neobrutalism/input";
+import { Select } from "nsh-neobrutalism/select";
 import { Switch } from "nsh-neobrutalism/switch";
+import { Textarea } from "nsh-neobrutalism/textarea";
 import { applyPalette } from "nsh-neobrutalism/theme";
 
 function FieldFixture() {
@@ -24,6 +26,7 @@ function FieldFixture() {
 
   const email = signal("");
   const submittedInvalid = signal(false);
+  const autoInvalid = signal(false);
   const alertsEnabled = signal(true);
   const compactOptIn = signal(false);
   const rtl = signal(false);
@@ -188,6 +191,50 @@ function FieldFixture() {
 
             {/* Empty FieldError should render nothing */}
             <FieldError testID="field-empty-error" errors={[undefined, { message: "" }]} />
+
+            {/* Automatic Field -> control propagation (no explicit invalid / accessibilityDescribedBy) */}
+            <Field
+              testID="field-auto"
+              accessibilityLabel="Username field"
+              invalid={autoInvalid()}
+            >
+              <FieldLabel testID="field-auto-label">Username</FieldLabel>
+              <Input
+                testID="field-auto-input"
+                accessibilityLabel="Username input"
+                defaultValue="ada"
+              />
+              <FieldDescription testID="field-auto-desc">
+                Choose a unique handle.
+              </FieldDescription>
+              <FieldError
+                testID="field-auto-error"
+                errors={autoInvalid() ? [{ message: "Handle is already taken." }] : []}
+              />
+            </Field>
+
+            <Field
+              testID="field-auto-extra"
+              accessibilityLabel="Bio field"
+              invalid={autoInvalid()}
+            >
+              <FieldLabel>Bio & Role</FieldLabel>
+              <Textarea
+                testID="field-auto-textarea"
+                accessibilityLabel="Bio textarea"
+                defaultValue="Engineer"
+              />
+              <Select
+                testID="field-auto-select"
+                accessibilityLabel="Role select"
+                placeholder="Select role"
+                items={[
+                  { value: "admin", title: "Admin" },
+                  { value: "member", title: "Member" },
+                ]}
+              />
+              <FieldDescription>Public workspace profile.</FieldDescription>
+            </Field>
           </FieldGroup>
         </FieldSet>
 
@@ -204,6 +251,13 @@ function FieldFixture() {
             size="sm"
             variant="neutral"
             onPress={() => submittedInvalid.set(false)}
+          />
+          <Button
+            testID="field-auto-invalid-btn"
+            label="Toggle Auto Invalid"
+            size="sm"
+            variant="neutral"
+            onPress={() => autoInvalid.update((v) => !v)}
           />
           <Button
             testID="field-rtl-btn"
