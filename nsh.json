@@ -14,6 +14,10 @@
     "nsh-neobrutalism/badge": "src/components/Badge.tsx",
     "nsh-neobrutalism/button": "src/components/Button.tsx",
     "nsh-neobrutalism/card": "src/components/Card.tsx",
+    "nsh-neobrutalism/empty": "src/components/Empty.tsx",
+    "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
+    "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
+    "nsh-neobrutalism/select": "src/components/Select.tsx",
     "nsh-neobrutalism/skeleton": "src/components/Skeleton.tsx"
   }
 }
