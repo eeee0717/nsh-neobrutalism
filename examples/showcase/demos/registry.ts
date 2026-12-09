@@ -17,6 +17,7 @@ import { SliderDemo } from "./slider";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
+import { ToastDemo } from "./toast";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -203,6 +204,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Multi-line text area with configurable minHeight and invalid state.",
     demo: TextareaDemo,
+  },
+  {
+    id: "toast",
+    name: "Toast",
+    category: "Feedback",
+    milestone: "v0.2",
+    description: "Stacked overlay notifications with variants, promise lifecycle, hover pause, Escape, and swipe.",
+    demo: ToastDemo,
   },
 ];
 

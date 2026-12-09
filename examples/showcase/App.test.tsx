@@ -59,7 +59,10 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   }
 
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id)).toContain(
+    "toast",
+  );
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.3" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
     "image-card",
@@ -147,6 +150,11 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-card")).toBe(true);
 
   await app.press("id:filter-v0.2");
+  expect(app.shows("id:nav-button")).toBe(false);
+  expect(app.shows("id:nav-toast")).toBe(true);
+  expect(app.shows("id:sidebar-empty")).toBe(false);
+
+  await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:sidebar-empty")).toBe(true);
 

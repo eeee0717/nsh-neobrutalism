@@ -23,6 +23,18 @@ import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
 import { Tabs as SubpathTabs, tabsListVariants } from "nsh-neobrutalism/tabs";
 import { Textarea as SubpathTextarea } from "nsh-neobrutalism/textarea";
 import {
+  createToastManager,
+  toast,
+  Toast as SubpathToast,
+  ToastAction as SubpathToastAction,
+  ToastClose as SubpathToastClose,
+  ToastDescription as SubpathToastDescription,
+  Toaster as SubpathToaster,
+  ToastTitle as SubpathToastTitle,
+  toastVariants,
+  useToastManager,
+} from "nsh-neobrutalism/toast";
+import {
   applyPalette,
   applyTheme,
   colors,
@@ -174,7 +186,11 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-case subpath exports", () => {
+const V02_COMPONENT_IDS = ["toast"] as const;
+
+const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
+
+test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
   expect(pkgManifest.dependencies).toMatchObject({
     "nsh-icon": "^0.2",
     "nsh-icon-lucide": "^0.2",
@@ -184,7 +200,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
     "nsh-neobrutalism",
     "nsh-neobrutalism/theme",
     "nsh-neobrutalism/cn",
-    ...V01_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
+    ...ALL_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
@@ -263,20 +279,40 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
 
   expect(rootBarrel.Textarea).toBe(SubpathTextarea);
 
+  expect(rootBarrel.Toaster).toBe(SubpathToaster);
+  expect(rootBarrel.Toast).toBe(SubpathToast);
+  expect(rootBarrel.ToastTitle).toBe(SubpathToastTitle);
+  expect(rootBarrel.ToastDescription).toBe(SubpathToastDescription);
+  expect(rootBarrel.ToastAction).toBe(SubpathToastAction);
+  expect(rootBarrel.ToastClose).toBe(SubpathToastClose);
+  expect(rootBarrel.toastVariants).toBe(toastVariants);
+  expect(rootBarrel.createToastManager).toBe(createToastManager);
+  expect(rootBarrel.useToastManager).toBe(useToastManager);
+  expect(rootBarrel.toast).toBe(toast);
+
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
   expect("Search" in rootBarrel).toBe(false);
   expect("X" in rootBarrel).toBe(false);
+  expect("CircleCheck" in rootBarrel).toBe(false);
+  expect("LoaderCircle" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all 18 v0.1 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all v0.1 and v0.2 components with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
   expect(new Set(ids).size).toBe(ids.length);
-  expect([...ids].sort()).toEqual([...V01_COMPONENT_IDS].sort());
+  expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
+
+  const v01Set = new Set<string>(V01_COMPONENT_IDS);
+  const v02Set = new Set<string>(V02_COMPONENT_IDS);
 
   for (const entry of DEMO_REGISTRY) {
-    expect(entry.milestone).toBe("v0.1");
+    if (v01Set.has(entry.id)) {
+      expect(entry.milestone).toBe("v0.1");
+    } else if (v02Set.has(entry.id)) {
+      expect(entry.milestone).toBe("v0.2");
+    }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }
@@ -384,4 +420,172 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("toastVariants uses zero-warning built-in tokens, no transition-all, and appends class last across all 6 variants", () => {
+  for (const variant of [
+    "default",
+    "success",
+    "info",
+    "warning",
+    "error",
+    "loading",
+  ] as const) {
+    const classes = toastVariants({ variant, class: "max-w-md" });
+    expect(classes).not.toContain("transition-all");
+    expect(classes).not.toContain("bg-main");
+    expect(classes).not.toContain("bg-secondary-background");
+    expect(classes).not.toContain("rounded-(--radius-base)");
+    expect(classes).not.toContain("text-destructive-foreground");
+    expect(classes).not.toContain("#000000");
+    expect(classes).toContain("border-2");
+    expect(classes).toContain("border-border");
+    expect(classes).toContain("rounded-(--radius)");
+    expect(classes).toContain("shadow-[4px_4px_0_0_var(--border)]");
+    expect(classes.endsWith("max-w-md")).toBe(true);
+
+    if (variant === "error") {
+      expect(classes).toContain("bg-destructive");
+      expect(classes).toContain("text-foreground");
+    } else {
+      expect(classes).toContain("bg-primary");
+      expect(classes).toContain("text-primary-foreground");
+    }
+  }
+});
+
+test("createToastManager supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {
+  const manager = createToastManager({ timeout: 4000, limit: 2 });
+
+  try {
+    expect(manager.isEmpty()).toBe(true);
+    expect(manager.len()).toBe(0);
+    expect(manager.entries()).toEqual([]);
+
+    const id1 = manager.add({ id: "t1", title: "First" });
+    expect(id1).toBe("t1");
+    expect(manager.isEmpty()).toBe(false);
+    expect(manager.len()).toBe(1);
+    expect(manager.get("t1")).toMatchObject({
+      id: "t1",
+      variant: "default",
+      title: "First",
+      timeout: 4000,
+    });
+
+    // Duplicate-id push replaces existing toast in place without growing count & preserves callbacks
+    const onUndo = () => {};
+    manager.push({
+      id: "t1",
+      title: "First replaced",
+      description: "Updated body",
+      action: { label: "Undo", onPress: onUndo },
+    });
+    expect(manager.len()).toBe(1);
+    expect(manager.get("t1")).toMatchObject({
+      id: "t1",
+      title: "First replaced",
+      description: "Updated body",
+    });
+    expect(manager.get("t1")?.action?.onPress).toBe(onUndo);
+
+    // Shorthand variant helpers & default loading timeout = Infinity
+    const id2 = manager.success("Saved");
+    const id3 = manager.loading("Syncing...");
+    expect(manager.len()).toBe(3);
+    expect(manager.get(id2)).toMatchObject({ variant: "success", title: "Saved", timeout: 4000 });
+    expect(manager.get(id3)).toMatchObject({
+      variant: "loading",
+      title: "Syncing...",
+      timeout: Infinity,
+    });
+
+    // Visible limit caps non-ending toasts to newest `limit` (oldest first)
+    const vis2 = manager.visible(2);
+    expect(vis2.map((entry) => entry.id)).toEqual([id2, id3]);
+    expect(manager.visible().map((entry) => entry.id)).toEqual([id2, id3]);
+
+    // Update transitions variant & restores finite timeout when leaving loading
+    expect(manager.update(id3, { variant: "info", title: "Sync queued" })).toBe(true);
+    expect(manager.update("nonexistent", { title: "Nope" })).toBe(false);
+    expect(manager.get(id3)).toMatchObject({
+      variant: "info",
+      title: "Sync queued",
+      timeout: 4000,
+    });
+
+    // Dismiss transitions target to ending
+    let dismissedCount = 0;
+    const id4 = manager.warning({
+      title: "Careful",
+      onDismiss: () => {
+        dismissedCount += 1;
+      },
+    });
+    expect(manager.dismiss(id4)).toBe(true);
+    expect(manager.dismiss(id4)).toBe(false);
+    expect(dismissedCount).toBe(1);
+    const endingEntry = manager.entries().find((e) => e.id === id4);
+    expect(endingEntry?.status).toBe("ending");
+
+    // dismissAll transitions all remaining non-ending toasts
+    const dismissedAll = manager.dismissAll();
+    expect(dismissedAll.sort()).toEqual(["t1", id2, id3].sort());
+    expect(manager.dismissAll()).toEqual([]);
+
+    // promise() transitions loading -> success and loading -> error
+    let resolveWork!: (value: string) => void;
+    const workOk = new Promise<string>((resolve) => {
+      resolveWork = resolve;
+    });
+    const okPromise = manager.promise(workOk, {
+      loading: { id: "p-ok", title: "Uploading..." },
+      success: (val) => ({ title: `Uploaded ${val}` }),
+      error: "Upload failed",
+    });
+    expect(manager.get("p-ok")).toMatchObject({
+      variant: "loading",
+      title: "Uploading...",
+      timeout: Infinity,
+    });
+    resolveWork("report.pdf");
+    await expect(okPromise).resolves.toBe("report.pdf");
+    expect(manager.get("p-ok")).toMatchObject({
+      variant: "success",
+      title: "Uploaded report.pdf",
+      timeout: 4000,
+    });
+
+    let rejectWork!: (err: Error) => void;
+    const workErr = new Promise<string>((_, reject) => {
+      rejectWork = reject;
+    });
+    const errPromise = manager.promise(workErr, {
+      loading: { id: "p-err", title: "Deleting..." },
+      success: "Deleted",
+      error: (err) => ({ title: `Failed: ${(err as Error).message}` }),
+    });
+    expect(manager.get("p-err")).toMatchObject({
+      variant: "loading",
+      title: "Deleting...",
+      timeout: Infinity,
+    });
+    rejectWork(new Error("timeout"));
+    await expect(errPromise).rejects.toThrow("timeout");
+    expect(manager.get("p-err")).toMatchObject({
+      variant: "error",
+      title: "Failed: timeout",
+      timeout: 4000,
+    });
+  } finally {
+    manager.dispose();
+    expect(manager.isEmpty()).toBe(true);
+  }
+});
+
+test("top-level toast helper delegates lazily to default manager without import-time side effects", () => {
+  const id = toast.info("Lazy default toast");
+  expect(typeof id).toBe("string");
+  expect(toast.dismiss(id)).toBe(true);
+  toast.dismissAll();
 });

@@ -48,7 +48,8 @@
         "nsh-neobrutalism/switch": "src/components/Switch.tsx",
         "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",
         "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
-        "nsh-neobrutalism/theme": "src/theme.ts"
+        "nsh-neobrutalism/theme": "src/theme.ts",
+        "nsh-neobrutalism/toast": "src/components/Toast.tsx"
       },
       "dependencies": [
         "nsh-icon",
