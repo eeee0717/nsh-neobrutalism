@@ -70,6 +70,23 @@ export {
 } from "./components/Badge";
 
 export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  type BreadcrumbEllipsisProps,
+  type BreadcrumbItemProps,
+  type BreadcrumbLinkProps,
+  type BreadcrumbListProps,
+  type BreadcrumbPageProps,
+  type BreadcrumbProps,
+  type BreadcrumbSeparatorProps,
+} from "./components/Breadcrumb";
+
+export {
   Button,
   buttonVariants,
   type ButtonProps,
@@ -342,6 +359,26 @@ export {
   type LabelProps,
   type LabelTarget,
 } from "./components/Label";
+
+export {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+  type PaginationContentProps,
+  type PaginationEllipsisProps,
+  type PaginationItemKind,
+  type PaginationItemProps,
+  type PaginationItemState,
+  type PaginationLinkProps,
+  type PaginationLinkSize,
+  type PaginationNextProps,
+  type PaginationPreviousProps,
+  type PaginationProps,
+} from "./components/Pagination";
 
 export {
   Popover,
