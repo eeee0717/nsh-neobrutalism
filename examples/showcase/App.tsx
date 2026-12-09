@@ -36,7 +36,7 @@ function App() {
   };
 
   return (
-    <Scroll class="flex-1 bg-secondary-background pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+    <Scroll class="flex-1 bg-secondary pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
       <View class="p-6 gap-6 max-w-2xl w-full self-center">
         <View class="gap-3">
           <Text class="text-2xl font-bold text-foreground">
@@ -181,4 +181,5 @@ function App() {
   );
 }
 
+applyPalette();
 mount(App);

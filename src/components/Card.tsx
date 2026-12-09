@@ -1,4 +1,5 @@
 import { context, split, Text, View, type TextProps, type ViewProps } from "nsh";
+import { cn } from "../cn";
 
 export type CardSize = "default" | "sm";
 
@@ -22,7 +23,11 @@ export function Card(props: CardProps) {
     <CardSizeContext.Provider value={() => own.size ?? "default"}>
       <View
         {...rest}
-        class={`rounded-(--radius-base) flex flex-col shadow-[4px_4px_0_0_#000000] border-2 border-border bg-background text-foreground font-medium ${(own.size ?? "default") === "sm" ? "gap-4 py-4" : "gap-6 py-6"} ${own.class ?? ""}`.trim()}
+        class={cn(
+          "rounded-(--radius) flex flex-col shadow-[4px_4px_0_0_var(--border)] border-2 border-border bg-background text-foreground font-medium",
+          (own.size ?? "default") === "sm" ? "gap-4 py-4" : "gap-6 py-6",
+          own.class,
+        )}
       >
         {own.children}
       </View>
@@ -38,7 +43,7 @@ export function CardHeader(props: CardHeaderProps) {
   return (
     <View
       {...rest}
-      class={`gap-1.5 ${size() === "sm" ? "px-4" : "px-6"} ${own.class ?? ""}`.trim()}
+      class={cn("gap-1.5", size() === "sm" ? "px-4" : "px-6", own.class)}
     >
       {own.children}
     </View>
@@ -52,7 +57,7 @@ export function CardTitle(props: CardTitleProps) {
   return (
     <Text
       {...rest}
-      class={`font-bold leading-none text-foreground ${own.class ?? ""}`.trim()}
+      class={cn("font-bold leading-none text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -66,7 +71,7 @@ export function CardDescription(props: CardDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={`text-sm font-medium text-foreground ${own.class ?? ""}`.trim()}
+      class={cn("text-sm font-medium text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -78,7 +83,7 @@ export function CardAction(props: CardActionProps) {
   const [own, rest] = split(props, ["class", "children"]);
 
   return (
-    <View {...rest} class={`self-start ml-auto ${own.class ?? ""}`.trim()}>
+    <View {...rest} class={cn("self-start ml-auto", own.class)}>
       {own.children}
     </View>
   );
@@ -92,7 +97,7 @@ export function CardContent(props: CardContentProps) {
   return (
     <View
       {...rest}
-      class={`gap-3 ${size() === "sm" ? "px-4" : "px-6"} ${own.class ?? ""}`.trim()}
+      class={cn("gap-3", size() === "sm" ? "px-4" : "px-6", own.class)}
     >
       {own.children}
     </View>
@@ -107,7 +112,11 @@ export function CardFooter(props: CardFooterProps) {
   return (
     <View
       {...rest}
-      class={`flex flex-row flex-wrap items-center gap-3 ${size() === "sm" ? "px-4" : "px-6"} ${own.class ?? ""}`.trim()}
+      class={cn(
+        "flex flex-row flex-wrap items-center gap-3",
+        size() === "sm" ? "px-4" : "px-6",
+        own.class,
+      )}
     >
       {own.children}
     </View>

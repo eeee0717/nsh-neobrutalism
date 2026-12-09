@@ -3,7 +3,6 @@
   "id": "com.example.nshneobrutalismshowcase",
   "version": "1.0.0",
   "build": 1,
-  "theme": "theme.json",
   "dependencies": {
     "nsh-neobrutalism": {
       "path": "../.."
