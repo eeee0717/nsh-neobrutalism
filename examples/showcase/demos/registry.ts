@@ -1,6 +1,7 @@
 import type { JSX } from "nsh";
 import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
+import { SelectDemo } from "./select";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -59,6 +60,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "select",
+    name: "Select",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
+    demo: SelectDemo,
   },
 ];
 

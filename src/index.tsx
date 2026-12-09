@@ -27,6 +27,15 @@ export {
 } from "./components/Card";
 
 export {
+  Select,
+  type SelectEntry,
+  type SelectGroup,
+  type SelectItem,
+  type SelectProps,
+  type SelectSize,
+} from "./components/Select";
+
+export {
   applyPalette,
   applyTheme,
   colorModes,

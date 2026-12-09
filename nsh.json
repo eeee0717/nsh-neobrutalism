@@ -11,6 +11,7 @@
     "nsh-neobrutalism/theme": "src/theme.ts",
     "nsh-neobrutalism/cn": "src/cn.ts",
     "nsh-neobrutalism/button": "src/components/Button.tsx",
-    "nsh-neobrutalism/card": "src/components/Card.tsx"
+    "nsh-neobrutalism/card": "src/components/Card.tsx",
+    "nsh-neobrutalism/select": "src/components/Select.tsx"
   }
 }
