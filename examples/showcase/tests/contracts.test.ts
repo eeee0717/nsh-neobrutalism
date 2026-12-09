@@ -28,6 +28,21 @@ import {
   CollapsibleTrigger as SubpathCollapsibleTrigger,
 } from "nsh-neobrutalism/collapsible";
 import {
+  ContextMenu as SubpathContextMenu,
+  ContextMenuCheckboxItem as SubpathContextMenuCheckboxItem,
+  ContextMenuGroup as SubpathContextMenuGroup,
+  ContextMenuItem as SubpathContextMenuItem,
+  ContextMenuLabel as SubpathContextMenuLabel,
+  ContextMenuRadioGroup as SubpathContextMenuRadioGroup,
+  ContextMenuRadioItem as SubpathContextMenuRadioItem,
+  ContextMenuSeparator as SubpathContextMenuSeparator,
+  ContextMenuShortcut as SubpathContextMenuShortcut,
+  ContextMenuSub as SubpathContextMenuSub,
+  ContextMenuSubContent as SubpathContextMenuSubContent,
+  ContextMenuSubTrigger as SubpathContextMenuSubTrigger,
+  menuItemVariants as contextMenuItemVariants,
+} from "nsh-neobrutalism/context-menu";
+import {
   DropdownMenu as SubpathDropdownMenu,
   DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
   DropdownMenuGroup as SubpathDropdownMenuGroup,
@@ -215,6 +230,7 @@ const V02_COMPONENT_IDS = [
   "accordion",
   "avatar",
   "collapsible",
+  "context-menu",
   "dropdown-menu",
   "spinner",
 ] as const;
@@ -289,6 +305,20 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.Collapsible).toBe(SubpathCollapsible);
   expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
   expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
+
+  expect(rootBarrel.ContextMenu).toBe(SubpathContextMenu);
+  expect(rootBarrel.ContextMenuGroup).toBe(SubpathContextMenuGroup);
+  expect(rootBarrel.ContextMenuLabel).toBe(SubpathContextMenuLabel);
+  expect(rootBarrel.ContextMenuItem).toBe(SubpathContextMenuItem);
+  expect(rootBarrel.ContextMenuCheckboxItem).toBe(SubpathContextMenuCheckboxItem);
+  expect(rootBarrel.ContextMenuRadioGroup).toBe(SubpathContextMenuRadioGroup);
+  expect(rootBarrel.ContextMenuRadioItem).toBe(SubpathContextMenuRadioItem);
+  expect(rootBarrel.ContextMenuSeparator).toBe(SubpathContextMenuSeparator);
+  expect(rootBarrel.ContextMenuShortcut).toBe(SubpathContextMenuShortcut);
+  expect(rootBarrel.ContextMenuSub).toBe(SubpathContextMenuSub);
+  expect(rootBarrel.ContextMenuSubTrigger).toBe(SubpathContextMenuSubTrigger);
+  expect(rootBarrel.ContextMenuSubContent).toBe(SubpathContextMenuSubContent);
+  expect(contextMenuItemVariants).toBe(menuItemVariants);
 
   expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
   expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);

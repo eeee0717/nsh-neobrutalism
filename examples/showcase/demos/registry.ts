@@ -7,6 +7,7 @@ import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
+import { ContextMenuDemo } from "./context-menu";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
@@ -128,6 +129,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Context-wired disclosure trigger and content region supporting controlled state and reveal springs.",
     demo: CollapsibleDemo,
+  },
+  {
+    id: "context-menu",
+    name: "ContextMenu",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Pointer-anchored context menu with items, checkboxes, radio groups, shortcuts, and cascading submenus.",
+    demo: ContextMenuDemo,
   },
   {
     id: "dropdown-menu",
