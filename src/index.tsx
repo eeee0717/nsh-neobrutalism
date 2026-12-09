@@ -123,6 +123,19 @@ export {
 } from "./components/Combobox";
 
 export {
+  Command,
+  CommandDialog,
+  CommandShortcut,
+  type CommandDialogProps,
+  type CommandEntry,
+  type CommandGroup,
+  type CommandItem,
+  type CommandProps,
+  type CommandRef,
+  type CommandShortcutProps,
+} from "./components/Command";
+
+export {
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuGroup,
