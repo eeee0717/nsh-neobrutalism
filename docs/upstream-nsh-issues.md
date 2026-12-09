@@ -128,3 +128,11 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: When a focused `<Menu>` trigger is opened via `ArrowUp` (focusing the last enabled item) and then closed via `Escape` or `Enter` item selection, headless `nsh test` restores keyboard focus to the trigger button, whereas real macOS (`nsh-platform-macos 0.9.0`) leaves `NSWindow` focus unset so subsequent trigger keys (`ArrowDown` / `ArrowUp`) no longer re-open the menu. Menus opened via `Enter`, `Space`, or `ArrowDown` restore trigger focus properly on macOS.
 - **Proposed upstream fix**: Ensure the `ArrowUp` trigger-open path in `nsh/base` `Menu` captures and restores the trigger's focus target identically to the `Enter`, `Space`, and `ArrowDown` open paths on `nsh-platform-macos`.
 - **Local workaround**: In `examples/showcase/tests/dropdown-menu.test.tsx`, verify `Enter`, `Space`, and `ArrowDown` trigger-open + focus restoration first, then run the `ArrowUp` trigger-open + last-item selection assertion as the final keyboard sequence on that trigger.
+
+### 13. `nsh/base` `Combobox` `Home` and `End` keys do not move list highlight while input has focus
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Combobox`)
+- **Symptom / Repro**: `nsh/base` `Combobox` JSDoc documents `"The keys move the highlight (Up, Down, Home, End, Page Up and Down)"`, but when the popup list is open with focus inside the `Combobox` `<Input>`, pressing `Home` or `End` is consumed by the input's line-cursor editing keymap and leaves the highlighted list item unchanged (whereas `PageUp` and `PageDown` move the highlight to the first/last enabled item).
+- **Proposed upstream fix**: Allow `Home` and `End` to jump the highlighted list item in `nsh/base` `Combobox` while the popup is open (at least when the query is empty or before falling through to text cursor movement), or update JSDoc if `PageUp`/`PageDown` are the intended bound jumps while editing.
+- **Local workaround**: In `examples/showcase/tests/combobox.test.tsx`, assert `PageDown` (jumps to last item) and `PageUp` (jumps to first item) alongside `ArrowUp`, `ArrowDown`, `Enter`, `Cmd+Enter`, and `Escape`.

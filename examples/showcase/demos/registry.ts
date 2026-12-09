@@ -8,6 +8,7 @@ import { ButtonDemo } from "./button";
 import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
+import { ComboboxDemo } from "./combobox";
 import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
@@ -144,6 +145,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Context-wired disclosure trigger and content region supporting controlled state and reveal springs.",
     demo: CollapsibleDemo,
+  },
+  {
+    id: "combobox",
+    name: "Combobox",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Searchable single and multi-select input with live filtering, clear button, and shadowed popup.",
+    demo: ComboboxDemo,
   },
   {
     id: "context-menu",
