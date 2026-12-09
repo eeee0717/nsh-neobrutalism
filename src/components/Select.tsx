@@ -42,7 +42,7 @@ const DEFAULT_GROUP_CLASS =
   "px-2.5 py-1 text-xs font-bold text-primary-foreground opacity-75";
 
 const DEFAULT_SEARCH_CLASS =
-  "mx-1.5 mt-1.5 mb-1 h-9 rounded-(--radius) border-2 border-border bg-secondary px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "mx-2 mt-2 mb-1 h-9 rounded-(--radius) border-2 border-border bg-secondary px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 const DEFAULT_CLEAR_BUTTON_CLASS =
   "absolute end-8 top-0 bottom-0 flex items-center justify-center px-1.5 text-primary-foreground rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
@@ -69,6 +69,7 @@ export function Select(props: SelectProps) {
     "defaultValue",
     "placeholder",
     "cleanable",
+    "offset",
     "accessibilityState",
     "class",
     "onChange",
@@ -137,6 +138,7 @@ export function Select(props: SelectProps) {
       defaultValue={own.defaultValue}
       placeholder={own.placeholder}
       cleanable={own.cleanable}
+      offset={own.offset ?? 6}
       accessibilityState={
         own.invalid
           ? { ...own.accessibilityState, invalid: true }
