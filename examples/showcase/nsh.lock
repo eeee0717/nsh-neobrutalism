@@ -38,6 +38,7 @@
         "nsh-neobrutalism/checkbox": "src/components/Checkbox.tsx",
         "nsh-neobrutalism/cn": "src/cn.ts",
         "nsh-neobrutalism/collapsible": "src/components/Collapsible.tsx",
+        "nsh-neobrutalism/dropdown-menu": "src/components/DropdownMenu.tsx",
         "nsh-neobrutalism/empty": "src/components/Empty.tsx",
         "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
         "nsh-neobrutalism/input": "src/components/Input.tsx",

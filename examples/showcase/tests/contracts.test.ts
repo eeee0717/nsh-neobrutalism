@@ -27,6 +27,21 @@ import {
   CollapsibleContent as SubpathCollapsibleContent,
   CollapsibleTrigger as SubpathCollapsibleTrigger,
 } from "nsh-neobrutalism/collapsible";
+import {
+  DropdownMenu as SubpathDropdownMenu,
+  DropdownMenuCheckboxItem as SubpathDropdownMenuCheckboxItem,
+  DropdownMenuGroup as SubpathDropdownMenuGroup,
+  DropdownMenuItem as SubpathDropdownMenuItem,
+  DropdownMenuLabel as SubpathDropdownMenuLabel,
+  DropdownMenuRadioGroup as SubpathDropdownMenuRadioGroup,
+  DropdownMenuRadioItem as SubpathDropdownMenuRadioItem,
+  DropdownMenuSeparator as SubpathDropdownMenuSeparator,
+  DropdownMenuShortcut as SubpathDropdownMenuShortcut,
+  DropdownMenuSub as SubpathDropdownMenuSub,
+  DropdownMenuSubContent as SubpathDropdownMenuSubContent,
+  DropdownMenuSubTrigger as SubpathDropdownMenuSubTrigger,
+  menuItemVariants,
+} from "nsh-neobrutalism/dropdown-menu";
 import { Empty as SubpathEmpty, emptyMediaVariants } from "nsh-neobrutalism/empty";
 import { ImageCard as SubpathImageCard } from "nsh-neobrutalism/image-card";
 import { Input as SubpathInput } from "nsh-neobrutalism/input";
@@ -200,6 +215,7 @@ const V02_COMPONENT_IDS = [
   "accordion",
   "avatar",
   "collapsible",
+  "dropdown-menu",
   "spinner",
 ] as const;
 
@@ -274,6 +290,20 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect(rootBarrel.CollapsibleTrigger).toBe(SubpathCollapsibleTrigger);
   expect(rootBarrel.CollapsibleContent).toBe(SubpathCollapsibleContent);
 
+  expect(rootBarrel.DropdownMenu).toBe(SubpathDropdownMenu);
+  expect(rootBarrel.DropdownMenuGroup).toBe(SubpathDropdownMenuGroup);
+  expect(rootBarrel.DropdownMenuLabel).toBe(SubpathDropdownMenuLabel);
+  expect(rootBarrel.DropdownMenuItem).toBe(SubpathDropdownMenuItem);
+  expect(rootBarrel.DropdownMenuCheckboxItem).toBe(SubpathDropdownMenuCheckboxItem);
+  expect(rootBarrel.DropdownMenuRadioGroup).toBe(SubpathDropdownMenuRadioGroup);
+  expect(rootBarrel.DropdownMenuRadioItem).toBe(SubpathDropdownMenuRadioItem);
+  expect(rootBarrel.DropdownMenuSeparator).toBe(SubpathDropdownMenuSeparator);
+  expect(rootBarrel.DropdownMenuShortcut).toBe(SubpathDropdownMenuShortcut);
+  expect(rootBarrel.DropdownMenuSub).toBe(SubpathDropdownMenuSub);
+  expect(rootBarrel.DropdownMenuSubTrigger).toBe(SubpathDropdownMenuSubTrigger);
+  expect(rootBarrel.DropdownMenuSubContent).toBe(SubpathDropdownMenuSubContent);
+  expect(rootBarrel.menuItemVariants).toBe(menuItemVariants);
+
   expect(rootBarrel.Empty).toBe(SubpathEmpty);
   expect(typeof rootBarrel.EmptyHeader).toBe("function");
   expect(typeof rootBarrel.EmptyMedia).toBe("function");
@@ -314,6 +344,7 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
   expect("Icon" in rootBarrel).toBe(false);
   expect("Check" in rootBarrel).toBe(false);
   expect("ChevronDown" in rootBarrel).toBe(false);
+  expect("ChevronRight" in rootBarrel).toBe(false);
   expect("LoaderCircle" in rootBarrel).toBe(false);
   expect("Search" in rootBarrel).toBe(false);
   expect("X" in rootBarrel).toBe(false);
@@ -321,6 +352,7 @@ test("root barrel exports foundation & v0.2 symbols, matches all subpath exports
 
 test("Showcase DEMO_REGISTRY registers all components with valid categories and milestones", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
+
   expect(new Set(ids).size).toBe(ids.length);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
@@ -466,4 +498,34 @@ test("spinnerVariants and avatarVariants use zero-warning built-in tokens, suppo
   const avLg = avatarVariants({ size: "lg", class: "bg-primary" });
   expect(avLg).toContain("size-12");
   expect(avLg.endsWith("bg-primary")).toBe(true);
+});
+
+test("menuItemVariants uses zero-warning built-in tokens, ring-offset-2, no transition-all, supports destructive & inset, and appends class last", () => {
+  const def = menuItemVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("text-destructive-foreground");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("text-primary-foreground");
+  expect(def).toContain("focus:border-border");
+  expect(def).toContain("focus:bg-secondary");
+  expect(def).toContain("focus:text-foreground");
+  expect(def).toContain("focus-visible:ring-2");
+  expect(def).toContain("focus-visible:ring-ring");
+  expect(def).toContain("focus-visible:ring-offset-2");
+  expect(def).not.toContain("ps-8");
+
+  const insetItem = menuItemVariants({ inset: true, class: "py-2" });
+  expect(insetItem).toContain("ps-8");
+  expect(insetItem.endsWith("py-2")).toBe(true);
+
+  const destructive = menuItemVariants({ variant: "destructive", class: "mt-1" });
+  expect(destructive).not.toContain("transition-all");
+  expect(destructive).not.toContain("text-destructive-foreground");
+  expect(destructive).toContain("data-destructive:bg-destructive");
+  expect(destructive).toContain("data-destructive:text-foreground");
+  expect(destructive.endsWith("mt-1")).toBe(true);
 });
