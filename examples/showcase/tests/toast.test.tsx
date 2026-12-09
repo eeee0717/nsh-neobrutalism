@@ -59,7 +59,7 @@ test("Toast renders variants, role=alert accessibility, ToastAction, ToastClose,
   await snap(app, "toast", "info-warning-loading");
   await app.hover("id:hover-away");
 
-  // Clean slate for Action + Close + useToastManager + custom icons
+  // Clean slate for Action + Close + useToastManager + Chrome Icon overrides
   await app.press("id:dismiss-all");
   await app.waitUntil(() => !app.shows("id:toast-loading"), { timeout: 2000 });
 
@@ -72,7 +72,7 @@ test("Toast renders variants, role=alert accessibility, ToastAction, ToastClose,
   expect(app.texts()).toContain("Actions: 1");
   await app.waitUntil(() => !app.shows("id:toast-action"), { timeout: 2000 });
 
-  // Custom icons + explicit ToastClose button dismissal
+  // Chrome Icon overrides + explicit ToastClose button dismissal
   await app.press("id:toggle-custom-icons");
   await app.press("id:trigger-success");
   expect(app.shows("id:custom-success-icon")).toBe(true);

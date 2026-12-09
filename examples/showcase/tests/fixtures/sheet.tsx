@@ -34,6 +34,8 @@ function SheetFixture() {
   const innerClicks = signal(0);
   const detentLabel = signal("medium");
   const paletteLabel = signal("blue");
+  const standaloneMounted = signal(false);
+  const standaloneCloses = signal(0);
 
   const openSide = (side: SheetSide) => {
     activeSide.set(side);
@@ -70,6 +72,9 @@ function SheetFixture() {
           </Text>
           <Text testID="palette-log" class="text-xs font-bold text-foreground">
             {`Palette: ${paletteLabel()}`}
+          </Text>
+          <Text testID="standalone-log" class="text-xs font-bold text-foreground">
+            {`StandaloneCloses: ${standaloneCloses()}`}
           </Text>
         </View>
 
@@ -287,16 +292,50 @@ function SheetFixture() {
           </Sheet>
         </View>
 
-        <Button
-          testID="sheet-palette-emerald"
-          class="self-start px-3 py-1.5 border-2 border-border rounded-(--radius) bg-secondary text-foreground text-sm font-medium"
-          onPress={() => {
-            applyPalette("emerald");
-            paletteLabel.set("emerald");
-          }}
-        >
-          Switch Emerald
-        </Button>
+        <View class="flex flex-row flex-wrap gap-3">
+          <Button
+            testID="sheet-palette-emerald"
+            class="self-start px-3 py-1.5 border-2 border-border rounded-(--radius) bg-secondary text-foreground text-sm font-medium"
+            onPress={() => {
+              applyPalette("emerald");
+              paletteLabel.set("emerald");
+            }}
+          >
+            Switch Emerald
+          </Button>
+          <Button
+            testID="toggle-standalone-sheet"
+            class="self-start px-3 py-1.5 border-2 border-border rounded-(--radius) bg-secondary text-foreground text-sm font-medium"
+            onPress={() => standaloneMounted.update((v) => !v)}
+          >
+            Toggle Standalone
+          </Button>
+        </View>
+
+        {/* 4. Standalone uncontrolled SheetContent with defaultOpen (no enclosing Sheet root) */}
+        <If when={standaloneMounted()}>
+          <SheetContent
+            testID="sheet-standalone"
+            defaultOpen
+            closeButtonTestID="close-x-standalone"
+            onOpenChange={({ open }) => {
+              if (!open) standaloneCloses.update((n) => n + 1);
+            }}
+          >
+            <SheetHeader>
+              <SheetTitle>Standalone DefaultOpen Sheet</SheetTitle>
+              <SheetDescription>
+                Uncontrolled SheetContent mounted without an enclosing Sheet root.
+              </SheetDescription>
+            </SheetHeader>
+            <View testID="sheet-standalone-body">
+              <Text class="text-sm text-foreground">Standalone sheet body.</Text>
+            </View>
+            <SheetFooter>
+              <SheetClose testID="sheet-standalone-close">Close Standalone</SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </If>
       </View>
     </Scroll>
   );

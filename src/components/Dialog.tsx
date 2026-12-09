@@ -1,24 +1,24 @@
 import {
   context,
-  effect,
-  signal,
   split,
   Text,
   View,
   type JSX,
   type TextProps,
   type ViewProps,
-  type ViewStyle,
 } from "nsh";
 import {
-  Button as BaseButton,
   Dialog as BaseDialog,
   type DialogProps as BaseDialogProps,
 } from "nsh/base";
-import { Icon } from "nsh-icon";
-import { X } from "nsh-icon-lucide";
 import { cn } from "../cn";
-import { extractPlainText } from "../internal/text";
+import {
+  createModalState,
+  DEFAULT_MODAL_CONTEXT_VALUE,
+  ModalCloseButton,
+  useModalTextRegistration,
+  type ModalContextValue,
+} from "../internal/modal";
 import { Button, type ButtonProps } from "./Button";
 
 export interface DialogProps {
@@ -53,36 +53,12 @@ export interface DialogFooterProps extends ViewProps {}
 export interface DialogTitleProps extends TextProps {}
 export interface DialogDescriptionProps extends TextProps {}
 
-interface DialogContextValue {
-  open: () => boolean;
-  setOpen: (next: boolean) => void;
-  titleText: () => string | undefined;
-  setTitleText: (next: string | undefined) => void;
-  descriptionText: () => string | undefined;
-  setDescriptionText: (next: string | undefined) => void;
-}
-
-const DialogContext = context<DialogContextValue>({
-  open: () => false,
-  setOpen: () => {},
-  titleText: () => undefined,
-  setTitleText: () => {},
-  descriptionText: () => undefined,
-  setDescriptionText: () => {},
-});
+const DialogContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
 
 const DialogShowCloseContext = context<() => boolean>(() => true);
 
 const DIALOG_CONTENT_BASE_CLASSES =
   "relative m-auto flex flex-col gap-4 w-full max-w-lg border-2 border-border rounded-(--radius) bg-background text-foreground shadow-[4px_4px_0_0_var(--border)] p-6";
-
-const CLOSE_BUTTON_CLASSES =
-  "absolute top-4 end-4 flex size-8 items-center justify-center rounded-(--radius) border-2 border-border bg-secondary text-foreground shadow-[2px_2px_0_0_var(--border)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
-
-const CLOSE_BUTTON_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
-};
 
 /** Compute Neobrutalism `DialogContent` Tailwind classes. */
 export function dialogContentVariants(options?: { class?: string }): string {
@@ -95,33 +71,14 @@ export function dialogContentVariants(options?: { class?: string }): string {
  */
 export function Dialog(props: DialogProps) {
   const [own] = split(props, ["open", "defaultOpen", "onOpenChange", "children"]);
-  const internalOpen = signal<boolean>(own.defaultOpen ?? false);
-  const titleText = signal<string | undefined>(undefined);
-  const descriptionText = signal<string | undefined>(undefined);
-
-  const isOpen = () => (own.open !== undefined ? own.open : internalOpen());
-
-  const setOpen = (next: boolean) => {
-    if (next === isOpen()) {
-      return;
-    }
-    if (own.open === undefined) {
-      internalOpen.set(next);
-    }
-    own.onOpenChange?.(next);
-  };
+  const state = createModalState({
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    onOpenChange: (next) => own.onOpenChange?.(next),
+  });
 
   return (
-    <DialogContext.Provider
-      value={{
-        open: isOpen,
-        setOpen,
-        titleText,
-        setTitleText: (next) => titleText.set(next),
-        descriptionText,
-        setDescriptionText: (next) => descriptionText.set(next),
-      }}
-    >
+    <DialogContext.Provider value={state}>
       {own.children}
     </DialogContext.Provider>
   );
@@ -217,15 +174,13 @@ export function DialogContent(props: DialogContentProps) {
       <DialogShowCloseContext.Provider value={showClose}>
         {own.children}
         {showClose() ? (
-          <BaseButton
+          <ModalCloseButton
             testID={own.closeButtonTestID}
-            accessibilityLabel={own.closeButtonAccessibilityLabel ?? "Close"}
-            style={CLOSE_BUTTON_TRANSITION_STYLE}
-            class={cn(CLOSE_BUTTON_CLASSES, own.closeButtonClass)}
+            accessibilityLabel={own.closeButtonAccessibilityLabel}
+            icon={own.closeIcon}
+            class={own.closeButtonClass}
             onPress={() => ctx.setOpen(false)}
-          >
-            {own.closeIcon !== undefined ? own.closeIcon : <Icon icon={X} size={16} />}
-          </BaseButton>
+          />
         ) : null}
       </DialogShowCloseContext.Provider>
     </BaseDialog>
@@ -266,15 +221,7 @@ export function DialogTitle(props: DialogTitleProps) {
   const [own, rest] = split(props, ["class", "children"]);
   const ctx = DialogContext();
 
-  effect(() => {
-    const text = extractPlainText(own.children);
-    ctx.setTitleText(text);
-    return () => {
-      if (ctx.titleText() === text) {
-        ctx.setTitleText(undefined);
-      }
-    };
-  });
+  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
 
   return (
     <Text
@@ -291,15 +238,11 @@ export function DialogDescription(props: DialogDescriptionProps) {
   const [own, rest] = split(props, ["class", "children"]);
   const ctx = DialogContext();
 
-  effect(() => {
-    const text = extractPlainText(own.children);
-    ctx.setDescriptionText(text);
-    return () => {
-      if (ctx.descriptionText() === text) {
-        ctx.setDescriptionText(undefined);
-      }
-    };
-  });
+  useModalTextRegistration(
+    () => own.children,
+    ctx.descriptionText,
+    ctx.setDescriptionText,
+  );
 
   return (
     <Text

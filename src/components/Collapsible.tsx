@@ -1,4 +1,4 @@
-import { context, signal, split, View, type ViewProps, type ViewStyle } from "nsh";
+import { context, signal, split, View, type ViewProps } from "nsh";
 import {
   Button as BaseButton,
   Collapsible as BaseCollapsible,
@@ -7,7 +7,7 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
-import { mergeStyleProps } from "../internal/style";
+import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type CollapsibleRevealSpring = NonNullable<BaseCollapsibleProps["revealSpring"]>;
 
@@ -52,12 +52,6 @@ const CollapsibleContext = context<CollapsibleContextValue>({
   toggle: () => {},
   setOpen: () => {},
 });
-
-// Scope displacement transitions away from `background-color` so palette switches snap immediately.
-const SCOPED_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
-};
 
 /**
  * Root disclosure container bridging `nsh/base` `Collapsible` with context so
@@ -143,7 +137,7 @@ export function CollapsibleTrigger(props: CollapsibleTriggerProps) {
         ctx.toggle();
         own.onPress?.();
       }}
-      style={mergeStyleProps(SCOPED_TRANSITION_STYLE, own.style)}
+      style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={cn(
         "group self-start flex flex-row items-center justify-center gap-2 rounded-(--radius) border-2 border-border bg-primary text-primary-foreground px-3 py-2 text-sm font-bold shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
         own.class,

@@ -11,6 +11,7 @@ function TooltipFixture() {
   const nativeClicks = signal(0);
   const triggerClicks = signal(0);
   const controlledOpen = signal(false);
+  const mergedControlledOpen = signal(false);
   const paletteLabel = signal("blue");
 
   return (
@@ -173,6 +174,55 @@ function TooltipFixture() {
               Default Open
             </Button>
           </View>
+        </View>
+
+        {/* TooltipTrigger merging overrides onto a pre-built <Tooltip> element */}
+        <View class="flex-row flex-wrap items-center gap-4 pt-4">
+          <TooltipTrigger
+            placement="bottom"
+            delay={150}
+            tooltip={
+              <Tooltip testID="tooltip-merged-bubble">
+                Merged tooltip props
+              </Tooltip>
+            }
+          >
+            <Button testID="tooltip-merged-btn" size="sm" variant="neutral">
+              Merged Hover
+            </Button>
+          </TooltipTrigger>
+
+          <TooltipTrigger
+            disabled
+            tooltip={
+              <Tooltip testID="tooltip-merged-disabled-bubble">
+                Blocked by trigger disabled
+              </Tooltip>
+            }
+          >
+            <Button testID="tooltip-merged-disabled-btn" size="sm" variant="neutral">
+              Merged Disabled
+            </Button>
+          </TooltipTrigger>
+
+          <TooltipTrigger
+            open={mergedControlledOpen()}
+            placement="bottom"
+            tooltip={
+              <Tooltip testID="tooltip-merged-controlled-bubble">
+                Merged controlled tip
+              </Tooltip>
+            }
+          >
+            <Button
+              testID="tooltip-merged-controlled-btn"
+              size="sm"
+              variant="neutral"
+              onPress={() => mergedControlledOpen.update((v) => !v)}
+            >
+              Merged Controlled
+            </Button>
+          </TooltipTrigger>
         </View>
 
         <View class="flex-row items-center gap-3 pt-6">

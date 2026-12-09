@@ -243,7 +243,7 @@ test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRi
   expect(app.texts()).toContain("Action: create-shortcut");
   expect(app.texts()).toContain("Open: closed");
 
-  // Disabled submenu does not open; custom-icon submenu works
+  // Disabled submenu (and disabled SubTrigger) do not open; Chrome Icon override submenu works
   await app.rightClick("id:trigger-basic");
   expect(app.accessibility("id:sub-disabled-trigger")).toMatchObject({
     role: "menuitem",
@@ -252,6 +252,18 @@ test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRi
   await app.hover("id:sub-disabled-trigger");
   await app.wait(250);
   expect(app.shows("id:sub-disabled-item")).toBe(false);
+
+  expect(app.accessibility("id:sub-trigger-disabled-trigger")).toMatchObject({
+    role: "menuitem",
+    disabled: true,
+  });
+  await app.hover("id:sub-trigger-disabled-trigger");
+  await app.wait(250);
+  expect(app.shows("id:sub-trigger-disabled-item")).toBe(false);
+  await expect(app.press("id:sub-trigger-disabled-trigger")).rejects.toMatchObject({
+    code: "ERR_NSH_TEST_DISABLED",
+  });
+  expect(app.shows("id:sub-trigger-disabled-item")).toBe(false);
 
   await app.hover("id:sub-custom-trigger");
   await app.waitFor("id:sub-item-copy-link", { state: "shown" });

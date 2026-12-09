@@ -9,6 +9,12 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
   });
 
   expect(app.shows("id:popover-content")).toBe(false);
+  expect(app.accessibility("id:popover-content")).toBeNull();
+  expect(app.accessibility("id:popover-trigger")).toMatchObject({
+    role: "button",
+    disabled: false,
+    expanded: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: closed");
   expect(app.texts()).toContain("Actions: 0");
   expect(app.texts()).toContain("Palette: blue");
@@ -16,6 +22,15 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
   // Open via trigger press
   await app.press("id:popover-trigger");
   expect(app.shows("id:popover-content")).toBe(true);
+  expect(app.accessibility("id:popover-trigger")).toMatchObject({
+    role: "button",
+    expanded: true,
+  });
+  expect(app.accessibility("id:popover-content")).not.toBeNull();
+  expect(app.accessibility("id:popover-inner-action")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: open");
   expect(app.texts()).toContain("Dimensions");
   expect(app.texts()).toContain("Configure the width and height of the active layer.");
@@ -38,6 +53,11 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
   // Dismiss via Escape
   await app.keyboard.press("Escape");
   expect(app.shows("id:popover-content")).toBe(false);
+  expect(app.accessibility("id:popover-content")).toBeNull();
+  expect(app.accessibility("id:popover-trigger")).toMatchObject({
+    role: "button",
+    expanded: false,
+  });
   expect(app.texts()).toContain("Uncontrolled: closed");
   expect(app.texts()).toContain("Cancels: 1");
 
@@ -64,8 +84,21 @@ test("Popover supports controlled open state, placement/align/offset, explicit a
 
   // Controlled open via external button
   expect(app.shows("id:popover-controlled-content")).toBe(false);
+  expect(app.accessibility("id:popover-controlled-trigger")).toMatchObject({
+    role: "button",
+    disabled: false,
+    expanded: false,
+  });
   await app.press("id:popover-external-toggle");
   expect(app.shows("id:popover-controlled-content")).toBe(true);
+  expect(app.accessibility("id:popover-controlled-trigger")).toMatchObject({
+    role: "button",
+    expanded: true,
+  });
+  expect(app.accessibility("id:popover-controlled-close")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Controlled: open");
   expect(app.texts()).toContain("Top Aligned");
 

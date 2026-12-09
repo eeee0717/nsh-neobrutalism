@@ -158,6 +158,24 @@ function DropdownMenuFixture() {
                 Should Not Show
               </DropdownMenuItem>
             </DropdownMenuSub>
+            <DropdownMenuSub
+              testID="sub-trigger-disabled"
+              trigger={
+                <DropdownMenuSubTrigger
+                  testID="sub-trigger-disabled-trigger"
+                  disabled
+                >
+                  Trigger Disabled Sub
+                </DropdownMenuSubTrigger>
+              }
+            >
+              <DropdownMenuItem
+                testID="sub-trigger-disabled-item"
+                onSelect={() => lastAction.set("sub-trigger-disabled")}
+              >
+                Should Not Open
+              </DropdownMenuItem>
+            </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               testID="item-delete"

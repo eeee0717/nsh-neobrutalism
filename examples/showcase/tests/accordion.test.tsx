@@ -12,12 +12,21 @@ test("Accordion supports single uncontrolled expansion, collapsed zero-height pa
   expect(app.texts()).toContain("Yes. It adheres to the WAI-ARIA disclosure pattern.");
   expect(app.texts()).not.toContain("Hidden disabled body.");
 
-  // Collapsed panel must not leak height/padding/borders
+  // Collapsed panels must not leak height/padding/borders (including via `classList` on reveal/keepMounted panels)
   const s1Layout = app.layout("id:acc-s1-content");
+  const s2ItemLayout = app.layout("id:acc-s2-item");
+  const s2TriggerLayout = app.layout("id:acc-s2-trigger");
   const s3Layout = app.layout("id:acc-s3-content");
+  const c2ClosedLayout = app.layout("id:acc-c2-content");
+  const c2ItemLayout = app.layout("id:acc-c2-item");
+  const c2TriggerLayout = app.layout("id:acc-c2-trigger");
   expect(s1Layout).not.toBeNull();
   expect(s1Layout!.height).toBeGreaterThan(0);
   expect(s3Layout === null || s3Layout.height === 0).toBe(true);
+  expect(c2ClosedLayout === null || c2ClosedLayout.height === 0).toBe(true);
+  // Item height when collapsed must match trigger + 4px outer border (no leaked padding/border from panel classList)
+  expect(s2ItemLayout!.height).toBeLessThanOrEqual(s2TriggerLayout!.height + 4);
+  expect(c2ItemLayout!.height).toBeLessThanOrEqual(c2TriggerLayout!.height + 4);
 
   // Accessibility roles: group, header (level), button (expanded, disabled), region
   expect(app.accessibility("id:acc-single")).toMatchObject({
@@ -52,17 +61,23 @@ test("Accordion supports single uncontrolled expansion, collapsed zero-height pa
     label: "Is it accessible?",
   });
 
-  // Custom icon override renders inside trigger
+  // Chrome Icon override renders inside trigger
   expect(app.shows("id:acc-custom-icon")).toBe(true);
 
   await snap(app, "accordion", "default");
 
-  // Pressing s2 in single mode closes s1 and opens s2
+  // Pressing s2 in single mode closes s1 and opens s2 (with classList py-8 applied to inner content)
   await app.press("id:acc-s2-trigger");
   expect(app.accessibility("id:acc-s1-trigger")?.expanded).toBe(false);
   expect(app.accessibility("id:acc-s2-trigger")?.expanded).toBe(true);
   expect(app.texts()).not.toContain("Yes. It adheres to the WAI-ARIA disclosure pattern.");
   expect(app.texts()).toContain("KeepMounted count: 0");
+  const s2OpenLayout = app.layout("id:acc-s2-content");
+  const s2CounterLayout = app.layout("id:acc-km-count");
+  expect(s2OpenLayout).not.toBeNull();
+  expect(s2CounterLayout).not.toBeNull();
+  // py-8 (32px top padding) + 2px top border places counter >= 34px below panel top
+  expect(s2CounterLayout!.y - s2OpenLayout!.y).toBeGreaterThanOrEqual(34);
 
   // Verify keepMounted preserves internal state across close and reopen
   await app.press("id:acc-km-inc");

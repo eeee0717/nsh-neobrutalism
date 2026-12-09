@@ -18,12 +18,9 @@ import {
   MenuSub,
   MenuSubContent,
   MenuSubTrigger,
-  menuItemVariants,
   type MenuCheckboxItemProps,
   type MenuGroupProps,
   type MenuItemProps,
-  type MenuItemVariant,
-  type MenuItemVariantsOptions,
   type MenuLabelProps,
   type MenuRadioGroupProps,
   type MenuRadioItemProps,
@@ -33,8 +30,6 @@ import {
   type MenuSubProps,
   type MenuSubTriggerProps,
 } from "../internal/menu";
-
-export { menuItemVariants, type MenuItemVariant, type MenuItemVariantsOptions };
 
 export interface ContextMenuProps extends BaseContextMenuProps {}
 export interface ContextMenuGroupProps extends MenuGroupProps {}

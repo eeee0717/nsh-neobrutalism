@@ -23,6 +23,15 @@ test("Tooltip opens after delay on native host and TooltipTrigger, honors Toolti
 
   expect(app.shows("id:tooltip-native-bubble")).toBe(false);
   expect(app.shows("id:tooltip-trigger-bubble")).toBe(false);
+  expect(app.accessibility("id:tooltip-native-btn")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
+  expect(app.accessibility("id:tooltip-trigger-btn")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
+  expect(app.accessibility("id:tooltip-native-bubble")).toBeNull();
   expect(app.texts()).toContain("NativeClicks: 0");
   expect(app.texts()).toContain("TriggerClicks: 0");
 
@@ -32,6 +41,9 @@ test("Tooltip opens after delay on native host and TooltipTrigger, honors Toolti
   expect(app.shows("id:tooltip-native-bubble")).toBe(false);
   await app.clock!.runFor(200);
   expect(app.shows("id:tooltip-native-bubble")).toBe(true);
+  expect(app.accessibility("id:tooltip-native-bubble")).toMatchObject({
+    name: "Copy shortcut",
+  });
   expect(app.texts()).toContain("Copy shortcut");
 
   const nativeBtnBox = app.layout("id:tooltip-native-btn");
@@ -99,6 +111,29 @@ test("Tooltip opens after delay on native host and TooltipTrigger, honors Toolti
   await app.clock!.runFor(250);
   expect(app.shows("id:tooltip-provider-override-bubble")).toBe(true);
   expect(app.texts()).toContain("Re-enabled tip");
+
+  // TooltipTrigger merges placement/delay/disabled onto a pre-built <Tooltip> element instead of dropping them
+  await app.hover("id:tooltip-outside");
+  await app.clock!.runFor(400);
+  await app.hover("id:tooltip-merged-btn");
+  await app.clock!.runFor(100);
+  expect(app.shows("id:tooltip-merged-bubble")).toBe(false);
+  await app.clock!.runFor(100); // 200ms > 150ms trigger delay (and < 500ms default)
+  expect(app.shows("id:tooltip-merged-bubble")).toBe(true);
+  expect(app.texts()).toContain("Merged tooltip props");
+  const mergedBtn = app.layout("id:tooltip-merged-btn");
+  const mergedBubble = app.layout("id:tooltip-merged-bubble");
+  expect(mergedBtn).not.toBeNull();
+  expect(mergedBubble).not.toBeNull();
+  // Trigger placement="bottom" overrides Tooltip's default "top"
+  expect(mergedBubble!.y).toBeGreaterThan(mergedBtn!.y + mergedBtn!.height - 1);
+
+  // Trigger disabled suppresses a pre-built <Tooltip> element
+  await app.hover("id:tooltip-outside");
+  await app.clock!.runFor(400);
+  await app.hover("id:tooltip-merged-disabled-btn");
+  await app.clock!.runFor(700);
+  expect(app.shows("id:tooltip-merged-disabled-bubble")).toBe(false);
 });
 
 test("Tooltip supports controlled open, defaultOpen, unclipped positioning, trigger clicks, and live applyPalette()", async () => {
@@ -110,6 +145,13 @@ test("Tooltip supports controlled open, defaultOpen, unclipped positioning, trig
 
   // defaultOpen bubble is visible immediately on mount
   expect(app.shows("id:tooltip-default-open-bubble")).toBe(true);
+  expect(app.accessibility("id:tooltip-default-open-btn")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
+  expect(app.accessibility("id:tooltip-default-open-bubble")).toMatchObject({
+    name: "Default open tip",
+  });
   expect(app.texts()).toContain("Default open tip");
   const defaultOpenBtn = app.layout("id:tooltip-default-open-btn");
   const defaultOpenBubble = app.layout("id:tooltip-default-open-bubble");
@@ -121,9 +163,17 @@ test("Tooltip supports controlled open, defaultOpen, unclipped positioning, trig
 
   // Controlled open toggle works cleanly
   expect(app.shows("id:tooltip-controlled-bubble")).toBe(false);
+  expect(app.accessibility("id:tooltip-controlled-bubble")).toBeNull();
+  expect(app.accessibility("id:tooltip-controlled-btn")).toMatchObject({
+    role: "button",
+    disabled: false,
+  });
   expect(app.texts()).toContain("Controlled: closed");
   await app.press("id:tooltip-controlled-toggle");
   expect(app.shows("id:tooltip-controlled-bubble")).toBe(true);
+  expect(app.accessibility("id:tooltip-controlled-bubble")).toMatchObject({
+    name: "Controlled tooltip hint",
+  });
   expect(app.texts()).toContain("Controlled: open");
   expect(app.texts()).toContain("Controlled tooltip hint");
 
@@ -141,6 +191,19 @@ test("Tooltip supports controlled open, defaultOpen, unclipped positioning, trig
   await app.press("id:tooltip-trigger-btn");
   expect(app.texts()).toContain("NativeClicks: 1");
   expect(app.texts()).toContain("TriggerClicks: 1");
+
+  // TooltipTrigger controlled open + placement="bottom" merges onto a pre-built <Tooltip> element
+  expect(app.shows("id:tooltip-merged-controlled-bubble")).toBe(false);
+  await app.press("id:tooltip-merged-controlled-btn");
+  expect(app.shows("id:tooltip-merged-controlled-bubble")).toBe(true);
+  expect(app.texts()).toContain("Merged controlled tip");
+  const mergedCtrlBtn = app.layout("id:tooltip-merged-controlled-btn");
+  const mergedCtrlBubble = app.layout("id:tooltip-merged-controlled-bubble");
+  expect(mergedCtrlBtn).not.toBeNull();
+  expect(mergedCtrlBubble).not.toBeNull();
+  expect(mergedCtrlBubble!.y).toBeGreaterThan(mergedCtrlBtn!.y + mergedCtrlBtn!.height - 1);
+  await app.press("id:tooltip-merged-controlled-btn");
+  expect(app.shows("id:tooltip-merged-controlled-bubble")).toBe(false);
 
   // Live palette switch updates rendered tooltips cleanly
   await app.press("id:tooltip-palette-emerald");
