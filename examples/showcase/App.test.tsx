@@ -94,6 +94,7 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
   ]);
   expect(v03Ids).toContain("button-group");
   expect(v03Ids).toContain("calendar");
+  expect(v03Ids).toContain("carousel");
   expect(v03Ids).toContain("combobox");
   expect(v03Ids).toContain("command");
   expect(v03Ids).toContain("input-group");
@@ -118,6 +119,7 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
   expect(typeof sheet?.demo).toBe("function");
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([
     "card",
+    "carousel",
     "hover-card",
     "image-card",
   ]);
@@ -336,6 +338,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-alert-dialog")).toBe(false);
   expect(app.shows("id:nav-avatar")).toBe(false);
   expect(app.shows("id:nav-calendar")).toBe(true);
+  expect(app.shows("id:nav-carousel")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(false);
   expect(app.shows("id:nav-combobox")).toBe(true);
   expect(app.shows("id:nav-command")).toBe(true);
@@ -362,9 +365,13 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-button-group")).toBe(false);
   expect(app.shows("id:demo-input-otp")).toBe(false);
 
+  await app.press("id:nav-carousel");
+  expect(app.shows("id:demo-carousel")).toBe(true);
+  expect(app.shows("id:demo-calendar")).toBe(false);
+
   await app.press("id:nav-combobox");
   expect(app.shows("id:demo-combobox")).toBe(true);
-  expect(app.shows("id:demo-calendar")).toBe(false);
+  expect(app.shows("id:demo-carousel")).toBe(false);
 
   await app.press("id:nav-command");
   expect(app.shows("id:demo-command")).toBe(true);
@@ -390,6 +397,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-alert-dialog")).toBe(true);
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-calendar")).toBe(true);
+  expect(app.shows("id:nav-carousel")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-combobox")).toBe(true);
   expect(app.shows("id:nav-command")).toBe(true);

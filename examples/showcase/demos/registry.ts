@@ -8,6 +8,7 @@ import { ButtonDemo } from "./button";
 import { ButtonGroupDemo } from "./button-group";
 import { CalendarDemo } from "./calendar";
 import { CardDemo } from "./card";
+import { CarouselDemo } from "./carousel";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
 import { ComboboxDemo } from "./combobox";
@@ -151,6 +152,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Bordered container with 4px offset shadow and slot hierarchy.",
     demo: CardDemo,
+  },
+  {
+    id: "carousel",
+    name: "Carousel",
+    category: "Layout",
+    milestone: "v0.3",
+    description: "Horizontal and vertical slide deck with looping, pagination indicators, and unclipped shadowed cards.",
+    demo: CarouselDemo,
   },
   {
     id: "checkbox",
