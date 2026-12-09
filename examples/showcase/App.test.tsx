@@ -43,6 +43,21 @@ test("registry defines ordered categories, milestones, and v0.1 Button & Card de
   });
   expect(typeof card?.demo).toBe("function");
 
+  for (const [id, name] of [
+    ["input", "Input"],
+    ["label", "Label"],
+    ["textarea", "Textarea"],
+  ] as const) {
+    const entry = DEMO_REGISTRY.find((item) => item.id === id);
+    expect(entry).toMatchObject({
+      id,
+      name,
+      category: "Inputs",
+      milestone: "v0.1",
+    });
+    expect(typeof entry?.demo).toBe("function");
+  }
+
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBeGreaterThanOrEqual(2);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.2" })).toEqual([]);
   expect(filterDemos(DEMO_REGISTRY, { query: "car" }).map((e) => e.id)).toEqual([

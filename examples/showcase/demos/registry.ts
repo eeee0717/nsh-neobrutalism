@@ -6,7 +6,9 @@ import { CardDemo } from "./card";
 import { CheckboxDemo } from "./checkbox";
 import { EmptyDemo } from "./empty";
 import { ImageCardDemo } from "./image-card";
+import { InputDemo } from "./input";
 import { KbdDemo } from "./kbd";
+import { LabelDemo } from "./label";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
@@ -14,6 +16,7 @@ import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SwitchDemo } from "./switch";
 import { TabsDemo } from "./tabs";
+import { TextareaDemo } from "./textarea";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
 export type ComponentCategory =
@@ -114,12 +117,28 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: ImageCardDemo,
   },
   {
+    id: "input",
+    name: "Input",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Single-line text input with focus-visible offset ring and invalid state.",
+    demo: InputDemo,
+  },
+  {
     id: "kbd",
     name: "Kbd",
     category: "Data Display",
     milestone: "v0.1",
     description: "Accessible keyboard shortcut keycaps and grouped key combinations.",
     demo: KbdDemo,
+  },
+  {
+    id: "label",
+    name: "Label",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
+    demo: LabelDemo,
   },
   {
     id: "progress",
@@ -176,6 +195,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Tabbed navigation over nsh/base Tabs with default/line variants and vertical mode.",
     demo: TabsDemo,
+  },
+  {
+    id: "textarea",
+    name: "Textarea",
+    category: "Inputs",
+    milestone: "v0.1",
+    description: "Multi-line text area with configurable minHeight and invalid state.",
+    demo: TextareaDemo,
   },
 ];
 

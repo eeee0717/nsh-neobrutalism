@@ -1,0 +1,41 @@
+import { split } from "nsh";
+import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
+import { cn } from "../cn";
+
+export interface InputProps extends Omit<BaseInputProps, "multiline"> {
+  /** Applies destructive border styling and marks the input invalid for assistive technologies. */
+  invalid?: boolean;
+}
+
+const INPUT_BASE_CLASSES =
+  "h-10 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+
+/** Neobrutalist single-line text input wrapping `nsh/base` `Input`. */
+export function Input(props: InputProps) {
+  const [own, rest] = split(props, [
+    "invalid",
+    "disabled",
+    "readonly",
+    "class",
+    "accessibilityState",
+  ]);
+
+  return (
+    <BaseInput
+      role="textbox"
+      {...rest}
+      disabled={own.disabled}
+      readonly={own.readonly || own.disabled}
+      accessibilityState={
+        own.invalid !== undefined
+          ? { invalid: own.invalid, ...own.accessibilityState }
+          : own.accessibilityState
+      }
+      class={cn(
+        INPUT_BASE_CLASSES,
+        own.invalid && "border-destructive",
+        own.class,
+      )}
+    />
+  );
+}

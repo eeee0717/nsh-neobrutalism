@@ -66,12 +66,23 @@ export {
 export { ImageCard, type ImageCardProps } from "./components/ImageCard";
 
 export {
+  Input,
+  type InputProps,
+} from "./components/Input";
+
+export {
   Kbd,
   KbdGroup,
   type KbdGroupProps,
   type KbdProps,
   type KbdVariant,
 } from "./components/Kbd";
+
+export {
+  Label,
+  type LabelProps,
+  type LabelTarget,
+} from "./components/Label";
 
 export {
   Progress,
@@ -127,6 +138,11 @@ export {
   type TabsProps,
   type TabsTriggerProps,
 } from "./components/Tabs";
+
+export {
+  Textarea,
+  type TextareaProps,
+} from "./components/Textarea";
 
 export {
   applyPalette,

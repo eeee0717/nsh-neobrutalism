@@ -37,7 +37,9 @@
         "nsh-neobrutalism/cn": "src/cn.ts",
         "nsh-neobrutalism/empty": "src/components/Empty.tsx",
         "nsh-neobrutalism/image-card": "src/components/ImageCard.tsx",
+        "nsh-neobrutalism/input": "src/components/Input.tsx",
         "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
+        "nsh-neobrutalism/label": "src/components/Label.tsx",
         "nsh-neobrutalism/progress": "src/components/Progress.tsx",
         "nsh-neobrutalism/radio-group": "src/components/RadioGroup.tsx",
         "nsh-neobrutalism/select": "src/components/Select.tsx",
@@ -45,6 +47,7 @@
         "nsh-neobrutalism/slider": "src/components/Slider.tsx",
         "nsh-neobrutalism/switch": "src/components/Switch.tsx",
         "nsh-neobrutalism/tabs": "src/components/Tabs.tsx",
+        "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts"
       },
       "dependencies": [

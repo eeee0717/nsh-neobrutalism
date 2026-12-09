@@ -170,8 +170,10 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.EmptyContent).toBe("function");
   expect(typeof rootBarrel.emptyMediaVariants).toBe("function");
   expect(typeof rootBarrel.ImageCard).toBe("function");
+  expect(typeof rootBarrel.Input).toBe("function");
   expect(typeof rootBarrel.Kbd).toBe("function");
   expect(typeof rootBarrel.KbdGroup).toBe("function");
+  expect(typeof rootBarrel.Label).toBe("function");
   expect(typeof rootBarrel.Progress).toBe("function");
   expect(typeof rootBarrel.ProgressTrack).toBe("function");
   expect(typeof rootBarrel.ProgressIndicator).toBe("function");
@@ -188,6 +190,7 @@ test("root barrel exports v0.1 foundation symbols without re-exporting icons", (
   expect(typeof rootBarrel.TabsTrigger).toBe("function");
   expect(typeof rootBarrel.TabsContent).toBe("function");
   expect(typeof rootBarrel.tabsListVariants).toBe("function");
+  expect(typeof rootBarrel.Textarea).toBe("function");
   expect("Icon" in rootBarrel).toBe(false);
 });
 
