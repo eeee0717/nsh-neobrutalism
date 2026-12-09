@@ -23,6 +23,7 @@ import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
 import { InputGroupDemo } from "./input-group";
 import { InputOTPDemo } from "./input-otp";
+import { ItemDemo } from "./item";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
 import { PopoverDemo } from "./popover";
@@ -35,6 +36,7 @@ import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SpinnerDemo } from "./spinner";
 import { SwitchDemo } from "./switch";
+import { TableDemo } from "./table";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
 import { ToastDemo } from "./toast";
@@ -275,6 +277,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: InputOTPDemo,
   },
   {
+    id: "item",
+    name: "Item",
+    category: "Data Display",
+    milestone: "v0.3",
+    description: "Structured list row with default/outline/muted variants, size context, slots, and pressable feedback.",
+    demo: ItemDemo,
+  },
+  {
     id: "kbd",
     name: "Kbd",
     category: "Data Display",
@@ -369,6 +379,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Binary settings toggle with default and compact sm sizes.",
     demo: SwitchDemo,
+  },
+  {
+    id: "table",
+    name: "Table",
+    category: "Data Display",
+    milestone: "v0.3",
+    description: "Structured Flexbox table in a horizontal Scroll wrapper with primary header/footer and 4px shadow.",
+    demo: TableDemo,
   },
   {
     id: "tabs",
