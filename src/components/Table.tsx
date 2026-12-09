@@ -104,7 +104,10 @@ export function TableHeader(props: TableHeaderProps) {
     <TableSectionContext.Provider value="header">
       <BaseTableHeader
         {...rest}
-        class={cn("bg-primary text-primary-foreground", own.class)}
+        class={cn(
+          "border-b-2 border-border bg-primary text-primary-foreground",
+          own.class,
+        )}
       >
         {own.children}
       </BaseTableHeader>
@@ -146,7 +149,7 @@ export function TableFooter(props: TableFooterProps) {
 
 /**
  * Horizontal Flexbox row inside `TableHeader`, `TableBody`, or `TableFooter`.
- * Body rows include `2px` top dividers, hover tinting, and selected row highlighting.
+ * Body rows include `2px` bottom dividers (`last:border-b-0`), hover tinting, and selected row highlighting.
  */
 export function TableRow(props: TableRowProps) {
   const [own, rest] = split(props, ["class", "children"]);
@@ -158,7 +161,7 @@ export function TableRow(props: TableRowProps) {
       class={cn(
         "flex flex-row items-center",
         section === "body" &&
-          "border-t-2 border-border bg-secondary text-foreground hover:bg-background selected:bg-primary selected:text-primary-foreground",
+          "border-b-2 border-border last:border-b-0 bg-secondary text-foreground hover:bg-background selected:bg-primary selected:text-primary-foreground",
         own.class,
       )}
     >

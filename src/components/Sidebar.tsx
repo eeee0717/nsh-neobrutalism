@@ -118,7 +118,7 @@ export interface SidebarMenuButtonProps extends Omit<BaseButtonProps, "selected"
 }
 
 export interface SidebarMenuActionProps extends BaseButtonProps {
-  /** Kept for API parity; action remains subtle until hovered/focused. */
+  /** Reveal the trailing action only when the parent `SidebarMenuItem` is hovered or focused. */
   showOnHover?: boolean;
 }
 
@@ -384,7 +384,7 @@ export function Sidebar(props: SidebarProps) {
                 style={own.style}
                 class={cn("w-72 bg-background p-0 text-foreground gap-0", own.class)}
               >
-                <View testID={own.testID} class="flex-1 flex flex-col">
+                <View testID={own.testID} role={own.role} {...rest} class="flex-1 flex flex-col">
                   {own.children}
                 </View>
               </SheetContent>
@@ -718,7 +718,7 @@ export function SidebarMenuItem(props: SidebarMenuItemProps) {
     <View
       {...rest}
       class={cn(
-        "relative flex flex-col w-full",
+        "group relative flex flex-col w-full",
         sidebarCtx.isIconCollapsed() && "items-center",
         own.class,
       )}
@@ -813,6 +813,8 @@ export function SidebarMenuAction(props: SidebarMenuActionProps) {
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={cn(
         "absolute top-1.5 end-1.5 size-6 flex items-center justify-center rounded-(--radius) border-2 border-transparent text-foreground hover:border-border hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        own.showOnHover &&
+          "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:opacity-100 focus-visible:opacity-100",
         sidebarCtx.isIconCollapsed() && "hidden",
         own.class,
       )}

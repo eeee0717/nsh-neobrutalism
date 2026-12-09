@@ -8,7 +8,7 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
-import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
+import { DISPLACEMENT_RESET_CLASSES, mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 import { TOGGLE_TEXT_CLASSES } from "../internal/toggle";
 import { toggleVariants, type ToggleSize, type ToggleVariant } from "./Toggle";
 
@@ -94,8 +94,10 @@ const ToggleGroupContext = context<ToggleGroupContextValue>({
 const JOINED_GROUP_CLASSES =
   "flex self-start items-stretch border-2 border-border rounded-(--radius) bg-secondary overflow-hidden";
 
-const JOINED_ITEM_CLASSES =
-  "border-0 rounded-none shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none aria-pressed:translate-x-0 aria-pressed:translate-y-0 aria-pressed:shadow-none";
+const JOINED_ITEM_CLASSES = cn(
+  "border-0 rounded-none aria-pressed:translate-x-0 aria-pressed:translate-y-0 aria-pressed:shadow-none",
+  DISPLACEMENT_RESET_CLASSES,
+);
 
 /**
  * Neobrutalist toggle toolbar wrapping `nsh/base` `ToggleGroup` with `single` / `multiple`

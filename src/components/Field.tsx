@@ -14,6 +14,7 @@ import {
 } from "nsh";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { FieldControlContext } from "../internal/field";
 import { Label, type LabelProps } from "./Label";
 
 const DEFAULT_RESPONSIVE_BREAKPOINT = 640;
@@ -227,6 +228,10 @@ export function Field(props: FieldProps) {
   const isInvalid = (): boolean => Boolean(own.invalid);
   const describedBy = (): ViewRef | null =>
     errorRef() ?? descriptionRef() ?? null;
+  const controlDescribedBy = (): ViewRef | null =>
+    own.accessibilityDescribedBy !== undefined
+      ? own.accessibilityDescribedBy
+      : describedBy();
 
   return (
     <FieldContext.Provider
@@ -238,27 +243,30 @@ export function Field(props: FieldProps) {
         setErrorRef: (node) => errorRef.set(node),
       }}
     >
-      <View
-        role={own.role ?? "group"}
-        {...rest}
-        accessibilityState={
-          own.invalid !== undefined
-            ? { invalid: own.invalid, ...own.accessibilityState }
-            : own.accessibilityState
-        }
-        accessibilityDescribedBy={
-          own.accessibilityDescribedBy !== undefined
-            ? own.accessibilityDescribedBy
-            : describedBy()
-        }
-        class={fieldVariants({
-          orientation: resolvedOrientation(),
-          invalid: isInvalid(),
-          class: own.class,
-        })}
+      <FieldControlContext.Provider
+        value={{
+          invalid: () => own.invalid,
+          describedBy: controlDescribedBy,
+        }}
       >
-        {own.children}
-      </View>
+        <View
+          role={own.role ?? "group"}
+          {...rest}
+          accessibilityState={
+            own.invalid !== undefined
+              ? { invalid: own.invalid, ...own.accessibilityState }
+              : own.accessibilityState
+          }
+          accessibilityDescribedBy={controlDescribedBy()}
+          class={fieldVariants({
+            orientation: resolvedOrientation(),
+            invalid: isInvalid(),
+            class: own.class,
+          })}
+        >
+          {own.children}
+        </View>
+      </FieldControlContext.Provider>
     </FieldContext.Provider>
   );
 }

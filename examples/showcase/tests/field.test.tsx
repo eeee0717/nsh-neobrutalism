@@ -41,9 +41,14 @@ test("Field renders 10-part composition, label targetRef focus, error alert & em
   expect(app.accessibility("id:field-children-error")).toMatchObject({
     role: "alert",
   });
+  expect(app.accessibility("id:field-optin-checkbox")).toMatchObject({
+    label: "Weekly digest",
+    description: "Opt in to continue.",
+  });
   expect(app.texts()).toContain("Opt in to continue.");
   await app.press("id:field-optin-checkbox");
   expect(app.shows("id:field-children-error")).toBe(false);
+  expect(app.accessibility("id:field-optin-checkbox")?.description ?? null).toBeNull();
 
   // Label press focuses associated Input via targetRef
   await app.press("id:field-email-label");
@@ -84,6 +89,38 @@ test("Field renders 10-part composition, label targetRef focus, error alert & em
   expect(app.shows("id:field-email-error")).toBe(false);
   expect(app.accessibility("id:field-vertical")).toMatchObject({
     description: "We use this address for security alerts.",
+  });
+
+  // Automatic Field -> Input / Textarea / Select / Switch / Checkbox propagation without explicit props
+  expect(app.accessibility("id:field-auto-input")).toMatchObject({
+    role: "textbox",
+    label: "Username input",
+    description: "Choose a unique handle.",
+  });
+  expect(app.accessibility("id:field-auto-textarea")).toMatchObject({
+    role: "textbox",
+    label: "Bio textarea",
+    description: "Public workspace profile.",
+  });
+  expect(app.accessibility("id:field-auto-select >> role:combobox")).toMatchObject({
+    label: "Role select",
+    description: "Public workspace profile.",
+  });
+  expect(app.accessibility("id:field-alerts-switch")).toMatchObject({
+    label: "Security alerts toggle",
+    description: "Receive instant warnings for unusual sign-ins.",
+  });
+
+  await app.press("id:field-auto-invalid-btn");
+  expect(app.shows("id:field-auto-error")).toBe(true);
+  expect(app.accessibility("id:field-auto-input")).toMatchObject({
+    description: "Handle is already taken.",
+  });
+  await snap(app, "field", "auto-invalid");
+  await app.press("id:field-auto-invalid-btn");
+  expect(app.shows("id:field-auto-error")).toBe(false);
+  expect(app.accessibility("id:field-auto-input")).toMatchObject({
+    description: "Choose a unique handle.",
   });
 
   // Live palette switching

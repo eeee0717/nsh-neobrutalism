@@ -3,6 +3,7 @@ import { Checkbox as BaseCheckbox, type CheckboxProps as BaseCheckboxProps } fro
 import { Icon } from "nsh-icon";
 import { Check, Minus } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 
 export interface CheckboxProps extends BaseCheckboxProps {
   /** Initial checked state when used as an uncontrolled checkbox. */
@@ -25,6 +26,7 @@ export function Checkbox(props: CheckboxProps) {
     "defaultChecked",
     "indeterminate",
     "invalid",
+    "accessibilityDescribedBy",
     "onChange",
     "indicator",
     "checkIcon",
@@ -33,6 +35,10 @@ export function Checkbox(props: CheckboxProps) {
     "class",
     "children",
   ]);
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
 
   const internalChecked = signal(own.defaultChecked ?? false);
   const isChecked = () => (own.checked !== undefined ? own.checked : internalChecked());
@@ -64,10 +70,11 @@ export function Checkbox(props: CheckboxProps) {
       {...rest}
       checked={isChecked()}
       indeterminate={own.indeterminate}
-      invalid={own.invalid}
+      invalid={field.invalid()}
+      accessibilityDescribedBy={field.describedBy()}
       onChange={handleChange}
       class={cn(ROOT_CLASSES, own.class)}
-      indicatorClass={cn(BOX_CLASSES, own.invalid && "border-destructive", own.indicatorClass)}
+      indicatorClass={cn(BOX_CLASSES, field.invalid() && "border-destructive", own.indicatorClass)}
       indicator={renderIndicator()}
     >
       {typeof own.children === "string" || typeof own.children === "number" ? (

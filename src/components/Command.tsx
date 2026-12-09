@@ -1,4 +1,4 @@
-import { effect, keymap, signal, split, Text, View, type JSX, type TextProps } from "nsh";
+import { effect, keymap, split, Text, View, type JSX, type TextProps } from "nsh";
 import {
   Command as BaseCommand,
   type CommandEntry,
@@ -10,6 +10,7 @@ import {
 import { Icon } from "nsh-icon";
 import { Check, Search } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { createModalState } from "../internal/modal";
 import { Dialog, DialogContent } from "./Dialog";
 import { Spinner } from "./Spinner";
 
@@ -65,7 +66,7 @@ const DEFAULT_COMMAND_CLASSES =
   "flex flex-col overflow-hidden rounded-(--radius) border-2 border-border bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]";
 
 const DEFAULT_SEARCH_BAR_CLASSES =
-  "flex flex-row items-center gap-2 border-b-2 border-border bg-secondary px-3 py-2 text-foreground";
+  "flex flex-row items-center gap-2 border-b-2 border-border bg-secondary px-3 py-2 text-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2";
 
 const DEFAULT_SEARCH_CLASSES =
   "flex-1 h-8 bg-transparent text-sm font-medium text-foreground";
@@ -208,17 +209,11 @@ export function CommandDialog(props: CommandDialogProps) {
     "onCancel",
   ]);
 
-  const internalOpen = signal<boolean>(own.defaultOpen ?? false);
-  const isOpen = () => (own.open !== undefined ? own.open : internalOpen());
-  const setOpen = (next: boolean) => {
-    if (next === isOpen()) {
-      return;
-    }
-    if (own.open === undefined) {
-      internalOpen.set(next);
-    }
-    own.onOpenChange?.(next);
-  };
+  const modal = createModalState({
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    onOpenChange: own.onOpenChange,
+  });
 
   effect(() => {
     const binding = own.shortcut;
@@ -226,12 +221,12 @@ export function CommandDialog(props: CommandDialogProps) {
       return;
     }
     return keymap.bind(binding, () => {
-      setOpen(!isOpen());
+      modal.setOpen(!modal.open());
     });
   });
 
   return (
-    <Dialog open={isOpen()} onOpenChange={setOpen}>
+    <Dialog open={modal.open()} onOpenChange={modal.setOpen}>
       <DialogContent
         testID={own.dialogTestID}
         backdropTestID={own.backdropTestID}
@@ -259,12 +254,12 @@ export function CommandDialog(props: CommandDialogProps) {
           onSelect={(event) => {
             own.onSelect?.(event);
             if (own.closeOnSelect ?? true) {
-              setOpen(false);
+              modal.setOpen(false);
             }
           }}
           onCancel={() => {
             own.onCancel?.();
-            setOpen(false);
+            modal.setOpen(false);
           }}
         />
       </DialogContent>

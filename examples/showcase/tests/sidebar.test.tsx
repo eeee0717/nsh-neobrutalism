@@ -195,6 +195,13 @@ test("Sidebar menu/submenu active states, actions, input, disabled item, skeleto
   await app.press("id:menu-inbox-action");
   expect(app.texts()).toContain("GroupActions: 1 | ItemActions: 1");
 
+  // showOnHover action starts hidden (opacity 0) and becomes visible when hovering parent SidebarMenuItem
+  expect(app.viewStyle("id:menu-projects-action")?.opacity).toBe(0);
+  await app.hover("id:menu-projects");
+  expect(app.viewStyle("id:menu-projects-action")?.opacity).toBe(1);
+  await app.hover("id:menu-home");
+  expect(app.viewStyle("id:menu-projects-action")?.opacity).toBe(0);
+
   // SidebarInput typing works
   await app.type("id:sidebar-input", "billing");
   expect(app.texts()).toContain("Search: billing");
@@ -219,6 +226,9 @@ test("Sidebar menu/submenu active states, actions, input, disabled item, skeleto
   await app.waitFor("id:sidebar-panel");
   expect(app.texts()).toContain("Mobile: yes (open)");
   expect(app.shows("id:sidebar-panel")).toBe(true);
+  expect(app.accessibility("id:sidebar-panel")).toMatchObject({
+    value: "nav-panel",
+  });
   await app.wait(250);
   await snap(app, "sidebar", "mobile-sheet");
 

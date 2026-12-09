@@ -26,7 +26,7 @@ export interface InputOTPSeparatorProps extends ViewProps {
 const INPUT_OTP_OUTER_CLASSES = "flex flex-row items-center gap-4";
 const INPUT_OTP_GROUP_CLASSES = "flex flex-row gap-2 disabled:opacity-50";
 const INPUT_OTP_CELL_CLASSES =
-  "size-10 flex items-center justify-center border-2 rounded-(--radius) bg-secondary text-sm font-bold text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 data-filled:bg-primary data-filled:text-primary-foreground disabled:opacity-50";
+  "size-10 flex items-center justify-center border-2 rounded-(--radius) bg-secondary text-sm font-bold text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-filled:bg-primary data-filled:text-primary-foreground disabled:opacity-50";
 const INPUT_OTP_CARET_CLASSES = "h-5 w-0.5 bg-foreground";
 
 /**

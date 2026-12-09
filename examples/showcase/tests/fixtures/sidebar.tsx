@@ -188,6 +188,7 @@ function SidebarFixture() {
 
           <Sidebar
             testID="sidebar-panel"
+            accessibilityValue={{ text: "nav-panel" }}
             side={side()}
             variant={variant()}
             collapsible={collapsible()}
@@ -261,6 +262,14 @@ function SidebarFixture() {
                         <Icon icon={Folder} size={16} />
                         <Text>Projects</Text>
                       </SidebarMenuButton>
+                      <SidebarMenuAction
+                        testID="menu-projects-action"
+                        showOnHover
+                        accessibilityLabel="Project options"
+                        onPress={() => actionClicks.update((n) => n + 1)}
+                      >
+                        <Icon icon={ChevronRight} size={14} />
+                      </SidebarMenuAction>
                       <SidebarMenuSub testID="menu-sub">
                         <SidebarMenuSubItem>
                           <SidebarMenuSubButton

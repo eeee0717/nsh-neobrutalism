@@ -1,6 +1,7 @@
 import { split } from "nsh";
 import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 import { mergeStyleProps } from "../internal/style";
 
 export interface TextareaProps extends Omit<BaseInputProps, "multiline"> {
@@ -23,7 +24,12 @@ export function Textarea(props: TextareaProps) {
     "class",
     "style",
     "accessibilityState",
+    "accessibilityDescribedBy",
   ]);
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
 
   return (
     <BaseInput
@@ -38,13 +44,14 @@ export function Textarea(props: TextareaProps) {
           : own.style
       }
       accessibilityState={
-        own.invalid !== undefined
-          ? { invalid: own.invalid, ...own.accessibilityState }
+        field.invalid() !== undefined
+          ? { invalid: field.invalid(), ...own.accessibilityState }
           : own.accessibilityState
       }
+      accessibilityDescribedBy={field.describedBy()}
       class={cn(
         TEXTAREA_BASE_CLASSES,
-        own.invalid && "border-destructive",
+        field.invalid() && "border-destructive",
         own.class,
       )}
     />

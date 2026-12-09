@@ -1,6 +1,7 @@
 import { signal, split, Text, type ViewStyle } from "nsh";
 import { Switch as BaseSwitch, type SwitchProps as BaseSwitchProps } from "nsh/base";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 import { mergeStyleProps } from "../internal/style";
 
 export type SwitchSize = "default" | "sm";
@@ -49,9 +50,14 @@ export function Switch(props: SwitchProps) {
     "thumbClass",
     "thumbStyle",
     "accessibilityState",
+    "accessibilityDescribedBy",
     "class",
     "children",
   ]);
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
 
   const internalChecked = signal(own.defaultChecked ?? false);
   const isChecked = () => (own.checked !== undefined ? own.checked : internalChecked());
@@ -70,15 +76,16 @@ export function Switch(props: SwitchProps) {
       checked={isChecked()}
       onChange={handleChange}
       accessibilityState={
-        own.invalid !== undefined
-          ? { ...own.accessibilityState, invalid: own.invalid }
+        field.invalid() !== undefined
+          ? { invalid: field.invalid(), ...own.accessibilityState }
           : own.accessibilityState
       }
+      accessibilityDescribedBy={field.describedBy()}
       class={cn(ROOT_CLASSES, own.class)}
       trackClass={cn(
         TRACK_BASE_CLASSES,
         TRACK_SIZE_CLASSES[size()],
-        own.invalid && "border-destructive",
+        field.invalid() && "border-destructive",
         own.trackClass,
       )}
       thumbClass={cn(THUMB_BASE_CLASSES, THUMB_SIZE_CLASSES[size()], own.thumbClass)}

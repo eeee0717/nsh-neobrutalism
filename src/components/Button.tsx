@@ -2,7 +2,7 @@ import { split, Text } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
 import { cn } from "../cn";
 import { ButtonGroupContext } from "../internal/button-group";
-import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
+import { DISPLACEMENT_RESET_CLASSES, mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
 export type ButtonSize =
@@ -71,7 +71,10 @@ export function Button(props: ButtonProps) {
           size: own.size,
         }),
         groupCtx.inGroup() &&
-          "border-0 rounded-none shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none hover:opacity-90 active:opacity-80",
+          cn(
+            "border-0 rounded-none hover:opacity-90 active:opacity-80",
+            DISPLACEMENT_RESET_CLASSES,
+          ),
         own.class,
       )}
     >
