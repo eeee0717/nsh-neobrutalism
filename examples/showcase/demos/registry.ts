@@ -25,6 +25,7 @@ import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
 import { SheetDemo } from "./sheet";
+import { SidebarDemo } from "./sidebar";
 import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SpinnerDemo } from "./spinner";
@@ -283,6 +284,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Edge-docked modal panel supporting all four sides, focus trapping, and detents.",
     demo: SheetDemo,
+  },
+  {
+    id: "sidebar",
+    name: "Sidebar",
+    category: "Navigation",
+    milestone: "v0.3",
+    description: "23-part collapsible application shell with left/right sides, variants, Mod+B shortcut, and mobile Sheet fallback.",
+    demo: SidebarDemo,
   },
   {
     id: "skeleton",
