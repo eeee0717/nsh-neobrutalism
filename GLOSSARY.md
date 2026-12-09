@@ -5,7 +5,7 @@ A Neobrutalism design system and UI component library porting `neobrutalism.dev`
 ## Language
 
 **Palette**:
-One of the 30 light-only preset color schemes (monochromatic or duotone) that defines the colors of a **Theme**.
+A light-only color scheme—either one of the 30 built-in monochromatic or duotone presets or a custom application-defined scheme—that defines the colors of a **Theme**.
 _Avoid_: Color scheme, skin, preset
 
 **Theme**:
@@ -33,5 +33,5 @@ One of the 63 UI component files in `ekmas/neobrutalism-components` that defines
 _Avoid_: Reference file, shadcn file, source widget
 
 **Platform Tier**:
-The target fidelity level for a **Component** on a given NSH runtime backend: Tier 1 (macOS, Web — full visual and interaction parity), Tier 2 (iOS, Android — functional with graceful degradation), or Tier 3 (TUI — best-effort semantic usability).
+The target fidelity level for a **Component** on a given NSH runtime backend: Tier 1 (macOS, Web — active `v0.1`–`v1.0` scope with full visual and interaction parity), Tier 2 (iOS, Android — deferred post-`v1.0`), and Tier 3 (Terminal TUI — out of scope).
 _Avoid_: Backend level, support level, target rank
