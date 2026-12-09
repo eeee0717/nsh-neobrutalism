@@ -12,6 +12,7 @@ import { LabelDemo } from "./label";
 import { ProgressDemo } from "./progress";
 import { RadioGroupDemo } from "./radio-group";
 import { SelectDemo } from "./select";
+import { SheetDemo } from "./sheet";
 import { SkeletonDemo } from "./skeleton";
 import { SliderDemo } from "./slider";
 import { SwitchDemo } from "./switch";
@@ -163,6 +164,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Data-driven option list with search, groups, clear button, and shadowed popup.",
     demo: SelectDemo,
+  },
+  {
+    id: "sheet",
+    name: "Sheet",
+    category: "Overlays",
+    milestone: "v0.2",
+    description: "Edge-docked modal panel supporting all four sides, focus trapping, and detents.",
+    demo: SheetDemo,
   },
   {
     id: "skeleton",

@@ -17,6 +17,17 @@ import { Label as SubpathLabel } from "nsh-neobrutalism/label";
 import { Progress as SubpathProgress } from "nsh-neobrutalism/progress";
 import { RadioGroup as SubpathRadioGroup } from "nsh-neobrutalism/radio-group";
 import { Select as SubpathSelect } from "nsh-neobrutalism/select";
+import {
+  Sheet as SubpathSheet,
+  SheetClose as SubpathSheetClose,
+  SheetContent as SubpathSheetContent,
+  SheetDescription as SubpathSheetDescription,
+  SheetFooter as SubpathSheetFooter,
+  SheetHeader as SubpathSheetHeader,
+  SheetTitle as SubpathSheetTitle,
+  SheetTrigger as SubpathSheetTrigger,
+  sheetContentVariants,
+} from "nsh-neobrutalism/sheet";
 import { Skeleton as SubpathSkeleton } from "nsh-neobrutalism/skeleton";
 import { Slider as SubpathSlider } from "nsh-neobrutalism/slider";
 import { Switch as SubpathSwitch } from "nsh-neobrutalism/switch";
@@ -174,7 +185,11 @@ const V01_COMPONENT_IDS = [
   "textarea",
 ] as const;
 
-test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-case subpath exports", () => {
+const V02_COMPONENT_IDS = ["sheet"] as const;
+
+const ALL_COMPONENT_IDS = [...V01_COMPONENT_IDS, ...V02_COMPONENT_IDS] as const;
+
+test("nsh.json declares official icon dependencies and exact root & kebab-case subpath exports", () => {
   expect(pkgManifest.dependencies).toMatchObject({
     "nsh-icon": "^0.2",
     "nsh-icon-lucide": "^0.2",
@@ -184,7 +199,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
     "nsh-neobrutalism",
     "nsh-neobrutalism/theme",
     "nsh-neobrutalism/cn",
-    ...V01_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
+    ...ALL_COMPONENT_IDS.map((id) => `nsh-neobrutalism/${id}`),
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
@@ -193,7 +208,7 @@ test("nsh.json declares official icon dependencies and exact v0.1 root & kebab-c
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel exports v0.1 foundation symbols, matches all 18 subpath exports, and does not re-export icons", () => {
+test("root barrel exports foundation symbols, matches all subpath exports, and does not re-export icons", () => {
   expect(typeof rootBarrel.cn).toBe("function");
   expect(rootBarrel.cn).toBe(cn);
   expect(typeof rootBarrel.applyPalette).toBe("function");
@@ -251,6 +266,15 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect(rootBarrel.RadioGroup).toBe(SubpathRadioGroup);
   expect(typeof rootBarrel.RadioGroupItem).toBe("function");
   expect(rootBarrel.Select).toBe(SubpathSelect);
+  expect(rootBarrel.Sheet).toBe(SubpathSheet);
+  expect(rootBarrel.SheetTrigger).toBe(SubpathSheetTrigger);
+  expect(rootBarrel.SheetClose).toBe(SubpathSheetClose);
+  expect(rootBarrel.SheetContent).toBe(SubpathSheetContent);
+  expect(rootBarrel.SheetHeader).toBe(SubpathSheetHeader);
+  expect(rootBarrel.SheetFooter).toBe(SubpathSheetFooter);
+  expect(rootBarrel.SheetTitle).toBe(SubpathSheetTitle);
+  expect(rootBarrel.SheetDescription).toBe(SubpathSheetDescription);
+  expect(rootBarrel.sheetContentVariants).toBe(sheetContentVariants);
   expect(rootBarrel.Skeleton).toBe(SubpathSkeleton);
   expect(rootBarrel.Slider).toBe(SubpathSlider);
   expect(rootBarrel.Switch).toBe(SubpathSwitch);
@@ -270,13 +294,14 @@ test("root barrel exports v0.1 foundation symbols, matches all 18 subpath export
   expect("X" in rootBarrel).toBe(false);
 });
 
-test("Showcase DEMO_REGISTRY registers all 18 v0.1 components with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all v0.1 and implemented v0.2 components with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
+  const v02Set = new Set<string>(V02_COMPONENT_IDS);
   expect(new Set(ids).size).toBe(ids.length);
-  expect([...ids].sort()).toEqual([...V01_COMPONENT_IDS].sort());
+  expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   for (const entry of DEMO_REGISTRY) {
-    expect(entry.milestone).toBe("v0.1");
+    expect(entry.milestone).toBe(v02Set.has(entry.id) ? "v0.2" : "v0.1");
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
   }
@@ -384,4 +409,47 @@ test("tabsListVariants uses zero-warning built-in tokens, supports default/line 
   expect(line).toContain("border-border");
   expect(line).toContain("bg-transparent");
   expect(line.endsWith("gap-2")).toBe(true);
+});
+
+test("sheetContentVariants defaults to right, maps all four edges with 2px inner borders, uses zero-warning tokens, and appends class last", () => {
+  const def = sheetContentVariants();
+  expect(def).not.toContain("transition-all");
+  expect(def).not.toContain("bg-main");
+  expect(def).not.toContain("bg-secondary-background");
+  expect(def).not.toContain("bg-overlay");
+  expect(def).not.toContain("rounded-(--radius-base)");
+  expect(def).not.toContain("#000000");
+  expect(def).toContain("bg-background");
+  expect(def).toContain("text-foreground");
+  expect(def).toContain("border-border");
+  expect(def).toContain("border-l-2");
+  expect(def).toContain("w-80");
+  expect(def).toContain("max-w-full");
+  expect(def).toContain("p-6");
+  expect(def).toContain("gap-4");
+
+  const left = sheetContentVariants({ side: "left", class: "w-96" });
+  expect(left).toContain("border-r-2");
+  expect(left).toContain("w-80");
+  expect(left).toContain("max-w-full");
+  expect(left.endsWith("w-96")).toBe(true);
+
+  const top = sheetContentVariants({ side: "top", class: "p-8" });
+  expect(top).toContain("border-b-2");
+  expect(top).toContain("w-full");
+  expect(top.endsWith("p-8")).toBe(true);
+
+  const bottom = sheetContentVariants({ side: "bottom", class: "gap-6" });
+  expect(bottom).toContain("border-t-2");
+  expect(bottom).toContain("w-full");
+  expect(bottom.endsWith("gap-6")).toBe(true);
+
+  for (const side of ["top", "bottom", "left", "right"] as const) {
+    const classes = sheetContentVariants({ side });
+    expect(classes).not.toContain("transition-all");
+    expect(classes).not.toContain("bg-main");
+    expect(classes).not.toContain("bg-secondary-background");
+    expect(classes).not.toContain("bg-overlay");
+    expect(classes).not.toContain("#000000");
+  }
 });

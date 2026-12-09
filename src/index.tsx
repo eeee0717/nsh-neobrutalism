@@ -114,6 +114,28 @@ export {
   type SelectSize,
 } from "./components/Select";
 
+export {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  sheetContentVariants,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  type SheetCloseProps,
+  type SheetContentProps,
+  type SheetDescriptionProps,
+  type SheetDetent,
+  type SheetFooterProps,
+  type SheetHeaderProps,
+  type SheetProps,
+  type SheetSide,
+  type SheetTitleProps,
+  type SheetTriggerProps,
+} from "./components/Sheet";
+
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 
 export {
