@@ -168,3 +168,11 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: Passing `accessibilityState={{ selected: true, current: "page" }}` alongside `href` and `current={true}` on `nsh/base` `Link` results in `app.accessibility(...)` reporting `selected: false` because `Link` overwrites `accessibilityState` instead of merging caller `accessibilityState`. Additionally, `nsh/test` `AccessibilityNode` does not expose `AccessibilityState.current` (`aria-current="page"`), so `current="page"` on `Link` or `View` cannot be inspected directly in `nsh/test`.
 - **Proposed upstream fix**: Merge caller `accessibilityState` into `nsh/base` `Link`'s computed accessibility state, and expose `current?: boolean | string | null` on `nsh/test` `AccessibilityNode`.
 - **Local workaround**: `PaginationLink` in `src/components/Pagination.tsx` explicitly applies active Neobrutalism classes when `isActive` is true (in addition to `selected:` and `current={isActive()}`), and `tests/pagination.test.tsx` / `tests/breadcrumb.test.tsx` assert `role: "link"`, `disabled`, and `selected` (on button items) alongside visual `snap()` checks.
+
+### 18. `nsh/test` `app.layout()` reflects `translate-x`/`translate-y` transforms on real macOS but not in headless mode
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: When a sibling inside a `flex-row` container with `gap: 8` has `aria-pressed:translate-x-[4px]` active (e.g. a pressed `outline` `ToggleGroupItem` next to an unpressed item), `app.layout()` reports the pre-transform box in headless `nsh test` (`nextItem.x - (pressedItem.x + pressedItem.width) === 8`), whereas `nsh test --target macos` reports the post-transform frame (`nextItem.x - (pressedItem.x + pressedItem.width) === 4`).
+- **Proposed upstream fix**: Document whether `app.layout()` returns pre-transform layout frames or transformed visual bounds, and align headless `nsh test` with `nsh-platform-macos`.
+- **Local workaround**: In `examples/showcase/tests/toggle-group.test.tsx`, assert `>= 4` visual gap while the left item is pressed (`translate-x-[4px]`) and `>= 7` after clearing pressed state.

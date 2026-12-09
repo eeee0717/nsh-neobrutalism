@@ -107,6 +107,8 @@ test("registry defines ordered categories, milestones, and all 31 v0.1 + v0.2 de
   expect(v03Ids).toContain("scroll-area");
   expect(v03Ids).toContain("sidebar");
   expect(v03Ids).toContain("table");
+  expect(v03Ids).toContain("toggle");
+  expect(v03Ids).toContain("toggle-group");
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
   expect(DEMO_REGISTRY.find((entry) => entry.id === "field")).toMatchObject({
     id: "field",
@@ -392,6 +394,8 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-tooltip")).toBe(false);
   expect(app.shows("id:nav-sidebar")).toBe(true);
   expect(app.shows("id:nav-table")).toBe(true);
+  expect(app.shows("id:nav-toggle")).toBe(true);
+  expect(app.shows("id:nav-toggle-group")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
 
   await app.press("id:nav-breadcrumb");
@@ -458,6 +462,14 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-table")).toBe(true);
   expect(app.shows("id:demo-sidebar")).toBe(false);
 
+  await app.press("id:nav-toggle");
+  expect(app.shows("id:demo-toggle")).toBe(true);
+  expect(app.shows("id:demo-table")).toBe(false);
+
+  await app.press("id:nav-toggle-group");
+  expect(app.shows("id:demo-toggle-group")).toBe(true);
+  expect(app.shows("id:demo-toggle")).toBe(false);
+
   await app.press("id:filter-all");
   expect(app.shows("id:nav-button")).toBe(true);
   expect(app.shows("id:nav-card")).toBe(true);
@@ -486,6 +498,8 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-spinner")).toBe(true);
   expect(app.shows("id:nav-table")).toBe(true);
   expect(app.shows("id:nav-toast")).toBe(true);
+  expect(app.shows("id:nav-toggle")).toBe(true);
+  expect(app.shows("id:nav-toggle-group")).toBe(true);
   expect(app.shows("id:nav-tooltip")).toBe(true);
 });
 

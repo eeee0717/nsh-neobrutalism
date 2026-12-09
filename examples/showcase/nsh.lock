@@ -76,6 +76,8 @@
         "nsh-neobrutalism/textarea": "src/components/Textarea.tsx",
         "nsh-neobrutalism/theme": "src/theme.ts",
         "nsh-neobrutalism/toast": "src/components/Toast.tsx",
+        "nsh-neobrutalism/toggle": "src/components/Toggle.tsx",
+        "nsh-neobrutalism/toggle-group": "src/components/ToggleGroup.tsx",
         "nsh-neobrutalism/tooltip": "src/components/Tooltip.tsx"
       },
       "dependencies": [
