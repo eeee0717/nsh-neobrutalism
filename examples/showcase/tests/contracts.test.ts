@@ -72,6 +72,9 @@ import {
   toastVariants,
   useToastManager,
 } from "nsh-neobrutalism/toast";
+import * as toggleSubpath from "nsh-neobrutalism/toggle";
+import { toggleVariants } from "nsh-neobrutalism/toggle";
+import * as toggleGroupSubpath from "nsh-neobrutalism/toggle-group";
 import * as tooltipSubpath from "nsh-neobrutalism/tooltip";
 import * as themeSubpath from "nsh-neobrutalism/theme";
 import {
@@ -254,6 +257,8 @@ const V03_COMPONENT_IDS = [
   "item",
   "sidebar",
   "table",
+  "toggle",
+  "toggle-group",
 ] as const;
 
 const ALL_COMPONENT_IDS = [
@@ -307,6 +312,8 @@ const COMPONENT_SUBPATH_MODULES: Record<
   tabs: tabsSubpath,
   textarea: textareaSubpath,
   toast: toastSubpath,
+  toggle: toggleSubpath,
+  "toggle-group": toggleGroupSubpath,
   tooltip: tooltipSubpath,
 };
 
@@ -479,6 +486,7 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "spinnerVariants",
     "tabsListVariants",
     "toastVariants",
+    "toggleVariants",
   ]);
 
   const samples: string[] = [
@@ -557,6 +565,11 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     ),
     ...(["default", "success", "info", "warning", "error", "loading"] as const).map(
       (variant) => toastVariants({ variant }),
+    ),
+    ...(["default", "outline"] as const).flatMap((variant) =>
+      (["default", "sm", "lg"] as const).map((size) =>
+        toggleVariants({ variant, size }),
+      ),
     ),
   ];
 
@@ -977,6 +990,31 @@ test("buttonGroupVariants, inputGroupAddonVariants, and inputGroupButtonVariants
   const igBtnIconSm = inputGroupButtonVariants({ size: "icon-sm", class: "ms-auto" });
   expect(igBtnIconSm).toContain("size-8");
   expect(igBtnIconSm.endsWith("ms-auto")).toBe(true);
+});
+
+test("toggleVariants uses zero-warning built-in tokens, border-2, rounded-(--radius), ring-offset-2, no transition-all, and appends class last", () => {
+  const def = toggleVariants();
+  for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+    expect(def).not.toContain(forbidden);
+  }
+  expect(def).toContain("border-2");
+  expect(def).toContain("rounded-(--radius)");
+  expect(def).toContain("aria-pressed:bg-primary");
+  expect(def).toContain("aria-pressed:text-primary-foreground");
+  expect(def).toContain("focus-visible:ring-2");
+  expect(def).toContain("focus-visible:ring-ring");
+  expect(def).toContain("focus-visible:ring-offset-2");
+  expect(def).toContain("h-10");
+
+  const outlineSm = toggleVariants({ variant: "outline", size: "sm", class: "px-4" });
+  expect(outlineSm).toContain("border-border");
+  expect(outlineSm).toContain("bg-secondary");
+  expect(outlineSm).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(outlineSm).toContain("h-9");
+  expect(outlineSm.endsWith("px-4")).toBe(true);
+
+  const lg = toggleVariants({ size: "lg" });
+  expect(lg).toContain("h-11");
 });
 
 test("createToastManager exposes a single public options parameter and supports push, duplicate-id replacement, visible limit, update, dismiss, dismissAll, and promise transitions", async () => {

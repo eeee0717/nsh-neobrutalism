@@ -40,6 +40,8 @@ import { TableDemo } from "./table";
 import { TabsDemo } from "./tabs";
 import { TextareaDemo } from "./textarea";
 import { ToastDemo } from "./toast";
+import { ToggleDemo } from "./toggle";
+import { ToggleGroupDemo } from "./toggle-group";
 import { TooltipDemo } from "./tooltip";
 
 /** Functional navigation categories for the Showcase workbench sidebar. */
@@ -411,6 +413,22 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Stacked overlay notifications with variants, promise lifecycle, hover pause, Escape, and swipe.",
     demo: ToastDemo,
+  },
+  {
+    id: "toggle",
+    name: "Toggle",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Two-state toggle button with default/outline variants, sm/default/lg sizes, and defaultPressed support.",
+    demo: ToggleDemo,
+  },
+  {
+    id: "toggle-group",
+    name: "ToggleGroup",
+    category: "Inputs",
+    milestone: "v0.3",
+    description: "Single and multiple toggle toolbar with WAI-ARIA roving focus, spacing, and vertical orientation.",
+    demo: ToggleGroupDemo,
   },
   {
     id: "tooltip",

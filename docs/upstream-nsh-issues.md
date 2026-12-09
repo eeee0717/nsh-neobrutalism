@@ -152,3 +152,11 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: When tabbing directly from one `Carousel` into another, the previous `Carousel`'s `onBlur` callback can fire after the next `Carousel`'s `onFocus` callback. Additionally, pressing a `CarouselNext` control via `app.press()` blurs the `Carousel` in headless `nsh test` (`onBlur` fires), whereas on `nsh test --target macos` focus remains inside the `Carousel` (`onBlur` does not fire).
 - **Proposed upstream fix**: Dispatch `onBlur` before `onFocus` on focus transitions between `Carousel` instances, and align pointer-press focus retention across headless `nsh test` and `nsh-platform-macos`.
 - **Local workaround**: Track per-carousel focus signals in `examples/showcase/tests/fixtures/carousel.tsx` and assert slide index / disabled bounds after `app.press("id:car-rtl-next")` without assuming focus-blur vs focus-retain parity across targets.
+
+### 16. `nsh/test` `app.layout()` reflects `translate-x`/`translate-y` transforms on real macOS but not in headless mode
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
+- **Symptom / Repro**: When a sibling inside a `flex-row` container with `gap: 8` has `aria-pressed:translate-x-[4px]` active (e.g. a pressed `outline` `ToggleGroupItem` next to an unpressed item), `app.layout()` reports the pre-transform box in headless `nsh test` (`nextItem.x - (pressedItem.x + pressedItem.width) === 8`), whereas `nsh test --target macos` reports the post-transform frame (`nextItem.x - (pressedItem.x + pressedItem.width) === 4`).
+- **Proposed upstream fix**: Document whether `app.layout()` returns pre-transform layout frames or transformed visual bounds, and align headless `nsh test` with `nsh-platform-macos`.
+- **Local workaround**: In `examples/showcase/tests/toggle-group.test.tsx`, assert `>= 4` visual gap while the left item is pressed (`translate-x-[4px]`) and `>= 7` after clearing pressed state.

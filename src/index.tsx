@@ -584,6 +584,26 @@ export {
 } from "./components/Toast";
 
 export {
+  Toggle,
+  toggleVariants,
+  type ToggleProps,
+  type ToggleSize,
+  type ToggleVariant,
+} from "./components/Toggle";
+
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  type ToggleGroupItemProps,
+  type ToggleGroupMultipleProps,
+  type ToggleGroupOrientation,
+  type ToggleGroupProps,
+  type ToggleGroupSingleProps,
+  type ToggleGroupType,
+  type ToggleGroupValue,
+} from "./components/ToggleGroup";
+
+export {
   Tooltip,
   TooltipProvider,
   TooltipTrigger,
