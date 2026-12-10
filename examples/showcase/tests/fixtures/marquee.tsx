@@ -9,7 +9,7 @@ function MarqueeFixture() {
   const isRtl = signal(false);
   const reverse = signal(false);
   const speed = signal(60);
-  const duration = signal<number | undefined>(2000);
+  const duration = signal<number | undefined>(3000);
   const hoverEvents = signal(0);
   const leaveEvents = signal(0);
   const hoverOffset = createAnimatedValue(0);
