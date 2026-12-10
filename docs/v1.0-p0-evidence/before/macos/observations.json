@@ -1,0 +1,63 @@
+{
+  "viewportUnits": "pt",
+  "method": "nsh/test, macOS Showcase window",
+  "rowChecked": "false",
+  "headerChecked": "false",
+  "carouselAfterRtl": [
+    "Active slide: 1 of 4"
+  ],
+  "panels": {
+    "drawer": {
+      "initialBody": {
+        "x": 505,
+        "y": 156,
+        "width": 40,
+        "height": 40,
+        "hidden": false,
+        "clipped": false
+      },
+      "initialAction": {
+        "x": 765,
+        "y": 252,
+        "width": 47,
+        "height": 20,
+        "hidden": false,
+        "clipped": false
+      },
+      "afterBodyScroll": {
+        "x": 505,
+        "y": 156,
+        "width": 40,
+        "height": 40,
+        "hidden": false,
+        "clipped": false
+      }
+    },
+    "sheet": {
+      "initialBody": {
+        "x": 24,
+        "y": 134,
+        "width": 802,
+        "height": 20,
+        "hidden": false,
+        "clipped": true
+      },
+      "initialAction": {
+        "x": 759.5,
+        "y": 390,
+        "width": 30.5,
+        "height": 16,
+        "hidden": false,
+        "clipped": false
+      },
+      "afterBodyScroll": {
+        "x": 24,
+        "y": 134,
+        "width": 802,
+        "height": 20,
+        "hidden": false,
+        "clipped": true
+      }
+    }
+  }
+}

@@ -45,7 +45,7 @@ export function KbdGroup(props: KbdGroupProps) {
   return (
     <View
       {...rest}
-      class={cn("flex flex-row items-center gap-1", own.class)}
+      class={cn("flex flex-row flex-wrap max-w-full items-center gap-1", own.class)}
     >
       {own.children}
     </View>

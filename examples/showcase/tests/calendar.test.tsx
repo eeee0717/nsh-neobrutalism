@@ -85,6 +85,12 @@ test("Calendar supports range selection (onChangeStart + onChange) and multi-mon
   const singleLayout = app.layout("id:cal-single");
   expect(singleLayout).not.toBeNull();
   expect(multiLayout!.width).toBeGreaterThan(singleLayout!.width * 1.5);
+  await app.setViewport(350, 920);
+  const juneDay = app.layout("id:cal-multi >> label:2026-06-15")!;
+  const julyDay = app.layout("id:cal-multi >> label:2026-07-15")!;
+  const narrow = app.layout("id:cal-multi")!;
+  expect(julyDay.y).toBeGreaterThan(juneDay.y + juneDay.height);
+  expect(julyDay.x + julyDay.width).toBeLessThanOrEqual(narrow.x + narrow.width);
 });
 
 test("Calendar supports keyboard navigation (arrows, Home, End, PageUp, PageDown, Enter, Space)", async () => {

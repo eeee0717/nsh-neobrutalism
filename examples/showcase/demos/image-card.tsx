@@ -18,12 +18,11 @@ export function ImageCardDemo() {
   return (
     <View testID="demo-image-card" class="flex flex-row flex-wrap items-start gap-6">
       <ImageCard
-        class="w-64"
+        testID="demo-image-card-default"
         imageUrl={DEMO_SVG_BLUE}
         caption="Neobrutalist Geometry"
       />
       <ImageCard
-        class="w-64"
         src={DEMO_SVG_GRID}
         alt="Geometric grid poster"
         captionClass="bg-secondary"

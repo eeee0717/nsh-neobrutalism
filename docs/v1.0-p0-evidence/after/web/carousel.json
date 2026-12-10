@@ -1,0 +1,48 @@
+{
+  "ltr": {
+    "hit": "Slide 4 of 4",
+    "offset": 2148,
+    "order": [
+      -1778,
+      -1062,
+      -346,
+      370
+    ]
+  },
+  "rtl": {
+    "hit": "Slide 4 of 4",
+    "offset": 0,
+    "order": [
+      2518,
+      1802,
+      1086,
+      370
+    ],
+    "status": "Active slide: 4 of 4"
+  },
+  "rtlPrevious": {
+    "hit": "Slide 3 of 4",
+    "offset": 716,
+    "order": [
+      1802,
+      1086,
+      370,
+      -346
+    ],
+    "status": "Active slide: 3 of 4"
+  },
+  "pair": {
+    "viewport": [
+      370,
+      608,
+      1086,
+      720
+    ],
+    "card": [
+      734,
+      614,
+      1080,
+      714
+    ]
+  }
+}

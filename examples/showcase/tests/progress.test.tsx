@@ -38,6 +38,8 @@ test("Progress supports shorthand and compound composition, min/max clamping, in
   expect(labelLayout!.x).toBeLessThan(valueLayout!.x);
   expect(indicatorLayout!.width).toBeGreaterThan(trackLayout!.width * 0.5);
   expect(indicatorLayout!.width).toBeLessThan(trackLayout!.width * 0.7);
+  const compoundLayout = app.layout("id:progress-compound")!;
+  expect(compoundLayout.y + compoundLayout.height).toBe(trackLayout!.y + trackLayout!.height);
 
   // Header-only compound mode also renders a track without duplicating
   expect(app.accessibility("id:progress-header-only")).toMatchObject({

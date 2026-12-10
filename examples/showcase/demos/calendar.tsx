@@ -87,7 +87,7 @@ export function CalendarDemo() {
         <CardHeader>
           <CardTitle>Two-Month Monday-First View</CardTitle>
           <CardDescription>
-            Side-by-side months with firstDayOfWeek=1 and keyboard paging (arrows, Home/End, PageUp/PageDown).
+            Months wrap to fit the available space. Weeks start on Monday, with arrow-key and Page Up/Down navigation.
           </CardDescription>
         </CardHeader>
 

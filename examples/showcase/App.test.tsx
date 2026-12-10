@@ -6,7 +6,7 @@ import {
   filterDemos,
   MILESTONES,
 } from "./demos/registry";
-import { snap } from "./tests/helpers/visual";
+import { isRealTarget, snap } from "./tests/helpers/visual";
 
 test("registry defines ordered categories, milestones, and all 53 v0.1 + v0.2 + v0.3 + v1.0 demos", () => {
   expect(CATEGORIES).toEqual([
@@ -585,6 +585,66 @@ test("filters sidebar components by v0.3/v1.0 milestones and restores all entrie
   expect(app.shows("id:nav-toggle")).toBe(true);
   expect(app.shows("id:nav-toggle-group")).toBe(true);
   expect(app.shows("id:nav-tooltip")).toBe(true);
+});
+
+test("retains the visible carousel slide when the workbench switches direction", async () => {
+  const app = await open("./App.tsx", { platform: "macos", width: 1200, height: 850 });
+  await app.type("id:sidebar-search", "carousel");
+  await app.press("id:nav-carousel");
+  await app.press("id:demo-carousel-basic >> label:Slide 4");
+  await app.press("id:rtl-toggle");
+  expect(app.texts()).toContain("Active slide: 4 of 4");
+  expect(app.enabled("id:demo-carousel-basic >> label:Next slide")).toBe(false);
+  await app.press("id:demo-carousel-basic >> label:Previous slide");
+  expect(app.texts()).toContain("Active slide: 3 of 4");
+});
+
+test("narrow demos keep image cards, complete shortcuts, skeleton lines and tab labels inside the canvas", async () => {
+  const app = await open("./App.tsx", { platform: "macos", width: 600, height: 850 });
+  const cases = [
+    ["image-card", 520, "id:demo-image-card-default"],
+    ["kbd", 520, "id:demo-kbd >> text:S"],
+    ["skeleton", 600, "id:demo-skeleton-long"],
+    ["tabs", 600, "id:demo-tabs-billing"],
+  ] as const;
+  for (const [slug, width, selector] of cases) {
+    await app.setViewport(width, 850);
+    await app.clear("id:sidebar-search");
+    await app.type("id:sidebar-search", slug.replace(/-/g, ""));
+    await app.press(`id:nav-${slug}`);
+    const canvas = app.layout("id:demo-canvas")!;
+    const target = app.layout(selector)!;
+    expect(target.width).toBeGreaterThan(0);
+    expect(target.x).toBeGreaterThanOrEqual(canvas.x);
+    expect(target.x + target.width).toBeLessThanOrEqual(canvas.x + canvas.width);
+  }
+});
+
+test("medium detents keep the drawer action and the sheet's last line reachable in a short window", async () => {
+  const app = await open("./App.tsx", { platform: "macos", width: 850, height: 450 });
+  await app.type("id:sidebar-search", "drawer");
+  await app.press("id:nav-drawer");
+  await app.press("id:demo-drawer-open");
+  await app.wait(350);
+  const submit = app.layout("text:Submit")!;
+  expect(submit.y + submit.height).toBeLessThanOrEqual(450);
+  await app.press("text:Submit");
+  await app.waitFor("text:Move Goal", { state: "gone" });
+
+  await app.clear("id:sidebar-search");
+  await app.type("id:sidebar-search", "sheet");
+  await app.press("id:nav-sheet");
+  await app.press("id:demo-sheet-detents");
+  await app.wait(350);
+  const initial = app.layout("id:demo-sheet-detent-description")!;
+  await app.scroll("text:Resizable Bottom Sheet", 500);
+  const lastLine = app.layout("id:demo-sheet-detent-description")!;
+  const footer = app.layout("id:demo-sheet-pinned-footer")!;
+  expect(lastLine.y).toBeLessThan(initial.y);
+  if (await isRealTarget(app)) expect(lastLine.clipped).toBe(false);
+  expect(lastLine.y + lastLine.height).toBeLessThanOrEqual(footer.y);
+  await app.press("text:Done");
+  await app.waitFor("text:Resizable Bottom Sheet", { state: "gone" });
 });
 
 test("switches all 30 palettes via top-bar switcher and toggles native RTL on active demo canvas", async () => {

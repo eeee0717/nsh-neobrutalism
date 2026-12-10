@@ -1,0 +1,36 @@
+{
+  "baseline": "f91d02076017bc36147d71eba3d0676d6d8adff4",
+  "runtime": "nsh 0.9.0 (24aaed6)",
+  "checkedSourcesSha256": {
+    "examples/showcase/App.test.tsx": "ce70462b7f97b5b1da226a45b7f8eeb049d4cd55d67a39c9f52f8f7822c0670b",
+    "examples/showcase/App.tsx": "f205bdc6094d99a2ef8585c84a4506ceb323fee81ad108222540ab5d1d333bb2",
+    "examples/showcase/demos/calendar.tsx": "882e070efcd2c7cef225667d710c0c90067aa2cbee5a358641b2072a899c13ae",
+    "examples/showcase/demos/drawer.tsx": "c48ae01c0e5a68455a9f9850c94aceeb454778ea9281b932445b631cae37aa1e",
+    "examples/showcase/demos/image-card.tsx": "59a2528adfec28d5899cd4c8ab0cfb022e4b7170146a9fd3bf114b0f8d817be8",
+    "examples/showcase/demos/kbd.tsx": "6aa2bac1123f1645eac01d0cca80b53a9c5aa67b5b7f34993cc30edcaca0f3ea",
+    "examples/showcase/demos/sheet.tsx": "49e3d784eea17d0a773584e64a6b3b70815cedeebf1784115ba35b3621f090eb",
+    "examples/showcase/demos/skeleton.tsx": "b8fa93d5ce382e09d529ceda0ea978a5edc01dfa4f6e8ed00370c5765715e519",
+    "examples/showcase/tests/calendar.test.tsx": "5ea89d0672b9df42ed70a4f607b02b4af729d4bc80945fdab009599070ff9cdf",
+    "examples/showcase/tests/carousel.test.tsx": "3397f87a2678669fda116c952b7d2f6bb7dac0f0d5c899a26171b55aea42d0bc",
+    "examples/showcase/tests/data-table.test.tsx": "90399b01257f6e6f8f2f68e4171bb308445ce723594e77f60c52b3b21ae9c751",
+    "examples/showcase/tests/fixtures/carousel.tsx": "65017ed65976ce02fa9eadedd62bd7d7c04d041f4e7043813259597507059d9e",
+    "examples/showcase/tests/progress.test.tsx": "aa5bc3b15cbf754dd6b60bd6534df9b3822a99812a23c66b4f53b9ab84a2a758",
+    "src/components/Calendar.tsx": "78c5a88bc893dcfadca242cf4ac026940459226781ab92f344a5755c10abc4a9",
+    "src/components/Carousel.tsx": "e4438411ae4b40f0cc61377b3b9d772a8fbeba0bd4f1ce1ded11662e16048516",
+    "src/components/DataTable.tsx": "90b04fb6852c3909e41ed6b9081ef4c33258fe2ffc24efa67537ed953e00b28d",
+    "src/components/ImageCard.tsx": "64bc37b34df6e4b43d086fe5f2e14f573e248e5cc85d0e59c818ea94e1297a45",
+    "src/components/Kbd.tsx": "ac21eb681d5e4863f61687eaec74b8fcaac8e569654c9dcbaa5afaf4560fa081",
+    "src/components/Progress.tsx": "771d6bfadfbfa073b175adc515ec709a07e133227d348680a5fdeea60d59adaf",
+    "src/components/Tabs.tsx": "972a634e7866d36499e6b4c16d59c942c58b1335ba542cd418475dac89f083a0",
+    "src/internal/modal.tsx": "a47d2d38d9cb9cbf922165ae536ded5a6535e5bd325f3b34723a4168e9f61bf8"
+  },
+  "verification": {
+    "makeCheck": "passed",
+    "webPackage": "passed",
+    "headless": "\u2713 143 tests: 143 passed, 0 failed (17.3s)",
+    "macos-solo": "\u2713 143 tests: 143 passed, 0 failed (8m 30s)",
+    "final-sheet": "\u2713 4 tests: 4 passed, 0 failed (29.5s)",
+    "final-drawer": "\u2713 4 tests: 4 passed, 0 failed (33.7s)",
+    "final-short": "\u2713 1 test: 1 passed, 0 failed (7.5s)"
+  }
+}

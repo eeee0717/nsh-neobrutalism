@@ -1,10 +1,14 @@
 import {
   context,
   effect,
+  keyboardFrame,
+  safeArea,
+  Scroll,
   signal,
   split,
   Text,
   View,
+  windowSize,
   type JSX,
   type StyleProp,
   type TextProps,
@@ -15,6 +19,7 @@ import {
   Button as BaseButton,
   Sheet as BaseSheet,
   type OpenChangeReason,
+  type SheetDetent,
   type SheetProps as BaseSheetProps,
 } from "nsh/base";
 import { Icon } from "nsh-icon";
@@ -380,6 +385,21 @@ export interface PanelContentProps extends Omit<BaseSheetProps, "side"> {
   closeButtonClass?: string;
 }
 
+function detentHeight(detent: SheetDetent, screen: number, room: number): number {
+  if (detent === "large") return room;
+  if (detent === "medium") return Math.min(room, screen / 2);
+  const requested = "height" in detent ? detent.height : room * detent.fraction;
+  return Math.min(room, Math.max(0, requested));
+}
+
+function sameDetent(left: SheetDetent, right: SheetDetent | null | undefined): boolean {
+  if (left === right) return true;
+  if (typeof left !== "object" || !right || typeof right !== "object") return false;
+  return "height" in left
+    ? "height" in right && left.height === right.height
+    : "fraction" in right && left.fraction === right.fraction;
+}
+
 /** Shared edge-docked panel over `nsh/base` `Sheet` used by `SheetContent` and `DrawerContent`. */
 export function PanelContent(props: PanelContentProps) {
   const [own, rest] = split(props, [
@@ -396,6 +416,7 @@ export function PanelContent(props: PanelContentProps) {
     "defaultOpen",
     "autoFocus",
     "onOpenChange",
+    "onDetentChange",
     "accessibilityLabel",
     "popupClass",
     "popupStyle",
@@ -408,6 +429,19 @@ export function PanelContent(props: PanelContentProps) {
   const side = (): PanelSide => own.side ?? own.defaultSide;
   const showCloseButton = () => own.showCloseButton ?? own.defaultShowCloseButton;
   const hasDetents = () => Boolean(own.detents && own.detents.length > 0);
+  const restingDetent = signal(props.defaultDetent);
+  const panelHeight = signal<number | undefined>(undefined);
+  const hiddenHeight = () => {
+    const detents = own.detents;
+    if (!detents?.length || keyboardFrame().height > 0) return 0;
+    const screen = windowSize().height;
+    const room = Math.max(0, screen - safeArea().top);
+    const heights = detents.map((detent) => detentHeight(detent, screen, room));
+    const selected = props.detent ?? restingDetent();
+    const index = detents.findIndex(detent => sameDetent(detent, selected));
+    const visible = index < 0 ? Math.min(...heights) : heights[index];
+    return Math.max(0, (panelHeight() ?? Math.max(...heights)) - visible);
+  };
 
   const controller = createModalContentController({
     ctx,
@@ -438,6 +472,10 @@ export function PanelContent(props: PanelContentProps) {
           })}
           popupStyle={mergeStyleProps(own.style, own.popupStyle)}
           onOpenChange={controller.handleOpenChange}
+          onDetentChange={(event) => {
+            restingDetent.set(event.detent);
+            own.onDetentChange?.(event);
+          }}
         >
           <If when={showCloseButton()}>
             <ModalCloseButton
@@ -449,7 +487,18 @@ export function PanelContent(props: PanelContentProps) {
               onPress={controller.requestClose}
             />
           </If>
-          {own.children}
+          {() => side() === "bottom" && hasDetents() ? (
+            <>
+              <View
+                accessibilityElementsHidden
+                class="absolute top-0 bottom-0 w-px pointer-events-none"
+                onLayout={({ bounds }) => panelHeight.set(bounds.size.height)}
+              />
+              <Scroll class="min-h-0 flex-1" contentClass="gap-4" style={{ marginBottom: hiddenHeight() }}>
+                {own.children}
+              </Scroll>
+            </>
+          ) : own.children}
         </BaseSheet>
       </PanelContentContext.Provider>
     </SheetModalContext.Provider>

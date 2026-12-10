@@ -21,6 +21,7 @@ function CarouselFixture() {
   const verticalIndex = signal(0);
   const rtlIndex = signal(0);
   const rtlFocus = signal("blurred");
+  const pairIndex = signal(0);
   const paletteLabel = signal("blue");
 
   return (
@@ -239,6 +240,16 @@ function CarouselFixture() {
             paletteLabel.set("emerald");
           }}
         />
+        <Carousel testID="rtl-pairs" style={{ direction: "rtl" }} index={pairIndex()} onChange={({ index }) => pairIndex.set(index)}>
+          <Text testID="pair-index">{`Pair index: ${pairIndex()}`}</Text>
+          <CarouselContent class="h-16">
+            {[1, 2, 3, 4].map(page => <CarouselItem class="basis-1/2"><Text>{`Card ${page}`}</Text></CarouselItem>)}
+          </CarouselContent>
+          <CarouselNext testID="pair-next" />
+          <CarouselPagination>
+            {[0, 1, 2, 3].map(index => <CarouselPaginationItem index={index} testID={`pair-dot-${index}`} />)}
+          </CarouselPagination>
+        </Carousel>
       </View>
     </Scroll>
   );

@@ -62,6 +62,12 @@ export function DrawerDemo() {
               detents={["medium", "large"]}
               defaultDetent="medium"
               onDetentChange={({ detent }) => currentDetent.set(detent)}
+              footer={
+                <DrawerFooter>
+                  <DrawerClose variant="neutral" size="sm">Cancel</DrawerClose>
+                  <DrawerClose variant="default" size="sm">Submit</DrawerClose>
+                </DrawerFooter>
+              }
             >
               <DrawerHeader>
                 <DrawerTitle>Move Goal</DrawerTitle>
@@ -99,14 +105,6 @@ export function DrawerDemo() {
                 </Button>
               </View>
 
-              <DrawerFooter>
-                <DrawerClose variant="neutral" size="sm">
-                  Cancel
-                </DrawerClose>
-                <DrawerClose variant="default" size="sm">
-                  Submit
-                </DrawerClose>
-              </DrawerFooter>
             </DrawerContent>
           </Drawer>
         </CardContent>

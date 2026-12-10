@@ -71,7 +71,7 @@ export function tabsListVariants(options?: {
   const orientation = options?.orientation ?? "horizontal";
   return cn(
     "flex gap-1",
-    orientation === "vertical" ? "flex-col items-stretch" : "flex-row items-center",
+    orientation === "vertical" ? "flex-col items-stretch" : "max-w-full flex-row flex-wrap items-center",
     LIST_VARIANT_CLASSES[variant],
     options?.class,
   );

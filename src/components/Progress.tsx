@@ -122,7 +122,7 @@ export function Progress(props: ProgressProps): JSX.Element {
     };
   });
 
-  if (own.children === undefined || own.children === null || own.children === false) {
+  if (!("children" in props)) {
     return (
       <BaseProgress
         {...rest}
@@ -179,7 +179,7 @@ export function Progress(props: ProgressProps): JSX.Element {
         )}
       >
         {own.children}
-        <If when={() => customTrackCount() === 0}>
+        <If when={customTrackCount() === 0}>
           <BaseProgress
             value={percentage()}
             indeterminate={isIndeterminate()}

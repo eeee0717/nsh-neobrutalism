@@ -201,7 +201,7 @@ export function SheetDemo() {
                 detents={["medium", "large"]}
                 defaultDetent="medium"
                 footer={
-                  <View class="px-6 py-3 border-t-2 border-border bg-secondary flex-row justify-between items-center">
+                  <View testID="demo-sheet-pinned-footer" class="px-6 py-3 border-t-2 border-border bg-secondary flex-row justify-between items-center">
                     <Text class="text-xs font-bold text-foreground">
                       Pinned Native Sheet Footer
                     </Text>
@@ -215,7 +215,7 @@ export function SheetDemo() {
                     Press or drag the top grabber to cycle between medium and large detents.
                   </SheetDescription>
                 </SheetHeader>
-                <Text class="text-sm text-foreground">
+                <Text testID="demo-sheet-detent-description" class="text-sm text-foreground">
                   Native detents, grabber, closeOnSwipe, and pinned footer props are forwarded directly to nsh/base Sheet.
                 </Text>
               </SheetContent>

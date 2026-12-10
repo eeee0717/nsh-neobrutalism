@@ -99,6 +99,7 @@ function App() {
   const paletteName = signal<string>(DEFAULT_COLOR_NAME);
   const paletteOpen = signal(false);
   const isRtl = signal(false);
+  const writingDirection = () => isRtl() ? "rtl" : "ltr";
   const searchQuery = signal("");
   const milestoneFilter = signal<MilestoneFilter>("all");
 
@@ -328,7 +329,6 @@ function App() {
           >
             {() => {
               const entry = activeEntry();
-              const writingDirection = (isRtl() ? "rtl" : "ltr") as "rtl" | "ltr";
               if (!entry) {
                 return (
                   <OverviewSection
@@ -347,7 +347,7 @@ function App() {
                       <Text
                         testID="demo-canvas-title"
                         class="text-2xl font-bold text-foreground"
-                        style={{ writingDirection }}
+                        style={{ writingDirection: writingDirection() }}
                       >
                         {entry.name}
                       </Text>
@@ -358,7 +358,7 @@ function App() {
                     {entry.description ? (
                       <Text
                         class="text-sm font-medium text-foreground"
-                        style={{ writingDirection }}
+                        style={{ writingDirection: writingDirection() }}
                       >
                         {entry.description}
                       </Text>

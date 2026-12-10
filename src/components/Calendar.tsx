@@ -1,4 +1,4 @@
-import { split, Text, View, type JSX } from "nsh";
+import { signal, split, Text, View, type JSX } from "nsh";
 import {
   Calendar as BaseCalendar,
   type CalendarEntry,
@@ -57,9 +57,10 @@ const CALENDAR_CONTAINER_CLASSES =
 
 const CALENDAR_HEADER_CLASSES = "flex flex-row items-center justify-between gap-1 pb-2";
 const CALENDAR_SINGLE_BODY_CLASSES = "flex flex-col gap-1";
-const CALENDAR_MULTI_BODY_CLASSES = "flex flex-row gap-4";
+const CALENDAR_MULTI_BODY_CLASSES = "flex flex-row flex-wrap gap-4";
 const CALENDAR_MONTH_CLASSES = "flex flex-col gap-1";
 const CALENDAR_ROW_CLASSES = "flex flex-row items-center justify-between gap-1";
+const MONTH_GRID_WIDTH = 7 * 32 + 6 * 4;
 
 const CALENDAR_ITEM_CLASSES =
   "group min-w-8 h-8 px-1.5 flex items-center justify-center rounded-(--radius) border-2 border-transparent text-sm font-medium text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 selected:bg-secondary selected:text-foreground selected:border-border selected:font-bold data-today:border-border data-outside:opacity-50 disabled:opacity-40 data-range-middle:bg-secondary/60 data-range-middle:text-foreground data-range-middle:border-transparent data-range-middle:font-medium data-range-start:bg-secondary data-range-start:text-foreground data-range-start:border-border data-range-start:font-bold data-range-end:bg-secondary data-range-end:text-foreground data-range-end:border-border data-range-end:font-bold data-range-preview-middle:bg-secondary/40 data-range-preview-middle:text-foreground data-range-preview-middle:border-transparent data-range-preview-start:bg-secondary/80 data-range-preview-start:text-foreground data-range-preview-end:bg-secondary/80 data-range-preview-end:text-foreground";
@@ -79,6 +80,7 @@ export function Calendar(props: CalendarProps) {
     "previousIcon",
     "nextIcon",
     "numberOfMonths",
+    "onLayout",
     "class",
     "headerClass",
     "bodyClass",
@@ -89,6 +91,12 @@ export function Calendar(props: CalendarProps) {
   ]);
 
   const isMultiMonth = () => (own.numberOfMonths ?? 1) > 1;
+  const width = signal(0);
+  const idealWidth = () => {
+    const months = own.numberOfMonths ?? 1;
+    return months * MONTH_GRID_WIDTH + (months - 1) * 16 + 28;
+  };
+  const compact = () => isMultiMonth() && width() > 0 && width() < idealWidth();
 
   const defaultRenderItem = (entry: CalendarEntry): JSX.Element => {
     switch (entry.kind) {
@@ -144,15 +152,23 @@ export function Calendar(props: CalendarProps) {
     <BaseCalendar
       {...rest}
       numberOfMonths={own.numberOfMonths}
-      class={cn(CALENDAR_CONTAINER_CLASSES, own.class)}
-      headerClass={cn(CALENDAR_HEADER_CLASSES, own.headerClass)}
+      onLayout={(event) => {
+        width.set(event.bounds.size.width);
+        own.onLayout?.(event);
+      }}
+      class={cn(CALENDAR_CONTAINER_CLASSES, isMultiMonth() && `w-[${idealWidth()}px]`, "max-w-full", own.class)}
+      headerClass={cn(CALENDAR_HEADER_CLASSES, isMultiMonth() && "flex-wrap", own.headerClass)}
       bodyClass={cn(
         isMultiMonth() ? CALENDAR_MULTI_BODY_CLASSES : CALENDAR_SINGLE_BODY_CLASSES,
         own.bodyClass,
       )}
-      monthClass={cn(CALENDAR_MONTH_CLASSES, own.monthClass)}
+      monthClass={cn(
+        CALENDAR_MONTH_CLASSES,
+        isMultiMonth() && "basis-[248px] shrink min-w-0 max-w-full",
+        own.monthClass,
+      )}
       rowClass={cn(CALENDAR_ROW_CLASSES, own.rowClass)}
-      itemClass={cn(CALENDAR_ITEM_CLASSES, own.itemClass)}
+      itemClass={cn(CALENDAR_ITEM_CLASSES, compact() && "min-w-0 px-0", own.itemClass)}
       renderItem={own.renderItem !== undefined ? own.renderItem : defaultRenderItem}
     />
   );

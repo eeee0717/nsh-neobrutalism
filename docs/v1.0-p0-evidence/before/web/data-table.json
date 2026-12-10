@@ -1,0 +1,27 @@
+{
+  "selections": [
+    [
+      "false",
+      "false",
+      "false"
+    ],
+    [
+      "false",
+      "false",
+      "false"
+    ],
+    [
+      "false",
+      "false",
+      "false"
+    ],
+    [
+      "false",
+      "false",
+      "false"
+    ]
+  ],
+  "crossPage": {
+    "precondition": "first row did not become checked"
+  }
+}

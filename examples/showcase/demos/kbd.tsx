@@ -47,14 +47,14 @@ export function KbdDemo() {
         </CardHeader>
         <CardContent>
           <View class="gap-3">
-            <View class="flex flex-row items-center gap-2">
+            <View class="flex flex-row flex-wrap items-center gap-2">
               <Text class="text-sm font-medium text-foreground">Command Palette:</Text>
               <KbdGroup>
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
               </KbdGroup>
             </View>
-            <View class="flex flex-row items-center gap-2">
+            <View class="flex flex-row flex-wrap items-center gap-2">
               <Text class="text-sm font-medium text-foreground">Save & Format:</Text>
               <KbdGroup>
                 <Kbd>Ctrl</Kbd>

@@ -150,6 +150,8 @@ test("Layer 2 createDataTable() + Toolbar/Search/ColumnToggle/Pagination handles
   // Multi-row checkbox selection on Layer 2 updates summary & persists across pagination
   await app.press("id:dt-layer2 >> id:data-table-select-row-U-4");
   expect(app.texts()).toContain("1 selected • Page 1 of 3 (6 rows)");
+  expect(app.accessibility("id:dt-layer2 >> id:data-table-select-row-U-4")?.checked).toBe("true");
+  expect(app.accessibility("id:dt-layer2 >> id:data-table-select-all")?.checked).toBe("mixed");
   await snap(app, "data-table", "layer2-selected");
 
   await app.press("id:dt-l2-clear-sel-btn");

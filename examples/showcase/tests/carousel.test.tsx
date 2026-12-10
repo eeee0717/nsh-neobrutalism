@@ -1,6 +1,20 @@
 import { expect, open, test } from "nsh/test";
 import { snap } from "./helpers/visual";
 
+test("two-up RTL navigation advances one card and shares the last viewport without selecting two dots", async () => {
+  const app = await open("./fixtures/carousel.tsx", { platform: "macos", width: 720, height: 850 });
+  expect(app.texts()).toContain("Pair index: 0");
+  await app.press("id:pair-next");
+  expect(app.texts()).toContain("Pair index: 1");
+  await app.press("id:pair-next");
+  expect(app.texts()).toContain("Pair index: 2");
+  expect(app.enabled("id:pair-next")).toBe(false);
+  await app.press("id:pair-dot-3");
+  expect(app.texts()).toContain("Pair index: 3");
+  expect(app.accessibility("id:pair-dot-2")?.selected).toBe(false);
+  expect(app.accessibility("id:pair-dot-3")?.selected).toBe(true);
+});
+
 test("Carousel supports bounds auto-disabling, pagination selection, unclipped shadowed slides, and live palette switching", async () => {
   const app = await open("./fixtures/carousel.tsx", {
     platform: "macos",
@@ -156,9 +170,13 @@ test("Carousel supports controlled looping, numbered pagination, vertical orient
   await app.keyboard.press("Tab");
   await app.keyboard.press("Tab");
   expect(app.texts()).toContain("RTL: 0 (focused)");
-  await app.keyboard.press("ArrowRight");
-  expect(app.texts()).toContain("RTL: 1 (focused)");
   await app.keyboard.press("ArrowLeft");
+  expect(app.texts()).toContain("RTL: 1 (focused)");
+  await app.keyboard.press("Home");
+  expect(app.texts()).toContain("RTL: 0 (focused)");
+  await app.keyboard.press("End");
+  expect(app.texts()).toContain("RTL: 1 (focused)");
+  await app.keyboard.press("ArrowRight");
   expect(app.texts()).toContain("RTL: 0 (focused)");
 
   await app.press("id:car-rtl-next");

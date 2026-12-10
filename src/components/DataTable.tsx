@@ -752,17 +752,16 @@ export function createDataTable<T = any>(
     onSortChange: (event) => {
       sortSignal.set(event.sort);
     },
-    ...(selectableRows
-      ? {
-          selectableRows: true,
-          get selectedRowKeys() {
-            return selectedRowKeysSignal();
-          },
-          onSelectedRowKeysChange: setSelectedRowKeys,
-          getRowKey: resolveRowKey,
-        }
-      : {}),
   };
+  if (selectableRows) {
+    tableProps.selectableRows = true;
+    tableProps.onSelectedRowKeysChange = setSelectedRowKeys;
+    tableProps.getRowKey = resolveRowKey;
+    Object.defineProperty(tableProps, "selectedRowKeys", {
+      enumerable: true,
+      get: selectedRowKeysSignal,
+    });
+  }
 
   return {
     sort: () => sortSignal(),
