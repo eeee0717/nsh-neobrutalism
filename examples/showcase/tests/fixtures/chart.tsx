@@ -89,31 +89,34 @@ function ChartFixture() {
           config={TRAFFIC_CONFIG}
           style={{ direction: isRtl() ? "rtl" : "ltr" }}
         >
-          <ChartPlot
-            testID="chart-bar-plot"
-            data={TRAFFIC_DATA}
-            class="h-44"
-            xScale={{ type: "band", paddingInner: 0.2, paddingOuter: 0.1, groupPadding: 0.15 }}
-            accessibilityLabel="Monthly traffic bar chart"
-            onHoverChange={({ index }) => hoveredIndex.set(index)}
-            tooltipContent={
-              <ChartTooltipContent testID="chart-bar-tooltip" labelKey="month" />
-            }
-          >
-            <Grid class="stroke-border/20" />
-            <PlotAxis
-              placement="bottom"
-              format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
-              labelClass="text-xs font-bold text-foreground pt-1"
-            />
-            <PlotAxis
-              placement="left"
-              ticks={4}
-              labelClass="text-xs font-medium text-foreground pr-2"
-            />
-            <Bar value="desktop" color={() => "desktop"} cornerRadii={3} />
-            <Bar value="mobile" color={() => "mobile"} cornerRadii={3} />
-          </ChartPlot>
+          {/* Reserve physical left/bottom clearance for outside PlotAxis labels in both LTR and RTL */}
+          <View class="pl-10 pr-2 pt-1 pb-7">
+            <ChartPlot
+              testID="chart-bar-plot"
+              data={TRAFFIC_DATA}
+              class="h-44"
+              xScale={{ type: "band", paddingInner: 0.2, paddingOuter: 0.1, groupPadding: 0.15 }}
+              accessibilityLabel="Monthly traffic bar chart"
+              onHoverChange={({ index }) => hoveredIndex.set(index)}
+              tooltipContent={
+                <ChartTooltipContent testID="chart-bar-tooltip" labelKey="month" />
+              }
+            >
+              <Grid class="stroke-border/20" />
+              <PlotAxis
+                placement="bottom"
+                format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
+                labelClass="text-xs font-bold text-foreground pt-1"
+              />
+              <PlotAxis
+                placement="left"
+                ticks={4}
+                labelClass="text-xs font-medium text-foreground pr-2"
+              />
+              <Bar value="desktop" color={() => "desktop"} cornerRadii={3} />
+              <Bar value="mobile" color={() => "mobile"} cornerRadii={3} />
+            </ChartPlot>
+          </View>
           <ChartLegend>
             <ChartLegendContent testID="chart-bar-legend" />
           </ChartLegend>
