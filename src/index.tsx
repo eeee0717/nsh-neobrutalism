@@ -150,6 +150,22 @@ export {
   type CarouselProps,
 } from "./components/Carousel";
 
+export {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartPlot,
+  ChartTooltipContent,
+  type ChartConfig,
+  type ChartConfigItem,
+  type ChartContainerProps,
+  type ChartLegendContentProps,
+  type ChartLegendProps,
+  type ChartPlotProps,
+  type ChartTooltipContentProps,
+  type ChartTooltipIndicator,
+} from "./components/Chart";
+
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 
 export {

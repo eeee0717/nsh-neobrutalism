@@ -20,6 +20,7 @@ import { buttonGroupVariants } from "nsh-neobrutalism/button-group";
 import * as calendarSubpath from "nsh-neobrutalism/calendar";
 import * as cardSubpath from "nsh-neobrutalism/card";
 import * as carouselSubpath from "nsh-neobrutalism/carousel";
+import * as chartSubpath from "nsh-neobrutalism/chart";
 import * as checkboxSubpath from "nsh-neobrutalism/checkbox";
 import * as cnSubpath from "nsh-neobrutalism/cn";
 import { cn, type ClassValue } from "nsh-neobrutalism/cn";
@@ -269,10 +270,13 @@ const V03_COMPONENT_IDS = [
   "toggle-group",
 ] as const;
 
+const V10_COMPONENT_IDS = ["chart"] as const;
+
 const ALL_COMPONENT_IDS = [
   ...V01_COMPONENT_IDS,
   ...V02_COMPONENT_IDS,
   ...V03_COMPONENT_IDS,
+  ...V10_COMPONENT_IDS,
 ] as const;
 
 const COMPONENT_SUBPATH_MODULES: Record<
@@ -290,6 +294,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   calendar: calendarSubpath,
   card: cardSubpath,
   carousel: carouselSubpath,
+  chart: chartSubpath,
   checkbox: checkboxSubpath,
   collapsible: collapsibleSubpath,
   combobox: comboboxSubpath,
@@ -356,6 +361,26 @@ const FORBIDDEN_ICON_EXPORTS = [
   "X",
 ] as const;
 
+const FORBIDDEN_PLOT_EXPORTS = [
+  "Arc",
+  "Area",
+  "Bar",
+  "Cell",
+  "Dot",
+  "Grid",
+  "Line",
+  "Pie",
+  "Plot",
+  "PlotAppearScope",
+  "PlotAxis",
+  "PlotLabel",
+  "RadialGrid",
+  "RadialLine",
+  "Rule",
+  "Sankey",
+  "Treemap",
+] as const;
+
 const FORBIDDEN_CLASS_TOKENS = [
   "transition-all",
   "bg-main",
@@ -369,7 +394,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 51 exports for all 48 registered components", () => {
+test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 52 exports for all 49 registered components", () => {
   expect(pkgManifest.version).toBe("0.3.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
@@ -383,7 +408,8 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBe(17);
-  expect(ALL_COMPONENT_IDS.length).toBe(48);
+  expect(V10_COMPONENT_IDS.length).toBe(1);
+  expect(ALL_COMPONENT_IDS.length).toBe(49);
 
   const expectedExports = [
     "nsh-neobrutalism",
@@ -393,13 +419,13 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
-  expect(actualExports.length).toBe(51);
+  expect(actualExports.length).toBe(52);
   expect(actualExports).toEqual(expectedExports);
   expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel matches every runtime export across all 48 component subpaths, /theme, and /cn, and never re-exports icons", () => {
+test("root barrel matches every runtime export across all 49 component subpaths, /theme, and /cn, and never re-exports icons or nsh/base/plot symbols", () => {
   const barrel = rootBarrel as Record<string, unknown>;
   const subpathIds = Object.keys(COMPONENT_SUBPATH_MODULES).sort();
   expect(subpathIds).toEqual([...ALL_COMPONENT_IDS].sort());
@@ -422,10 +448,22 @@ test("root barrel matches every runtime export across all 48 component subpaths,
     for (const iconName of FORBIDDEN_ICON_EXPORTS) {
       expect(iconName in mod).toBe(false);
     }
+    for (const plotName of FORBIDDEN_PLOT_EXPORTS) {
+      expect(plotName in mod).toBe(false);
+    }
   }
 
-  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 48 component subpaths
+  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 49 component subpaths
   expect(Object.keys(barrel).sort()).toEqual([...seenBarrelKeys].sort());
+
+  // Chart subpath exports exact 5 runtime components and zero nsh/base/plot symbols
+  expect(Object.keys(chartSubpath).sort()).toEqual([
+    "ChartContainer",
+    "ChartLegend",
+    "ChartLegendContent",
+    "ChartPlot",
+    "ChartTooltipContent",
+  ]);
 
   // menuItemVariants belongs on /dropdown-menu and root barrel only (not /context-menu per Spec #22)
   expect("menuItemVariants" in contextMenuSubpath).toBe(false);
@@ -440,26 +478,33 @@ test("root barrel matches every runtime export across all 48 component subpaths,
   for (const iconName of FORBIDDEN_ICON_EXPORTS) {
     expect(iconName in barrel).toBe(false);
   }
+  for (const plotName of FORBIDDEN_PLOT_EXPORTS) {
+    expect(plotName in barrel).toBe(false);
+  }
 });
 
-test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17 v0.3) with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all 49 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 1 v1.0) with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
 
-  expect(DEMO_REGISTRY.length).toBe(48);
-  expect(new Set(ids).size).toBe(48);
+  expect(DEMO_REGISTRY.length).toBe(49);
+  expect(new Set(ids).size).toBe(49);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
   const v03Set = new Set<string>(V03_COMPONENT_IDS);
+  const v10Set = new Set<string>(V10_COMPONENT_IDS);
   let v01Count = 0;
   let v02Count = 0;
   let v03Count = 0;
+  let v10Count = 0;
   for (const entry of DEMO_REGISTRY) {
-    const expectedMilestone = v03Set.has(entry.id)
-      ? "v0.3"
-      : v02Set.has(entry.id)
-        ? "v0.2"
-        : "v0.1";
+    const expectedMilestone = v10Set.has(entry.id)
+      ? "v1.0"
+      : v03Set.has(entry.id)
+        ? "v0.3"
+        : v02Set.has(entry.id)
+          ? "v0.2"
+          : "v0.1";
     expect(entry.milestone).toBe(expectedMilestone);
     if (entry.milestone === "v0.1") {
       v01Count += 1;
@@ -467,6 +512,8 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
       v02Count += 1;
     } else if (entry.milestone === "v0.3") {
       v03Count += 1;
+    } else if (entry.milestone === "v1.0") {
+      v10Count += 1;
     }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
@@ -474,6 +521,7 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
   expect(v01Count).toBe(18);
   expect(v02Count).toBe(13);
   expect(v03Count).toBe(17);
+  expect(v10Count).toBe(1);
 });
 
 test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
