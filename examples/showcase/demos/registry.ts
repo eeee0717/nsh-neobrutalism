@@ -10,6 +10,7 @@ import { ButtonGroupDemo } from "./button-group";
 import { CalendarDemo } from "./calendar";
 import { CardDemo } from "./card";
 import { CarouselDemo } from "./carousel";
+import { ChartDemo } from "./chart";
 import { CheckboxDemo } from "./checkbox";
 import { CollapsibleDemo } from "./collapsible";
 import { ComboboxDemo } from "./combobox";
@@ -179,6 +180,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.3",
     description: "Horizontal and vertical slide deck with looping, pagination indicators, and unclipped shadowed cards.",
     demo: CarouselDemo,
+  },
+  {
+    id: "chart",
+    name: "Chart",
+    category: "Data Display",
+    milestone: "v1.0",
+    description: "Neobrutalist ChartContainer, ChartPlot, ChartTooltipContent, and ChartLegend over nsh/base/plot.",
+    demo: ChartDemo,
   },
   {
     id: "checkbox",
