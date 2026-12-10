@@ -16,9 +16,11 @@ import { ComboboxDemo } from "./combobox";
 import { CommandDemo } from "./command";
 import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
+import { DrawerDemo } from "./drawer";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
 import { FieldDemo } from "./field";
+import { FormDemo } from "./form";
 import { HoverCardDemo } from "./hover-card";
 import { ImageCardDemo } from "./image-card";
 import { InputDemo } from "./input";
@@ -228,6 +230,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     demo: DialogDemo,
   },
   {
+    id: "drawer",
+    name: "Drawer",
+    category: "Overlays",
+    milestone: "v1.0",
+    description: "Bottom-first edge-docked drawer with DrawerSwipeHandle grabber, swipe-to-dismiss, and detents.",
+    demo: DrawerDemo,
+  },
+  {
     id: "dropdown-menu",
     name: "DropdownMenu",
     category: "Overlays",
@@ -250,6 +260,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.3",
     description: "10-part accessible form field composition with responsive orientation, invalid context, and alert errors.",
     demo: FieldDemo,
+  },
+  {
+    id: "form",
+    name: "Form",
+    category: "Inputs",
+    milestone: "v1.0",
+    description: "Signal-driven createForm() controller with Standard Schema v1 validation and Field-aligned control propagation.",
+    demo: FormDemo,
   },
   {
     id: "hover-card",

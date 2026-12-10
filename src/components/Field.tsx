@@ -13,7 +13,7 @@ import {
   type ViewRef,
 } from "nsh";
 import { cn } from "../cn";
-import { wrapPrimitiveTextChildren } from "../internal/children";
+import { resolveRenderableChildren, wrapPrimitiveTextChildren } from "../internal/children";
 import { FieldControlContext } from "../internal/field";
 import { Label, type LabelProps } from "./Label";
 
@@ -111,27 +111,6 @@ export function fieldVariants(options?: FieldVariantsOptions): string {
     options?.invalid && "text-destructive",
     options?.class,
   );
-}
-
-function resolveRenderableChildren(children: JSX.Element): JSX.Element | null {
-  if (typeof children === "function") {
-    return resolveRenderableChildren((children as () => JSX.Element)());
-  }
-  if (
-    children === undefined ||
-    children === null ||
-    children === false ||
-    children === ""
-  ) {
-    return null;
-  }
-  if (Array.isArray(children)) {
-    const filtered = children
-      .map((item) => resolveRenderableChildren(item))
-      .filter((item): item is Exclude<JSX.Element, null | undefined | false> => item !== null);
-    return filtered.length > 0 ? filtered : null;
-  }
-  return children;
 }
 
 function collectErrorMessages(
