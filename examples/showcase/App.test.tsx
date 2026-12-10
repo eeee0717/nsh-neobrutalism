@@ -290,7 +290,7 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
   expect(app.shows("id:demo-card")).toBe(false);
 });
 
-test("filters sidebar components by keyword search and milestone", async () => {
+test("filters sidebar components by keyword search and v0.1/v0.2 milestones", async () => {
   const app = await open("./App.tsx", {
     platform: "macos",
     width: 1120,
@@ -398,6 +398,14 @@ test("filters sidebar components by keyword search and milestone", async () => {
   await app.press("id:nav-tooltip");
   expect(app.shows("id:demo-tooltip")).toBe(true);
   expect(app.shows("id:demo-toast")).toBe(false);
+});
+
+test("filters sidebar components by v0.3/v1.0 milestones and restores all entries", async () => {
+  const app = await open("./App.tsx", {
+    platform: "macos",
+    width: 1120,
+    height: 760,
+  });
 
   await app.press("id:filter-v0.3");
   expect(app.shows("id:nav-button")).toBe(false);
