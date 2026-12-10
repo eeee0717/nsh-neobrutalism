@@ -30,6 +30,7 @@ import { InputOTPDemo } from "./input-otp";
 import { ItemDemo } from "./item";
 import { KbdDemo } from "./kbd";
 import { LabelDemo } from "./label";
+import { MarqueeDemo } from "./marquee";
 import { PaginationDemo } from "./pagination";
 import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
@@ -340,6 +341,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.1",
     description: "Form label with disabled dimming and press-to-focus targetRef forwarding.",
     demo: LabelDemo,
+  },
+  {
+    id: "marquee",
+    name: "Marquee",
+    category: "Data Display",
+    milestone: "v1.0",
+    description: "Pure-TSX dual-track horizontal ticker with pauseOnHover, speed/reverse controls, and reduceMotion scroll fallback.",
+    demo: MarqueeDemo,
   },
   {
     id: "pagination",
