@@ -5,6 +5,7 @@ import {
   Folder,
   Home,
   Inbox,
+  Keyboard,
   Plus,
   Search,
   Settings,
@@ -73,7 +74,7 @@ export function SidebarDemo() {
       collapsible={collapsible()}
       mobileTitle="Workspace Navigation"
     >
-      <SidebarHeader>
+      <SidebarHeader collapsedContent={<Icon icon={Home} size={16} accessibilityLabel="Acme Shell" />}>
         <View class="flex-row items-center justify-between gap-2">
           <Text class="text-sm font-bold text-foreground">Acme Shell</Text>
           <Badge class="px-1.5 py-0 font-bold">v0.3</Badge>
@@ -99,22 +100,22 @@ export function SidebarDemo() {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   isActive={activeRoute() === "overview"}
+                  icon={<Icon icon={Home} size={16} />}
                   tooltip="Overview"
                   onPress={() => activeRoute.set("overview")}
                 >
-                  <Icon icon={Home} size={16} />
-                  <Text>Overview</Text>
+                  Overview
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
               <SidebarMenuItem>
                 <SidebarMenuButton
                   isActive={activeRoute() === "inbox"}
+                  icon={<Icon icon={Inbox} size={16} />}
                   tooltip="Inbox"
                   onPress={() => activeRoute.set("inbox")}
                 >
-                  <Icon icon={Inbox} size={16} />
-                  <Text>Inbox</Text>
+                  Inbox
                 </SidebarMenuButton>
                 <SidebarMenuBadge>12</SidebarMenuBadge>
               </SidebarMenuItem>
@@ -123,11 +124,11 @@ export function SidebarDemo() {
                 <SidebarMenuButton
                   variant="outline"
                   isActive={activeRoute() === "projects"}
+                  icon={<Icon icon={Folder} size={16} />}
                   tooltip="Projects"
                   onPress={() => activeRoute.set("projects")}
                 >
-                  <Icon icon={Folder} size={16} />
-                  <Text>Projects</Text>
+                  Projects
                 </SidebarMenuButton>
                 <SidebarMenuAction
                   accessibilityLabel="Project options"
@@ -169,22 +170,22 @@ export function SidebarDemo() {
                 <SidebarMenuButton
                   size="sm"
                   isActive={activeRoute() === "search"}
+                  icon={<Icon icon={Search} size={16} />}
                   tooltip="Search"
                   onPress={() => activeRoute.set("search")}
                 >
-                  <Icon icon={Search} size={16} />
-                  <Text>Search</Text>
+                  Search
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   size="sm"
                   isActive={activeRoute() === "settings"}
+                  icon={<Icon icon={Settings} size={16} />}
                   tooltip="Settings"
                   onPress={() => activeRoute.set("settings")}
                 >
-                  <Icon icon={Settings} size={16} />
-                  <Text>Settings</Text>
+                  Settings
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
@@ -195,7 +196,7 @@ export function SidebarDemo() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter collapsedContent={<Icon icon={Keyboard} size={16} accessibilityLabel="Toggle sidebar with Cmd+B" />}>
         <View class="flex-row items-center justify-between gap-2">
           <Text class="text-xs font-medium text-foreground">Shortcut</Text>
           <Kbd>Cmd+B</Kbd>

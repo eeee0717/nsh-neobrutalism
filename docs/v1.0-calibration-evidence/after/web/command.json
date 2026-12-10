@@ -1,0 +1,75 @@
+{
+  "input": {
+    "x": 408,
+    "y": 303,
+    "w": 460,
+    "h": 32,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "outline": "none",
+    "color": "rgb(0, 0, 0)",
+    "display": "block",
+    "scrollTop": 0,
+    "scrollHeight": 32,
+    "borders": []
+  },
+  "highlight": {
+    "x": 380,
+    "y": 410,
+    "w": 492,
+    "h": 36,
+    "bg": "rgb(82, 148, 255)",
+    "shadow": "none",
+    "outline": "none",
+    "color": "rgb(28, 28, 30)",
+    "display": "block",
+    "scrollTop": 0,
+    "scrollHeight": 36,
+    "borders": [
+      [
+        "rgb(0, 0, 0)",
+        "2px"
+      ]
+    ]
+  },
+  "list": {
+    "x": 372,
+    "y": 338,
+    "w": 508,
+    "h": 296,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "outline": "none",
+    "color": "rgb(28, 28, 30)",
+    "display": "block",
+    "scrollTop": 0,
+    "scrollHeight": 296,
+    "borders": []
+  },
+  "last": {
+    "x": 380,
+    "y": 594,
+    "w": 492,
+    "h": 36,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "outline": "none",
+    "color": "rgb(28, 28, 30)",
+    "display": "block",
+    "scrollTop": 0,
+    "scrollHeight": 36,
+    "borders": [
+      [
+        "rgba(0, 0, 0, 0)",
+        "2px"
+      ]
+    ]
+  },
+  "inputShadows": [
+    "none",
+    "none",
+    "none"
+  ],
+  "title": 0,
+  "selected": "Last selected: settings"
+}

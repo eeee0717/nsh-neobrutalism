@@ -1,0 +1,19 @@
+{
+  "selectedInbox": {
+    "background": "rgb(82, 148, 255)",
+    "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+    "outline": "none",
+    "selected": "true"
+  },
+  "route": 1,
+  "mobile": {
+    "visible": true,
+    "coloredPanel": [
+      {
+        "width": 288,
+        "height": 790,
+        "color": "rgb(220, 235, 254)"
+      }
+    ]
+  }
+}

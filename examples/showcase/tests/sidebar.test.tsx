@@ -65,7 +65,7 @@ test("SidebarProvider manages uncontrolled/controlled state, SidebarTrigger, Sid
   expect(app.texts()).toContain("State: expanded (open)");
 });
 
-test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcanvas/icon/none collapsible modes, and >= 4px shadow clearance", async () => {
+test("Sidebar supports both sides and all desktop modes, with centered icon-only menu buttons", async () => {
   const app = await open("./fixtures/sidebar.tsx", {
     platform: "macos",
     width: 960,
@@ -78,9 +78,9 @@ test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcan
   expect(leftSidebarBox).not.toBeNull();
   expect(leftInsetBox).not.toBeNull();
   expect(leftSidebarBox!.width).toBe(256);
+  expect(app.viewStyle("id:sidebar-panel")?.backgroundColor).toBe("#ffffffff");
   expect(leftSidebarBox!.x).toBeLessThan(leftInsetBox!.x);
 
-  // Active shadowed menu button inside SidebarContent must never be clipped
   const activeMenuBox = app.layout("id:menu-home");
   expect(activeMenuBox).not.toBeNull();
   expect(activeMenuBox!.clipped).toBe(false);
@@ -95,7 +95,6 @@ test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcan
   await snap(app, "sidebar", "side-right");
   await app.press("id:mode-side-left");
 
-  // Floating variant adds outer margin clearance (8px) around bordered 4px-shadowed panel
   await app.press("id:mode-variant-floating");
   const floatingBox = app.layout("id:sidebar-panel");
   expect(floatingBox).not.toBeNull();
@@ -114,7 +113,6 @@ test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcan
   await snap(app, "sidebar", "variant-inset");
   await app.press("id:mode-variant-sidebar");
 
-  // Icon collapsible mode shrinks width to 64px, hides text/submenus/actions/badges, keeps 36x36 button unclipped
   expect(app.shows("id:sidebar-group-label")).toBe(true);
   expect(app.shows("id:sidebar-input")).toBe(true);
   expect(app.shows("id:menu-home-badge")).toBe(true);
@@ -124,7 +122,7 @@ test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcan
   expect(app.texts()).toContain("State: collapsed (closed)");
   const iconCollapsedBox = app.layout("id:sidebar-panel");
   expect(iconCollapsedBox).not.toBeNull();
-  expect(iconCollapsedBox!.width).toBe(64);
+  expect(iconCollapsedBox!.width).toBe(48);
   expect(app.shows("id:sidebar-group-label")).toBe(false);
   expect(app.shows("id:sidebar-input")).toBe(false);
   expect(app.shows("id:menu-home-badge")).toBe(false);
@@ -134,8 +132,12 @@ test("Sidebar supports left/right sides, sidebar/floating/inset variants, offcan
 
   const iconHomeBtn = app.layout("id:menu-home");
   expect(iconHomeBtn).not.toBeNull();
-  expect(iconHomeBtn!.width).toBe(36);
-  expect(iconHomeBtn!.height).toBe(36);
+  expect(iconHomeBtn!.width).toBe(32);
+  expect(iconHomeBtn!.height).toBe(32);
+  expect(Math.abs(iconHomeBtn!.x + 16 - (iconCollapsedBox!.x + 24))).toBeLessThanOrEqual(1);
+  expect(app.shows("id:menu-home >> text:Home")).toBe(false);
+  expect(app.shows("id:sidebar-header >> text:Workspace")).toBe(false);
+  expect(app.shows("id:sidebar-footer >> text:v0.3 Shell")).toBe(false);
   expect(iconHomeBtn!.clipped).toBe(false);
 
   // Expand back before testing offcanvas & none

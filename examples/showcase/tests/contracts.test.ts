@@ -1009,7 +1009,7 @@ test("toastVariants uses zero-warning built-in tokens, no transition-all, and ap
   }
 });
 
-test("sidebarMenuButtonVariants uses zero-warning built-in tokens, ring-offset-2, no transition-all, and useSidebar throws outside provider", () => {
+test("sidebar menu buttons use a single outline without displacement or hard shadows", () => {
   const def = sidebarMenuButtonVariants();
   expect(def).not.toContain("transition-all");
   expect(def).not.toContain("bg-main");
@@ -1017,24 +1017,23 @@ test("sidebarMenuButtonVariants uses zero-warning built-in tokens, ring-offset-2
   expect(def).not.toContain("rounded-(--radius-base)");
   expect(def).not.toContain("#000000");
   expect(def).toContain("rounded-(--radius)");
-  expect(def).toContain("focus-visible:ring-2");
-  expect(def).toContain("focus-visible:ring-ring");
-  expect(def).toContain("focus-visible:ring-offset-2");
-  expect(def).toContain("h-9");
+  expect(def).toContain("focus-visible:outline-border");
+  expect(def).toContain("h-8");
 
   const active = sidebarMenuButtonVariants({ isActive: true, size: "lg", class: "mt-1" });
-  expect(active).toContain("h-11");
+  expect(active).toContain("h-12");
   expect(active).toContain("bg-primary");
   expect(active).toContain("text-primary-foreground");
-  expect(active).toContain("border-border");
-  expect(active).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(active).toContain("outline-border");
+  expect(active).not.toContain("shadow-");
   expect(active.endsWith("mt-1")).toBe(true);
 
   const outline = sidebarMenuButtonVariants({ variant: "outline", size: "sm" });
-  expect(outline).toContain("h-8");
+  expect(outline).toContain("h-7");
   expect(outline).toContain("bg-secondary");
-  expect(outline).toContain("border-border");
-  expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(outline).toContain("outline-border");
+  expect(outline).not.toContain("shadow-");
+  expect(outline).not.toContain("translate-");
 
   expect(() => useSidebar()).toThrow("useSidebar must be used within a SidebarProvider.");
 });

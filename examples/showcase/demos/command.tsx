@@ -8,7 +8,6 @@ import {
   CardTitle,
   Command,
   CommandDialog,
-  CommandShortcut,
   type CommandItem,
 } from "nsh-neobrutalism";
 
@@ -62,8 +61,7 @@ export function CommandDemo() {
         <CardHeader>
           <CardTitle>Inline Command Menu</CardTitle>
           <CardDescription>
-            Virtualized searchable list with grouped sections, shortcuts, checked items, and
-            header/footer slots.
+            Search commands by name or keyword, then use the arrow keys and Enter to run one.
           </CardDescription>
         </CardHeader>
 
@@ -88,19 +86,6 @@ export function CommandDemo() {
               placeholder="Type a command or search..."
               items={DEMO_COMMANDS}
               loading={loading()}
-              header={
-                <View class="border-b-2 border-border bg-background px-3 py-1.5">
-                  <Text class="text-xs font-bold text-foreground">Quick Actions</Text>
-                </View>
-              }
-              footer={
-                <View class="flex flex-row items-center justify-between border-t-2 border-border bg-background px-3 py-1.5">
-                  <Text class="text-xs font-medium text-foreground">
-                    Use arrows to navigate, Enter to run
-                  </Text>
-                  <CommandShortcut class="text-foreground opacity-100">Esc</CommandShortcut>
-                </View>
-              }
               onSelect={({ id }) => inlineSelected.set(id)}
             />
           </View>

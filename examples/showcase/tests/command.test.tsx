@@ -20,9 +20,13 @@ test("inline Command filters items, skips disabled, supports loading/empty, keyb
   expect(app.layout("text:Create New File")?.clipped).toBe(false);
   const listboxLayout = app.layout("id:cmd-inline >> role:listbox");
   const itemRowLayout = app.layout("id:cmd-inline >> text:Create New File");
+  const lastRow = app.layout("id:cmd-inline >> role:option[Preferences]");
   expect(listboxLayout).not.toBeNull();
   expect(itemRowLayout).not.toBeNull();
   expect(itemRowLayout!.x - listboxLayout!.x).toBeGreaterThanOrEqual(4);
+  expect(lastRow).not.toBeNull();
+  expect(lastRow!.y + lastRow!.height).toBeLessThanOrEqual(listboxLayout!.y + listboxLayout!.height);
+  expect(lastRow!.y + lastRow!.height).toBeLessThanOrEqual(app.layout("id:cmd-footer")!.y);
 
   await snap(app, "command", "default");
 
@@ -42,6 +46,7 @@ test("inline Command filters items, skips disabled, supports loading/empty, keyb
   expect(app.texts()).toContain("Highlighted: new-file");
   await app.keyboard.press("ArrowDown");
   expect(app.texts()).toContain("Highlighted: open-terminal");
+  expect(app.viewStyle("id:cmd-inline >> role:option[Open Terminal]")?.backgroundColor).toBe("#5294ffff");
   await app.keyboard.press("ArrowDown");
   expect(app.texts()).toContain("Highlighted: theme-blue");
 
