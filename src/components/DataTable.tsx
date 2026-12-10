@@ -145,6 +145,14 @@ function defaultGetRowKey<T>(row: T, index: number): string {
   return String(index);
 }
 
+function resolveRowKeyWith<T>(
+  row: T,
+  index: number,
+  getRowKey?: (row: T, index: number) => string,
+): string {
+  return getRowKey ? getRowKey(row, index) : defaultGetRowKey(row, index);
+}
+
 /**
  * Layer 1 Neobrutalist `DataTable` thinly wrapping `nsh/base` `DataTable`.
  *
@@ -184,7 +192,7 @@ export function DataTable<T = any>(props: DataTableProps<T>) {
   };
 
   const resolveRowKey = (row: T, index: number): string =>
-    own.getRowKey ? own.getRowKey(row, index) : defaultGetRowKey(row, index);
+    resolveRowKeyWith(row, index, own.getRowKey);
 
   const effectiveColumns = (): DataTableColumn[] => {
     const baseCols = own.columns ?? [];
@@ -518,8 +526,31 @@ export function createDataTable<T = any>(
       : options.initialSelectedRowKeys !== undefined ||
         options.onSelectedRowKeysChange !== undefined;
 
-  const resolveRowKey = (row: T, index: number): string =>
-    options.getRowKey ? options.getRowKey(row, index) : defaultGetRowKey(row, index);
+  const sourceIndexByRow = computed(() => {
+    const map = new WeakMap<object, number>();
+    const raw = sourceData();
+    for (let i = 0; i < raw.length; i++) {
+      const item = raw[i];
+      if (item !== null && typeof item === "object" && !map.has(item)) {
+        map.set(item, i);
+      }
+    }
+    return map;
+  });
+
+  const resolveSourceIndex = (row: T, fallbackIndex: number): number => {
+    if (row !== null && typeof row === "object") {
+      const mapped = sourceIndexByRow().get(row);
+      if (mapped !== undefined) {
+        return mapped;
+      }
+    }
+    const idx = sourceData().indexOf(row);
+    return idx >= 0 ? idx : fallbackIndex;
+  };
+
+  const resolveRowKey = (row: T, fallbackIndex: number): string =>
+    resolveRowKeyWith(row, resolveSourceIndex(row, fallbackIndex), options.getRowKey);
 
   const sortSignal = signal<DataTableSort | null>(options.initialSort ?? null);
   const searchSignal = signal<string>(options.initialSearch ?? "");
@@ -728,7 +759,7 @@ export function createDataTable<T = any>(
             return selectedRowKeysSignal();
           },
           onSelectedRowKeysChange: setSelectedRowKeys,
-          getRowKey: options.getRowKey,
+          getRowKey: resolveRowKey,
         }
       : {}),
   };
@@ -805,7 +836,11 @@ export interface DataTableSearchProps
   inputClass?: string;
   /** Additional Tailwind classes for the outer bordered search box. */
   containerClass?: string;
-  /** Inline style for the outer bordered search box. */
+  /** Additional Tailwind classes for the outer bordered search box (merged after `containerClass`). Use `inputClass` to style the inner `<Input>`. */
+  class?: string;
+  /** Inline style forwarded to the inner `<Input>` (use `containerStyle` for the outer search box). */
+  style?: InputProps["style"];
+  /** Inline style for the outer bordered search box (use `style` for the inner `<Input>`). */
   containerStyle?: StyleProp<ViewStyle>;
   /** Optional `testID` for the outer bordered search box. */
   containerTestID?: string;

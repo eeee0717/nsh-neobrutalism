@@ -3,7 +3,6 @@ import {
   cleanup,
   computed,
   context,
-  effect,
   signal,
   split,
   Text,
@@ -15,7 +14,11 @@ import {
 } from "nsh";
 import { cn } from "../cn";
 import { resolveRenderableChildren, wrapPrimitiveTextChildren } from "../internal/children";
-import { FieldControlContext } from "../internal/field";
+import {
+  createDescribedByRegistry,
+  FieldControlContext,
+  registerDescribedByRef,
+} from "../internal/field";
 import { Label, type LabelProps } from "./Label";
 
 /** Single validation issue emitted by a Standard Schema v1 validator. */
@@ -606,9 +609,7 @@ export function FormField<
     });
   }
 
-  const descriptionRef = signal<ViewRef | undefined>(undefined);
-  const errorRef = signal<ViewRef | undefined>(undefined);
-  const describedByRef = (): ViewRef | null => errorRef() ?? descriptionRef() ?? null;
+  const registry = createDescribedByRegistry();
 
   const fieldState: FormFieldRenderState<T, K> = {
     name,
@@ -619,14 +620,14 @@ export function FormField<
     invalid: () => Boolean(controller.error(name)),
     touched: () => Boolean(controller.touched()[name]),
     dirty: () => Boolean(controller.dirty()[name]),
-    describedByRef,
+    describedByRef: registry.describedBy,
   };
 
   const contextValue: InternalFormFieldContext = {
     ...(fieldState as unknown as FormFieldRenderState<FormValues, string>),
     form: controller as unknown as FormController<FormValues>,
-    setDescriptionRef: (node) => descriptionRef.set(node),
-    setErrorRef: (node) => errorRef.set(node),
+    setDescriptionRef: registry.setDescriptionRef,
+    setErrorRef: registry.setErrorRef,
   };
 
   return (
@@ -651,14 +652,13 @@ export function FormItem(props: FormItemProps) {
   ]);
 
   const fieldCtx = FormFieldContext();
-  const localDescriptionRef = signal<ViewRef | undefined>(undefined);
-  const localErrorRef = signal<ViewRef | undefined>(undefined);
+  const localRegistry = createDescribedByRegistry();
 
   const setDescriptionRef = (node: ViewRef | undefined) => {
     if (fieldCtx) {
       fieldCtx.setDescriptionRef(node);
     } else {
-      localDescriptionRef.set(node);
+      localRegistry.setDescriptionRef(node);
     }
   };
 
@@ -666,7 +666,7 @@ export function FormItem(props: FormItemProps) {
     if (fieldCtx) {
       fieldCtx.setErrorRef(node);
     } else {
-      localErrorRef.set(node);
+      localRegistry.setErrorRef(node);
     }
   };
 
@@ -680,7 +680,7 @@ export function FormItem(props: FormItemProps) {
     if (fieldCtx) {
       return fieldCtx.describedByRef();
     }
-    return localErrorRef() ?? localDescriptionRef() ?? null;
+    return localRegistry.describedBy();
   };
 
   return (
@@ -761,20 +761,15 @@ export function FormControl(props: FormControlProps) {
 export function FormDescription(props: FormDescriptionProps) {
   const [own, rest] = split(props, ["ref", "class", "children"]);
   const itemCtx = FormItemContext();
-
-  cleanup(() => {
-    itemCtx?.setDescriptionRef(undefined);
-  });
+  const handleRef = registerDescribedByRef(
+    (node) => itemCtx?.setDescriptionRef(node),
+    () => own.ref,
+  );
 
   return (
     <Text
       {...rest}
-      ref={(node: ViewRef) => {
-        itemCtx?.setDescriptionRef(node);
-        if (typeof own.ref === "function") {
-          own.ref(node);
-        }
-      }}
+      ref={handleRef}
       class={cn(
         "text-sm font-medium leading-normal text-foreground opacity-80",
         own.class,
@@ -798,16 +793,11 @@ export function FormMessage(props: FormMessageProps): JSX.Element {
   const errorMessage = () => normalizeMessage(fieldCtx?.error());
   const hasContent = () =>
     resolvedChildren() !== null || errorMessage() !== undefined;
-
-  cleanup(() => {
-    itemCtx?.setErrorRef(undefined);
-  });
-
-  effect(() => {
-    if (!hasContent()) {
-      itemCtx?.setErrorRef(undefined);
-    }
-  });
+  const handleRef = registerDescribedByRef(
+    (node) => itemCtx?.setErrorRef(node),
+    () => own.ref,
+    hasContent,
+  );
 
   return () => {
     const customChildren = resolvedChildren();
@@ -822,12 +812,7 @@ export function FormMessage(props: FormMessageProps): JSX.Element {
         role="alert"
         accessibilityLiveRegion="polite"
         {...rest}
-        ref={(node: ViewRef) => {
-          itemCtx?.setErrorRef(node);
-          if (typeof own.ref === "function") {
-            own.ref(node);
-          }
-        }}
+        ref={handleRef}
         class={cn("flex flex-col gap-1", own.class)}
       >
         {customChildren !== null ? (

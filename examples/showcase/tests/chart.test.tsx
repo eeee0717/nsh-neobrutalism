@@ -31,6 +31,15 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
   expect(s1Color).toBe("#5294ffff");
   expect(s6Color).toBe(s1Color);
 
+  // ChartLegendContent nameKey fallback: falls back to series key when config item has no label,
+  // and resolves config[nameKey] when the key itself is absent from config
+  expect(app.shows("id:chart-namekey-fallback-legend")).toBe(true);
+  expect(app.texts()).toContain("alpha");
+  expect(app.texts()).toContain("beta");
+  expect(app.texts()).not.toContain("browser");
+  expect(app.shows("id:chart-namekey-override-legend")).toBe(true);
+  expect(app.texts()).toContain("Firefox");
+
   // Explicit color override stays fixed while unconfigured series use palette tokens
   expect(app.viewStyle("id:chart-line-legend-swatch-target")?.backgroundColor).toBe(
     "#10b981ff",

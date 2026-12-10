@@ -1,8 +1,5 @@
 import {
-  cleanup,
   context,
-  effect,
-  signal,
   split,
   Text,
   View,
@@ -14,7 +11,12 @@ import {
 } from "nsh";
 import { cn } from "../cn";
 import { resolveRenderableChildren, wrapPrimitiveTextChildren } from "../internal/children";
-import { FieldControlContext } from "../internal/field";
+import {
+  createDescribedByRegistry,
+  FieldControlContext,
+  registerDescribedByRef,
+  type DescribedByRegistry,
+} from "../internal/field";
 import { Label, type LabelProps } from "./Label";
 
 const DEFAULT_RESPONSIVE_BREAKPOINT = 640;
@@ -71,12 +73,9 @@ export interface FieldErrorProps extends ViewProps {
 
 export interface FieldSeparatorProps extends ViewProps {}
 
-interface FieldContextValue {
+interface FieldContextValue extends DescribedByRegistry {
   orientation: () => "vertical" | "horizontal";
   invalid: () => boolean;
-  describedBy: () => ViewRef | null;
-  setDescriptionRef: (node: ViewRef | undefined) => void;
-  setErrorRef: (node: ViewRef | undefined) => void;
 }
 
 const FieldContext = context<FieldContextValue>({
@@ -192,8 +191,7 @@ export function Field(props: FieldProps) {
     "children",
   ]);
 
-  const descriptionRef = signal<ViewRef | undefined>(undefined);
-  const errorRef = signal<ViewRef | undefined>(undefined);
+  const registry = createDescribedByRegistry();
 
   const resolvedOrientation = (): "vertical" | "horizontal" => {
     const mode = own.orientation ?? "vertical";
@@ -205,21 +203,17 @@ export function Field(props: FieldProps) {
   };
 
   const isInvalid = (): boolean => Boolean(own.invalid);
-  const describedBy = (): ViewRef | null =>
-    errorRef() ?? descriptionRef() ?? null;
   const controlDescribedBy = (): ViewRef | null =>
     own.accessibilityDescribedBy !== undefined
       ? own.accessibilityDescribedBy
-      : describedBy();
+      : registry.describedBy();
 
   return (
     <FieldContext.Provider
       value={{
         orientation: resolvedOrientation,
         invalid: isInvalid,
-        describedBy,
-        setDescriptionRef: (node) => descriptionRef.set(node),
-        setErrorRef: (node) => errorRef.set(node),
+        ...registry,
       }}
     >
       <FieldControlContext.Provider
@@ -309,20 +303,12 @@ export function FieldTitle(props: FieldTitleProps) {
 export function FieldDescription(props: FieldDescriptionProps) {
   const [own, rest] = split(props, ["ref", "class", "children"]);
   const ctx = FieldContext();
-
-  cleanup(() => {
-    ctx.setDescriptionRef(undefined);
-  });
+  const handleRef = registerDescribedByRef(ctx.setDescriptionRef, () => own.ref);
 
   return (
     <Text
       {...rest}
-      ref={(node: ViewRef) => {
-        ctx.setDescriptionRef(node);
-        if (typeof own.ref === "function") {
-          own.ref(node);
-        }
-      }}
+      ref={handleRef}
       class={cn(
         "text-sm font-medium leading-normal text-foreground opacity-80",
         own.class,
@@ -345,16 +331,11 @@ export function FieldError(props: FieldErrorProps): JSX.Element {
   const messages = () => collectErrorMessages(own.errors);
   const hasContent = () =>
     resolvedChildren() !== null || messages().length > 0;
-
-  cleanup(() => {
-    ctx.setErrorRef(undefined);
-  });
-
-  effect(() => {
-    if (!hasContent()) {
-      ctx.setErrorRef(undefined);
-    }
-  });
+  const handleRef = registerDescribedByRef(
+    ctx.setErrorRef,
+    () => own.ref,
+    hasContent,
+  );
 
   return () => {
     const customChildren = resolvedChildren();
@@ -369,12 +350,7 @@ export function FieldError(props: FieldErrorProps): JSX.Element {
         role="alert"
         accessibilityLiveRegion="polite"
         {...rest}
-        ref={(node: ViewRef) => {
-          ctx.setErrorRef(node);
-          if (typeof own.ref === "function") {
-            own.ref(node);
-          }
-        }}
+        ref={handleRef}
         class={cn("flex flex-col gap-1", own.class)}
       >
         {customChildren !== null ? (

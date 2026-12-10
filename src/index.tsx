@@ -159,6 +159,7 @@ export {
   type ChartConfig,
   type ChartConfigItem,
   type ChartContainerProps,
+  type ChartFieldKeys,
   type ChartLegendContentProps,
   type ChartLegendProps,
   type ChartPlotProps,
