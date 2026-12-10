@@ -71,12 +71,14 @@ export interface DrawerDescriptionProps extends TextProps {}
 
 interface DrawerContentContextValue {
   showCloseButton: () => boolean;
+  hasDetents: () => boolean;
 }
 
 const DrawerContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
 
 const DrawerContentContext = context<DrawerContentContextValue>({
   showCloseButton: () => false,
+  hasDetents: () => false,
 });
 
 const CONTENT_BASE_CLASSES =
@@ -198,6 +200,7 @@ export function DrawerContent(props: DrawerContentProps) {
     "grabberClass",
     "grabberContent",
     "grabberAccessibilityLabel",
+    "detents",
     "showCloseButton",
     "closeIcon",
     "closeButtonAccessibilityLabel",
@@ -221,6 +224,7 @@ export function DrawerContent(props: DrawerContentProps) {
 
   const side = (): DrawerSide => own.side ?? "bottom";
   const showCloseButton = () => own.showCloseButton ?? false;
+  const hasDetents = () => Boolean(own.detents && own.detents.length > 0);
   const isControlledOnContent = () => own.open !== undefined && own.open !== null;
 
   const resolvedOpen = (): boolean => {
@@ -303,12 +307,13 @@ export function DrawerContent(props: DrawerContentProps) {
 
   return (
     <DrawerContext.Provider value={contentDrawerCtx}>
-      <DrawerContentContext.Provider value={{ showCloseButton }}>
+      <DrawerContentContext.Provider value={{ showCloseButton, hasDetents }}>
         <BaseSheet
           {...rest}
           open={resolvedOpen()}
           defaultOpen={undefined}
           side={side()}
+          detents={own.detents}
           closeOnSwipe={own.closeOnSwipe ?? true}
           grabber={own.grabber ?? side() === "bottom"}
           grabberClass={
@@ -375,12 +380,16 @@ export function DrawerHeader(props: DrawerHeaderProps) {
 /** Footer action bar inside `DrawerContent`. */
 export function DrawerFooter(props: DrawerFooterProps) {
   const [own, rest] = split(props, ["class", "children"]);
+  const contentCtx = DrawerContentContext();
 
   return (
     <View
       {...rest}
       class={cn(
-        "mt-auto flex flex-row flex-wrap items-center justify-end gap-3 pt-2",
+        // Detented `nsh/base` bottom sheets size to the largest detent and translate downward for
+        // smaller detents, so `mt-auto` would push the footer off-screen below smaller detents.
+        !contentCtx.hasDetents() && "mt-auto",
+        "flex flex-row flex-wrap items-center justify-end gap-3 pt-2",
         own.class,
       )}
     >

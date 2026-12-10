@@ -191,22 +191,24 @@ test("Drawer exposes modal role=dialog semantics, traps Tab focus, dismisses on 
     label: "Move Goal",
   });
 
+  const realTarget = await isRealTarget(app);
+
   // In headless mode, `autoFocus={true}` focuses the drawer's first focusable stop
-  // (`Resize drawer` grabber, before `Save Goal` and `Cancel`). On real macOS (`nsh 0.9.0`),
-  // `NSWindow` firstResponder enters the modal on the first `Tab` onto the grabber,
-  // then moves to `Save Goal` on the next `Tab`.
-  if (await isRealTarget(app)) {
-    await app.keyboard.press("Tab");
-  }
+  // (`Resize drawer` grabber, before `Save Goal` and `Cancel`), so 1 `Tab` moves to
+  // `Save Goal` and wrapping takes 3 `Tab`s. On real macOS (`nsh 0.9.0`), `autoFocus`
+  // stays on the trigger until the first `Tab` (Upstream Issue #8) AND `Sheet`'s
+  // `grabber` is skipped by the `NSWindow` key-view loop, so 1 `Tab` lands directly
+  // on `Save Goal` and wrapping takes 2 `Tab`s (`Save Goal` -> `Cancel` -> `Save Goal`).
   await app.keyboard.press("Tab");
   await app.keyboard.press("Space");
   expect(app.texts()).toContain("InnerClicks: 1");
   expect(app.texts()).toContain("BgClicks: 0");
 
-  // Tab wraps strictly around the 3 stops inside the modal (Save Goal -> Cancel -> Resize drawer -> Save Goal)
   await app.keyboard.press("Tab");
   await app.keyboard.press("Tab");
-  await app.keyboard.press("Tab");
+  if (!realTarget) {
+    await app.keyboard.press("Tab");
+  }
   await app.keyboard.press("Space");
   expect(app.texts()).toContain("InnerClicks: 2");
   expect(app.texts()).toContain("BgClicks: 0");
@@ -283,6 +285,9 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   expect(app.shows("label:Resize drawer")).toBe(true);
   expect(app.texts()).toContain("Detent: medium");
   expect(app.texts()).toContain("Current detent: medium");
+  const mediumCloseBtn = app.layout("id:close-detents-btn");
+  expect(mediumCloseBtn).not.toBeNull();
+  expect(mediumCloseBtn!.y + mediumCloseBtn!.height).toBeLessThanOrEqual(HEIGHT);
   await snap(app, "drawer", "detent-medium");
 
   await app.press("label:Resize drawer");
