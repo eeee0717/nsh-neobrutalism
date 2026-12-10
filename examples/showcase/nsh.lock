@@ -48,6 +48,7 @@
         "nsh-neobrutalism/command": "src/components/Command.tsx",
         "nsh-neobrutalism/context-menu": "src/components/ContextMenu.tsx",
         "nsh-neobrutalism/dialog": "src/components/Dialog.tsx",
+        "nsh-neobrutalism/drawer": "src/components/Drawer.tsx",
         "nsh-neobrutalism/dropdown-menu": "src/components/DropdownMenu.tsx",
         "nsh-neobrutalism/empty": "src/components/Empty.tsx",
         "nsh-neobrutalism/field": "src/components/Field.tsx",
