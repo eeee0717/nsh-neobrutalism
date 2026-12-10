@@ -243,9 +243,9 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
 
   expect(app.texts()).toContain("NSH Neobrutalism");
   expect(app.shows("id:header-milestone-badge")).toBe(true);
-  expect(app.shows("id:header-milestone-badge >> text:v0.3")).toBe(true);
+  expect(app.shows("id:header-milestone-badge >> text:v1.0")).toBe(true);
   expect(app.texts()).toContain(
-    "53 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
+    "53 components registered (18 v0.1 + 13 v0.2 + 17 v0.3 + 5 v1.0) across functional categories.",
   );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
@@ -517,6 +517,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-form")).toBe(true);
   expect(app.shows("id:nav-marquee")).toBe(true);
   expect(app.shows("id:sidebar-empty")).toBe(false);
+  await snap(app, "showcase", "v10-filter");
 
   await app.press("id:nav-chart");
   expect(app.shows("id:demo-chart")).toBe(true);
