@@ -229,6 +229,30 @@ export {
 } from "./components/Dialog";
 
 export {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  drawerContentVariants,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerSwipeHandle,
+  DrawerTitle,
+  DrawerTrigger,
+  type DrawerCloseProps,
+  type DrawerContentProps,
+  type DrawerContentVariantsOptions,
+  type DrawerDescriptionProps,
+  type DrawerFooterProps,
+  type DrawerHeaderProps,
+  type DrawerProps,
+  type DrawerSide,
+  type DrawerSwipeHandleProps,
+  type DrawerTitleProps,
+  type DrawerTriggerProps,
+} from "./components/Drawer";
+
+export {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuGroup,
