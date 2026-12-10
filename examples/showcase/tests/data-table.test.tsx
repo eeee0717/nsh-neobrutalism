@@ -80,8 +80,10 @@ test("Layer 2 createDataTable() + Toolbar/Search/ColumnToggle/Pagination handles
   const app = await open("./fixtures/data-table.tsx", {
     platform: "macos",
     width: 900,
-    height: 1100,
+    height: 900,
   });
+
+  await app.press("id:dt-tab-layer2");
 
   // Initial page 1 of 3 (6 rows, pageSize=2)
   expect(app.texts()).toContain("Alice Chen");

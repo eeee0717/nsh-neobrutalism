@@ -37,7 +37,7 @@ const PAYMENTS: PaymentRow[] = [
 
 const PAYMENT_COLUMNS: DataTableColumn[] = [
   { key: "id", title: "Invoice", width: 96, sortable: true },
-  { key: "customer", title: "Customer", width: 130, sortable: true },
+  { key: "customer", title: "Customer", width: 130, grow: 1, sortable: true },
   { key: "email", title: "Email", width: 170 },
   { key: "status", title: "Status", width: 112, sortable: true },
   { key: "amount", title: "Amount", width: 96, align: "end", sortable: true },
@@ -45,7 +45,7 @@ const PAYMENT_COLUMNS: DataTableColumn[] = [
 
 const VIRTUAL_COLUMNS: DataTableColumn[] = [
   { key: "row", title: "Row", width: 88 },
-  { key: "service", title: "Service", width: 170 },
+  { key: "service", title: "Service", width: 170, grow: 1 },
   { key: "region", title: "Region", width: 120 },
   { key: "latency", title: "P95", width: 96, align: "end" },
 ];
@@ -119,9 +119,11 @@ export function DataTableDemo() {
               }
               if (cell.key === "amount") {
                 return (
-                  <Text class="text-sm font-bold text-foreground">
-                    {`$${cell.text}.00`}
-                  </Text>
+                  <View class="w-full flex flex-row justify-end">
+                    <Text class="text-sm font-bold text-foreground">
+                      {`$${cell.text}.00`}
+                    </Text>
+                  </View>
                 );
               }
               return <Text class="text-sm text-foreground truncate">{cell.text}</Text>;
