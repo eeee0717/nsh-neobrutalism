@@ -59,6 +59,19 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
     label: "Monthly traffic bar chart",
   });
 
+  // Axis label clearance: outside left/bottom PlotAxis labels remain inside ChartContainer and clear of ChartLegend
+  const barContainerBox = app.layout("id:chart-bar-container");
+  const barPlotBox = app.layout("id:chart-bar-plot");
+  const barLegendBox = app.layout("id:chart-bar-legend");
+  expect(barContainerBox).not.toBeNull();
+  expect(barPlotBox).not.toBeNull();
+  expect(barLegendBox).not.toBeNull();
+  expect(barPlotBox!.x - barContainerBox!.x).toBeGreaterThanOrEqual(48);
+  expect(barLegendBox!.y - (barPlotBox!.y + barPlotBox!.height)).toBeGreaterThanOrEqual(28);
+  expect(barPlotBox!.x + barPlotBox!.width).toBeLessThanOrEqual(
+    barContainerBox!.x + barContainerBox!.width - 16,
+  );
+
   // LTR legend order before RTL toggle
   const ltrDesktop = app.layout("id:chart-bar-legend-item-desktop");
   const ltrMobile = app.layout("id:chart-bar-legend-item-mobile");
@@ -68,13 +81,16 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
 
   await snap(app, "chart", "default");
 
-  // RTL toggle flips legend order cleanly without clipping
+  // RTL toggle flips legend order cleanly without clipping and keeps physical left axis clearance
   await app.press("id:chart-rtl-toggle");
   expect(app.texts()).toContain("RTL: On");
   const rtlDesktop = app.layout("id:chart-bar-legend-item-desktop");
   const rtlMobile = app.layout("id:chart-bar-legend-item-mobile");
   expect(rtlDesktop!.x).toBeGreaterThan(rtlMobile!.x);
   expect(rtlDesktop!.clipped).toBe(false);
+  const rtlBarContainerBox = app.layout("id:chart-bar-container");
+  const rtlBarPlotBox = app.layout("id:chart-bar-plot");
+  expect(rtlBarPlotBox!.x - rtlBarContainerBox!.x).toBeGreaterThanOrEqual(48);
   await snap(app, "chart", "rtl");
   await app.press("id:chart-rtl-toggle");
   expect(app.texts()).toContain("RTL: Off");

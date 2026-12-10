@@ -60,30 +60,32 @@ export function ChartDemo() {
             {`Hovered month: ${hoveredMonth()}`}
           </Text>
           <ChartContainer config={TRAFFIC_CONFIG}>
-            <ChartPlot
-              data={TRAFFIC_DATA}
-              class="h-64"
-              xScale={{ type: "band", paddingInner: 0.25, paddingOuter: 0.15, groupPadding: 0.15 }}
-              accessibilityLabel="Monthly desktop and mobile visitors bar chart"
-              onHoverChange={({ index }) =>
-                hoveredMonth.set(index !== null ? TRAFFIC_DATA[index].month : "None")
-              }
-              tooltipContent={<ChartTooltipContent labelKey="month" />}
-            >
-              <Grid class="stroke-border/20" />
-              <PlotAxis
-                placement="bottom"
-                format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
-                labelClass="text-xs font-bold text-foreground pt-1"
-              />
-              <PlotAxis
-                placement="left"
-                ticks={4}
-                labelClass="text-xs font-medium text-foreground pr-2"
-              />
-              <Bar value="desktop" color={() => "desktop"} cornerRadii={3} />
-              <Bar value="mobile" color={() => "mobile"} cornerRadii={3} />
-            </ChartPlot>
+            <View class="pl-10 pr-2 pt-1 pb-7">
+              <ChartPlot
+                data={TRAFFIC_DATA}
+                class="h-64"
+                xScale={{ type: "band", paddingInner: 0.25, paddingOuter: 0.15, groupPadding: 0.15 }}
+                accessibilityLabel="Monthly desktop and mobile visitors bar chart"
+                onHoverChange={({ index }) =>
+                  hoveredMonth.set(index !== null ? TRAFFIC_DATA[index].month : "None")
+                }
+                tooltipContent={<ChartTooltipContent labelKey="month" />}
+              >
+                <Grid class="stroke-border/20" />
+                <PlotAxis
+                  placement="bottom"
+                  format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
+                  labelClass="text-xs font-bold text-foreground pt-1"
+                />
+                <PlotAxis
+                  placement="left"
+                  ticks={4}
+                  labelClass="text-xs font-medium text-foreground pr-2"
+                />
+                <Bar value="desktop" color={() => "desktop"} cornerRadii={3} />
+                <Bar value="mobile" color={() => "mobile"} cornerRadii={3} />
+              </ChartPlot>
+            </View>
             <ChartLegend>
               <ChartLegendContent />
             </ChartLegend>
@@ -100,29 +102,31 @@ export function ChartDemo() {
         </CardHeader>
         <CardContent>
           <ChartContainer config={TRAFFIC_CONFIG}>
-            <ChartPlot
-              data={TRAFFIC_DATA}
-              class="h-56"
-              accessibilityLabel="Monthly traffic trend line chart"
-              tooltipContent={
-                <ChartTooltipContent labelKey="month" indicator="line" />
-              }
-            >
-              <Grid class="stroke-border/20" />
-              <PlotAxis
-                placement="bottom"
-                format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
-                labelClass="text-xs font-bold text-foreground pt-1"
-              />
-              <PlotAxis
-                placement="left"
-                ticks={4}
-                labelClass="text-xs font-medium text-foreground pr-2"
-              />
-              <Area y1="desktop" color={() => "desktop"} class="opacity-25" />
-              <Line y="desktop" color={() => "desktop"} class="stroke-2" dot />
-              <Line y="mobile" color={() => "mobile"} class="stroke-2" dot />
-            </ChartPlot>
+            <View class="pl-10 pr-2 pt-1 pb-7">
+              <ChartPlot
+                data={TRAFFIC_DATA}
+                class="h-56"
+                accessibilityLabel="Monthly traffic trend line chart"
+                tooltipContent={
+                  <ChartTooltipContent labelKey="month" indicator="line" />
+                }
+              >
+                <Grid class="stroke-border/20" />
+                <PlotAxis
+                  placement="bottom"
+                  format={(i) => TRAFFIC_DATA[i]?.month ?? ""}
+                  labelClass="text-xs font-bold text-foreground pt-1"
+                />
+                <PlotAxis
+                  placement="left"
+                  ticks={4}
+                  labelClass="text-xs font-medium text-foreground pr-2"
+                />
+                <Area y1="desktop" color={() => "desktop"} class="opacity-25" />
+                <Line y="desktop" color={() => "desktop"} class="stroke-2" dot />
+                <Line y="mobile" color={() => "mobile"} class="stroke-2" dot />
+              </ChartPlot>
+            </View>
             <ChartLegend />
           </ChartContainer>
         </CardContent>
