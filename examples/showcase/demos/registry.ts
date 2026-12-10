@@ -15,6 +15,7 @@ import { CollapsibleDemo } from "./collapsible";
 import { ComboboxDemo } from "./combobox";
 import { CommandDemo } from "./command";
 import { ContextMenuDemo } from "./context-menu";
+import { DataTableDemo } from "./data-table";
 import { DialogDemo } from "./dialog";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
@@ -217,6 +218,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Pointer-anchored context menu with items, checkboxes, radio groups, shortcuts, and cascading submenus.",
     demo: ContextMenuDemo,
+  },
+  {
+    id: "data-table",
+    name: "DataTable",
+    category: "Data Display",
+    milestone: "v1.0",
+    description: "Two-layer virtualized data grid with multi-row checkbox selection, createDataTable() controller, search, column toggle, and pagination.",
+    demo: DataTableDemo,
   },
   {
     id: "dialog",

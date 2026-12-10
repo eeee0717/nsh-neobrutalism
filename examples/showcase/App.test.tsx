@@ -8,7 +8,7 @@ import {
 } from "./demos/registry";
 import { snap } from "./tests/helpers/visual";
 
-test("registry defines ordered categories, milestones, and all 48 v0.1 + v0.2 + v0.3 demos", () => {
+test("registry defines ordered categories, milestones, and all 49 v0.1 + v0.2 + v0.3 + v1.0 demos", () => {
   expect(CATEGORIES).toEqual([
     "Core",
     "Inputs",
@@ -72,7 +72,7 @@ test("registry defines ordered categories, milestones, and all 48 v0.1 + v0.2 + 
     expect(typeof entry?.demo).toBe("function");
   }
 
-  expect(DEMO_REGISTRY.length).toBe(48);
+  expect(DEMO_REGISTRY.length).toBe(49);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
   expect(v02Ids.length).toBe(13);
@@ -112,7 +112,15 @@ test("registry defines ordered categories, milestones, and all 48 v0.1 + v0.2 + 
     "toggle",
     "toggle-group",
   ]);
-  expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" })).toEqual([]);
+  expect(filterDemos(DEMO_REGISTRY, { milestone: "v1.0" }).map((e) => e.id)).toEqual([
+    "data-table",
+  ]);
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "data-table")).toMatchObject({
+    id: "data-table",
+    name: "DataTable",
+    category: "Data Display",
+    milestone: "v1.0",
+  });
   expect(DEMO_REGISTRY.find((entry) => entry.id === "field")).toMatchObject({
     id: "field",
     name: "Field",
@@ -214,7 +222,7 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
   expect(app.shows("id:header-milestone-badge")).toBe(true);
   expect(app.shows("id:header-milestone-badge >> text:v0.3")).toBe(true);
   expect(app.texts()).toContain(
-    "48 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
+    "49 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
   );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
@@ -298,6 +306,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(false);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
   expect(app.shows("id:nav-hover-card")).toBe(true);
@@ -477,7 +486,12 @@ test("filters sidebar components by keyword search and milestone", async () => {
   await app.press("id:filter-v1.0");
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-breadcrumb")).toBe(false);
-  expect(app.shows("id:sidebar-empty")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(true);
+  expect(app.shows("id:sidebar-empty")).toBe(false);
+
+  await app.press("id:nav-data-table");
+  expect(app.shows("id:demo-data-table")).toBe(true);
+  expect(app.shows("id:demo-toggle-group")).toBe(false);
 
   await app.press("id:filter-all");
   expect(app.shows("id:sidebar-empty")).toBe(false);
@@ -494,6 +508,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-combobox")).toBe(true);
   expect(app.shows("id:nav-command")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(true);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
   expect(app.shows("id:nav-field")).toBe(true);
