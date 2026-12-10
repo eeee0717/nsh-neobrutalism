@@ -8,7 +8,7 @@ import {
 } from "./demos/registry";
 import { snap } from "./tests/helpers/visual";
 
-test("registry defines ordered categories, milestones, and all 52 v0.1 + v0.2 + v0.3 + v1.0 demos", () => {
+test("registry defines ordered categories, milestones, and all 53 v0.1 + v0.2 + v0.3 + v1.0 demos", () => {
   expect(CATEGORIES).toEqual([
     "Core",
     "Inputs",
@@ -72,7 +72,7 @@ test("registry defines ordered categories, milestones, and all 52 v0.1 + v0.2 + 
     expect(typeof entry?.demo).toBe("function");
   }
 
-  expect(DEMO_REGISTRY.length).toBe(52);
+  expect(DEMO_REGISTRY.length).toBe(53);
   expect(filterDemos(DEMO_REGISTRY, { milestone: "v0.1" }).length).toBe(18);
   const v02Ids = filterDemos(DEMO_REGISTRY, { milestone: "v0.2" }).map((e) => e.id);
   expect(v02Ids.length).toBe(13);
@@ -113,10 +113,16 @@ test("registry defines ordered categories, milestones, and all 52 v0.1 + v0.2 + 
     "toggle-group",
   ]);
   const v10Ids = filterDemos(DEMO_REGISTRY, { milestone: "v1.0" }).map((e) => e.id);
-  expect([...v10Ids].sort()).toEqual(["chart", "drawer", "form", "marquee"]);
+  expect([...v10Ids].sort()).toEqual(["chart", "data-table", "drawer", "form", "marquee"]);
   expect(DEMO_REGISTRY.find((entry) => entry.id === "chart")).toMatchObject({
     id: "chart",
     name: "Chart",
+    category: "Data Display",
+    milestone: "v1.0",
+  });
+  expect(DEMO_REGISTRY.find((entry) => entry.id === "data-table")).toMatchObject({
+    id: "data-table",
+    name: "DataTable",
     category: "Data Display",
     milestone: "v1.0",
   });
@@ -239,7 +245,7 @@ test("navigates Overview, Button, and Card demos with isolated canvas mounting",
   expect(app.shows("id:header-milestone-badge")).toBe(true);
   expect(app.shows("id:header-milestone-badge >> text:v0.3")).toBe(true);
   expect(app.texts()).toContain(
-    "52 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
+    "53 components registered (18 v0.1 + 13 v0.2 + 17 v0.3) across functional categories.",
   );
   expect(app.accessibility("id:sidebar-search")).toMatchObject({
     role: "textbox",
@@ -323,6 +329,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-avatar")).toBe(true);
   expect(app.shows("id:nav-collapsible")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(false);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);
   expect(app.shows("id:nav-hover-card")).toBe(true);
@@ -505,6 +512,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-button")).toBe(false);
   expect(app.shows("id:nav-breadcrumb")).toBe(false);
   expect(app.shows("id:nav-chart")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(true);
   expect(app.shows("id:nav-drawer")).toBe(true);
   expect(app.shows("id:nav-form")).toBe(true);
   expect(app.shows("id:nav-marquee")).toBe(true);
@@ -514,9 +522,13 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:demo-chart")).toBe(true);
   expect(app.shows("id:demo-toggle-group")).toBe(false);
 
+  await app.press("id:nav-data-table");
+  expect(app.shows("id:demo-data-table")).toBe(true);
+  expect(app.shows("id:demo-chart")).toBe(false);
+
   await app.press("id:nav-drawer");
   expect(app.shows("id:demo-drawer")).toBe(true);
-  expect(app.shows("id:demo-chart")).toBe(false);
+  expect(app.shows("id:demo-data-table")).toBe(false);
 
   await app.press("id:nav-form");
   expect(app.shows("id:demo-form")).toBe(true);
@@ -542,6 +554,7 @@ test("filters sidebar components by keyword search and milestone", async () => {
   expect(app.shows("id:nav-combobox")).toBe(true);
   expect(app.shows("id:nav-command")).toBe(true);
   expect(app.shows("id:nav-context-menu")).toBe(true);
+  expect(app.shows("id:nav-data-table")).toBe(true);
   expect(app.shows("id:nav-dialog")).toBe(true);
   expect(app.shows("id:nav-drawer")).toBe(true);
   expect(app.shows("id:nav-dropdown-menu")).toBe(true);

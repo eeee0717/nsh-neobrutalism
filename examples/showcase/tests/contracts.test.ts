@@ -28,6 +28,7 @@ import * as collapsibleSubpath from "nsh-neobrutalism/collapsible";
 import * as comboboxSubpath from "nsh-neobrutalism/combobox";
 import * as commandSubpath from "nsh-neobrutalism/command";
 import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
+import * as dataTableSubpath from "nsh-neobrutalism/data-table";
 import * as dialogSubpath from "nsh-neobrutalism/dialog";
 import { dialogContentVariants } from "nsh-neobrutalism/dialog";
 import * as drawerSubpath from "nsh-neobrutalism/drawer";
@@ -276,6 +277,7 @@ const V03_COMPONENT_IDS = [
 
 const V10_COMPONENT_IDS = [
   "chart",
+  "data-table",
   "drawer",
   "form",
   "marquee",
@@ -309,6 +311,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   combobox: comboboxSubpath,
   command: commandSubpath,
   "context-menu": contextMenuSubpath,
+  "data-table": dataTableSubpath,
   dialog: dialogSubpath,
   drawer: drawerSubpath,
   "dropdown-menu": dropdownMenuSubpath,
@@ -406,7 +409,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 55 exports for all 52 registered components", () => {
+test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 56 exports for all 53 registered components", () => {
   expect(pkgManifest.version).toBe("0.3.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
@@ -420,8 +423,8 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBe(17);
-  expect(V10_COMPONENT_IDS.length).toBe(4);
-  expect(ALL_COMPONENT_IDS.length).toBe(52);
+  expect(V10_COMPONENT_IDS.length).toBe(5);
+  expect(ALL_COMPONENT_IDS.length).toBe(53);
 
   const expectedExports = [
     "nsh-neobrutalism",
@@ -431,13 +434,13 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
-  expect(actualExports.length).toBe(55);
+  expect(actualExports.length).toBe(56);
   expect(actualExports).toEqual(expectedExports);
   expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel matches every runtime export across all 52 component subpaths, /theme, and /cn, and never re-exports icons or nsh/base/plot symbols", () => {
+test("root barrel matches every runtime export across all 53 component subpaths, /theme, and /cn, and never re-exports icons or nsh/base/plot symbols", () => {
   const barrel = rootBarrel as Record<string, unknown>;
   const subpathIds = Object.keys(COMPONENT_SUBPATH_MODULES).sort();
   expect(subpathIds).toEqual([...ALL_COMPONENT_IDS].sort());
@@ -465,7 +468,7 @@ test("root barrel matches every runtime export across all 52 component subpaths,
     }
   }
 
-  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 52 component subpaths
+  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 53 component subpaths
   expect(Object.keys(barrel).sort()).toEqual([...seenBarrelKeys].sort());
 
   // Chart subpath exports exact 5 runtime components and zero nsh/base/plot symbols
@@ -499,11 +502,11 @@ test("root barrel matches every runtime export across all 52 component subpaths,
   }
 });
 
-test("Showcase DEMO_REGISTRY registers all 52 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 4 v1.0) with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all 53 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 5 v1.0) with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
 
-  expect(DEMO_REGISTRY.length).toBe(52);
-  expect(new Set(ids).size).toBe(52);
+  expect(DEMO_REGISTRY.length).toBe(53);
+  expect(new Set(ids).size).toBe(53);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
@@ -537,7 +540,7 @@ test("Showcase DEMO_REGISTRY registers all 52 components (18 v0.1 + 13 v0.2 + 17
   expect(v01Count).toBe(18);
   expect(v02Count).toBe(13);
   expect(v03Count).toBe(17);
-  expect(v10Count).toBe(4);
+  expect(v10Count).toBe(5);
 });
 
 test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
