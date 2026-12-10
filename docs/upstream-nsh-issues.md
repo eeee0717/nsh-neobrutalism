@@ -177,10 +177,10 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Proposed upstream fix**: Document whether `app.layout()` returns pre-transform layout frames or transformed visual bounds, and align headless `nsh test` with `nsh-platform-macos`.
 - **Local workaround**: In `examples/showcase/tests/toggle-group.test.tsx`, assert `>= 4` visual gap while the left item is pressed (`translate-x-[4px]`) and `>= 7` after clearing pressed state.
 
-### 19. `nsh/base` `Sheet`: `grabber` is a Tab focus stop in headless `nsh test` but skipped by `NSWindow` key-view loop on macOS
+### 19. `nsh/base` `Sheet`: initial `Tab` into a `grabber={true}` sheet enters at body/footer button on macOS instead of `grabber`
 
 - **Status**: Candidate
 - **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: Inside `<Sheet side="bottom" grabber>` with `showCloseButton={false}` and two focusable buttons (`Save Goal`, `Cancel`), headless `nsh test` places the grabber (`grabberAccessibilityLabel="Resize drawer"`) in the modal Tab cycle (`[Resize drawer, Save Goal, Cancel]`, 3 stops, with `autoFocus={true}` initially landing on `Resize drawer`). On real macOS (`nsh-platform-macos 0.9.0`), `NSWindow`'s key-view loop skips the `grabber` entirely (`[Save Goal, Cancel]`, 2 stops, with the first `Tab` entering directly onto `Save Goal` per issue #8).
-- **Proposed upstream fix**: Align `Sheet` grabber focusability across headless `nsh test` and `nsh-platform-macos` (either make the grabber participate in the `NSWindow` key-view loop when adjustable/clickable or exclude it consistently from Tab order when no `detents` are set).
-- **Local workaround**: In `examples/showcase/tests/drawer.test.tsx`, branch the modal `Tab` wrap count on `await isRealTarget(app)` (2 stops on macOS vs 3 stops in headless mode).
+- **Symptom / Repro**: Inside `<Sheet side="bottom" grabber>` with `showCloseButton={false}` and two focusable buttons (`Save Goal`, `Cancel`), headless `nsh test` initially focuses the `grabber` (`Resize drawer`) on open so the first `Tab` moves to `Save Goal` (`[Resize drawer, Save Goal, Cancel]`). On real macOS (`nsh-platform-macos 0.9.0`), `autoFocus` leaves focus on the trigger on open (issue #8) and the first `Tab` enters at the first body/footer button (`Save Goal`) rather than the `grabber`, while full modal Tab wrapping still visits all 3 stops (`Save Goal -> Cancel -> Resize drawer -> Save Goal`).
+- **Proposed upstream fix**: Align initial modal focus / `NSWindow` key-view entry order for `Sheet` `grabber` across headless `nsh test` and `nsh-platform-macos`.
+- **Local workaround**: In `examples/showcase/tests/drawer.test.tsx`, press `Tab` once after opening to reach `Save Goal` on both targets and press `Tab` 3 times unconditionally to wrap cleanly back to `Save Goal`.
