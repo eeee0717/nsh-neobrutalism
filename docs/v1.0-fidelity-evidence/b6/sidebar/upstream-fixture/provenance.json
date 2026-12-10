@@ -1,0 +1,62 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/sidebar",
+  "commit": "d9bc68914485a1d7761c7c48a7d10c23844e8468",
+  "sourceHashes": {
+    "src/components/ui/sidebar.tsx": "a29fff7fb887b63fc455d4d3b2aeb55ee6b52a4c97dbe7534ae9c48fe46bdc08",
+    "src/examples/ui/sidebar/sidebar.tsx": "2003f470e74033d4ec13eff3974a7b74d2f04f152019ebc37bb5cb4ca4ab7430",
+    "src/examples/ui/sidebar/page.tsx": "c978945f9038256b66b7dc7899afe52ea9e35f434f2b7e2142e9c65c9b7cd65f",
+    "src/styling/globals.css": "25136b41f17bdb4fe235e4effcb0e7c3a8361c2555b5177e313594daa2633bcf"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.8.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.42.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "tailwind-merge": "3.6.0"
+  },
+  "style": {
+    "hrefs": [
+      "https://www.neobrutalism.dev/_next/static/css/9230938fd9a87887.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU",
+      "https://www.neobrutalism.dev/_next/static/css/202b84854a46b773.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU",
+      "https://www.neobrutalism.dev/_next/static/css/d43be4a06ac02837.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU"
+    ],
+    "html": "__variable_736c58 scroll-smooth",
+    "body": "isolate",
+    "font": "\"DM Sans\", sans-serif",
+    "resources": [
+      "https://www.neobrutalism.dev/_next/static/media/13971731025ec697.p.woff2"
+    ]
+  },
+  "assets": [
+    {
+      "type": "live official CSS",
+      "url": "https://www.neobrutalism.dev/_next/static/css/9230938fd9a87887.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU",
+      "path": "/_next/static/css/9230938fd9a87887.css",
+      "sha256": "f7ba56e52093349a80efc470d2d8798cc04e48768073710506b796d84e2ab1ef",
+      "bytes": 182602
+    },
+    {
+      "type": "live official CSS",
+      "url": "https://www.neobrutalism.dev/_next/static/css/202b84854a46b773.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU",
+      "path": "/_next/static/css/202b84854a46b773.css",
+      "sha256": "a1ab13d196edbce56e246909bbb648d223122da520bdd009bef60c8b9123fe05",
+      "bytes": 771
+    },
+    {
+      "type": "live official CSS",
+      "url": "https://www.neobrutalism.dev/_next/static/css/d43be4a06ac02837.css?dpl=dpl_5bSxt9JxCPxHiyn8Barwmzs5qpkU",
+      "path": "/_next/static/css/d43be4a06ac02837.css",
+      "sha256": "9d0d8e3fd5d71d22a85b744b3a7b4446ef0b547681b33fc08ce2f1ecbb80f89d",
+      "bytes": 1661
+    },
+    {
+      "type": "official font loaded by Chrome",
+      "url": "https://www.neobrutalism.dev/_next/static/media/13971731025ec697.p.woff2",
+      "path": "/_next/static/media/13971731025ec697.p.woff2",
+      "sha256": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb",
+      "bytes": 36980
+    }
+  ]
+}

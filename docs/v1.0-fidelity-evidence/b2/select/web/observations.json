@@ -1,0 +1,1977 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "chrome": "158.0.8127.108",
+ "viewport": {
+  "width": 1440,
+  "height": 1150
+ },
+ "a11y": "- text: \"Select Sizes & States Data-driven trigger with default/sm sizing, cleanable clear button, disabled, and invalid states. Selected framework: none\"\n- combobox \"Framework\": Choose a framework...\n- combobox \"Compact size\": Native Shell\n- combobox \"Invalid select\" [invalid]: Required selection\n- combobox \"Disabled select\" [disabled]: Disabled\n- text: \"Grouped & Searchable Select Sectioned items with live search filtering, disabled entries, and empty fallback. Selected produce: mango\"\n- combobox \"Produce\": Mango\n- button \"Clear produce\"",
+ "control": {
+  "tag": "DIV",
+  "slot": "combobox",
+  "value": null,
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 490,
+  "y": 280,
+  "w": 384,
+  "h": 40,
+  "color": "rgb(28, 28, 30)",
+  "background": "rgb(82, 148, 255)",
+  "border": "0px none rgb(28, 28, 30)",
+  "outline": "rgb(28, 28, 30) none 3px",
+  "radius": "5px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "400",
+  "font": "Times",
+  "fontSize": "16px",
+  "placeholder": "rgb(28, 28, 30)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "parts": [
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 384,
+   "h": 40,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": "combobox",
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 384,
+   "h": 40,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgb(82, 148, 255)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "5px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 384,
+   "h": 40,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "2px solid rgb(0, 0, 0)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "5px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 504,
+   "y": 290,
+   "w": 332,
+   "h": 20,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "0.75",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "SPAN",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 504,
+   "y": 290.5,
+   "w": 148.703125,
+   "h": 20,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "500",
+   "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "fontSize": "14px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "20px",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 844,
+   "y": 292,
+   "w": 16,
+   "h": 16,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": "img",
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 844,
+   "y": 292,
+   "w": 16,
+   "h": 16,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "IMG",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 844,
+   "y": 292,
+   "w": 16,
+   "h": 16,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  }
+ ],
+ "tab": [
+  "DIV",
+  "combobox",
+  "Framework",
+  true
+ ],
+ "openMotion": {
+  "columns": [
+   "elapsedMs",
+   "per selector: x,y,width,opacity,bg,transform,translate,animation,shadow"
+  ],
+  "events": [
+   [
+    3.2,
+    "keydown",
+    "ArrowDown"
+   ]
+  ],
+  "frames": [
+   [
+    13.2,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    29.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    46.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    63.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    79.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    96.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    113.2,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    129.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    146.4,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    163.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    179.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    196.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    213.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    229.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    246.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    263.2,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    279.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    296.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    313.2,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    329.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    346.5,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    363.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    379.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    396.4,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    413.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    429.8,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    446.4,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    463.1,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ]
+  ]
+ },
+ "popupDOM": [
+  [
+   "DIV",
+   "nsh-v nsh-32368db3 nsh-press",
+   "option",
+   "left: 0px; top: 0px; width: 368px; height: 32px;",
+   "rgb(255, 255, 255)",
+   "none"
+  ],
+  [
+   "DIV",
+   "nsh-v",
+   null,
+   "left: 0px; top: 0px; width: 368px; height: 32px; reading-order: 0;",
+   "rgba(0, 0, 0, 0)",
+   "none"
+  ],
+  [
+   "DIV",
+   "nsh-v nsh-f8ed84da",
+   null,
+   "left: 6px; top: 6px; width: 368px; height: 128px; reading-order: 6; reading-flow: source-order;",
+   "rgba(0, 0, 0, 0)",
+   "none"
+  ],
+  [
+   "DIV",
+   "nsh-v nsh-scroll nsh-oy nsh-fits",
+   "listbox",
+   "left: 2px; top: 2px; width: 380px; height: 140px; reading-flow: source-order;",
+   "rgba(0, 0, 0, 0)",
+   "none"
+  ],
+  [
+   "DIV",
+   "nsh-v nsh-8041c2af nsh-press",
+   null,
+   "left: 490px; top: 326px; width: 384px; height: 144px;",
+   "rgb(82, 148, 255)",
+   "rgb(0, 0, 0) 4px 4px 0px 0px"
+  ],
+  [
+   "DIV",
+   "nsh-root nsh-desktop nsh-press",
+   null,
+   null,
+   "rgba(0, 0, 0, 0)",
+   "none"
+  ],
+  [
+   "DIV",
+   "",
+   null,
+   null,
+   "rgba(0, 0, 0, 0)",
+   "none"
+  ],
+  [
+   "BODY",
+   "",
+   null,
+   null,
+   "rgb(255, 255, 255)",
+   "none"
+  ]
+ ],
+ "closeMotion": {
+  "columns": [
+   "elapsedMs",
+   "per selector: x,y,width,opacity,bg,transform,translate,animation,shadow"
+  ],
+  "events": [
+   [
+    32.8,
+    "pointerdown",
+    ""
+   ],
+   [
+    37.9,
+    "pointerup",
+    ""
+   ]
+  ],
+  "frames": [
+   [
+    12.3,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    28.9,
+    [
+     490,
+     326,
+     384,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgb(0, 0, 0) 4px 4px 0px 0px"
+    ],
+    [
+     492,
+     328,
+     380,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    [
+     498,
+     334,
+     368,
+     "1",
+     "rgba(0, 0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ],
+    null
+   ],
+   [
+    45.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    62.2,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    78.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    95.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    112.3,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    128.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    145.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    162.3,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    178.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    195.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    212.3,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    228.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    245.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    262.2,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    278.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    295.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    312.2,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    328.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    345.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    362.3,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    378.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    395.6,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    412.2,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    428.9,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    445.5,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    462.3,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "selected": "SolidJS",
+ "empty": 1,
+ "after": "- text: \"Select Sizes & States Data-driven trigger with default/sm sizing, cleanable clear button, disabled, and invalid states. Selected framework: solid\"\n- combobox \"Framework\": SolidJS\n- button \"Clear framework\"\n- combobox \"Compact size\": Native Shell\n- combobox \"Invalid select\" [invalid]: Required selection\n- combobox \"Disabled select\" [disabled]: Disabled\n- text: \"Grouped & Searchable Select Sectioned items with live search filtering, disabled entries, and empty fallback. Selected produce: mango\"\n- combobox \"Produce\": Mango\n- button \"Clear produce\"",
+ "palettes": [
+  [
+   "monochromatic",
+   "red",
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(255, 224, 224)": 2,
+    "rgb(255, 97, 100)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(255, 237, 214)": 2,
+    "rgb(255, 122, 5)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(254, 243, 200)": 2,
+    "rgb(255, 191, 0)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(253, 247, 196)": 2,
+    "rgb(250, 204, 0)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(231, 247, 207)": 2,
+    "rgb(138, 230, 0)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "green",
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(222, 252, 233)": 2,
+    "rgb(5, 225, 122)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(208, 251, 234)": 2,
+    "rgb(0, 214, 150)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(204, 250, 242)": 2,
+    "rgb(0, 214, 189)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(205, 246, 254)": 2,
+    "rgb(0, 200, 240)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(221, 239, 253)": 2,
+    "rgb(0, 153, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   {
+    "rgb(220, 235, 254)": 2,
+    "rgb(82, 148, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   {
+    "rgb(224, 226, 255)": 2,
+    "rgb(133, 141, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(238, 230, 254)": 2,
+    "rgb(169, 133, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   {
+    "rgb(242, 230, 255)": 2,
+    "rgb(202, 122, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(251, 230, 255)": 2,
+    "rgb(233, 107, 255)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   {
+    "rgb(252, 233, 243)": 2,
+    "rgb(252, 100, 171)": 5
+   }
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(255, 224, 227)": 2,
+    "rgb(255, 102, 120)": 5
+   }
+  ],
+  [
+   "duotone",
+   "red",
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 97, 100)": 5
+   }
+  ],
+  [
+   "duotone",
+   "orange",
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 122, 5)": 5
+   }
+  ],
+  [
+   "duotone",
+   "amber",
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 191, 0)": 5
+   }
+  ],
+  [
+   "duotone",
+   "yellow",
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(250, 204, 0)": 5
+   }
+  ],
+  [
+   "duotone",
+   "lime",
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(138, 230, 0)": 5
+   }
+  ],
+  [
+   "duotone",
+   "green",
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(5, 225, 122)": 5
+   }
+  ],
+  [
+   "duotone",
+   "emerald",
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 214, 150)": 5
+   }
+  ],
+  [
+   "duotone",
+   "teal",
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(0, 214, 189)": 5
+   }
+  ],
+  [
+   "duotone",
+   "cyan",
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(0, 200, 240)": 5
+   }
+  ],
+  [
+   "duotone",
+   "sky",
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 153, 255)": 5
+   }
+  ],
+  [
+   "duotone",
+   "violet",
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(153, 255, 224)": 2,
+    "rgb(169, 133, 255)": 5
+   }
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(255, 236, 153)": 2,
+    "rgb(233, 107, 255)": 5
+   }
+  ],
+  [
+   "duotone",
+   "rose",
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 102, 120)": 5
+   }
+  ]
+ ],
+ "rtl": "- text: \"Select Sizes & States Data-driven trigger with default/sm sizing, cleanable clear button, disabled, and invalid states . Selected framework: none\"\n- combobox \"Framework\": Choose a framework ...\n- combobox \"Compact size\": Native Shell\n- combobox \"Invalid select\" [invalid]: Required selection\n- combobox \"Disabled select\" [disabled]: Disabled\n- text: \"Grouped & Searchable Select Sectioned items with live search filtering, disabled entries, and empty fallback . Selected produce: mango\"\n- combobox \"Produce\": Mango\n- button \"Clear produce\""
+}

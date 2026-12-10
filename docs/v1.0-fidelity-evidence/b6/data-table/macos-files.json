@@ -1,0 +1,38 @@
+[
+  {
+    "file": "examples/showcase/.test-shots/macos/data-table/default.png",
+    "sha256": "7ed47d1a083555f8c946f007ac1a462f03cce5cf3ea0588476401c19dea74836",
+    "modified": "2026-12-10T12:53:52.113903+08:00",
+    "pixels": [
+      1800,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/data-table/layer2-selected.png",
+    "sha256": "efb8f0202ccd66356392299f5758eaa486515eefcb5a08d70f74e7644a0c048f",
+    "modified": "2026-12-10T12:54:01.308700+08:00",
+    "pixels": [
+      1800,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/data-table/palette-emerald.png",
+    "sha256": "7a51c82e6ffbd37f5e2c2217cfe08da1bf361163934c1dd2cca3ff01a734a908",
+    "modified": "2026-12-10T12:54:02.938531+08:00",
+    "pixels": [
+      1800,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/data-table/rtl.png",
+    "sha256": "6230f8a0f126af9cc122cf75e588e13fc54398bb85f2480819a3892adc08d1c6",
+    "modified": "2026-12-10T12:54:04.153937+08:00",
+    "pixels": [
+      1800,
+      1782
+    ]
+  }
+]

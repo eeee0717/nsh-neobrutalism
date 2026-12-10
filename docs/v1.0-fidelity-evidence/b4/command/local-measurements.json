@@ -1,0 +1,917 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "viewport": {
+  "width": 1440,
+  "height": 1000
+ },
+ "observations": {
+  "input": [
+   {
+    "label": "Workspace commands",
+    "role": null,
+    "xywh": [
+     528,
+     340,
+     460,
+     32
+    ],
+    "focus": true,
+    "selected": null,
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(0, 0, 0)",
+    "shadow": "none",
+    "overflowY": "clip",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "rgb(0, 0, 0) none 3px"
+   }
+  ],
+  "options": [
+   {
+    "label": "Create New File",
+    "role": "option",
+    "xywh": [
+     498,
+     416,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Open Terminal",
+    "role": "option",
+    "xywh": [
+     498,
+     456,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgb(255, 255, 255)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset, rgb(0, 0, 0) 0px 0px 0px 4px inset",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Deploy Production (Locked)",
+    "role": "option",
+    "xywh": [
+     498,
+     534,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Theme: Neobrutalist Blue",
+    "role": "option",
+    "xywh": [
+     498,
+     612,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Workspace Settings",
+    "role": "option",
+    "xywh": [
+     498,
+     652,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ],
+  "last-before": [
+   {
+    "label": "Workspace Settings",
+    "role": "option",
+    "xywh": [
+     498,
+     652,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ],
+  "list-before": [
+   {
+    "label": "Workspace commands",
+    "role": "listbox",
+    "xywh": [
+     492,
+     382,
+     508,
+     288
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "auto",
+    "scroll": [
+     0,
+     316,
+     288
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ],
+  "last-after": [
+   {
+    "label": "Workspace Settings",
+    "role": "option",
+    "xywh": [
+     498,
+     624,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ],
+  "list-after": [
+   {
+    "label": "Workspace commands",
+    "role": "listbox",
+    "xywh": [
+     492,
+     382,
+     508,
+     288
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "auto",
+    "scroll": [
+     28,
+     316,
+     288
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ],
+  "footer": [
+   {
+    "label": "Use arrows to navigate, Enter to run",
+    "role": null,
+    "xywh": [
+     504,
+     678.5,
+     207.359375,
+     16
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(0, 0, 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     16,
+     16
+    ],
+    "outline": "rgb(0, 0, 0) none 3px"
+   }
+  ],
+  "last-ancestors": [
+   {
+    "label": "Last selected: none\nSimulate Loading\nQuick Actions\nFiles\nCreate N",
+    "role": null,
+    "xywh": [
+     466,
+     248,
+     764,
+     454
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     454,
+     454
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Quick Actions\nFiles\nCreate New File\n⌘N\nOpen Terminal\n⌘J\nActions\nD",
+    "role": null,
+    "xywh": [
+     490,
+     300,
+     512,
+     402
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     402,
+     402
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Quick Actions\nFiles\nCreate New File\n⌘N\nOpen Terminal\n⌘J\nActions\nD",
+    "role": null,
+    "xywh": [
+     490,
+     300,
+     512,
+     402
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgb(82, 148, 255)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+    "overflowY": "clip",
+    "scroll": [
+     0,
+     402,
+     402
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Workspace commands",
+    "role": "listbox",
+    "xywh": [
+     492,
+     382,
+     508,
+     288
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "auto",
+    "scroll": [
+     28,
+     316,
+     288
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Files\nCreate New File\n⌘N\nOpen Terminal\n⌘J\nActions\nDeploy Producti",
+    "role": null,
+    "xywh": [
+     498,
+     360,
+     496,
+     304
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "clip",
+    "scroll": [
+     0,
+     304,
+     304
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Workspace Settings\n⌘,",
+    "role": null,
+    "xywh": [
+     498,
+     624,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   },
+   {
+    "label": "Workspace Settings",
+    "role": "option",
+    "xywh": [
+     498,
+     624,
+     496,
+     40
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "rgb(28, 28, 30)",
+    "background": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(28, 28, 30)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     40,
+     40
+    ],
+    "outline": "rgb(28, 28, 30) none 3px"
+   }
+  ]
+ },
+ "motion": {
+  "dialog-open": {
+   "selector": "[data-testid=demo-command-dialog-panel]",
+   "columns": [
+    "ms",
+    "x",
+    "y",
+    "width",
+    "height",
+    "opacity",
+    "transform",
+    "rotate",
+    "animation"
+   ],
+   "frames": [
+    [
+     0.1
+    ],
+    [
+     12.9
+    ],
+    [
+     29.4
+    ],
+    [
+     53.7,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     62.3,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     78.9,
+     0,
+     0,
+     1440,
+     1000,
+     "0.0503549",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     95.8,
+     0,
+     0,
+     1440,
+     1000,
+     "0.152177",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     111.8,
+     0,
+     0,
+     1440,
+     1000,
+     "0.295253",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     412.8,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     429.2,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     446,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     462.1,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     479.4,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     495,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     512.2,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     528.4,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     545.3,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     562.5,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ]
+   ]
+  },
+  "dialog-close": {
+   "selector": "[data-testid=demo-command-dialog-panel]",
+   "columns": [
+    "ms",
+    "x",
+    "y",
+    "width",
+    "height",
+    "opacity",
+    "transform",
+    "rotate",
+    "animation"
+   ],
+   "frames": [
+    [
+     0,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     17.2,
+     0,
+     0,
+     1440,
+     1000,
+     "1",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     36.9,
+     0,
+     0,
+     1440,
+     1000,
+     "0.949672",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     49.4,
+     0,
+     0,
+     1440,
+     1000,
+     "0.847106",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     66.2,
+     0,
+     0,
+     1440,
+     1000,
+     "0.704801",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     82.6,
+     0,
+     0,
+     1440,
+     1000,
+     "0.555001",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     99.7,
+     0,
+     0,
+     1440,
+     1000,
+     "0.424411",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     116.6,
+     0,
+     0,
+     1440,
+     1000,
+     "0.317488",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     132.5,
+     0,
+     0,
+     1440,
+     1000,
+     "0.232721",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     149.9,
+     0,
+     0,
+     1440,
+     1000,
+     "0.166564",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     165.7,
+     0,
+     0,
+     1440,
+     1000,
+     "0.114784",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     183.3,
+     0,
+     0,
+     1440,
+     1000,
+     "0.0751177",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     199.9,
+     0,
+     0,
+     1440,
+     1000,
+     "0.0456329",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     216.6,
+     0,
+     0,
+     1440,
+     1000,
+     "0.0243799",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     233.3,
+     0,
+     0,
+     1440,
+     1000,
+     "0.0103804",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     249.3,
+     0,
+     0,
+     1440,
+     1000,
+     "0.00248312",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     265.9,
+     0,
+     0,
+     1440,
+     1000,
+     "2.13334e-10",
+     "none",
+     "none",
+     "opacity"
+    ],
+    [
+     283.2,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     299,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     316.2,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     332.5,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     349,
+     0,
+     0,
+     1440,
+     1000,
+     "0",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     365.9
+    ],
+    [
+     383.2
+    ],
+    [
+     399.8
+    ],
+    [
+     415.9
+    ],
+    [
+     433.3
+    ],
+    [
+     450
+    ],
+    [
+     466.6
+    ],
+    [
+     482.8
+    ],
+    [
+     499.1
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,161 @@
+{
+ "space-held": {
+  "before": {
+   "x": 495,
+   "y": 472,
+   "width": 97,
+   "height": 24
+  },
+  "held": {
+   "x": 495,
+   "y": 472,
+   "width": 97,
+   "height": 24
+  },
+  "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+  "active": true
+ },
+ "link-focus": {
+  "focus": true,
+  "href": "https://neobrutalism.dev",
+  "role": "link"
+ },
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "Static & Icon Badges\nCompact default and neu",
+    296,
+    216
+   ],
+   [
+    576,
+    "Interactive Badges\nPress and link badges wit",
+    296,
+    276
+   ],
+   [
+    574,
+    "Static & Icon Badges\nCompact default and neu",
+    292,
+    80
+   ],
+   [
+    574,
+    "Default\nNeutral\nNew Release\nVerified",
+    292,
+    60
+   ],
+   [
+    574,
+    "Interactive Badges\nPress and link badges wit",
+    292,
+    80
+   ],
+   [
+    574,
+    "Interactive clicks: 1\nLast opened link: None",
+    292,
+    120
+   ],
+   [
+    550,
+    "Static & Icon Badges",
+    244,
+    14
+   ],
+   [
+    550,
+    "Compact default and neutral tags with open JSX children and Content Icons.",
+    244,
+    60
+   ],
+   [
+    550,
+    "Default\nNeutral\nNew Release\nVerified",
+    244,
+    60
+   ],
+   [
+    550,
+    "Interactive Badges",
+    244,
+    14
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "Static & Icon Badges\nCompact default and\nneu",
+    216,
+    272
+   ],
+   [
+    496,
+    "Interactive Badges\nPress and link badges\nwit",
+    216,
+    332
+   ],
+   [
+    494,
+    "Static & Icon Badges\nCompact default and\nneu",
+    212,
+    100
+   ],
+   [
+    494,
+    "Default\nNeutral\nNew Release\nVerified",
+    212,
+    96
+   ],
+   [
+    494,
+    "Interactive Badges\nPress and link badges\nwit",
+    212,
+    100
+   ],
+   [
+    494,
+    "Interactive clicks: 1\nLast opened link: None",
+    212,
+    156
+   ],
+   [
+    470,
+    "Static & Icon Badges",
+    164,
+    14
+   ],
+   [
+    470,
+    "Compact default and neutral tags with open JSX children and Content Icons.",
+    164,
+    80
+   ],
+   [
+    470,
+    "Default\nNeutral\nNew Release\nVerified",
+    164,
+    96
+   ],
+   [
+    470,
+    "Interactive Badges",
+    164,
+    14
+   ]
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "hover": {
+  "box": [
+   459,
+   504,
+   522,
+   56
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+ },
+ "pressed": {
+  "box": [
+   459,
+   504,
+   522,
+   56
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+ }
+}

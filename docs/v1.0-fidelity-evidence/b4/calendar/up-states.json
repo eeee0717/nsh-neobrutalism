@@ -1,0 +1,17 @@
+{
+ "compact": {
+  "box": [
+   155,
+   349.5625,
+   540,
+   312.78125
+  ],
+  "direction": "ltr",
+  "bg": "rgb(220, 235, 254)",
+  "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ }
+}

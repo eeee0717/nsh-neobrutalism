@@ -1,0 +1,21 @@
+{
+ "height": 450,
+ "medium": {
+  "x": 747,
+  "y": 382,
+  "width": 55,
+  "height": 32
+ },
+ "grabber": {
+  "x": 401,
+  "y": 259,
+  "width": 48,
+  "height": 6
+ },
+ "raised": {
+  "x": 747,
+  "y": 382,
+  "width": 55,
+  "height": 32
+ }
+}

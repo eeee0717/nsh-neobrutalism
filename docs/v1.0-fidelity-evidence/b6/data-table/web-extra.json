@@ -1,0 +1,86 @@
+{
+  "pointer and keyboard selection": {
+    "r": {
+      "x": 506,
+      "y": 386,
+      "width": 16,
+      "height": 16
+    },
+    "stack": [
+      [
+        "DIV",
+        "button",
+        "nsh-v nsh-press",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v nsh-scroll nsh-oy nsh-fits",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        "grid",
+        "nsh-v nsh-1ba89480",
+        "Payments data table",
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v nsh-6735a83a",
+        null,
+        null
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v",
+        null,
+        "demo-data-table"
+      ],
+      [
+        "DIV",
+        null,
+        "nsh-v",
+        null,
+        null
+      ]
+    ],
+    "pointer": "false",
+    "mixed": "false",
+    "all": "false",
+    "summary": "Composable DataTable (Layer 2)\nOpt-in createDataTable() signal controller with live search, column visibility toggle, multi-row checkboxes,\nsorting, and bounded pagination.\nColumns\nPAY-101\nAcme Corp\nbilling@acme.io\nPaid\n$316.00\nPAY-102\nGlobex Inc\nap@globex.com\nProcessing\n$242.00\nPAY-103\nInitech\nfinance@initech.dev\nPaid\n$837.00\nPAY-104\nUmbrella Co\nops@umbrella.org\nFailed\n$125.00\nInvoice\nCustomer\nEmail\nStatus\nAmount\nPage 1 of 2 (7 rows)\nPrevious\nNext\nVirtualized Core DataTable (Layer 1)\nDirect nsh/base DataTable wrapper preserving native virtualization, DataTableRef imperative methods, and\nkeyboard row activation.\nScroll to #25\nSelect #1\nActivated: None\n#1\nworker-1.internal\nus-east-1\n12 ms\n#2\nworker-2.internal\neu-west-1\n13 ms\n#3\nworker-3.internal\nus-east-1\n14 ms\n#4\nworker-4.internal\neu-west-1\n15 ms\n#5\nworker-5.internal\nus-east-1\n16 ms\n#6\nworker-6.internal\neu-west-1\n17 ms\n#7\nworker-1.internal\nus-east-1\n18 ms\n#8\nworker-2.internal\neu-west-1\n19 ms\n#9\nworker-3.internal\nus-east-1\n20 ms\n#10\nworker-4.internal\neu-west-1\n21 ms\nRow\nService\nRegion\nP95"
+  }
+}

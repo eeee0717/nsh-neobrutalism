@@ -1,0 +1,1226 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/sidebar",
+  "observations": {
+    "previews": 1,
+    "desktop": {
+      "panel": [
+        {
+          "text": "Acme Inc\nEnterprise\nPlatform\nPlayground\nHistory\nStarred\nSettings\nModels\nDocumentation\nSett",
+          "x": 417,
+          "y": 2,
+          "w": 254,
+          "h": 1000,
+          "scroll": [
+            0,
+            0,
+            254,
+            254,
+            1000,
+            1000
+          ],
+          "bg": "oklch(1 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "sidebar"
+          }
+        }
+      ],
+      "trigger": [
+        {
+          "text": "Toggle Sidebar",
+          "x": 685,
+          "y": 20,
+          "w": 27.734375,
+          "h": 28,
+          "scroll": [
+            0,
+            0,
+            24,
+            24,
+            24,
+            24
+          ],
+          "bg": "rgb(82, 148, 255)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "2px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "trigger"
+          }
+        }
+      ],
+      "menu": [
+        {
+          "text": "Playground",
+          "x": 425,
+          "y": 108,
+          "w": 238,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            238,
+            238,
+            34,
+            32
+          ],
+          "bg": "rgb(82, 148, 255)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-disabled": "false",
+            "aria-controls": "base-ui-«Rcl70p7nbetb»",
+            "aria-expanded": "true"
+          }
+        }
+      ]
+    },
+    "hover and focus": [
+      {
+        "text": "Models",
+        "x": 425,
+        "y": 240,
+        "w": 238,
+        "h": 32,
+        "scroll": [
+          0,
+          0,
+          238,
+          238,
+          34,
+          32
+        ],
+        "bg": "rgb(82, 148, 255)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "oklch(0 0 0) solid 2px",
+        "opacity": "1",
+        "gap": "8px",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "width, height, padding",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "data-sidebar": "menu-button",
+          "aria-disabled": "false",
+          "aria-expanded": "false"
+        }
+      }
+    ],
+    "collapse trajectory": [
+      [
+        0,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        0.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        1.7,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        18.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        34.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        51.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        68.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        85.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        101.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        118.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        135.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        151.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        168.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        184.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        202,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        218.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        235.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        252.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        269.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        285.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        302.7,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        319.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        335.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        352.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        368.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        385.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        402.4,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        419,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        435.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        452.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        469.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        485.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        502.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        519.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        535.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        552.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        569.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        588.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        602.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        618.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        635.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        651.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        668.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        685.1,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        701.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        718.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        735.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        752.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        769,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        785.4,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        802.6,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        818.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        835.3,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        851.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        868.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        884.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        901.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        918.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        934.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        951.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        968.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        984.9,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        1002,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        1018.2,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        1034.8,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        1052.5,
+        417,
+        256,
+        "1",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "collapsed": {
+      "pane": [
+        {
+          "text": "Acme Inc\nEnterprise\nPlatform\nPlayground\nModels\nDocumentation\nSettings\nshadcn\nm@example.com",
+          "x": 417,
+          "y": 2,
+          "w": 48,
+          "h": 1000,
+          "scroll": [
+            0,
+            0,
+            72,
+            46,
+            1000,
+            1000
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px 2px 0px 0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "left, right, width",
+            "0.2s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      "mode": [
+        {
+          "text": "Acme Inc\nEnterprise\nPlatform\nPlayground\nModels\nDocumentation\nSettings\nshadcn\nm@example.com",
+          "x": 417,
+          "y": 2,
+          "w": 48,
+          "h": 1000,
+          "scroll": [
+            0,
+            0,
+            72,
+            48,
+            1000,
+            1000
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-state": "collapsed",
+            "data-collapsible": "icon",
+            "data-variant": "sidebar",
+            "data-side": "left"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "text": "Acme Inc\nEnterprise",
+          "x": 425,
+          "y": 10,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            64,
+            32,
+            33,
+            32
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-haspopup": "menu",
+            "aria-expanded": "false"
+          }
+        },
+        {
+          "text": "Playground",
+          "x": 425,
+          "y": 60,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            138,
+            32,
+            34,
+            32
+          ],
+          "bg": "rgb(82, 148, 255)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-disabled": "false",
+            "aria-controls": "base-ui-«Rcl70p7nbetb»",
+            "aria-expanded": "true"
+          }
+        },
+        {
+          "text": "Models",
+          "x": 425,
+          "y": 96,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            112,
+            32,
+            34,
+            32
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-disabled": "false",
+            "aria-expanded": "false"
+          }
+        },
+        {
+          "text": "Documentation",
+          "x": 425,
+          "y": 132,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            167,
+            32,
+            34,
+            32
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-disabled": "false",
+            "aria-expanded": "false"
+          }
+        },
+        {
+          "text": "Settings",
+          "x": 425,
+          "y": 168,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            118,
+            32,
+            34,
+            32
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-disabled": "false",
+            "aria-expanded": "false"
+          }
+        },
+        {
+          "text": "Design Engineering",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button"
+          }
+        },
+        {
+          "text": "Sales & Marketing",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button"
+          }
+        },
+        {
+          "text": "Travel",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button"
+          }
+        },
+        {
+          "text": "More",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button"
+          }
+        },
+        {
+          "text": "shadcn\nm@example.com",
+          "x": 425,
+          "y": 962,
+          "w": 32,
+          "h": 32,
+          "scroll": [
+            0,
+            0,
+            64,
+            32,
+            32,
+            32
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgba(0, 0, 0, 0) solid 2px",
+          "opacity": "1",
+          "gap": "8px",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "width, height, padding",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "data-sidebar": "menu-button",
+            "aria-haspopup": "menu",
+            "aria-expanded": "false"
+          }
+        }
+      ]
+    },
+    "collapsed hover": [],
+    "expand by shortcut": [
+      {
+        "text": "Acme Inc\nEnterprise\nPlatform\nPlayground\nHistory\nStarred\nSettings\nModels\nDocumentation\nSett",
+        "x": 417,
+        "y": 2,
+        "w": 256,
+        "h": 1000,
+        "scroll": [
+          0,
+          0,
+          254,
+          254,
+          1000,
+          1000
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px 2px 0px 0px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "500"
+        ],
+        "transition": [
+          "left, right, width",
+          "0.2s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {}
+      }
+    ],
+    "mobile": [
+      {
+        "text": "Sidebar\n\nDisplays the mobile sidebar.\n\nAcme Inc\nEnterprise\nPlatform\nPlayground\nHistory\nSta",
+        "x": 0,
+        "y": 0,
+        "w": 288,
+        "h": 880,
+        "scroll": [
+          0,
+          0,
+          285,
+          285,
+          876,
+          876
+        ],
+        "bg": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "2px 1px 2px 2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "16px",
+        "font": [
+          "16px",
+          "500"
+        ],
+        "transition": [
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+          "0.5s"
+        ],
+        "animation": [
+          "enter",
+          "0.5s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "data-side": "left",
+          "data-sidebar": "sidebar",
+          "aria-labelledby": "base-ui-«r6»",
+          "aria-describedby": "base-ui-«r7»"
+        }
+      }
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-menu-hover.png",
+    "up-menu-focus.png",
+    "up-icon-collapsed.png",
+    "up-collapsed-hover.png",
+    "up-mobile-open.png",
+    "up-mobile-closed.png"
+  ],
+  "errors": [],
+  "samplingNote": "预点击采样可能在实际激活前结束。键盘激活实测见 up-key-motion.json；本地指针激活实测见 web-extra.json。"
+}

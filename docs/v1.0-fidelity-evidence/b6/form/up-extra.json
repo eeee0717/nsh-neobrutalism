@@ -1,0 +1,6 @@
+{
+  "checkbox field": {
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=tabs-content] > .not-prose').nth(6).locator('[data-slot=checkbox]').first()\u001b[22m\n"
+  },
+  "RTL harness": "rtl"
+}

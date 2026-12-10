@@ -1,0 +1,752 @@
+{
+ "component": "alert",
+ "session": "web",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "tree": [
+  [
+   "demo-alert",
+   469,
+   158,
+   768,
+   492,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   492,
+   "rgb(220, 235, 254)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   492,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   184,
+   764,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Alert Variants",
+   495,
+   184,
+   716,
+   14,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Status banners with role=\"alert\", 2px borders, 4px offset shadows, and optional leading Content Icons.",
+   495,
+   204,
+   716,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   248,
+   764,
+   376,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-alert-default",
+   495,
+   248,
+   716,
+   82,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   248,
+   716,
+   82,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   513,
+   266,
+   16,
+   18,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "img",
+   513,
+   268,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   513,
+   268,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   541,
+   266,
+   652,
+   46,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Heads up!",
+   541,
+   266,
+   652,
+   19,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "You can add components to your NSH application with zero theme warnings.",
+   541,
+   289,
+   652,
+   23,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-alert-destructive",
+   495,
+   346,
+   716,
+   82,
+   "rgb(255, 77, 80)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   346,
+   716,
+   82,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   513,
+   364,
+   16,
+   18,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "img",
+   513,
+   366,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   513,
+   366,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   541,
+   364,
+   652,
+   46,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Error",
+   541,
+   364,
+   652,
+   19,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Your session has expired. Please sign in again to continue.",
+   541,
+   387,
+   652,
+   23,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "alert",
+   495,
+   444,
+   716,
+   82,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   444,
+   716,
+   82,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   513,
+   462,
+   16,
+   18,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "img",
+   513,
+   464,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   513,
+   464,
+   16,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   541,
+   462,
+   652,
+   46,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Custom Neutral Surface",
+   541,
+   462,
+   652,
+   19,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Consumer classes override background and foreground colors cleanly.",
+   541,
+   485,
+   652,
+   23,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "alert",
+   495,
+   542,
+   716,
+   82,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   542,
+   716,
+   82,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   513,
+   560,
+   680,
+   46,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Text-Only Alert",
+   513,
+   560,
+   680,
+   19,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Omitting the icon prop keeps title and description stacked cleanly.",
+   513,
+   583,
+   680,
+   23,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ]
+ ],
+ "pointer": {
+  "id": "demo-alert-default",
+  "text": "Heads up!\nYou can add components to your NSH application with zero theme warnings.",
+  "rect": [
+   495,
+   248,
+   716,
+   82
+  ],
+  "style": {
+   "backgroundColor": "rgb(82, 148, 255)",
+   "color": "rgb(28, 28, 30)",
+   "borderTopWidth": "0px",
+   "borderTopStyle": "none",
+   "borderTopColor": "rgb(28, 28, 30)",
+   "borderRadius": "5px",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(28, 28, 30)",
+   "outlineOffset": "0px",
+   "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "translate": "none",
+   "transform": "none",
+   "opacity": "1",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Times",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "gap": "normal",
+   "overflow": "visible",
+   "direction": "ltr",
+   "transitionProperty": "all",
+   "transitionDuration": "0s",
+   "transitionTimingFunction": "ease",
+   "animationName": "none",
+   "animationDuration": "0s"
+  },
+  "focus": false,
+  "icons": [],
+  "image": null
+ },
+ "rtl": [
+  "true",
+  {
+   "id": "demo-alert-default",
+   "text": "Heads up\n!\nYou can add components to your NSH application with zero theme warnings\n.",
+   "rect": [
+    495,
+    248,
+    716,
+    82
+   ],
+   "style": {
+    "backgroundColor": "rgb(82, 148, 255)",
+    "color": "rgb(28, 28, 30)",
+    "borderTopWidth": "0px",
+    "borderTopStyle": "none",
+    "borderTopColor": "rgb(28, 28, 30)",
+    "borderRadius": "5px",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 28, 30)",
+    "outlineOffset": "0px",
+    "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+    "translate": "none",
+    "transform": "none",
+    "opacity": "1",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "fontFamily": "Times",
+    "paddingTop": "0px",
+    "paddingLeft": "0px",
+    "gap": "normal",
+    "overflow": "visible",
+    "direction": "ltr",
+    "transitionProperty": "all",
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "animationName": "none",
+    "animationDuration": "0s"
+   },
+   "focus": false,
+   "icons": [],
+   "image": null
+  }
+ ],
+ "palette": {
+  "monochromatic/red": [
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)"
+  ],
+  "monochromatic/orange": [
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)"
+  ],
+  "monochromatic/amber": [
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)"
+  ],
+  "monochromatic/yellow": [
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  "monochromatic/lime": [
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  "monochromatic/green": [
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)"
+  ],
+  "monochromatic/emerald": [
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)"
+  ],
+  "monochromatic/teal": [
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)"
+  ],
+  "monochromatic/cyan": [
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)"
+  ],
+  "monochromatic/sky": [
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)"
+  ],
+  "monochromatic/blue": [
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   "rgb(82, 148, 255)"
+  ],
+  "monochromatic/indigo": [
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   "rgb(133, 141, 255)"
+  ],
+  "monochromatic/violet": [
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  "monochromatic/purple": [
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   "rgb(202, 122, 255)"
+  ],
+  "monochromatic/fuchsia": [
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  "monochromatic/pink": [
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   "rgb(252, 100, 171)"
+  ],
+  "monochromatic/rose": [
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   "rgb(255, 102, 120)"
+  ],
+  "duotone/red": [
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)"
+  ],
+  "duotone/orange": [
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)"
+  ],
+  "duotone/amber": [
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)"
+  ],
+  "duotone/yellow": [
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  "duotone/lime": [
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  "duotone/green": [
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)"
+  ],
+  "duotone/emerald": [
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)"
+  ],
+  "duotone/teal": [
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)"
+  ],
+  "duotone/cyan": [
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)"
+  ],
+  "duotone/sky": [
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)"
+  ],
+  "duotone/violet": [
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  "duotone/fuchsia": [
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  "duotone/rose": [
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   "rgb(255, 102, 120)"
+  ]
+ }
+}

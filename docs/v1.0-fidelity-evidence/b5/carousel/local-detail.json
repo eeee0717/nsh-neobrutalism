@@ -1,0 +1,228 @@
+{
+  "ltr-four": {
+    "offset": 2160,
+    "dir": "ltr",
+    "viewport": [
+      490,
+      1206
+    ],
+    "slides": [
+      [
+        "Slide 1 of 4",
+        -1664,
+        -960
+      ],
+      [
+        "Slide 2 of 4",
+        -944,
+        -240
+      ],
+      [
+        "Slide 3 of 4",
+        -224,
+        480
+      ],
+      [
+        "Slide 4 of 4",
+        496,
+        1200
+      ]
+    ],
+    "visibleText": "Slide 4 of 4",
+    "status": "Active slide: 4 of 4"
+  },
+  "rtl-after-four": {
+    "offset": 2160,
+    "dir": "ltr",
+    "viewport": [
+      490,
+      1206
+    ],
+    "slides": [
+      [
+        "Slide 1 of 4",
+        496,
+        1200
+      ],
+      [
+        "Slide 2 of 4",
+        -224,
+        480
+      ],
+      [
+        "Slide 3 of 4",
+        -944,
+        -240
+      ],
+      [
+        "Slide 4 of 4",
+        -1664,
+        -960
+      ]
+    ],
+    "visibleText": "Slide 1 of 4",
+    "status": "Active slide: 4 of 4"
+  },
+  "rtl-arrow-left": {
+    "offset": 1440,
+    "dir": "ltr",
+    "viewport": [
+      490,
+      1206
+    ],
+    "slides": [
+      [
+        "Slide 1 of 4",
+        1216,
+        1920
+      ],
+      [
+        "Slide 2 of 4",
+        496,
+        1200
+      ],
+      [
+        "Slide 3 of 4",
+        -224,
+        480
+      ],
+      [
+        "Slide 4 of 4",
+        -944,
+        -240
+      ]
+    ],
+    "visibleText": "Slide 2 of 4",
+    "status": "Active slide: 3 of 4"
+  },
+  "rtl-arrow-right": {
+    "offset": 2160,
+    "dir": "ltr",
+    "viewport": [
+      490,
+      1206
+    ],
+    "slides": [
+      [
+        "Slide 1 of 4",
+        496,
+        1200
+      ],
+      [
+        "Slide 2 of 4",
+        -224,
+        480
+      ],
+      [
+        "Slide 3 of 4",
+        -944,
+        -240
+      ],
+      [
+        "Slide 4 of 4",
+        -1664,
+        -960
+      ]
+    ],
+    "visibleText": "Slide 1 of 4",
+    "status": "Active slide: 4 of 4"
+  },
+  "ltr-home": {
+    "offset": 0,
+    "dir": "ltr",
+    "viewport": [
+      490,
+      1206
+    ],
+    "slides": [
+      [
+        "Slide 1 of 4",
+        496,
+        1200
+      ],
+      [
+        "Slide 2 of 4",
+        1216,
+        1920
+      ],
+      [
+        "Slide 3 of 4",
+        1936,
+        2640
+      ],
+      [
+        "Slide 4 of 4",
+        2656,
+        3360
+      ]
+    ],
+    "visibleText": "Slide 1 of 4",
+    "status": "Active slide: 1 of 4"
+  },
+  "looping": {
+    "viewport": {
+      "x": 490,
+      "y": 514,
+      "width": 716,
+      "height": 112,
+      "top": 514,
+      "right": 1206,
+      "bottom": 626,
+      "left": 490
+    },
+    "cards": [
+      [
+        "Card #1",
+        {
+          "x": 496,
+          "y": 520,
+          "width": 352,
+          "height": 100,
+          "top": 520,
+          "right": 848,
+          "bottom": 620,
+          "left": 496
+        }
+      ],
+      [
+        "Card #2",
+        {
+          "x": 864,
+          "y": 520,
+          "width": 352,
+          "height": 100,
+          "top": 520,
+          "right": 1216,
+          "bottom": 620,
+          "left": 864
+        }
+      ],
+      [
+        "Card #3",
+        {
+          "x": 1232,
+          "y": 520,
+          "width": 352,
+          "height": 100,
+          "top": 520,
+          "right": 1584,
+          "bottom": 620,
+          "left": 1232
+        }
+      ],
+      [
+        "Card #4",
+        {
+          "x": 128,
+          "y": 520,
+          "width": 352,
+          "height": 100,
+          "top": 520,
+          "right": 480,
+          "bottom": 620,
+          "left": 128
+        }
+      ]
+    ]
+  }
+}

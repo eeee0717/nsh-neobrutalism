@@ -1,0 +1,370 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/resizable",
+  "observations": {
+    "previews": 1,
+    "drag-0": [
+      [
+        {
+          "text": "",
+          "x": 719,
+          "y": 476,
+          "w": 2,
+          "h": 200,
+          "scroll": [
+            0,
+            0,
+            3,
+            2,
+            200,
+            200
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "vertical",
+            "aria-controls": "«R7gp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "50"
+          }
+        },
+        {
+          "text": "",
+          "x": 721,
+          "y": 525.5,
+          "w": 221,
+          "h": 2,
+          "scroll": [
+            0,
+            0,
+            221,
+            221,
+            2,
+            2
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "horizontal",
+            "aria-controls": "«R3vgp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "25"
+          }
+        }
+      ],
+      [
+        {
+          "text": "",
+          "x": 816.09375,
+          "y": 476,
+          "w": 2,
+          "h": 200,
+          "scroll": [
+            0,
+            0,
+            3,
+            2,
+            200,
+            200
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 95, 204) none 1px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "vertical",
+            "aria-controls": "«R7gp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "71.968"
+          }
+        },
+        {
+          "text": "",
+          "x": 818.09375,
+          "y": 525.5,
+          "w": 123.90625,
+          "h": 2,
+          "scroll": [
+            0,
+            0,
+            124,
+            124,
+            2,
+            2
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "horizontal",
+            "aria-controls": "«R3vgp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "25"
+          }
+        }
+      ]
+    ],
+    "drag-1": [
+      [
+        {
+          "text": "",
+          "x": 816.09375,
+          "y": 476,
+          "w": 2,
+          "h": 200,
+          "scroll": [
+            0,
+            0,
+            3,
+            2,
+            200,
+            200
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 95, 204) none 1px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "vertical",
+            "aria-controls": "«R7gp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "71.968"
+          }
+        },
+        {
+          "text": "",
+          "x": 818.09375,
+          "y": 525.5,
+          "w": 123.90625,
+          "h": 2,
+          "scroll": [
+            0,
+            0,
+            124,
+            124,
+            2,
+            2
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "horizontal",
+            "aria-controls": "«R3vgp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "25"
+          }
+        }
+      ],
+      [
+        {
+          "text": "",
+          "x": 816.09375,
+          "y": 476,
+          "w": 2,
+          "h": 200,
+          "scroll": [
+            0,
+            0,
+            3,
+            2,
+            200,
+            200
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "vertical",
+            "aria-controls": "«R7gp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "71.968"
+          }
+        },
+        {
+          "text": "",
+          "x": 818.09375,
+          "y": 581.171875,
+          "w": 123.90625,
+          "h": 2,
+          "scroll": [
+            0,
+            0,
+            124,
+            124,
+            2,
+            2
+          ],
+          "bg": "oklch(0 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 95, 204) none 1px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-orientation": "horizontal",
+            "aria-controls": "«R3vgp7nbetb»",
+            "aria-valuemax": "100",
+            "aria-valuemin": "0",
+            "aria-valuenow": "53.116"
+          }
+        }
+      ]
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-drag-0.png",
+    "up-key-0.png",
+    "up-drag-1.png",
+    "up-key-1.png"
+  ],
+  "errors": []
+}

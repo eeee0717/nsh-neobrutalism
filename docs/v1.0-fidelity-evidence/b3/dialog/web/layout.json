@@ -1,0 +1,467 @@
+{
+ "rtl": {
+  "panel": [
+   424,
+   321,
+   512,
+   258
+  ],
+  "controls": [
+   [
+    "Edit Profile",
+    [
+     822,
+     348,
+     88,
+     18
+    ]
+   ],
+   [
+    "Make changes to your workspace profile. Press Save when",
+    [
+     525,
+     372,
+     385,
+     20
+    ]
+   ],
+   [
+    "finished",
+    [
+     857,
+     392,
+     53,
+     20
+    ]
+   ],
+   [
+    ".",
+    [
+     853,
+     392,
+     4,
+     20
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     816,
+     428,
+     94,
+     14
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     464,
+     459,
+     432,
+     20
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     592,
+     513,
+     82,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     611,
+     524,
+     45,
+     20
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     450,
+     513,
+     130,
+     40
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     468,
+     524,
+     94,
+     20
+    ]
+   ],
+   [
+    "Close",
+    [
+     442,
+     339,
+     32,
+     32
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "narrow": {
+  "panel": [
+   0,
+   241,
+   390,
+   258
+  ],
+  "controls": [
+   [
+    "Edit Profile",
+    [
+     26,
+     268,
+     88,
+     18
+    ]
+   ],
+   [
+    "Make changes to your workspace profile.",
+    [
+     26,
+     292,
+     270,
+     20
+    ]
+   ],
+   [
+    "Press Save when finished.",
+    [
+     26,
+     312,
+     172,
+     20
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     26,
+     348,
+     94,
+     14
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     40,
+     379,
+     310,
+     20
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     140,
+     433,
+     82,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     158,
+     444,
+     45,
+     20
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     234,
+     433,
+     130,
+     40
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     252,
+     444,
+     94,
+     20
+    ]
+   ],
+   [
+    "Close",
+    [
+     340,
+     259,
+     32,
+     32
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   169,
+   96,
+   512,
+   258
+  ],
+  "controls": [
+   [
+    "Edit Profile",
+    [
+     195,
+     123,
+     88,
+     18
+    ]
+   ],
+   [
+    "Make changes to your workspace profile. Press Save when",
+    [
+     195,
+     147,
+     385,
+     20
+    ]
+   ],
+   [
+    "finished.",
+    [
+     195,
+     167,
+     57,
+     20
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     195,
+     203,
+     94,
+     14
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     209,
+     234,
+     432,
+     20
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     435,
+     292,
+     82,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     453,
+     303,
+     45,
+     20
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     525,
+     288,
+     130,
+     40
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     543,
+     299,
+     94,
+     20
+    ]
+   ],
+   [
+    "Close",
+    [
+     631,
+     114,
+     32,
+     32
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   424,
+   321,
+   512,
+   258
+  ],
+  "controls": [
+   [
+    "Edit Profile",
+    [
+     450,
+     348,
+     88,
+     18
+    ]
+   ],
+   [
+    "Make changes to your workspace profile. Press Save when",
+    [
+     450,
+     372,
+     385,
+     20
+    ]
+   ],
+   [
+    "finished.",
+    [
+     450,
+     392,
+     57,
+     20
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     450,
+     428,
+     94,
+     14
+    ]
+   ],
+   [
+    "Display Name",
+    [
+     464,
+     459,
+     432,
+     20
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     686,
+     513,
+     82,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     704,
+     524,
+     45,
+     20
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     780,
+     513,
+     130,
+     40
+    ]
+   ],
+   [
+    "Save Changes",
+    [
+     798,
+     524,
+     94,
+     20
+    ]
+   ],
+   [
+    "Close",
+    [
+     886,
+     339,
+     32,
+     32
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "INPUT",
+   "Display Name",
+   "",
+   null,
+   null,
+   "textbox"
+  ],
+  [
+   "DIV",
+   null,
+   "Cancel",
+   null,
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   null,
+   "Save Changes",
+   null,
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   "Close",
+   "",
+   null,
+   null,
+   "button"
+  ],
+  [
+   "INPUT",
+   "Display Name",
+   "",
+   null,
+   null,
+   "textbox"
+  ],
+  [
+   "DIV",
+   null,
+   "Cancel",
+   null,
+   null,
+   "button"
+  ]
+ ],
+ "escapeFromInput": true,
+ "secondEscape": false
+}

@@ -1,0 +1,154 @@
+{
+  "page": "https://www.neobrutalism.dev/docs/pagination",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "A",
+        "slot": "pagination-link",
+        "role": null,
+        "label": null,
+        "text": "1",
+        "x": 651,
+        "y": 474,
+        "w": 40,
+        "h": 40,
+        "background": "rgb(220, 235, 254)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "Available for hire.The developer of this library is ava"
+      ],
+      "state": "- navigation \"pagination\":\n  - list:\n    - listitem:\n      - link \"Go to previous page\":\n        - /url: \"#\"\n        - text: Previous\n    - listitem:\n      - link \"1\":\n        - /url: \"#\"\n    - listitem:\n      - link \"2\":\n        - /url: \"#\"\n    - listitem:\n      - link \"3\":\n        - /url: \"#\"\n    - listitem\n    - listitem:\n      - link \"Go to next page\":\n        - /url: \"#\"\n        - text: Next"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "A",
+        "slot": "pagination-link",
+        "role": null,
+        "label": null,
+        "text": "1",
+        "x": 651,
+        "y": 474,
+        "w": 40,
+        "h": 40,
+        "background": "rgb(220, 235, 254)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "1"
+      ],
+      "state": "- navigation \"pagination\":\n  - list:\n    - listitem:\n      - link \"Go to previous page\":\n        - /url: \"#\"\n        - text: Previous\n    - listitem:\n      - link \"1\":\n        - /url: \"#\"\n    - listitem:\n      - link \"2\":\n        - /url: \"#\"\n    - listitem:\n      - link \"3\":\n        - /url: \"#\"\n    - listitem\n    - listitem:\n      - link \"Go to next page\":\n        - /url: \"#\"\n        - text: Next"
+    },
+    {
+      "name": "held",
+      "target": {
+        "tag": "A",
+        "slot": "pagination-link",
+        "role": null,
+        "label": null,
+        "text": "1",
+        "x": 651,
+        "y": 474,
+        "w": 40,
+        "h": 40,
+        "background": "rgb(220, 235, 254)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "1"
+      ],
+      "state": "- navigation \"pagination\":\n  - list:\n    - listitem:\n      - link \"Go to previous page\":\n        - /url: \"#\"\n        - text: Previous\n    - listitem:\n      - link \"1\":\n        - /url: \"#\"\n    - listitem:\n      - link \"2\":\n        - /url: \"#\"\n    - listitem:\n      - link \"3\":\n        - /url: \"#\"\n    - listitem\n    - listitem:\n      - link \"Go to next page\":\n        - /url: \"#\"\n        - text: Next"
+    },
+    {
+      "name": "activated",
+      "target": {
+        "tag": "A",
+        "slot": "pagination-link",
+        "role": null,
+        "label": null,
+        "text": "1",
+        "x": 651,
+        "y": 474,
+        "w": 40,
+        "h": 40,
+        "background": "rgb(220, 235, 254)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "1"
+      ],
+      "state": "- navigation \"pagination\":\n  - list:\n    - listitem:\n      - link \"Go to previous page\":\n        - /url: \"#\"\n        - text: Previous\n    - listitem:\n      - link \"1\":\n        - /url: \"#\"\n    - listitem:\n      - link \"2\":\n        - /url: \"#\"\n    - listitem:\n      - link \"3\":\n        - /url: \"#\"\n    - listitem\n    - listitem:\n      - link \"Go to next page\":\n        - /url: \"#\"\n        - text: Next"
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "A",
+      "slot": "pagination-link",
+      "role": null,
+      "label": null,
+      "text": "1",
+      "x": 651,
+      "y": 474,
+      "w": 40,
+      "h": 40,
+      "background": "rgb(220, 235, 254)",
+      "color": "oklch(0 0 0)",
+      "border": "2px",
+      "weight": "500",
+      "radius": "5px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,30 @@
+{
+ "afterEdit": [
+  null,
+  null,
+  null,
+  "Input focused via label/click: 1"
+ ],
+ "afterPalette": [
+  null,
+  null,
+  null,
+  "Input focused via label/click: 1"
+ ],
+ "afterRTL": [
+  null,
+  null,
+  null,
+  "Input focused via label/click: 0"
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 158,
+  "width": 506,
+  "height": 516
+ }
+}

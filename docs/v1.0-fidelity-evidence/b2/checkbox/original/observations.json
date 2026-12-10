@@ -1,0 +1,110 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/checkbox",
+ "chrome": "158.0.8127.108",
+ "headings": [
+  "Default",
+  "Invalid State",
+  "Basic",
+  "Description",
+  "Disabled",
+  "Group",
+  "Table"
+ ],
+ "gallery": [
+  {
+   "name": "default",
+   "state": "- checkbox"
+  },
+  {
+   "name": "invalid-state",
+   "state": "- group:\n  - checkbox \"Accept terms and conditions\" [invalid]\n  - text: Accept terms and conditions"
+  },
+  {
+   "name": "basic",
+   "state": "- group:\n  - checkbox \"Accept terms and conditions\"\n  - text: Accept terms and conditions"
+  },
+  {
+   "name": "description",
+   "state": "- group:\n  - checkbox \"Accept terms and conditions\" [checked]\n  - text: Accept terms and conditions\n  - paragraph: By clicking this checkbox, you agree to the terms and conditions."
+  },
+  {
+   "name": "disabled",
+   "state": "- group:\n  - checkbox \"Enable notifications\" [disabled]\n  - text: Enable notifications"
+  },
+  {
+   "name": "group",
+   "state": "- group \"Show these items on the desktop:\":\n  - text: \"Show these items on the desktop:\"\n  - paragraph: Select the items you want to show on the desktop.\n  - group:\n    - checkbox \"Hard disks\" [checked]\n    - text: Hard disks\n  - group:\n    - checkbox \"External disks\" [checked]\n    - text: External disks\n  - group:\n    - checkbox \"CDs, DVDs, and iPods\"\n    - text: CDs, DVDs, and iPods\n  - group:\n    - checkbox \"Connected servers\"\n    - text: Connected servers"
+  },
+  {
+   "name": "table",
+   "state": "- table:\n  - rowgroup:\n    - row \"Name Email Role\":\n      - columnheader:\n        - checkbox\n      - columnheader \"Name\"\n      - columnheader \"Email\"\n      - columnheader \"Role\"\n  - rowgroup:\n    - row \"Sarah Chen sarah.chen@example.com Admin\":\n      - cell:\n        - checkbox [checked]\n      - cell \"Sarah Chen\"\n      - cell \"sarah.chen@example.com\"\n      - cell \"Admin\"\n    - row \"Marcus Rodriguez marcus.rodriguez@example.com User\":\n      - cell:\n        - checkbox\n      - cell \"Marcus Rodriguez\"\n      - cell \"marcus.rodriguez@example.com\"\n      - cell \"User\"\n    - row \"Priya Patel priya.patel@example.com User\":\n      - cell:\n        - checkbox\n      - cell \"Priya Patel\"\n      - cell \"priya.patel@example.com\"\n      - cell \"User\"\n    - row \"David Kim david.kim@example.com Editor\":\n      - cell:\n        - checkbox\n      - cell \"David Kim\"\n      - cell \"david.kim@example.com\"\n      - cell \"Editor\"",
+   "after": "- table:\n  - rowgroup:\n    - row \"Name Email Role\":\n      - columnheader:\n        - checkbox\n      - columnheader \"Name\"\n      - columnheader \"Email\"\n      - columnheader \"Role\"\n  - rowgroup:\n    - row \"Sarah Chen sarah.chen@example.com Admin\":\n      - cell:\n        - checkbox\n      - cell \"Sarah Chen\"\n      - cell \"sarah.chen@example.com\"\n      - cell \"Admin\"\n    - row \"Marcus Rodriguez marcus.rodriguez@example.com User\":\n      - cell:\n        - checkbox\n      - cell \"Marcus Rodriguez\"\n      - cell \"marcus.rodriguez@example.com\"\n      - cell \"User\"\n    - row \"Priya Patel priya.patel@example.com User\":\n      - cell:\n        - checkbox\n      - cell \"Priya Patel\"\n      - cell \"priya.patel@example.com\"\n      - cell \"User\"\n    - row \"David Kim david.kim@example.com Editor\":\n      - cell:\n        - checkbox\n      - cell \"David Kim\"\n      - cell \"david.kim@example.com\"\n      - cell \"Editor\""
+  }
+ ],
+ "control": {
+  "tag": "SPAN",
+  "slot": "checkbox",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 712,
+  "y": 512,
+  "w": 16,
+  "h": 16,
+  "color": "oklch(0 0 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px solid oklch(0 0 0)",
+  "outline": "oklch(0 0 0) solid 2px",
+  "radius": "0px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "oklch(0 0 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "tab": [
+  "SPAN",
+  "checkbox",
+  null,
+  true
+ ],
+ "focused": {
+  "tag": "SPAN",
+  "slot": "checkbox",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 712,
+  "y": 512,
+  "w": 16,
+  "h": 16,
+  "color": "oklch(0 0 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px solid oklch(0 0 0)",
+  "outline": "oklch(0 0 0) none 2px",
+  "radius": "0px",
+  "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "oklch(0 0 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "after": "- checkbox [checked]",
+ "rtlMethod": "dir=rtl on official preview wrapper; not provider override"
+}

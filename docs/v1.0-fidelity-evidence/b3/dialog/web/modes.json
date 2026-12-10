@@ -1,0 +1,57 @@
+{
+ "controlled": {
+  "open": {
+   "box": [
+    424,
+    372,
+    512,
+    156
+   ],
+   "text": "Controlled Open State\nDriven externally via a signal with a custom closeIcon override.\nClose Programmatically",
+   "focus": null,
+   "controls": [
+    [
+     "Close Programmatically",
+     [
+      725,
+      466,
+      910,
+      502
+     ]
+    ],
+    [
+     "Dismiss controlled dialog",
+     [
+      886,
+      390,
+      918,
+      422
+     ]
+    ]
+   ]
+  }
+ },
+ "no-close": {
+  "open": {
+   "box": [
+    424,
+    360,
+    512,
+    180
+   ],
+   "text": "Explicit Footer Dismissal\nTop-right X button hidden via showCloseButton=false; Escape and\nbackdrop press still dismiss.\nGot It",
+   "focus": null,
+   "controls": [
+    [
+     "Got It",
+     [
+      837,
+      474,
+      910,
+      514
+     ]
+    ]
+   ]
+  }
+ }
+}

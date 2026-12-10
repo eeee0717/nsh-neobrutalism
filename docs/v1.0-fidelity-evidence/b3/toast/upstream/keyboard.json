@@ -1,0 +1,20 @@
+{
+ "root": {
+  "tabIndex": 0,
+  "role": "dialog"
+ },
+ "f6": {
+  "tag": "DIV",
+  "name": "Notifications",
+  "role": "region",
+  "slot": "toast-viewport",
+  "text": "Event created\n\nSunday, December 3 at 9:00 AM"
+ },
+ "tabFromUndo": {
+  "tag": "BUTTON",
+  "name": "Close toast",
+  "role": null,
+  "slot": "toast-close",
+  "text": ""
+ }
+}

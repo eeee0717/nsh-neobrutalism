@@ -1,0 +1,1681 @@
+{
+ "enter": {
+  "selector": "[role=\"alert\"]",
+  "inputEpochMs": 1796878457640.7,
+  "compositorEpochMs": 1796878457745.2231,
+  "samples": [
+   {
+    "ms": 0
+   },
+   {
+    "ms": 5
+   },
+   {
+    "ms": 22
+   },
+   {
+    "ms": 39,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 56,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 72,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 89,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 105,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 122,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 138,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 156,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 172,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 188,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 205,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 222,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 238,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 256,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 271,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 289,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 305,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 322,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 338,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 356,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 372,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 389,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 405,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 422,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 439,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 456,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 472,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 489,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 506,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 522,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 539,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 556,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 572,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 589,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 605,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 622,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 638,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 656,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 672,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 689,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 706,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 722,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 738,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 756,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 772,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 789,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 806,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 822,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 839,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 855,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 872,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 888,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 906,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 922,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 939,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 956,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 972,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 988,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1006,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1022,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1039,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1055,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1072,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1088,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1106,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1122,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1139,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1155,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1171,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1188,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1206,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1222,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1238,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1256,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1272,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1288,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1306,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1322,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1339,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1356,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1372,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1388,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1406,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 1422,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   }
+  ]
+ },
+ "open": true,
+ "surface": {
+  "box": [
+   1024,
+   802,
+   320,
+   82
+  ],
+  "background": "rgb(82, 148, 255)",
+  "color": "rgb(28, 28, 30)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "outline": "rgb(28, 28, 30) none 3px",
+  "border": "2px solid rgb(0, 0, 0)",
+  "radius": "5px",
+  "focus": "<body",
+  "text": "Message archived\nMoved to archive folder.\nUndo"
+ },
+ "exit": {
+  "selector": "[role=\"alert\"]",
+  "inputEpochMs": 1796878459227.1,
+  "compositorEpochMs": 1796878459345.1729,
+  "samples": [
+   {
+    "ms": 3,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 18,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 35,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 53,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 69,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.886787",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 86,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.654182",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 102,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.425101",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 118,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.258417",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 136,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.147794",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 153,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.0751108",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 168,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.0304868",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 186,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0.00708158",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [
+     "opacity"
+    ],
+    "state": []
+   },
+   {
+    "ms": 202,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 219,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 235,
+    "rect": [
+     1024,
+     802,
+     320,
+     82
+    ],
+    "opacity": "0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "animations": [],
+    "state": []
+   },
+   {
+    "ms": 252
+   },
+   {
+    "ms": 269
+   },
+   {
+    "ms": 286
+   },
+   {
+    "ms": 303
+   },
+   {
+    "ms": 319
+   },
+   {
+    "ms": 336
+   },
+   {
+    "ms": 352
+   },
+   {
+    "ms": 369
+   },
+   {
+    "ms": 386
+   },
+   {
+    "ms": 402
+   },
+   {
+    "ms": 419
+   },
+   {
+    "ms": 436
+   },
+   {
+    "ms": 452
+   },
+   {
+    "ms": 468
+   },
+   {
+    "ms": 485
+   },
+   {
+    "ms": 502
+   },
+   {
+    "ms": 519
+   },
+   {
+    "ms": 536
+   },
+   {
+    "ms": 552
+   },
+   {
+    "ms": 569
+   },
+   {
+    "ms": 586
+   },
+   {
+    "ms": 602
+   },
+   {
+    "ms": 619
+   },
+   {
+    "ms": 636
+   },
+   {
+    "ms": 652
+   },
+   {
+    "ms": 669
+   },
+   {
+    "ms": 686
+   },
+   {
+    "ms": 702
+   },
+   {
+    "ms": 719
+   },
+   {
+    "ms": 735
+   },
+   {
+    "ms": 752
+   },
+   {
+    "ms": 769
+   },
+   {
+    "ms": 786
+   },
+   {
+    "ms": 802
+   },
+   {
+    "ms": 819
+   },
+   {
+    "ms": 836
+   },
+   {
+    "ms": 852
+   },
+   {
+    "ms": 869
+   },
+   {
+    "ms": 885
+   },
+   {
+    "ms": 902
+   },
+   {
+    "ms": 919
+   },
+   {
+    "ms": 936
+   },
+   {
+    "ms": 952
+   },
+   {
+    "ms": 969
+   },
+   {
+    "ms": 986
+   }
+  ]
+ },
+ "after": false
+}

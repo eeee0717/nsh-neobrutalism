@@ -1,0 +1,1823 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "chrome": "158.0.8127.108",
+ "viewport": {
+  "width": 1440,
+  "height": 1150
+ },
+ "a11y": "- text: Verification Code (6-Digit Grouped) Controlled numeric OTP split into 2 groups with active focus ring, data-filled feedback, and onComplete.\n- textbox \"One-time verification code\":\n  - /placeholder: \"\"\n- text: \"0/6 Enter the 6-digit code from your authenticator app. Current code: (empty) Last completed: (incomplete)\"\n- button \"Focus Input\"\n- button \"Clear\"\n- text: Validation Modes & States Alphanumeric invite codes, masked secure PIN entry, invalid destructive borders, and disabled dimming. Alphanumeric (4 chars)\n- textbox \"Alphanumeric code\":\n  - /placeholder: \"\"\n- text: Masked PIN\n- textbox \"Masked PIN\":\n  - /placeholder: \"\"\n  - text: \"4821\"\n- text: Invalid\n- textbox \"Invalid OTP\":\n  - /placeholder: \"\"\n  - text: \"12\"\n- text: Disabled\n- textbox \"Disabled OTP\" [disabled]:\n  - /placeholder: \"\"\n  - text: \"90\"",
+ "control": {
+  "tag": "INPUT",
+  "slot": null,
+  "value": "",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 490,
+  "y": 248,
+  "w": 288,
+  "h": 40,
+  "color": "rgba(0, 0, 0, 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgba(0, 0, 0, 0)",
+  "outline": "rgba(0, 0, 0, 0) none 3px",
+  "radius": "0px",
+  "shadow": "none",
+  "opacity": "0",
+  "weight": "500",
+  "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "rgb(117, 117, 117)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "parts": [
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 248,
+   "w": 288,
+   "h": 40,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "INPUT",
+   "slot": null,
+   "value": "",
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 248,
+   "w": 288,
+   "h": 40,
+   "color": "rgba(0, 0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgba(0, 0, 0, 0)",
+   "outline": "rgba(0, 0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "0",
+   "weight": "500",
+   "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "fontSize": "14px",
+   "placeholder": "rgb(117, 117, 117)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  }
+ ],
+ "tab": [
+  "INPUT",
+  null,
+  "One-time verification code",
+  true
+ ],
+ "otpDOM": [
+  [
+   "nsh-v",
+   136,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-601055e5",
+   40,
+   40,
+   "rgb(82, 148, 255)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-autoselect",
+   8,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-601055e5",
+   40,
+   40,
+   "rgb(82, 148, 255)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-autoselect",
+   9,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-601055e5",
+   40,
+   40,
+   "rgb(82, 148, 255)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-autoselect",
+   10,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v",
+   136,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-601055e5",
+   40,
+   40,
+   "rgb(82, 148, 255)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-autoselect",
+   10,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-9f3c7354",
+   40,
+   40,
+   "rgb(255, 255, 255)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-cfd883d5",
+   2,
+   20,
+   "rgb(0, 0, 0)",
+   "1"
+  ],
+  [
+   "nsh-v nsh-32368db3",
+   40,
+   40,
+   "rgb(255, 255, 255)",
+   "1"
+  ],
+  [
+   "nsh-v",
+   288,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "1"
+  ]
+ ],
+ "caretMotion": {
+  "columns": [
+   "elapsedMs",
+   "per selector: x,y,width,opacity,bg,transform,translate,animation,shadow"
+  ],
+  "events": [],
+  "frames": [
+   [
+    3.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    20.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    37.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    53.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    70.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    87.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    103.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    120.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    137.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    153.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    170.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    187.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    203.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    220.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    237.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    253.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    270.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    287.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    303.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    320.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    337.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    353.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    370.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    387.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    403.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    420.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    437.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    453.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    470.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    487.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    503.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    520.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    537.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    553.9,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    570.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    587.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    603.9,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    620.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    637.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    653.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    670.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    687.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    703.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    720.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    737.1,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    753.9,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    770.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    787.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    803.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    820.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    837.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    853.9,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    870.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    887.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    903.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    920.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    937.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    953.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    970.5,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    987.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1003.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1020.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1037.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1053.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1070.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1087.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1103.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1120.4,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1137.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1153.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1170.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1187.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1203.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1220.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1237.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1253.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1270.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1287.2,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1303.9,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1320.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1337.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1353.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1370.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1387.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1403.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1420.4,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1437.1,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1453.8,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1470.5,
+    [
+     709,
+     258,
+     2,
+     "0",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1487.2,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ],
+   [
+    1503.8,
+    [
+     709,
+     258,
+     2,
+     "1",
+     "rgb(0, 0, 0)",
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   ]
+  ]
+ },
+ "value": "1234",
+ "completed": "Verification Code (6-Digit Grouped)\nControlled numeric OTP split into 2 groups with active focus ring, data-filled feedback, and onComplete.\n1\n2\n3\n4\n5\n6\n6/6\nEnter the 6-digit code from your authenticator app.\nCurrent code: 123456\nLast completed: 123456\nFocus Input\nClear\nValidation Modes & States\nAlphanumeric invite codes, masked secure PIN entry, invalid destructive borders, and disabled dimming.\nAlphanumeric (4 chars)\nMasked PIN\n•\n•\n•\n•\nInvalid\n1\n2\nDisabled\n9\n0",
+ "after": "- text: Verification Code (6-Digit Grouped) Controlled numeric OTP split into 2 groups with active focus ring, data-filled feedback, and onComplete.\n- textbox \"One-time verification code\":\n  - /placeholder: \"\"\n  - text: \"12345\"\n- text: \"5/6 Enter the 6-digit code from your authenticator app. Current code: 12345 Last completed: 123456\"\n- button \"Focus Input\"\n- button \"Clear\"\n- text: Validation Modes & States Alphanumeric invite codes, masked secure PIN entry, invalid destructive borders, and disabled dimming. Alphanumeric (4 chars)\n- textbox \"Alphanumeric code\":\n  - /placeholder: \"\"\n- text: Masked PIN\n- textbox \"Masked PIN\":\n  - /placeholder: \"\"\n  - text: \"4821\"\n- text: Invalid\n- textbox \"Invalid OTP\":\n  - /placeholder: \"\"\n  - text: \"12\"\n- text: Disabled\n- textbox \"Disabled OTP\" [disabled]:\n  - /placeholder: \"\"\n  - text: \"90\"",
+ "palettes": [
+  [
+   "monochromatic",
+   "red",
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(255, 224, 224)": 2,
+    "rgb(255, 97, 100)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(255, 237, 214)": 2,
+    "rgb(255, 122, 5)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(254, 243, 200)": 2,
+    "rgb(255, 191, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(253, 247, 196)": 2,
+    "rgb(250, 204, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(231, 247, 207)": 2,
+    "rgb(138, 230, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "green",
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(222, 252, 233)": 2,
+    "rgb(5, 225, 122)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(208, 251, 234)": 2,
+    "rgb(0, 214, 150)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(204, 250, 242)": 2,
+    "rgb(0, 214, 189)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(205, 246, 254)": 2,
+    "rgb(0, 200, 240)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(221, 239, 253)": 2,
+    "rgb(0, 153, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   {
+    "rgb(220, 235, 254)": 2,
+    "rgb(82, 148, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   {
+    "rgb(224, 226, 255)": 2,
+    "rgb(133, 141, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(238, 230, 254)": 2,
+    "rgb(169, 133, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   {
+    "rgb(242, 230, 255)": 2,
+    "rgb(202, 122, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(251, 230, 255)": 2,
+    "rgb(233, 107, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   {
+    "rgb(252, 233, 243)": 2,
+    "rgb(252, 100, 171)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(255, 224, 227)": 2,
+    "rgb(255, 102, 120)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "red",
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 97, 100)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "orange",
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 122, 5)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "amber",
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 191, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "yellow",
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(250, 204, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "lime",
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(138, 230, 0)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "green",
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(5, 225, 122)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "emerald",
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 214, 150)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "teal",
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(0, 214, 189)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "cyan",
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(0, 200, 240)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "sky",
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 153, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "violet",
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(153, 255, 224)": 2,
+    "rgb(169, 133, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(255, 236, 153)": 2,
+    "rgb(233, 107, 255)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ],
+  [
+   "duotone",
+   "rose",
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 102, 120)": 13,
+    "rgb(255, 255, 255)": 11
+   }
+  ]
+ ],
+ "rtl": "- text: Verification Code (6-Digit Grouped) Controlled numeric OTP split into 2 groups with active focus ring, data-filled feedback, and onComplete .\n- textbox \"One-time verification code\":\n  - /placeholder: \"\"\n- text: \"0/6 Enter the 6-digit code from your authenticator app . Current code: (empty) Last completed: (incomplete)\"\n- button \"Focus Input\"\n- button \"Clear\"\n- text: Validation Modes & States Alphanumeric invite codes, masked secure PIN entry, invalid destructive borders, and disabled dimming . Alphanumeric (4 chars)\n- textbox \"Alphanumeric code\":\n  - /placeholder: \"\"\n- text: Masked PIN\n- textbox \"Masked PIN\":\n  - /placeholder: \"\"\n  - text: \"4821\"\n- text: Invalid\n- textbox \"Invalid OTP\":\n  - /placeholder: \"\"\n  - text: \"12\"\n- text: Disabled\n- textbox \"Disabled OTP\" [disabled]:\n  - /placeholder: \"\"\n  - text: \"90\""
+}

@@ -1,0 +1,240 @@
+{
+ "rtl": {
+  "panel": [
+   0,
+   734,
+   1360,
+   166
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     546,
+     768,
+     268,
+     18
+    ]
+   ],
+   [
+    "This action cannot be undone.",
+    [
+     546,
+     792,
+     268,
+     20
+    ]
+   ],
+   [
+    "Submit",
+    [
+     686,
+     844,
+     128,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     546,
+     844,
+     128,
+     40
+    ]
+   ]
+  ],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   0,
+   574,
+   390,
+   166
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     61,
+     608,
+     268,
+     18
+    ]
+   ],
+   [
+    "This action cannot be undone.",
+    [
+     61,
+     632,
+     268,
+     20
+    ]
+   ],
+   [
+    "Submit",
+    [
+     61,
+     684,
+     128,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     201,
+     684,
+     128,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   0,
+   284,
+   850,
+   166
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     291,
+     318,
+     268,
+     18
+    ]
+   ],
+   [
+    "This action cannot be undone.",
+    [
+     291,
+     342,
+     268,
+     20
+    ]
+   ],
+   [
+    "Submit",
+    [
+     291,
+     394,
+     128,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     431,
+     394,
+     128,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   0,
+   734,
+   1360,
+   166
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     546,
+     768,
+     268,
+     18
+    ]
+   ],
+   [
+    "This action cannot be undone.",
+    [
+     546,
+     792,
+     268,
+     20
+    ]
+   ],
+   [
+    "Submit",
+    [
+     546,
+     844,
+     128,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     686,
+     844,
+     128,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "DIV",
+   null,
+   "Are you absolutely sure?This action ca",
+   null,
+   "drawer-popup",
+   "dialog"
+  ],
+  [
+   "BUTTON",
+   null,
+   "Submit",
+   null,
+   "button",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Cancel",
+   null,
+   "button",
+   null
+  ],
+  [
+   "SPAN",
+   null,
+   "",
+   null,
+   null,
+   null
+  ],
+  [
+   "BODY",
+   null,
+   "Available for hire.The developer of th",
+   null,
+   null,
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Submit",
+   null,
+   "button",
+   null
+  ]
+ ]
+}

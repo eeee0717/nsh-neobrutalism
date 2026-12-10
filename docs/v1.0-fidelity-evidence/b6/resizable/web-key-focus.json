@@ -1,0 +1,62 @@
+{
+  "r0": [
+    "<div class=\"nsh-v nsh-9c1c236b nsh-press\" role=\"slider\" aria-label=\"Resize panel\" aria-valuemin=\"110\" aria-valuemax=\"280\" aria-valuenow=\"180\" style=\"left: 180px; top: 2px; width: 9px; height: 172px;\"><div class=\"nsh-v nsh-a185d3ab\" style=\"left: 4px; top: 0px; width: 2px",
+    "180",
+    -1
+  ],
+  "r1": [
+    "<div class=\"nsh-v nsh-9c1c236b nsh-press\" role=\"slider\" aria-label=\"Resize panel\" aria-valuemin=\"110\" aria-valuemax=\"280\" aria-valuenow=\"180\" style=\"left: 180px; top: 2px; width: 9px; height: 172px;\"><div class=\"nsh-v nsh-a185d3ab\" style=\"left: 4px; top: 0px; width: 2px",
+    "180",
+    -1
+  ],
+  "f0": [
+    "<body>\n<div id=\"app\"><div class=\"nsh-root nsh-desktop\" dir=\"ltr\"><div class=\"nsh-live\" aria-live=\"polite\"></div><div class=\"nsh-v nsh-d6854a98\" style=\"left: 0px; top: 0px; width: 1440px; height: 1000px;\"><div class=\"nsh-v nsh-d6854a98\" styl",
+    null
+  ],
+  "stops": [
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" style=\"left: 0px; top: 0px; width: 125px; height: 36px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label=\"Hide Inspector\" style=\"le",
+      null
+    ],
+    [
+      "<body>\n<div id=\"app\"><div class=\"nsh-root nsh-desktop\" dir=\"ltr\"><div class=\"nsh-live\" aria-live=\"polite\"></div><div class=\"nsh-v nsh-d6854a98\" style=\"left: 0px; top: 0px; width: 1440px; height: 1000px;\"><div class=\"nsh-v nsh-d6854a98\" styl",
+      null
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"palette-trigger\" aria-label=\"Open palette switcher\" aria-expanded=\"false\" aria-haspopup=\"true\" style=\"left: 0px; top: 0px; width: 272px; height: 36px;\"><div c",
+      "palette-trigger"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press\" tabindex=\"0\" role=\"switch\" data-testid=\"rtl-toggle\" aria-label=\"Toggle RTL layout\" aria-checked=\"false\" style=\"left: 12px; top: 8px; width: 94px; height: 20px;\"><div class=\"nsh-v nsh-46deff74\" style=\"left: 0px; ",
+      "rtl-toggle"
+    ],
+    [
+      "<input class=\"nsh-field nsh-5d83295a\" aria-label=\"Search components\" role=\"textbox\" placeholder=\"Search components...\" type=\"text\" inputmode=\"text\" enterkeyhint=\"enter\" autocapitalize=\"sentences\" spellcheck=\"true\" autocorrect=\"on\" style=\"le",
+      null
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-f964549b\" tabindex=\"0\" role=\"button\" data-testid=\"filter-all\" style=\"left: 0px; top: 0px; width: 39px; height: 32px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label=\"A",
+      "filter-all"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"filter-v0.1\" style=\"left: 45px; top: 0px; width: 47px; height: 32px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label=",
+      "filter-v0.1"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"filter-v0.2\" style=\"left: 98px; top: 0px; width: 49px; height: 32px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label=",
+      "filter-v0.2"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"filter-v0.3\" style=\"left: 153px; top: 0px; width: 49px; height: 32px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label",
+      "filter-v0.3"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"filter-v1.0\" style=\"left: 0px; top: 38px; width: 48px; height: 32px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-label=",
+      "filter-v1.0"
+    ],
+    [
+      "<div class=\"nsh-v nsh-press nsh-9dc016f9\" tabindex=\"0\" role=\"button\" data-testid=\"nav-overview\" style=\"left: 12px; top: 142px; width: 230px; height: 36px;\"><div class=\"nsh-border nsh-d0abeccc\"></div><div class=\"nsh-v nsh-autoselect\" aria-la",
+      "nav-overview"
+    ]
+  ]
+}

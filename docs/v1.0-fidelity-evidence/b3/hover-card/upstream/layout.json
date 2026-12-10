@@ -1,0 +1,93 @@
+{
+ "rtl": {
+  "panel": [
+   552,
+   518,
+   256,
+   108
+  ],
+  "controls": [],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   67,
+   492,
+   256,
+   108
+  ],
+  "controls": [],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   297,
+   249,
+   256,
+   108
+  ],
+  "controls": [],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   552,
+   518,
+   256,
+   108
+  ],
+  "controls": [],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BODY",
+   null,
+   "Available for hire.The developer of th",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Learn moreGet in touch →",
+   null,
+   "button",
+   "button"
+  ],
+  [
+   "BUTTON",
+   "Dismiss banner",
+   "",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "N",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Docs",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Components",
+   null,
+   null,
+   null
+  ]
+ ],
+ "escapeFromHover": false
+}

@@ -1,0 +1,441 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "chrome": "158.0.8127.108",
+ "viewport": {
+  "width": 1440,
+  "height": 1150
+ },
+ "a11y": "- text: \"Press-to-Focus Form Label Pressing a Label with `targetRef` focuses its associated Input without stealing Tab stops. Input focused via label/click: 0\"\n- button \"Work Email\"\n- textbox:\n  - textbox \"alex@company.com\"\n- button \"Reset Count\"\n- text: \"Label States Default typography, explicit `disabled` opacity dimming, and consumer `class` overrides. Standard Label Disabled Label (opacity-70) Destructive Accent Label\"",
+ "control": {
+  "tag": "DIV",
+  "slot": "demo-label-email",
+  "value": null,
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 490,
+  "y": 280,
+  "w": 448,
+  "h": 14,
+  "color": "rgb(0, 0, 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "outline": "rgb(0, 0, 0) none 3px",
+  "radius": "0px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "400",
+  "font": "Times",
+  "fontSize": "16px",
+  "placeholder": "rgb(0, 0, 0)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "parts": [
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 448,
+   "h": 62,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": "demo-label-email",
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 448,
+   "h": 14,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "SPAN",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280.5,
+   "w": 76.78125,
+   "h": 14,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "700",
+   "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "fontSize": "14px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "14px",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  }
+ ],
+ "tab": [
+  "INPUT",
+  "textbox",
+  null,
+  true
+ ],
+ "target": [
+  "INPUT",
+  "alex@company.com"
+ ],
+ "after": "- text: \"Press-to-Focus Form Label Pressing a Label with `targetRef` focuses its associated Input without stealing Tab stops. Input focused via label/click: 1\"\n- button \"Work Email\"\n- textbox:\n  - textbox \"alex@company.com\": label test\n- button \"Reset Count\"\n- text: \"Label States Default typography, explicit `disabled` opacity dimming, and consumer `class` overrides. Standard Label Disabled Label (opacity-70) Destructive Accent Label\"",
+ "palettes": [
+  [
+   "monochromatic",
+   "red",
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(255, 224, 224)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(255, 237, 214)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(254, 243, 200)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(253, 247, 196)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(231, 247, 207)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "green",
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(222, 252, 233)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(208, 251, 234)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(204, 250, 242)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(205, 246, 254)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(221, 239, 253)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   {
+    "rgb(220, 235, 254)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   {
+    "rgb(224, 226, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(238, 230, 254)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   {
+    "rgb(242, 230, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(251, 230, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   {
+    "rgb(252, 233, 243)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(255, 224, 227)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "red",
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "orange",
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "amber",
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "yellow",
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "lime",
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "green",
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "emerald",
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "teal",
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "cyan",
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "sky",
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "violet",
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(153, 255, 224)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(255, 236, 153)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "rose",
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 2
+   }
+  ]
+ ],
+ "rtl": "- text: \"Press-to-Focus Form Label Pressing a Label with `targetRef` focuses its associated Input without stealing Tab stops . Input focused via label/click: 0\"\n- button \"Work Email\"\n- textbox:\n  - textbox \"alex@company.com\"\n- button \"Reset Count\"\n- text: \"Label States Default typography, explicit `disabled` opacity dimming, and consumer `class` overrides . Standard Label Disabled Label (opacity-70) Destructive Accent Label\""
+}

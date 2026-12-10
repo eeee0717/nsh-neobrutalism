@@ -1,0 +1,36 @@
+{
+ "resizeHeights": [
+  80,
+  80
+ ],
+ "afterEdit": [
+  "Audit\nstate",
+  null,
+  null,
+  ""
+ ],
+ "afterPalette": [
+  "Audit\nstate",
+  null,
+  null,
+  ""
+ ],
+ "afterRTL": [
+  "Bold 2px borders.\nCrisp 4px geometry.",
+  null,
+  null,
+  ""
+ ],
+ "disabledBefore": 0,
+ "disabledValue": "Disabled textarea.",
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 158,
+  "width": 506,
+  "height": 978
+ }
+}

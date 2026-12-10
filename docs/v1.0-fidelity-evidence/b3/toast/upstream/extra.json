@@ -1,0 +1,148 @@
+{
+ "spinner": [
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 41.3993)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(0.913394, 0.407077, -0.407077, 0.913394, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 17.6718)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(0.669165, 0.743114, -0.743114, 0.669165, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 8.8558)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(0.406974, 0.91344, -0.91344, 0.406974, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 3.24262)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.000150796, 1, -1, -0.000150796, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 1.37066)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.30916, 0.95101, -0.95101, -0.30916, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 0.48706)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.58808, 0.808803, -0.808803, -0.58808, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 0.068225)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.866205, 0.499688, -0.499688, -0.866205, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 0.00383777)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.978094, 0.208162, -0.208162, -0.978094, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ],
+  [
+   [
+    "DIV",
+    "group/toast pointer-events-auto absolute",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    "none",
+    "none"
+   ],
+   [
+    "svg",
+    "[object SVGAnimatedString]",
+    "matrix(-0.978202, -0.207658, 0.207658, -0.978202, 0, 0)",
+    "none",
+    "spin"
+   ]
+  ]
+ ]
+}

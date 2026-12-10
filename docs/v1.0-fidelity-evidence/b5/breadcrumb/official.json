@@ -1,0 +1,124 @@
+{
+  "page": "https://www.neobrutalism.dev/docs/breadcrumb",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "A",
+        "slot": "breadcrumb-link",
+        "role": null,
+        "label": null,
+        "text": "Home",
+        "x": 558,
+        "y": 482,
+        "w": 38.859375,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "Available for hire.The developer of this library is ava"
+      ],
+      "state": "- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: /\n    - listitem:\n      - button \"Toggle menu\"\n    - listitem:\n      - link \"Components\":\n        - /url: /components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "A",
+        "slot": "breadcrumb-link",
+        "role": null,
+        "label": null,
+        "text": "Home",
+        "x": 558,
+        "y": 482,
+        "w": 38.859375,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "Home"
+      ],
+      "state": "- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: /\n    - listitem:\n      - button \"Toggle menu\"\n    - listitem:\n      - link \"Components\":\n        - /url: /components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    },
+    {
+      "name": "menu-open",
+      "target": {
+        "tag": "BUTTON",
+        "slot": "dropdown-menu-trigger",
+        "role": null,
+        "label": null,
+        "text": "More\nToggle menu",
+        "x": 631,
+        "y": 484,
+        "w": 16,
+        "h": 16,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "DocumentationThemesGitHub"
+      ],
+      "state": "- menu \"Toggle menu\":\n  - menuitem \"Documentation\"\n  - menuitem \"Themes\"\n  - menuitem \"GitHub\""
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "A",
+      "slot": "breadcrumb-link",
+      "role": null,
+      "label": null,
+      "text": "Home",
+      "x": 558,
+      "y": 482,
+      "w": 38.859375,
+      "h": 20,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0 0 0)",
+      "border": "0px",
+      "weight": "500",
+      "radius": "0px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

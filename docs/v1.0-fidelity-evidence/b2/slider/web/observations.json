@@ -1,0 +1,499 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "chrome": "158.0.8127.108",
+ "viewport": {
+  "width": 1440,
+  "height": 1150
+ },
+ "a11y": "- text: Single & Range Sliders Continuous or stepped single-thumb and two-thumb range selection with pointer drag and keyboard stepping. Volume 50%\n- slider \"Volume\"\n- text: Price Range $20 – $80\n- slider \"Minimum price\"\n- slider \"Maximum price\"\n- text: Disabled\n- slider \"Locked slider\" [disabled]\n- button \"Reset Sliders\"\n- text: Vertical Orientation Maps orientation=\"vertical\" onto nsh/base axis with thumb and focus-ring clearance.\n- slider \"Vertical gain\"\n- text: \"Gain: 60 dB\"",
+ "control": {
+  "tag": "DIV",
+  "slot": "slider",
+  "value": null,
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 838,
+  "y": 306,
+  "w": 20,
+  "h": 20,
+  "color": "rgb(28, 28, 30)",
+  "background": "rgb(255, 255, 255)",
+  "border": "0px none rgb(28, 28, 30)",
+  "outline": "rgb(28, 28, 30) none 3px",
+  "radius": "9999px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "400",
+  "font": "Times",
+  "fontSize": "16px",
+  "placeholder": "rgb(28, 28, 30)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "parts": [
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 502,
+   "y": 310,
+   "w": 692,
+   "h": 12,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgb(255, 255, 255)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "9999px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": "slider",
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 838,
+   "y": 306,
+   "w": 20,
+   "h": 20,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgb(255, 255, 255)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "9999px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 838,
+   "y": 306,
+   "w": 20,
+   "h": 20,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "2px solid rgb(0, 0, 0)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "9999px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  }
+ ],
+ "tab": [
+  "DIV",
+  "slider",
+  "Volume",
+  true
+ ],
+ "values": [
+  [
+   "Volume",
+   "75",
+   1010,
+   306
+  ],
+  [
+   "Minimum price",
+   "25",
+   666,
+   396
+  ],
+  [
+   "Maximum price",
+   "75",
+   1010,
+   396
+  ],
+  [
+   "Locked slider",
+   "40",
+   769,
+   486
+  ],
+  [
+   "Vertical gain",
+   "70",
+   502,
+   771
+  ]
+ ],
+ "after": "- text: Single & Range Sliders Continuous or stepped single-thumb and two-thumb range selection with pointer drag and keyboard stepping. Volume 75%\n- slider \"Volume\"\n- text: Price Range $25 – $75\n- slider \"Minimum price\"\n- slider \"Maximum price\"\n- text: Disabled\n- slider \"Locked slider\" [disabled]\n- button \"Reset Sliders\"\n- text: Vertical Orientation Maps orientation=\"vertical\" onto nsh/base axis with thumb and focus-ring clearance.\n- slider \"Vertical gain\"\n- text: \"Gain: 70 dB\"",
+ "palettes": [
+  [
+   "monochromatic",
+   "red",
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(255, 224, 224)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 97, 100)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(255, 237, 214)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 122, 5)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(254, 243, 200)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 191, 0)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(253, 247, 196)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(250, 204, 0)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(231, 247, 207)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(138, 230, 0)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "green",
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(222, 252, 233)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(5, 225, 122)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(208, 251, 234)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 214, 150)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(204, 250, 242)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 214, 189)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(205, 246, 254)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 200, 240)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(221, 239, 253)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 153, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   {
+    "rgb(220, 235, 254)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(82, 148, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   {
+    "rgb(224, 226, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(133, 141, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(238, 230, 254)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(169, 133, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   {
+    "rgb(242, 230, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(202, 122, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(251, 230, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(233, 107, 255)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   {
+    "rgb(252, 233, 243)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(252, 100, 171)": 4
+   }
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(255, 224, 227)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 102, 120)": 4
+   }
+  ],
+  [
+   "duotone",
+   "red",
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 97, 100)": 4
+   }
+  ],
+  [
+   "duotone",
+   "orange",
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 122, 5)": 4
+   }
+  ],
+  [
+   "duotone",
+   "amber",
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 191, 0)": 4
+   }
+  ],
+  [
+   "duotone",
+   "yellow",
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(250, 204, 0)": 4
+   }
+  ],
+  [
+   "duotone",
+   "lime",
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(138, 230, 0)": 4
+   }
+  ],
+  [
+   "duotone",
+   "green",
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(5, 225, 122)": 4
+   }
+  ],
+  [
+   "duotone",
+   "emerald",
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 214, 150)": 4
+   }
+  ],
+  [
+   "duotone",
+   "teal",
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 214, 189)": 4
+   }
+  ],
+  [
+   "duotone",
+   "cyan",
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 200, 240)": 4
+   }
+  ],
+  [
+   "duotone",
+   "sky",
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(0, 153, 255)": 4
+   }
+  ],
+  [
+   "duotone",
+   "violet",
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(153, 255, 224)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(169, 133, 255)": 4
+   }
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(255, 236, 153)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(233, 107, 255)": 4
+   }
+  ],
+  [
+   "duotone",
+   "rose",
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 255, 255)": 10,
+    "rgb(255, 102, 120)": 4
+   }
+  ]
+ ],
+ "rtl": "- text: Single & Range Sliders Continuous or stepped single-thumb and two-thumb range selection with pointer drag and keyboard stepping . Volume 50%\n- slider \"Volume\"\n- text: Price Range $20 – $80\n- slider \"Minimum price\"\n- slider \"Maximum price\"\n- text: Disabled\n- slider \"Locked slider\" [disabled]\n- button \"Reset Sliders\"\n- text: Vertical Orientation Maps orientation=\"vertical\" onto nsh/base axis with thumb and focus-ring clearance .\n- slider \"Vertical gain\"\n- text: \"Gain: 60 dB\""
+}

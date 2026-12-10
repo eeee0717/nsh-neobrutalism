@@ -1,0 +1,770 @@
+{
+ "component": "card",
+ "session": "web",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "tree": [
+  [
+   "demo-card",
+   469,
+   158,
+   768,
+   416,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   228,
+   "rgb(220, 235, 254)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   228,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   184,
+   764,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   184,
+   667,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Default Card",
+   495,
+   184,
+   667,
+   14,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Uses default spacing (gap-6, py-6, px-6) with 2px border and 4px hard offset shadow.",
+   495,
+   204,
+   667,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   1168,
+   184,
+   43,
+   32,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-card-action",
+   1168,
+   184,
+   43,
+   32,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   1168,
+   184,
+   43,
+   32,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Pin",
+   1180,
+   192,
+   19,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   248,
+   764,
+   52,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-card-saves",
+   495,
+   248,
+   716,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Compose CardHeader, CardTitle, CardDescription, CardAction, CardContent, and CardFooter cleanly.",
+   495,
+   280,
+   716,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   324,
+   764,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-card-save",
+   495,
+   324,
+   98,
+   36,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   495,
+   324,
+   98,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Save Draft",
+   509,
+   332,
+   70,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-card-reset",
+   605,
+   324,
+   63,
+   36,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   605,
+   324,
+   63,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Clear",
+   619,
+   332,
+   35,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   410,
+   768,
+   164,
+   "rgb(220, 235, 254)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   410,
+   768,
+   164,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   428,
+   764,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   487,
+   428,
+   679,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Compact Card (size=\"sm\")",
+   487,
+   428,
+   679,
+   14,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Propagates size=\"sm\" via CardSizeContext for tighter gap-4, py-4, and px-4 padding.",
+   487,
+   448,
+   679,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   1172,
+   428,
+   47,
+   32,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "button",
+   1172,
+   428,
+   47,
+   32,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   1172,
+   428,
+   47,
+   32,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Info",
+   1184,
+   436,
+   23,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   484,
+   764,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "All child slots inherit compact horizontal spacing automatically.",
+   487,
+   484,
+   732,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   520,
+   764,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "button",
+   487,
+   520,
+   134,
+   36,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   487,
+   520,
+   134,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Compact Action",
+   501,
+   528,
+   106,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ]
+ ],
+ "click": [
+  "Saved interactions: 0",
+  "Saved interactions: 1"
+ ],
+ "action-focus": {
+  "id": "demo-card-action",
+  "text": "Pin",
+  "rect": [
+   1172,
+   188,
+   43,
+   32
+  ],
+  "style": {
+   "backgroundColor": "rgb(255, 255, 255)",
+   "color": "rgb(28, 28, 30)",
+   "borderTopWidth": "0px",
+   "borderTopStyle": "none",
+   "borderTopColor": "rgb(28, 28, 30)",
+   "borderRadius": "5px",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(28, 28, 30)",
+   "outlineOffset": "0px",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+   "translate": "none",
+   "transform": "matrix(1, 0, 0, 1, 4, 4)",
+   "opacity": "1",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Times",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "gap": "normal",
+   "overflow": "visible",
+   "direction": "ltr",
+   "transitionProperty": "transform, box-shadow",
+   "transitionDuration": "0.15s",
+   "transitionTimingFunction": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+   "animationName": "none",
+   "animationDuration": "0s"
+  },
+  "focus": true,
+  "icons": [],
+  "image": null
+ },
+ "rtl": [
+  "true",
+  {
+   "id": "DIV",
+   "text": "Default Card\nUses default spacing (gap-6, py-6, px-6) with 2px border and 4px hard of",
+   "rect": [
+    469,
+    158,
+    768,
+    228
+   ],
+   "style": {
+    "backgroundColor": "rgb(220, 235, 254)",
+    "color": "rgb(28, 28, 30)",
+    "borderTopWidth": "0px",
+    "borderTopStyle": "none",
+    "borderTopColor": "rgb(28, 28, 30)",
+    "borderRadius": "5px",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 28, 30)",
+    "outlineOffset": "0px",
+    "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+    "translate": "none",
+    "transform": "none",
+    "opacity": "1",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "fontFamily": "Times",
+    "paddingTop": "0px",
+    "paddingLeft": "0px",
+    "gap": "normal",
+    "overflow": "visible",
+    "direction": "ltr",
+    "transitionProperty": "all",
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "animationName": "none",
+    "animationDuration": "0s"
+   },
+   "focus": false,
+   "icons": [],
+   "image": null
+  }
+ ],
+ "palette": {
+  "monochromatic/red": [
+   "Palette: monochromatic / red",
+   "rgb(255, 224, 224)",
+   "rgb(255, 224, 224)"
+  ],
+  "monochromatic/orange": [
+   "Palette: monochromatic / orange",
+   "rgb(255, 237, 214)",
+   "rgb(255, 237, 214)"
+  ],
+  "monochromatic/amber": [
+   "Palette: monochromatic / amber",
+   "rgb(254, 243, 200)",
+   "rgb(254, 243, 200)"
+  ],
+  "monochromatic/yellow": [
+   "Palette: monochromatic / yellow",
+   "rgb(253, 247, 196)",
+   "rgb(253, 247, 196)"
+  ],
+  "monochromatic/lime": [
+   "Palette: monochromatic / lime",
+   "rgb(231, 247, 207)",
+   "rgb(231, 247, 207)"
+  ],
+  "monochromatic/green": [
+   "Palette: monochromatic / green",
+   "rgb(222, 252, 233)",
+   "rgb(222, 252, 233)"
+  ],
+  "monochromatic/emerald": [
+   "Palette: monochromatic / emerald",
+   "rgb(208, 251, 234)",
+   "rgb(208, 251, 234)"
+  ],
+  "monochromatic/teal": [
+   "Palette: monochromatic / teal",
+   "rgb(204, 250, 242)",
+   "rgb(204, 250, 242)"
+  ],
+  "monochromatic/cyan": [
+   "Palette: monochromatic / cyan",
+   "rgb(205, 246, 254)",
+   "rgb(205, 246, 254)"
+  ],
+  "monochromatic/sky": [
+   "Palette: monochromatic / sky",
+   "rgb(221, 239, 253)",
+   "rgb(221, 239, 253)"
+  ],
+  "monochromatic/blue": [
+   "Palette: monochromatic / blue",
+   "rgb(220, 235, 254)",
+   "rgb(220, 235, 254)"
+  ],
+  "monochromatic/indigo": [
+   "Palette: monochromatic / indigo",
+   "rgb(224, 226, 255)",
+   "rgb(224, 226, 255)"
+  ],
+  "monochromatic/violet": [
+   "Palette: monochromatic / violet",
+   "rgb(238, 230, 254)",
+   "rgb(238, 230, 254)"
+  ],
+  "monochromatic/purple": [
+   "Palette: monochromatic / purple",
+   "rgb(242, 230, 255)",
+   "rgb(242, 230, 255)"
+  ],
+  "monochromatic/fuchsia": [
+   "Palette: monochromatic / fuchsia",
+   "rgb(251, 230, 255)",
+   "rgb(251, 230, 255)"
+  ],
+  "monochromatic/pink": [
+   "Palette: monochromatic / pink",
+   "rgb(252, 233, 243)",
+   "rgb(252, 233, 243)"
+  ],
+  "monochromatic/rose": [
+   "Palette: monochromatic / rose",
+   "rgb(255, 224, 227)",
+   "rgb(255, 224, 227)"
+  ],
+  "duotone/red": [
+   "Palette: duotone / red",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  "duotone/orange": [
+   "Palette: duotone / orange",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  "duotone/amber": [
+   "Palette: duotone / amber",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  "duotone/yellow": [
+   "Palette: duotone / yellow",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  "duotone/lime": [
+   "Palette: duotone / lime",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  "duotone/green": [
+   "Palette: duotone / green",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  "duotone/emerald": [
+   "Palette: duotone / emerald",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  "duotone/teal": [
+   "Palette: duotone / teal",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  "duotone/cyan": [
+   "Palette: duotone / cyan",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  "duotone/sky": [
+   "Palette: duotone / sky",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  "duotone/violet": [
+   "Palette: duotone / violet",
+   "rgb(153, 255, 224)",
+   "rgb(153, 255, 224)"
+  ],
+  "duotone/fuchsia": [
+   "Palette: duotone / fuchsia",
+   "rgb(255, 236, 153)",
+   "rgb(255, 236, 153)"
+  ],
+  "duotone/rose": [
+   "Palette: duotone / rose",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ]
+ }
+}

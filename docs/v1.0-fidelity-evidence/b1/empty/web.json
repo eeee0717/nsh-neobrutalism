@@ -1,0 +1,630 @@
+{
+ "component": "empty",
+ "session": "web",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "tree": [
+  [
+   "demo-empty",
+   469,
+   158,
+   768,
+   504,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   292,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   768,
+   292,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "dashed",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   661,
+   192,
+   384,
+   132,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   833,
+   192,
+   40,
+   40,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   833,
+   192,
+   40,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "img",
+   843,
+   202,
+   20,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   843,
+   202,
+   20,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "No Projects Yet",
+   791,
+   248,
+   125,
+   28,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "You haven't created any projects yet. Get started by creating your first project.",
+   682,
+   284,
+   343,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   661,
+   348,
+   384,
+   68,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   753,
+   348,
+   201,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-empty-create",
+   753,
+   348,
+   123,
+   36,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   753,
+   348,
+   123,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Create Project",
+   767,
+   356,
+   95,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-empty-reset",
+   888,
+   348,
+   66,
+   36,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "DIV",
+   888,
+   348,
+   66,
+   36,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Reset",
+   902,
+   356,
+   38,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "demo-empty-count",
+   796,
+   400,
+   115,
+   16,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   474,
+   768,
+   188,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   474,
+   768,
+   188,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "dashed",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   661,
+   508,
+   384,
+   120,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   839,
+   508,
+   28,
+   28,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "img",
+   839,
+   508,
+   28,
+   28,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   839,
+   508,
+   28,
+   28,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Default Media Variant",
+   765,
+   552,
+   176,
+   28,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "EmptyMedia with variant=\"default\" renders an unframed Content Icon.",
+   666,
+   588,
+   374,
+   40,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ]
+ ],
+ "click": [
+  "Projects created: 0",
+  "Projects created: 1"
+ ],
+ "action-focus": {
+  "id": "demo-empty-create",
+  "text": "Create Project",
+  "rect": [
+   757,
+   352,
+   123,
+   36
+  ],
+  "style": {
+   "backgroundColor": "rgb(82, 148, 255)",
+   "color": "rgb(28, 28, 30)",
+   "borderTopWidth": "0px",
+   "borderTopStyle": "none",
+   "borderTopColor": "rgb(28, 28, 30)",
+   "borderRadius": "5px",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(28, 28, 30)",
+   "outlineOffset": "0px",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+   "translate": "none",
+   "transform": "matrix(1, 0, 0, 1, 4, 4)",
+   "opacity": "1",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Times",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "gap": "normal",
+   "overflow": "visible",
+   "direction": "ltr",
+   "transitionProperty": "transform, box-shadow",
+   "transitionDuration": "0.15s",
+   "transitionTimingFunction": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+   "animationName": "none",
+   "animationDuration": "0s"
+  },
+  "focus": true,
+  "icons": [],
+  "image": null
+ },
+ "rtl": [
+  "true",
+  {
+   "id": "DIV",
+   "text": "No Projects Yet\nYou haven't created any projects yet. Get started by\ncreating your fi",
+   "rect": [
+    469,
+    158,
+    768,
+    292
+   ],
+   "style": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "color": "rgb(28, 28, 30)",
+    "borderTopWidth": "0px",
+    "borderTopStyle": "none",
+    "borderTopColor": "rgb(28, 28, 30)",
+    "borderRadius": "5px",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 28, 30)",
+    "outlineOffset": "0px",
+    "boxShadow": "none",
+    "translate": "none",
+    "transform": "none",
+    "opacity": "1",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "fontFamily": "Times",
+    "paddingTop": "0px",
+    "paddingLeft": "0px",
+    "gap": "normal",
+    "overflow": "visible",
+    "direction": "ltr",
+    "transitionProperty": "all",
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "animationName": "none",
+    "animationDuration": "0s"
+   },
+   "focus": false,
+   "icons": [],
+   "image": null
+  }
+ ],
+ "palette": {
+  "monochromatic/red": [
+   "Palette: monochromatic / red",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/orange": [
+   "Palette: monochromatic / orange",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/amber": [
+   "Palette: monochromatic / amber",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/yellow": [
+   "Palette: monochromatic / yellow",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/lime": [
+   "Palette: monochromatic / lime",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/green": [
+   "Palette: monochromatic / green",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/emerald": [
+   "Palette: monochromatic / emerald",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/teal": [
+   "Palette: monochromatic / teal",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/cyan": [
+   "Palette: monochromatic / cyan",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/sky": [
+   "Palette: monochromatic / sky",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/blue": [
+   "Palette: monochromatic / blue",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/indigo": [
+   "Palette: monochromatic / indigo",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/violet": [
+   "Palette: monochromatic / violet",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/purple": [
+   "Palette: monochromatic / purple",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/fuchsia": [
+   "Palette: monochromatic / fuchsia",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/pink": [
+   "Palette: monochromatic / pink",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "monochromatic/rose": [
+   "Palette: monochromatic / rose",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/red": [
+   "Palette: duotone / red",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/orange": [
+   "Palette: duotone / orange",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/amber": [
+   "Palette: duotone / amber",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/yellow": [
+   "Palette: duotone / yellow",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/lime": [
+   "Palette: duotone / lime",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/green": [
+   "Palette: duotone / green",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/emerald": [
+   "Palette: duotone / emerald",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/teal": [
+   "Palette: duotone / teal",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/cyan": [
+   "Palette: duotone / cyan",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/sky": [
+   "Palette: duotone / sky",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/violet": [
+   "Palette: duotone / violet",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/fuchsia": [
+   "Palette: duotone / fuchsia",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ],
+  "duotone/rose": [
+   "Palette: duotone / rose",
+   "rgb(255, 255, 255)",
+   "rgb(255, 255, 255)"
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "data-table-select-row-PAY-101",
+    "hit": [
+      "<div class=\"nsh-v nsh-press\" tabindex=\"0\" role=\"button\" style=\"left: 0px; top: 0px; width: 712px; height: 188px; reading-order: 0;\"></div>",
+      [
+        492,
+        378,
+        712,
+        188
+      ]
+    ],
+    "point": [
+      514,
+      394
+    ],
+    "state": [
+      [
+        [
+          "data-table-select-row-PAY-101",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-102",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-103",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-104",
+          "false"
+        ],
+        [
+          "data-table-select-all",
+          "false"
+        ]
+      ],
+      [
+        "Page 1 of 2 (7 rows)"
+      ]
+    ]
+  },
+  {
+    "id": "data-table-select-row-PAY-102",
+    "hit": [
+      "<div class=\"nsh-v nsh-press\" tabindex=\"0\" role=\"button\" style=\"left: 0px; top: 0px; width: 712px; height: 188px; reading-order: 0;\"></div>",
+      [
+        492,
+        378,
+        712,
+        188
+      ]
+    ],
+    "point": [
+      514,
+      426
+    ],
+    "state": [
+      [
+        [
+          "data-table-select-row-PAY-101",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-102",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-103",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-104",
+          "false"
+        ],
+        [
+          "data-table-select-all",
+          "false"
+        ]
+      ],
+      [
+        "Page 1 of 2 (7 rows)"
+      ]
+    ]
+  },
+  {
+    "id": "data-table-select-all",
+    "hit": [
+      "<div class=\"nsh-v nsh-32368db3\" style=\"left: 0px; top: 0px; width: 16px; height: 16px;\"><div class=\"nsh-border nsh-d0abeccc\"></div></div>",
+      [
+        506,
+        353,
+        16,
+        16
+      ]
+    ],
+    "point": [
+      514,
+      361
+    ],
+    "state": [
+      [
+        [
+          "data-table-select-row-PAY-101",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-102",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-103",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-104",
+          "false"
+        ],
+        [
+          "data-table-select-all",
+          "false"
+        ]
+      ],
+      [
+        "Page 1 of 2 (7 rows)"
+      ]
+    ]
+  },
+  {
+    "enter": [
+      [
+        [
+          "data-table-select-row-PAY-101",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-102",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-103",
+          "false"
+        ],
+        [
+          "data-table-select-row-PAY-104",
+          "false"
+        ],
+        [
+          "data-table-select-all",
+          "false"
+        ]
+      ],
+      [
+        "Page 1 of 2 (7 rows)"
+      ]
+    ],
+    "focus": [
+      "<div class=\"nsh-v nsh-press\" tabindex=\"0\" role=\"checkbox\" data-testid=\"data-table-select-row-PAY-101\" aria-label=\"Select row PAY-101\" aria-checked=\"false\" style=\"left: 14px; top: 0px; width: 16px; height: 16px;\"><div class=\"nsh-v nsh-32368d",
+      "data-table-select-row-PAY-101"
+    ]
+  }
+]

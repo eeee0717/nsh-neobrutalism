@@ -1,0 +1,58 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/chart",
+  "observations": {
+    "previews": 1,
+    "move plot": [
+      "Area Chart - Stacked\nShowing total visitors for the last 6 months\nFebruary\nMobile\n200\nDesktop\n305\nJan\nFeb\nMar\nApr\nMay\nJun\nTrending up by 5.2% this month\nJanuary - June 2024",
+      "Area Chart - Stacked\nShowing total visitors for the last 6 months\nApril\nMobile\n190\nDesktop\n73\nJan\nFeb\nMar\nApr\nMay\nJun\nTrending up by 5.2% this month\nJanuary - June 2024",
+      "Area Chart - Stacked\nShowing total visitors for the last 6 months\nMay\nMobile\n130\nDesktop\n209\nJan\nFeb\nMar\nApr\nMay\nJun\nTrending up by 5.2% this month\nJanuary - June 2024"
+    ],
+    "keyboard": [
+      {
+        "text": "",
+        "x": 604.171875,
+        "y": 586,
+        "w": 232,
+        "h": 130,
+        "scroll": [
+          0,
+          0,
+          232,
+          232,
+          130,
+          130
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(0, 95, 204) none 5px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "12px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {}
+      }
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-tooltip-1.png",
+    "up-tooltip-2.png",
+    "up-tooltip-3.png",
+    "up-keyboard-focus.png"
+  ],
+  "errors": []
+}

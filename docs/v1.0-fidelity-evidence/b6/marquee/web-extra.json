@@ -1,0 +1,132 @@
+{
+  "pause resume": {
+    "chain": [
+      [
+        483.0060119628906,
+        520,
+        69.99996948242188,
+        16,
+        "visible"
+      ],
+      [
+        469.0060119628906,
+        514,
+        97.99996948242188,
+        28,
+        "visible"
+      ],
+      [
+        469.0060119628906,
+        514,
+        665,
+        28,
+        "visible"
+      ],
+      [
+        469.0060119628906,
+        514,
+        716,
+        28,
+        "visible"
+      ],
+      [
+        490,
+        500,
+        716,
+        56,
+        "clip"
+      ],
+      [
+        466,
+        456,
+        764,
+        100,
+        "visible"
+      ],
+      [
+        464,
+        366,
+        768,
+        216,
+        "visible"
+      ],
+      [
+        464,
+        158,
+        768,
+        424,
+        "visible"
+      ],
+      [
+        464,
+        86,
+        768,
+        496,
+        "visible"
+      ],
+      [
+        464,
+        86,
+        768,
+        496,
+        "visible"
+      ],
+      [
+        256,
+        62,
+        1184,
+        544,
+        "visible"
+      ]
+    ],
+    "pre": [
+      483.0060119628906,
+      520,
+      69.99996948242188,
+      16,
+      "rgba(0, 0, 0, 0)",
+      "none",
+      "0px",
+      "16px",
+      "400",
+      "1"
+    ],
+    "hold": [
+      483.0060119628906,
+      520,
+      69.99996948242188,
+      16,
+      "rgba(0, 0, 0, 0)",
+      "none",
+      "0px",
+      "16px",
+      "400",
+      "1"
+    ],
+    "a": [
+      477.0060119628906,
+      520,
+      69.99996948242188,
+      16,
+      "rgba(0, 0, 0, 0)",
+      "none",
+      "0px",
+      "16px",
+      "400",
+      "1"
+    ],
+    "after": [
+      451.0140075683594,
+      520,
+      69.99996948242188,
+      16,
+      "rgba(0, 0, 0, 0)",
+      "none",
+      "0px",
+      "16px",
+      "400",
+      "1"
+    ],
+    "label": "Text Items Ticker\nDual-track infinite ticker over nsh Animated with seamless trailing gap and hidden cloned track for screen\nreaders.\nNSH NEOBRUTALISM\nPURE TSX TICKER\nZERO NPM DEPS\n60 PT/S DEFAULT\nREDUCE MOTION READY\nNSH NEOBRUTALISM\nPURE TSX TICKER\nZERO NPM DEPS\n60 PT/S DEFAULT\nREDUCE MOTION READY\nJSX Children, Pause on Hover & Controls\nHover the badge strip to pause in place via AnimatedValue.stop() and resume linearly without jumping to 0.\nSpeed: 60 pt/s · Direction: Forward · Paused\nToggle Reverse\nBoost 110\n2px Borders\n4px Hard Shadow\n30 Palettes\nLinear Pause/Resume\nNative RTL\n2px Borders\n4px Hard Shadow\n30 Palettes\nLinear Pause/Resume\nNative RTL"
+  }
+}

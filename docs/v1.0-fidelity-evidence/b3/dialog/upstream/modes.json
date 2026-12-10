@@ -1,0 +1,71 @@
+{
+ "scroll": {
+  "open": {
+   "box": [
+    468,
+    143,
+    425,
+    614
+   ],
+   "text": "Scrollable Content\n\nThis is a dialog with scrollable content.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incid",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      859,
+      161,
+      875,
+      177
+     ]
+    ]
+   ]
+  },
+  "scroll": [
+   [
+    1584,
+    500,
+    2084
+   ]
+  ]
+ },
+ "sticky": {
+  "open": {
+   "box": [
+    424,
+    115,
+    512,
+    670
+   ],
+   "text": "Scrollable Content\n\nThis is a dialog with scrollable content.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incid",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      837,
+      719,
+      910,
+      759
+     ]
+    ],
+    [
+     "Close",
+     [
+      902,
+      133,
+      918,
+      149
+     ]
+    ]
+   ]
+  },
+  "scroll": [
+   [
+    1164,
+    500,
+    1664
+   ]
+  ]
+ }
+}

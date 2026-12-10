@@ -1,0 +1,26 @@
+{
+  "before": [
+    null,
+    -1,
+    0,
+    546,
+    236,
+    false
+  ],
+  "clicked": [
+    null,
+    -1,
+    34,
+    546,
+    236,
+    false
+  ],
+  "focused": [
+    null,
+    -1,
+    218,
+    546,
+    236,
+    true
+  ]
+}

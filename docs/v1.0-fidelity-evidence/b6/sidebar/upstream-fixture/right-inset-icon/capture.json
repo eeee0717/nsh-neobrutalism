@@ -1,0 +1,1431 @@
+{
+  "params": {
+    "side": "right",
+    "variant": "inset",
+    "collapsible": "icon"
+  },
+  "url": "http://127.0.0.1:18877/?side=right&variant=inset&collapsible=icon",
+  "errors": [],
+  "expanded": {
+    "font": "\"DM Sans\", sans-serif",
+    "providerCookie": "",
+    "state": "expanded",
+    "collapsible": "",
+    "shell": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 820,
+      "visibleWidth": 256,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "panel": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 820,
+      "visibleWidth": 256,
+      "position": "fixed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "left, right, width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inner": {
+      "x": 952,
+      "y": 8,
+      "w": 240,
+      "h": 804,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "oklch(1 0 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "gap": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 0,
+      "visibleWidth": 256,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inset": {
+      "x": 0,
+      "y": 8,
+      "w": 936,
+      "h": 804,
+      "visibleWidth": 936,
+      "position": "relative",
+      "bg": "oklch(1 0 0)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "border": "0px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "trigger": {
+      "x": 12,
+      "y": 26,
+      "w": 28,
+      "h": 28,
+      "visibleWidth": 28,
+      "position": "static",
+      "bg": "rgb(82, 148, 255)",
+      "shadow": "none",
+      "border": "2px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0.15s",
+        "cubic-bezier(0.4, 0, 0.2, 1)"
+      ],
+      "opacity": "1"
+    },
+    "header": {
+      "x": 952,
+      "y": 8,
+      "w": 240,
+      "h": 66,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px 0px 2px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "footer": {
+      "x": 952,
+      "y": 746,
+      "w": 240,
+      "h": 66,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "2px 0px 0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "texts": {
+      "Acme Inc": {
+        "present": true,
+        "width": 63.96875,
+        "paintableWidth": 63.96875,
+        "opacity": 1
+      },
+      "Enterprise": {
+        "present": true,
+        "width": 58.421875,
+        "paintableWidth": 58.421875,
+        "opacity": 1
+      },
+      "Platform": {
+        "present": true,
+        "width": 58.875,
+        "paintableWidth": 58.875,
+        "opacity": 1
+      },
+      "Playground": {
+        "present": true,
+        "width": 73.53125,
+        "paintableWidth": 73.53125,
+        "opacity": 1
+      },
+      "History": {
+        "present": true,
+        "width": 47.28125,
+        "paintableWidth": 47.28125,
+        "opacity": 1
+      },
+      "Projects": {
+        "present": true,
+        "width": 56.953125,
+        "paintableWidth": 56.953125,
+        "opacity": 1
+      },
+      "Design Engineering": {
+        "present": true,
+        "width": 125.484375,
+        "paintableWidth": 125.484375,
+        "opacity": 1
+      },
+      "shadcn": {
+        "present": true,
+        "width": 50.609375,
+        "paintableWidth": 50.609375,
+        "opacity": 1
+      },
+      "m@example.com": {
+        "present": true,
+        "width": 98.484375,
+        "paintableWidth": 98.484375,
+        "opacity": 1
+      }
+    },
+    "logo": {
+      "x": 976,
+      "y": 32,
+      "w": 16,
+      "h": 16,
+      "visibleWidth": 16,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "avatar": {
+      "x": 968,
+      "y": 764,
+      "w": 32,
+      "h": 32,
+      "visibleWidth": 32,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "3.35544e+07px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    }
+  },
+  "closeByClick": {
+    "columns": [
+      "ms",
+      "panelX",
+      "panelWidth",
+      "gapWidth",
+      "insetX",
+      "insetWidth",
+      "innerX",
+      "innerWidth",
+      "state"
+    ],
+    "frames": [
+      [
+        -1,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        0,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        35.3,
+        944,
+        256,
+        256,
+        8,
+        928,
+        952,
+        240,
+        "collapsed"
+      ],
+      [
+        36,
+        944,
+        256,
+        256,
+        8,
+        928,
+        952,
+        240,
+        "collapsed"
+      ],
+      [
+        45.8,
+        959.828125,
+        240.171875,
+        240,
+        8,
+        944,
+        967.828125,
+        224.171875,
+        "collapsed"
+      ],
+      [
+        62.4,
+        975.6875,
+        224.3125,
+        223.96875,
+        8,
+        960.03125,
+        983.6875,
+        208.3125,
+        "collapsed"
+      ],
+      [
+        79.3,
+        991.5625,
+        208.4375,
+        207.9375,
+        8,
+        976.0625,
+        999.5625,
+        192.4375,
+        "collapsed"
+      ],
+      [
+        95.9,
+        1007.328125,
+        192.671875,
+        192,
+        8,
+        992,
+        1015.328125,
+        176.671875,
+        "collapsed"
+      ],
+      [
+        112.5,
+        1023.1875,
+        176.8125,
+        175.96875,
+        8,
+        1008.03125,
+        1031.1875,
+        160.8125,
+        "collapsed"
+      ],
+      [
+        129.1,
+        1038.96875,
+        161.03125,
+        160.03125,
+        8,
+        1023.96875,
+        1046.96875,
+        145.03125,
+        "collapsed"
+      ],
+      [
+        145.8,
+        1054.828125,
+        145.171875,
+        144,
+        8,
+        1040,
+        1062.828125,
+        129.171875,
+        "collapsed"
+      ],
+      [
+        162.6,
+        1070.6875,
+        129.3125,
+        127.96875,
+        8,
+        1056.03125,
+        1078.6875,
+        113.3125,
+        "collapsed"
+      ],
+      [
+        179.4,
+        1086.5625,
+        113.4375,
+        111.9375,
+        8,
+        1072.0625,
+        1094.5625,
+        97.4375,
+        "collapsed"
+      ],
+      [
+        195.9,
+        1102.328125,
+        97.671875,
+        96,
+        8,
+        1088,
+        1110.328125,
+        81.671875,
+        "collapsed"
+      ],
+      [
+        212.5,
+        1118.1875,
+        81.8125,
+        79.96875,
+        8,
+        1104.03125,
+        1126.1875,
+        65.8125,
+        "collapsed"
+      ],
+      [
+        229.1,
+        1133.96875,
+        66.03125,
+        64.03125,
+        8,
+        1119.96875,
+        1141.96875,
+        50.03125,
+        "collapsed"
+      ],
+      [
+        246.1,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        262.5,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        279,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        295.7,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        312.4,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        329.1,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        345.8,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        362.6,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        379.3,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        395.8,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        412.5,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ]
+    ],
+    "events": [
+      [
+        35.1,
+        "transitionstart",
+        "width",
+        0,
+        "sidebar-gap"
+      ],
+      [
+        35.2,
+        "transitionstart",
+        "width",
+        0,
+        "sidebar-container"
+      ],
+      [
+        245.9,
+        "transitionend",
+        "width",
+        0.2,
+        "sidebar-gap"
+      ],
+      [
+        246.1,
+        "transitionend",
+        "width",
+        0.2,
+        "sidebar-container"
+      ]
+    ],
+    "start": 374.09999999403954,
+    "captureWindow": [
+      80.60000002384186,
+      136.40000000596046
+    ],
+    "done": true
+  },
+  "afterClick": {
+    "font": "\"DM Sans\", sans-serif",
+    "providerCookie": "sidebar_state=false",
+    "state": "collapsed",
+    "collapsible": "icon",
+    "shell": {
+      "x": 1136,
+      "y": 0,
+      "w": 64,
+      "h": 820,
+      "visibleWidth": 64,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "panel": {
+      "x": 1134,
+      "y": 0,
+      "w": 66,
+      "h": 820,
+      "visibleWidth": 66,
+      "position": "fixed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "left, right, width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inner": {
+      "x": 1142,
+      "y": 8,
+      "w": 50,
+      "h": 804,
+      "visibleWidth": 50,
+      "position": "static",
+      "bg": "oklch(1 0 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "gap": {
+      "x": 1136,
+      "y": 0,
+      "w": 64,
+      "h": 0,
+      "visibleWidth": 64,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inset": {
+      "x": 8,
+      "y": 8,
+      "w": 1120,
+      "h": 804,
+      "visibleWidth": 1120,
+      "position": "relative",
+      "bg": "oklch(1 0 0)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "border": "0px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "trigger": {
+      "x": 20,
+      "y": 18,
+      "w": 28,
+      "h": 28,
+      "visibleWidth": 28,
+      "position": "static",
+      "bg": "rgb(82, 148, 255)",
+      "shadow": "none",
+      "border": "2px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0.15s",
+        "cubic-bezier(0.4, 0, 0.2, 1)"
+      ],
+      "opacity": "1"
+    },
+    "header": {
+      "x": 1142,
+      "y": 8,
+      "w": 50,
+      "h": 50,
+      "visibleWidth": 50,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px 0px 2px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "footer": {
+      "x": 1142,
+      "y": 762,
+      "w": 50,
+      "h": 50,
+      "visibleWidth": 50,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "2px 0px 0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "texts": {
+      "Acme Inc": {
+        "present": true,
+        "width": 63.96875,
+        "paintableWidth": 0,
+        "opacity": 1
+      },
+      "Enterprise": {
+        "present": true,
+        "width": 58.421875,
+        "paintableWidth": 0,
+        "opacity": 1
+      },
+      "Platform": {
+        "present": true,
+        "width": 58.875,
+        "paintableWidth": 0,
+        "opacity": 0
+      },
+      "Playground": {
+        "present": true,
+        "width": 73.53125,
+        "paintableWidth": 0,
+        "opacity": 1
+      },
+      "History": {
+        "present": true,
+        "width": 0,
+        "paintableWidth": 0,
+        "opacity": 0
+      },
+      "Projects": {
+        "present": true,
+        "width": 0,
+        "paintableWidth": 0,
+        "opacity": 0
+      },
+      "Design Engineering": {
+        "present": true,
+        "width": 0,
+        "paintableWidth": 0,
+        "opacity": 0
+      },
+      "shadcn": {
+        "present": true,
+        "width": 50.609375,
+        "paintableWidth": 0,
+        "opacity": 1
+      },
+      "m@example.com": {
+        "present": true,
+        "width": 98.484375,
+        "paintableWidth": 0,
+        "opacity": 1
+      }
+    },
+    "logo": {
+      "x": 1158,
+      "y": 24,
+      "w": 16,
+      "h": 16,
+      "visibleWidth": 16,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "avatar": {
+      "x": 1150,
+      "y": 772,
+      "w": 32,
+      "h": 32,
+      "visibleWidth": 32,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "3.35544e+07px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    }
+  },
+  "openByShortcut": {
+    "columns": [
+      "ms",
+      "panelX",
+      "panelWidth",
+      "gapWidth",
+      "insetX",
+      "insetWidth",
+      "innerX",
+      "innerWidth",
+      "state"
+    ],
+    "frames": [
+      [
+        -1,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        0,
+        1134,
+        66,
+        64,
+        8,
+        1120,
+        1142,
+        50,
+        "collapsed"
+      ],
+      [
+        12.8,
+        1134,
+        66,
+        64,
+        0,
+        1128,
+        1142,
+        50,
+        "expanded"
+      ],
+      [
+        29,
+        1118.171875,
+        81.828125,
+        80,
+        0,
+        1112,
+        1126.171875,
+        65.828125,
+        "expanded"
+      ],
+      [
+        45.9,
+        1102.3125,
+        97.6875,
+        96.03125,
+        0,
+        1095.96875,
+        1110.3125,
+        81.6875,
+        "expanded"
+      ],
+      [
+        62.4,
+        1086.53125,
+        113.46875,
+        111.96875,
+        0,
+        1080.03125,
+        1094.53125,
+        97.46875,
+        "expanded"
+      ],
+      [
+        79.1,
+        1070.671875,
+        129.328125,
+        128,
+        0,
+        1064,
+        1078.671875,
+        113.328125,
+        "expanded"
+      ],
+      [
+        96.1,
+        1054.8125,
+        145.1875,
+        144.03125,
+        0,
+        1047.96875,
+        1062.8125,
+        129.1875,
+        "expanded"
+      ],
+      [
+        112.5,
+        1039.03125,
+        160.96875,
+        159.96875,
+        0,
+        1032.03125,
+        1047.03125,
+        144.96875,
+        "expanded"
+      ],
+      [
+        129.4,
+        1023.171875,
+        176.828125,
+        176,
+        0,
+        1016,
+        1031.171875,
+        160.828125,
+        "expanded"
+      ],
+      [
+        145.8,
+        1007.3125,
+        192.6875,
+        192.03125,
+        0,
+        999.96875,
+        1015.3125,
+        176.6875,
+        "expanded"
+      ],
+      [
+        162.4,
+        991.53125,
+        208.46875,
+        207.96875,
+        0,
+        984.03125,
+        999.53125,
+        192.46875,
+        "expanded"
+      ],
+      [
+        179.3,
+        975.671875,
+        224.328125,
+        224,
+        0,
+        968,
+        983.671875,
+        208.328125,
+        "expanded"
+      ],
+      [
+        196,
+        959.8125,
+        240.1875,
+        240.03125,
+        0,
+        951.96875,
+        967.8125,
+        224.1875,
+        "expanded"
+      ],
+      [
+        212.5,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        229.1,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        245.7,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        262.3,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        279,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        295.7,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        312.4,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        329.2,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        345.9,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        362.6,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        379.2,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        395.8,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ],
+      [
+        412.4,
+        944,
+        256,
+        256,
+        0,
+        936,
+        952,
+        240,
+        "expanded"
+      ]
+    ],
+    "events": [
+      [
+        12.7,
+        "transitionstart",
+        "width",
+        0,
+        "sidebar-gap"
+      ],
+      [
+        12.7,
+        "transitionstart",
+        "width",
+        0,
+        "sidebar-container"
+      ],
+      [
+        212.4,
+        "transitionend",
+        "width",
+        0.2,
+        "sidebar-gap"
+      ],
+      [
+        212.5,
+        "transitionend",
+        "width",
+        0.2,
+        "sidebar-container"
+      ]
+    ],
+    "start": 840.8000000119209,
+    "captureWindow": [
+      81,
+      136.40000000596046
+    ],
+    "done": true
+  },
+  "afterShortcut": {
+    "font": "\"DM Sans\", sans-serif",
+    "providerCookie": "sidebar_state=true",
+    "state": "expanded",
+    "collapsible": "",
+    "shell": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 820,
+      "visibleWidth": 256,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "panel": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 820,
+      "visibleWidth": 256,
+      "position": "fixed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "left, right, width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inner": {
+      "x": 952,
+      "y": 8,
+      "w": 240,
+      "h": 804,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "oklch(1 0 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "gap": {
+      "x": 944,
+      "y": 0,
+      "w": 256,
+      "h": 0,
+      "visibleWidth": 256,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "width",
+        "0.2s",
+        "linear"
+      ],
+      "opacity": "1"
+    },
+    "inset": {
+      "x": 0,
+      "y": 8,
+      "w": 936,
+      "h": 804,
+      "visibleWidth": 936,
+      "position": "relative",
+      "bg": "oklch(1 0 0)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "border": "0px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "trigger": {
+      "x": 12,
+      "y": 26,
+      "w": 28,
+      "h": 28,
+      "visibleWidth": 28,
+      "position": "static",
+      "bg": "rgb(82, 148, 255)",
+      "shadow": "none",
+      "border": "2px",
+      "radius": "5px",
+      "transition": [
+        "all",
+        "0.15s",
+        "cubic-bezier(0.4, 0, 0.2, 1)"
+      ],
+      "opacity": "1"
+    },
+    "header": {
+      "x": 952,
+      "y": 8,
+      "w": 240,
+      "h": 66,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px 0px 2px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "footer": {
+      "x": 952,
+      "y": 746,
+      "w": 240,
+      "h": 66,
+      "visibleWidth": 240,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "2px 0px 0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "texts": {
+      "Acme Inc": {
+        "present": true,
+        "width": 63.96875,
+        "paintableWidth": 63.96875,
+        "opacity": 1
+      },
+      "Enterprise": {
+        "present": true,
+        "width": 58.421875,
+        "paintableWidth": 58.421875,
+        "opacity": 1
+      },
+      "Platform": {
+        "present": true,
+        "width": 58.875,
+        "paintableWidth": 58.875,
+        "opacity": 1
+      },
+      "Playground": {
+        "present": true,
+        "width": 73.53125,
+        "paintableWidth": 73.53125,
+        "opacity": 1
+      },
+      "History": {
+        "present": true,
+        "width": 47.28125,
+        "paintableWidth": 47.28125,
+        "opacity": 1
+      },
+      "Projects": {
+        "present": true,
+        "width": 56.953125,
+        "paintableWidth": 56.953125,
+        "opacity": 1
+      },
+      "Design Engineering": {
+        "present": true,
+        "width": 125.484375,
+        "paintableWidth": 125.484375,
+        "opacity": 1
+      },
+      "shadcn": {
+        "present": true,
+        "width": 50.609375,
+        "paintableWidth": 50.609375,
+        "opacity": 1
+      },
+      "m@example.com": {
+        "present": true,
+        "width": 98.484375,
+        "paintableWidth": 98.484375,
+        "opacity": 1
+      }
+    },
+    "logo": {
+      "x": 976,
+      "y": 32,
+      "w": 16,
+      "h": 16,
+      "visibleWidth": 16,
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "0px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    },
+    "avatar": {
+      "x": 968,
+      "y": 764,
+      "w": 32,
+      "h": 32,
+      "visibleWidth": 32,
+      "position": "relative",
+      "bg": "rgba(0, 0, 0, 0)",
+      "shadow": "none",
+      "border": "0px",
+      "radius": "3.35544e+07px",
+      "transition": [
+        "all",
+        "0s",
+        "ease"
+      ],
+      "opacity": "1"
+    }
+  }
+}

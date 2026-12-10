@@ -1,0 +1,458 @@
+{
+ "component": "image-card",
+ "session": "web",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "tree": [
+  [
+   "demo-image-card",
+   469,
+   158,
+   768,
+   247,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Neobrutalist Geometry",
+   469,
+   158,
+   256,
+   247,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "Neobrutalist Geometry",
+   471,
+   160,
+   252,
+   189,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   471,
+   160,
+   252,
+   189,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   349,
+   252,
+   54,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   471,
+   349,
+   252,
+   54,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Neobrutalist Geometry",
+   487,
+   367,
+   220,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   469,
+   158,
+   256,
+   247,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ],
+  [
+   "Geometric grid poster",
+   749,
+   158,
+   256,
+   247,
+   "rgb(82, 148, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "5px",
+   "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "none"
+  ],
+  [
+   "Geometric grid poster",
+   751,
+   160,
+   252,
+   189,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "IMG",
+   751,
+   160,
+   252,
+   189,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   751,
+   349,
+   252,
+   54,
+   "rgb(255, 255, 255)",
+   "rgb(28, 28, 30)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   751,
+   349,
+   252,
+   54,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "Custom Caption Strip",
+   767,
+   367,
+   220,
+   20,
+   "rgba(0, 0, 0, 0)",
+   "rgb(0, 0, 0)",
+   "0px",
+   "none",
+   "0px",
+   "none",
+   "none"
+  ],
+  [
+   "DIV",
+   749,
+   158,
+   256,
+   247,
+   "rgba(0, 0, 0, 0)",
+   "rgb(28, 28, 30)",
+   "2px",
+   "solid",
+   "5px",
+   "none",
+   "none"
+  ]
+ ],
+ "pointer": {
+  "id": "DIV",
+  "text": "Neobrutalist Geometry",
+  "rect": [
+   469,
+   158,
+   256,
+   247
+  ],
+  "style": {
+   "backgroundColor": "rgb(82, 148, 255)",
+   "color": "rgb(28, 28, 30)",
+   "borderTopWidth": "0px",
+   "borderTopStyle": "none",
+   "borderTopColor": "rgb(28, 28, 30)",
+   "borderRadius": "5px",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(28, 28, 30)",
+   "outlineOffset": "0px",
+   "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "translate": "none",
+   "transform": "none",
+   "opacity": "1",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Times",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "gap": "normal",
+   "overflow": "clip",
+   "direction": "ltr",
+   "transitionProperty": "all",
+   "transitionDuration": "0s",
+   "transitionTimingFunction": "ease",
+   "animationName": "none",
+   "animationDuration": "0s"
+  },
+  "focus": false,
+  "icons": [],
+  "image": null
+ },
+ "rtl": [
+  "true",
+  {
+   "id": "DIV",
+   "text": "Neobrutalist Geometry",
+   "rect": [
+    981,
+    158,
+    256,
+    247
+   ],
+   "style": {
+    "backgroundColor": "rgb(82, 148, 255)",
+    "color": "rgb(28, 28, 30)",
+    "borderTopWidth": "0px",
+    "borderTopStyle": "none",
+    "borderTopColor": "rgb(28, 28, 30)",
+    "borderRadius": "5px",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 28, 30)",
+    "outlineOffset": "0px",
+    "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+    "translate": "none",
+    "transform": "none",
+    "opacity": "1",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "fontFamily": "Times",
+    "paddingTop": "0px",
+    "paddingLeft": "0px",
+    "gap": "normal",
+    "overflow": "clip",
+    "direction": "ltr",
+    "transitionProperty": "all",
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "animationName": "none",
+    "animationDuration": "0s"
+   },
+   "focus": false,
+   "icons": [],
+   "image": null
+  }
+ ],
+ "palette": {
+  "monochromatic/red": [
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)"
+  ],
+  "monochromatic/orange": [
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)"
+  ],
+  "monochromatic/amber": [
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)"
+  ],
+  "monochromatic/yellow": [
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  "monochromatic/lime": [
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  "monochromatic/green": [
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)"
+  ],
+  "monochromatic/emerald": [
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)"
+  ],
+  "monochromatic/teal": [
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)"
+  ],
+  "monochromatic/cyan": [
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)"
+  ],
+  "monochromatic/sky": [
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)"
+  ],
+  "monochromatic/blue": [
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   "rgb(82, 148, 255)"
+  ],
+  "monochromatic/indigo": [
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   "rgb(133, 141, 255)"
+  ],
+  "monochromatic/violet": [
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  "monochromatic/purple": [
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   "rgb(202, 122, 255)"
+  ],
+  "monochromatic/fuchsia": [
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  "monochromatic/pink": [
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   "rgb(252, 100, 171)"
+  ],
+  "monochromatic/rose": [
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   "rgb(255, 102, 120)"
+  ],
+  "duotone/red": [
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)"
+  ],
+  "duotone/orange": [
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)"
+  ],
+  "duotone/amber": [
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)"
+  ],
+  "duotone/yellow": [
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  "duotone/lime": [
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  "duotone/green": [
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)"
+  ],
+  "duotone/emerald": [
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)"
+  ],
+  "duotone/teal": [
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)"
+  ],
+  "duotone/cyan": [
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)"
+  ],
+  "duotone/sky": [
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)"
+  ],
+  "duotone/violet": [
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  "duotone/fuchsia": [
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  "duotone/rose": [
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   "rgb(255, 102, 120)"
+  ]
+ }
+}

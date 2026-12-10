@@ -1,0 +1,27 @@
+{
+  "focus": [
+    null,
+    "Search"
+  ],
+  "target": {
+    "tag": "BUTTON",
+    "slot": "button",
+    "role": null,
+    "label": null,
+    "text": "Search",
+    "x": 838,
+    "y": 474,
+    "w": 71.671875,
+    "h": 36,
+    "background": "rgb(82, 148, 255)",
+    "color": "oklch(0 0 0)",
+    "border": "0px",
+    "weight": "500",
+    "radius": "0px 5px 5px 0px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "transform": "none",
+    "translate": "none",
+    "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    "overflow": "visible"
+  }
+}

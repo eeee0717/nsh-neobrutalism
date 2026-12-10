@@ -1,0 +1,162 @@
+{
+ "basic": {
+  "open": {
+   "box": [
+    424,
+    358,
+    512,
+    184
+   ],
+   "text": "Are you absolutely sure?\n\nThis action cannot be undone. This will permanently delete your account and remove your data from our servers.\n\nCancel\nContinue",
+   "focus": null,
+   "controls": [
+    [
+     "Cancel",
+     [
+      720,
+      476,
+      802,
+      516
+     ]
+    ],
+    [
+     "Continue",
+     [
+      814,
+      476,
+      910,
+      516
+     ]
+    ]
+   ]
+  }
+ },
+ "small": {
+  "open": {
+   "box": [
+    488,
+    360,
+    384,
+    180
+   ],
+   "text": "Allow accessory to connect?\n\nDo you want to allow the USB accessory to connect to this device?\n\nDon't allow\nAllow",
+   "focus": null,
+   "controls": [
+    [
+     "Don't allow",
+     [
+      514,
+      478,
+      674,
+      514
+     ]
+    ],
+    [
+     "Allow",
+     [
+      686,
+      478,
+      846,
+      514
+     ]
+    ]
+   ]
+  }
+ },
+ "media": {
+  "open": {
+   "box": [
+    424,
+    340,
+    512,
+    220
+   ],
+   "text": "Share this project?\n\nAnyone with the link will be able to view and edit this project.\n\nCancel\nShare",
+   "focus": null,
+   "controls": [
+    [
+     "Cancel",
+     [
+      743,
+      494,
+      824,
+      534
+     ]
+    ],
+    [
+     "Share",
+     [
+      836,
+      494,
+      910,
+      534
+     ]
+    ]
+   ]
+  }
+ },
+ "sm-media": {
+  "open": {
+   "box": [
+    488,
+    332,
+    384,
+    236
+   ],
+   "text": "Allow accessory to connect?\n\nDo you want to allow the USB accessory to connect to this device?\n\nDon't allow\nAllow",
+   "focus": null,
+   "controls": [
+    [
+     "Don't allow",
+     [
+      514,
+      506,
+      674,
+      542
+     ]
+    ],
+    [
+     "Allow",
+     [
+      686,
+      506,
+      846,
+      542
+     ]
+    ]
+   ]
+  }
+ },
+ "destructive": {
+  "open": {
+   "box": [
+    488,
+    320,
+    384,
+    260
+   ],
+   "text": "Delete chat?\n\nThis will permanently delete this chat conversation. View Settings delete any memories saved during this chat.\n\nCancel\nDelete",
+   "focus": null,
+   "controls": [
+    [
+     "Cancel",
+     [
+      514,
+      514,
+      674,
+      554
+     ]
+    ],
+    [
+     "Delete",
+     [
+      686,
+      514,
+      846,
+      554
+     ]
+    ]
+   ]
+  }
+ }
+}

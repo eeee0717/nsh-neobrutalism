@@ -1,0 +1,104 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/radio-group",
+ "chrome": "158.0.8127.108",
+ "headings": [
+  "Default",
+  "Description",
+  "Choice Card",
+  "Fieldset",
+  "Disabled",
+  "Invalid"
+ ],
+ "gallery": [
+  {
+   "name": "default",
+   "state": "- radiogroup:\n  - radio \"Default\"\n  - text: Default\n  - radio \"Comfortable\" [checked]\n  - text: Comfortable\n  - radio \"Compact\"\n  - text: Compact"
+  },
+  {
+   "name": "description",
+   "state": "- radiogroup:\n  - group:\n    - radio \"Default\"\n    - text: Default\n    - paragraph: Standard spacing for most use cases.\n  - group:\n    - radio \"Comfortable\" [checked]\n    - text: Comfortable\n    - paragraph: More space between elements.\n  - group:\n    - radio \"Compact\"\n    - text: Compact\n    - paragraph: Minimal spacing for dense layouts."
+  },
+  {
+   "name": "choice-card",
+   "state": "- radiogroup:\n  - group:\n    - text: Plus\n    - paragraph: For individuals and small teams.\n    - radio \"Plus For individuals and small teams.\" [checked]\n  - group:\n    - text: Pro\n    - paragraph: For growing businesses.\n    - radio \"Pro For growing businesses.\"\n  - group:\n    - text: Enterprise\n    - paragraph: For large teams and enterprises.\n    - radio \"Enterprise For large teams and enterprises.\""
+  },
+  {
+   "name": "fieldset",
+   "state": "- group \"Subscription Plan\":\n  - text: Subscription Plan\n  - paragraph: Yearly and lifetime plans offer significant savings.\n  - radiogroup:\n    - group:\n      - radio \"Monthly ($9.99/month)\" [checked]\n      - text: Monthly ($9.99/month)\n    - group:\n      - radio \"Yearly ($99.99/year)\"\n      - text: Yearly ($99.99/year)\n    - group:\n      - radio \"Lifetime ($299.99)\"\n      - text: Lifetime ($299.99)"
+  },
+  {
+   "name": "disabled",
+   "state": "- radiogroup:\n  - group:\n    - radio \"Disabled\" [disabled]\n    - text: Disabled\n  - group:\n    - radio \"Option 2\" [checked]\n    - text: Option 2\n  - group:\n    - radio \"Option 3\"\n    - text: Option 3"
+  },
+  {
+   "name": "invalid",
+   "state": "- group \"Notification Preferences\":\n  - text: Notification Preferences\n  - paragraph: Choose how you want to receive notifications.\n  - radiogroup:\n    - group:\n      - radio \"Email only\" [checked]\n      - text: Email only\n    - group:\n      - radio \"SMS only\"\n      - text: SMS only\n    - group:\n      - radio \"Both Email & SMS\"\n      - text: Both Email & SMS"
+  }
+ ],
+ "control": {
+  "tag": "SPAN",
+  "slot": "radio-group-item",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 664.59375,
+  "y": 474,
+  "w": 16,
+  "h": 16,
+  "color": "rgb(0, 0, 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "rgb(0, 0, 0) none 3px",
+  "radius": "3.35544e+07px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "rgb(0, 0, 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "tab": [
+  "DIV",
+  "tabs-content",
+  null,
+  true
+ ],
+ "focused": {
+  "tag": "SPAN",
+  "slot": "radio-group-item",
+  "value": null,
+  "checked": "true",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 664.59375,
+  "y": 498,
+  "w": 16,
+  "h": 16,
+  "color": "rgb(0, 0, 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "rgb(0, 0, 0) none 3px",
+  "radius": "3.35544e+07px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "rgb(0, 0, 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "after": "- radiogroup:\n  - radio \"Default\"\n  - text: Default\n  - radio \"Comfortable\"\n  - text: Comfortable\n  - radio \"Compact\" [checked]\n  - text: Compact",
+ "rtlMethod": "dir=rtl on official preview wrapper; not provider override"
+}

@@ -1,0 +1,184 @@
+{
+  "page": "https://www.neobrutalism.dev/docs/button-group",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "BUTTON",
+        "slot": "button",
+        "role": null,
+        "label": null,
+        "text": "Archive",
+        "x": 597,
+        "y": 500,
+        "w": 85.859375,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px 0px 0px 5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "0px",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "Available for hire.The developer of this library is ava"
+      ],
+      "state": "- group:\n  - button \"Archive\"\n  - button \"Report\"\n  - button \"Snooze\""
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "BUTTON",
+        "slot": "button",
+        "role": null,
+        "label": null,
+        "text": "Archive",
+        "x": 597,
+        "y": 500,
+        "w": 85.859375,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px 0px 0px 5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "0px",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BUTTON",
+        null,
+        "Archive"
+      ],
+      "state": "- group:\n  - button \"Archive\"\n  - button \"Report\"\n  - button \"Snooze\""
+    },
+    {
+      "name": "held",
+      "target": {
+        "tag": "BUTTON",
+        "slot": "button",
+        "role": null,
+        "label": null,
+        "text": "Archive",
+        "x": 597,
+        "y": 500,
+        "w": 85.859375,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px 0px 0px 5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "0px",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BUTTON",
+        null,
+        "Archive"
+      ],
+      "state": "- group:\n  - button \"Archive\"\n  - button \"Report\"\n  - button \"Snooze\""
+    },
+    {
+      "name": "typed",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 528,
+        "y": 500,
+        "w": 344,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px 0px 0px 5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "0px",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - textbox \"Search...\": audit\n  - button \"Search\""
+    },
+    {
+      "name": "menu-open",
+      "target": {
+        "tag": "BUTTON",
+        "slot": "button",
+        "role": null,
+        "label": "More options",
+        "text": "",
+        "x": 742,
+        "y": 836,
+        "w": 40,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "0px 5px 5px 0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "0px",
+        "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "DisableUninstall"
+      ],
+      "state": "- menu \"More options\":\n  - menuitem \"Disable\"\n  - menuitem \"Uninstall\""
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "BUTTON",
+      "slot": "button",
+      "role": null,
+      "label": null,
+      "text": "Archive",
+      "x": 597,
+      "y": 500,
+      "w": 85.859375,
+      "h": 40,
+      "background": "oklch(1 0 0)",
+      "color": "oklch(0 0 0)",
+      "border": "2px",
+      "weight": "500",
+      "radius": "5px 0px 0px 5px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "transform": "none",
+      "translate": "none",
+      "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "runtime": "nsh 0.9.0 (24aaed6)",
+  "build": "app.daab64c40a.js",
+  "scope": "独立临时 app，只导入 nsh 和 nsh/base，无 Showcase、样式包、createDataTable 或 onRowPress。",
+  "replay": [
+    "将 App.tsx、nsh.json 和 hit-test.cjs 复制到独立临时目录。在这个目录运行 nsh package --target web。",
+    "在临时目录运行 python3 -m http.server 18876 --bind 127.0.0.1 --directory '.nsh/out/DataTable hit test'。",
+    "在可解析 playwright 的 Node 环境运行 node hit-test.cjs http://127.0.0.1:18876/ /absolute/path/to/existing-output-directory。也可用 PLAYWRIGHT_MODULE 指向已安装的 playwright-core；浏览器使用本机 Chrome。",
+    "逐步核对 observations.json 中的 geometry.hitStack、before/after.counters、checks 及同名截图；程序通过 page.mouse.click 屏幕坐标输入，没有 force 或 dispatchEvent。"
+  ],
+  "findings": {
+    "outside": "16×16 表外裸 Checkbox 点击后 control=true，Space 后回到 false。",
+    "body": "两行的 16×16 Checkbox 和两行的 Button 均先命中同一 418×158 的透明 role=button。按行坐标点击后 checks=1、2，表头 mixed、true。行内 Button 的 buttons=1、2。表体可转发按压。",
+    "header": "两次表头中心点击命中 16×16 指示器，headers=1、2；两行选中状态依次全 false、全 true。表头不在 body hit layer 内。",
+    "showcase": "对照上级目录 web-hit-test.json。Showcase 首、次行的顶层命中为 712×188 表体层，两行保持 false。其表头命中指示器，但勾选与摘要也未变化。裸表不能复现 Showcase 的选择失败。"
+  },
+  "crateSources": [
+    "nsh-base-0.9.0/src/data_table/view.rs:274–289：body、hit_layer、header 的绘制顺序。",
+    "nsh-base-0.9.0/src/data_table/view.rs:407–423,520–531：hit layer 从表头下方开始，对按压调用 press_with。",
+    "nsh-base-0.9.0/src/data_table/view.rs:1496–1507：注册可见自定义单元格的 ElementRef、行与列。",
+    "nsh-base-0.9.0/src/data_table/controller.rs:1612–1635：查找 custom cell，先调用 cell.press_at；若未消费，再走网格自身的 press_hit。",
+    "nsh-base-0.9.0/src/data_table/view.rs:2082–2084,2093–2118：header 单独构建 title_content，调用 render_header_cell。"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    502,
+    410,
+    256,
+    112
+   ],
+   "text": "Hover Card\n\nThis hover card appears on the top side of the trigger.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    834,
+    490,
+    256,
+    112
+   ],
+   "text": "Hover Card\n\nThis hover card appears on the right side of the trigger.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    582,
+    570,
+    256,
+    136
+   ],
+   "text": "Hover Card\n\nThis hover card appears on the bottom side of the trigger.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    270,
+    490,
+    256,
+    112
+   ],
+   "text": "Hover Card\n\nThis hover card appears on the left side of the trigger.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "basic": {
+  "open": {
+   "box": [
+    552,
+    467,
+    256,
+    156
+   ],
+   "text": "@nextjs\nThe React Framework – created and maintained by @vercel.\nJoined December 2021",
+   "focus": null,
+   "controls": []
+  }
+ }
+}

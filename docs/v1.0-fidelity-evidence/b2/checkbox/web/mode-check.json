@@ -1,0 +1,30 @@
+{
+ "afterEdit": [
+  null,
+  "true",
+  null,
+  "Accept terms and conditions (controlled)"
+ ],
+ "afterPalette": [
+  null,
+  "true",
+  null,
+  "Accept terms and conditions (controlled)"
+ ],
+ "afterRTL": [
+  null,
+  "false",
+  null,
+  "Accept terms and conditions (controlled)"
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 178,
+  "width": 506,
+  "height": 620
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "hover": {
+  "box": [
+   683.953125,
+   474,
+   72.09375,
+   40
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+ },
+ "pressed": {
+  "box": [
+   683.953125,
+   474,
+   72.09375,
+   40
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+ },
+ "rtlTrigger": {
+  "box": [
+   683.953125,
+   474,
+   72.09375,
+   40
+  ],
+  "direction": "rtl",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+ },
+ "rtlPopup": {
+  "box": [
+   608,
+   518,
+   224,
+   480
+  ],
+  "direction": "rtl",
+  "bg": "rgb(220, 235, 254)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "0.15s enter",
+  "transition": "all"
+ },
+ "rtlSub": {
+  "box": [
+   826,
+   756,
+   128,
+   130
+  ],
+  "direction": "rtl",
+  "bg": "rgb(220, 235, 254)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "0.15s enter",
+  "transition": "all"
+ }
+}

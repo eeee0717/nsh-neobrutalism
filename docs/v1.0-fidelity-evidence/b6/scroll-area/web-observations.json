@@ -1,0 +1,417 @@
+{
+  "url": "http://127.0.0.1:18765/",
+  "observations": {
+    "vertical": {
+      "before": [
+        {
+          "text": "v0.3.0-alpha.1 — Core Primitives\nv0.3.0-alpha.2 — Toggle & ToggleGroup\nv0.3.0-alpha.3 — In",
+          "x": 490,
+          "y": 276,
+          "w": 448,
+          "h": 240,
+          "scroll": [
+            0,
+            0,
+            448,
+            448,
+            240,
+            240
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      "after": [
+        {
+          "text": "v0.3.0-alpha.1 — Core Primitives\nv0.3.0-alpha.2 — Toggle & ToggleGroup\nv0.3.0-alpha.3 — In",
+          "x": 490,
+          "y": 276,
+          "w": 448,
+          "h": 240,
+          "scroll": [
+            0,
+            0,
+            448,
+            448,
+            240,
+            240
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      "detail": "Vertical ScrollArea\nLinked Neobrutalism ScrollBar over nsh Scroll with >= 4px inner clearance so shadowed cards never clip.\nScroll offset Y: 310px\nv0.3.0-alpha.1 — Core Primitives\nv0.3.0-alpha.2 — Toggle & ToggleGroup\nv0.3.0-alpha.3 — InputOTP & Calendar\nv0.3.0-alpha.4 — Combobox & Command\nv0.3.0-alpha.5 — ButtonGroup & InputGroup\nv0.3.0-alpha.6 — Carousel & Sidebar\nv0.3.0-alpha.7 — ScrollArea & ScrollBar\nv0.3.0-alpha.8 — Resizable Split Panes\nv0.3.0-beta.1 — Accessibility Audit\nv0.3.0-beta.2 — macOS Snapshot Review\nHorizontal ScrollArea\nHorizontal ScrollArea with bottom-docked ScrollBar and unclipped 4px shadowed gallery cards.\nScroll offset X: 0px\nStudio A\nBrutalist Grid\nStudio B\nOffset Shadow\nStudio C\nHard Border\nStudio D\nMonochrome\nStudio E\nDuotone Mint"
+    },
+    "horizontal": {
+      "before": [
+        {
+          "text": "Studio A\nBrutalist Grid\nStudio B\nOffset Shadow\nStudio C\nHard Border\nStudio D\nMonochrome\nSt",
+          "x": 490,
+          "y": 684,
+          "w": 512,
+          "h": 160,
+          "scroll": [
+            0,
+            0,
+            512,
+            512,
+            160,
+            160
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      "after": [
+        {
+          "text": "Studio A\nBrutalist Grid\nStudio B\nOffset Shadow\nStudio C\nHard Border\nStudio D\nMonochrome\nSt",
+          "x": 490,
+          "y": 684,
+          "w": 512,
+          "h": 160,
+          "scroll": [
+            0,
+            0,
+            512,
+            512,
+            160,
+            160
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      "detail": "Vertical ScrollArea\nLinked Neobrutalism ScrollBar over nsh Scroll with >= 4px inner clearance so shadowed cards never clip.\nScroll offset Y: 310px\nv0.3.0-alpha.1 — Core Primitives\nv0.3.0-alpha.2 — Toggle & ToggleGroup\nv0.3.0-alpha.3 — InputOTP & Calendar\nv0.3.0-alpha.4 — Combobox & Command\nv0.3.0-alpha.5 — ButtonGroup & InputGroup\nv0.3.0-alpha.6 — Carousel & Sidebar\nv0.3.0-alpha.7 — ScrollArea & ScrollBar\nv0.3.0-alpha.8 — Resizable Split Panes\nv0.3.0-beta.1 — Accessibility Audit\nv0.3.0-beta.2 — macOS Snapshot Review\nHorizontal ScrollArea\nHorizontal ScrollArea with bottom-docked ScrollBar and unclipped 4px shadowed gallery cards.\nScroll offset X: 436px\nStudio A\nBrutalist Grid\nStudio B\nOffset Shadow\nStudio C\nHard Border\nStudio D\nMonochrome\nStudio E\nDuotone Mint"
+    },
+    "30 palettes": [
+      [
+        "Palette: monochromatic / red",
+        {
+          "rgb(255, 224, 224)": 4,
+          "rgb(255, 97, 100)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / orange",
+        {
+          "rgb(255, 237, 214)": 4,
+          "rgb(255, 122, 5)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / amber",
+        {
+          "rgb(254, 243, 200)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / yellow",
+        {
+          "rgb(253, 247, 196)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / lime",
+        {
+          "rgb(231, 247, 207)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / green",
+        {
+          "rgb(222, 252, 233)": 4,
+          "rgb(5, 225, 122)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / emerald",
+        {
+          "rgb(208, 251, 234)": 4,
+          "rgb(0, 214, 150)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / teal",
+        {
+          "rgb(204, 250, 242)": 4,
+          "rgb(0, 214, 189)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / cyan",
+        {
+          "rgb(205, 246, 254)": 4,
+          "rgb(0, 200, 240)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / sky",
+        {
+          "rgb(221, 239, 253)": 4,
+          "rgb(0, 153, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / blue",
+        {
+          "rgb(220, 235, 254)": 4,
+          "rgb(82, 148, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / indigo",
+        {
+          "rgb(224, 226, 255)": 4,
+          "rgb(133, 141, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / violet",
+        {
+          "rgb(238, 230, 254)": 4,
+          "rgb(169, 133, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / purple",
+        {
+          "rgb(242, 230, 255)": 4,
+          "rgb(202, 122, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / fuchsia",
+        {
+          "rgb(251, 230, 255)": 4,
+          "rgb(233, 107, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / pink",
+        {
+          "rgb(252, 233, 243)": 4,
+          "rgb(252, 100, 171)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: monochromatic / rose",
+        {
+          "rgb(255, 224, 227)": 4,
+          "rgb(255, 102, 120)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / red",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 97, 100)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / orange",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 122, 5)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / amber",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / yellow",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / lime",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / green",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(5, 225, 122)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / emerald",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(0, 214, 150)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / teal",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(0, 214, 189)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / cyan",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(0, 200, 240)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / sky",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(0, 153, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / violet",
+        {
+          "rgb(153, 255, 224)": 4,
+          "rgb(169, 133, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / fuchsia",
+        {
+          "rgb(255, 236, 153)": 4,
+          "rgb(233, 107, 255)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ],
+      [
+        "Palette: duotone / rose",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 102, 120)": 12,
+          "rgb(255, 255, 255)": 12
+        }
+      ]
+    ],
+    "rtl": {
+      "label": "RTL: On",
+      "direction": "ltr"
+    }
+  },
+  "files": [
+    "web-default.png",
+    "web-vertical-start.png",
+    "web-vertical-end.png",
+    "web-horizontal-start.png",
+    "web-horizontal-end.png",
+    "web-palette.png",
+    "web-rtl.png"
+  ],
+  "errors": []
+}

@@ -1,0 +1,554 @@
+{
+ "url": "http://127.0.0.1:18765/",
+ "chrome": "158.0.8127.108",
+ "viewport": {
+  "width": 1440,
+  "height": 1150
+ },
+ "a11y": "- text: Checkbox States Uncontrolled, controlled, indeterminate tri-state, disabled, and invalid styling.\n- checkbox \"Remember my preferences (uncontrolled)\" [checked]\n- checkbox \"Accept terms and conditions (controlled)\"\n- text: \"Terms accepted: No\"\n- checkbox \"Disabled checked option\" [checked] [disabled]\n- checkbox \"Required field with invalid accent\" [invalid]\n- checkbox \"Custom Lucide Chrome Icon override\" [checked]\n- text: Indeterminate Select-All Reports \"mixed\" to assistive technologies when partially selected.\n- checkbox \"Select all notifications\" [checked=mixed]\n- checkbox \"Product updates\" [checked]\n- checkbox \"Security alerts\"\n- checkbox \"Weekly digest\" [checked]\n- button \"Reset Selection\"",
+ "control": {
+  "tag": "DIV",
+  "slot": "demo-cb-controlled",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 490,
+  "y": 280,
+  "w": 716,
+  "h": 20,
+  "color": "rgb(28, 28, 30)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(28, 28, 30)",
+  "outline": "rgb(28, 28, 30) none 3px",
+  "radius": "0px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "400",
+  "font": "Times",
+  "fontSize": "16px",
+  "placeholder": "rgb(28, 28, 30)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "parts": [
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 466,
+   "y": 248,
+   "w": 764,
+   "h": 176,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": "demo-cb-controlled",
+   "value": null,
+   "checked": "false",
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 280,
+   "w": 716,
+   "h": 20,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 282,
+   "w": 16,
+   "h": 16,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgb(255, 255, 255)",
+   "border": "0px none rgb(28, 28, 30)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "5px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 490,
+   "y": 282,
+   "w": 16,
+   "h": 16,
+   "color": "rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "2px solid rgb(0, 0, 0)",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "radius": "5px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(28, 28, 30)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "DIV",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 514,
+   "y": 280,
+   "w": 271,
+   "h": 20,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "400",
+   "font": "Times",
+   "fontSize": "16px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "normal",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  },
+  {
+   "tag": "SPAN",
+   "slot": null,
+   "value": null,
+   "checked": null,
+   "selected": null,
+   "disabled": null,
+   "invalid": null,
+   "x": 514,
+   "y": 280.5,
+   "w": 270.5,
+   "h": 20,
+   "color": "rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "radius": "0px",
+   "shadow": "none",
+   "opacity": "1",
+   "weight": "500",
+   "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "fontSize": "14px",
+   "placeholder": "rgb(0, 0, 0)",
+   "line": "20px",
+   "padding": "0px",
+   "transition": "all",
+   "animation": "none",
+   "resize": "none"
+  }
+ ],
+ "tab": [
+  "DIV",
+  "checkbox",
+  null,
+  true
+ ],
+ "after": "- text: Checkbox States Uncontrolled, controlled, indeterminate tri-state, disabled, and invalid styling.\n- checkbox \"Remember my preferences (uncontrolled)\" [checked]\n- checkbox \"Accept terms and conditions (controlled)\" [checked]\n- text: \"Terms accepted: Yes\"\n- checkbox \"Disabled checked option\" [checked] [disabled]\n- checkbox \"Required field with invalid accent\" [invalid]\n- checkbox \"Custom Lucide Chrome Icon override\" [checked]\n- text: Indeterminate Select-All Reports \"mixed\" to assistive technologies when partially selected.\n- checkbox \"Select all notifications\" [checked]\n- checkbox \"Product updates\" [checked]\n- checkbox \"Security alerts\" [checked]\n- checkbox \"Weekly digest\" [checked]\n- button \"Reset Selection\"",
+ "palettes": [
+  [
+   "monochromatic",
+   "red",
+   "Palette: monochromatic / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(255, 224, 224)": 2,
+    "rgb(255, 97, 100)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "Palette: monochromatic / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(255, 237, 214)": 2,
+    "rgb(255, 122, 5)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "Palette: monochromatic / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(254, 243, 200)": 2,
+    "rgb(255, 191, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "Palette: monochromatic / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(253, 247, 196)": 2,
+    "rgb(250, 204, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "Palette: monochromatic / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(231, 247, 207)": 2,
+    "rgb(138, 230, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "green",
+   "Palette: monochromatic / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(222, 252, 233)": 2,
+    "rgb(5, 225, 122)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "Palette: monochromatic / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(208, 251, 234)": 2,
+    "rgb(0, 214, 150)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "Palette: monochromatic / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(204, 250, 242)": 2,
+    "rgb(0, 214, 189)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "Palette: monochromatic / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(205, 246, 254)": 2,
+    "rgb(0, 200, 240)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "Palette: monochromatic / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(221, 239, 253)": 2,
+    "rgb(0, 153, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "Palette: monochromatic / blue",
+   "rgb(82, 148, 255)",
+   {
+    "rgb(220, 235, 254)": 2,
+    "rgb(82, 148, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "Palette: monochromatic / indigo",
+   "rgb(133, 141, 255)",
+   {
+    "rgb(224, 226, 255)": 2,
+    "rgb(133, 141, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "Palette: monochromatic / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(238, 230, 254)": 2,
+    "rgb(169, 133, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "Palette: monochromatic / purple",
+   "rgb(202, 122, 255)",
+   {
+    "rgb(242, 230, 255)": 2,
+    "rgb(202, 122, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "Palette: monochromatic / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(251, 230, 255)": 2,
+    "rgb(233, 107, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "Palette: monochromatic / pink",
+   "rgb(252, 100, 171)",
+   {
+    "rgb(252, 233, 243)": 2,
+    "rgb(252, 100, 171)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "Palette: monochromatic / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(255, 224, 227)": 2,
+    "rgb(255, 102, 120)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "red",
+   "Palette: duotone / red",
+   "rgb(255, 97, 100)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 97, 100)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "orange",
+   "Palette: duotone / orange",
+   "rgb(255, 122, 5)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(255, 122, 5)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "amber",
+   "Palette: duotone / amber",
+   "rgb(255, 191, 0)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(255, 191, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "yellow",
+   "Palette: duotone / yellow",
+   "rgb(250, 204, 0)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(250, 204, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "lime",
+   "Palette: duotone / lime",
+   "rgb(138, 230, 0)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(138, 230, 0)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "green",
+   "Palette: duotone / green",
+   "rgb(5, 225, 122)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(5, 225, 122)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "emerald",
+   "Palette: duotone / emerald",
+   "rgb(0, 214, 150)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 214, 150)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "teal",
+   "Palette: duotone / teal",
+   "rgb(0, 214, 189)",
+   {
+    "rgb(153, 214, 255)": 2,
+    "rgb(0, 214, 189)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "cyan",
+   "Palette: duotone / cyan",
+   "rgb(0, 200, 240)",
+   {
+    "rgb(255, 201, 153)": 2,
+    "rgb(0, 200, 240)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "sky",
+   "Palette: duotone / sky",
+   "rgb(0, 153, 255)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(0, 153, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "violet",
+   "Palette: duotone / violet",
+   "rgb(169, 133, 255)",
+   {
+    "rgb(153, 255, 224)": 2,
+    "rgb(169, 133, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "Palette: duotone / fuchsia",
+   "rgb(233, 107, 255)",
+   {
+    "rgb(255, 236, 153)": 2,
+    "rgb(233, 107, 255)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ],
+  [
+   "duotone",
+   "rose",
+   "Palette: duotone / rose",
+   "rgb(255, 102, 120)",
+   {
+    "rgb(153, 160, 255)": 2,
+    "rgb(255, 102, 120)": 8,
+    "rgb(255, 255, 255)": 2
+   }
+  ]
+ ],
+ "rtl": "- text: Checkbox States Uncontrolled, controlled, indeterminate tri-state, disabled, and invalid styling .\n- checkbox \"Remember my preferences (uncontrolled)\" [checked]\n- checkbox \"Accept terms and conditions (controlled)\"\n- text: \"Terms accepted: No\"\n- checkbox \"Disabled checked option\" [checked] [disabled]\n- checkbox \"Required field with invalid accent\" [invalid]\n- checkbox \"Custom Lucide Chrome Icon override\" [checked]\n- text: Indeterminate Select-All Reports \"mixed\" to assistive technologies when partially selected .\n- checkbox \"Select all notifications\" [checked=mixed]\n- checkbox \"Product updates\" [checked]\n- checkbox \"Security alerts\"\n- checkbox \"Weekly digest\" [checked]\n- button \"Reset Selection\""
+}

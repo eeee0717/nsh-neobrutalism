@@ -1,0 +1,149 @@
+{
+  "page": "http://127.0.0.1:18765/",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "A",
+        "role": "link",
+        "label": null,
+        "text": "Docs",
+        "x": 490,
+        "y": 298,
+        "w": 42,
+        "h": 24,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Default Breadcrumb with Ellipsis Navigation landmark trail with interactive nsh/base Link items, collapsed ellipsis, and bold current-page indicator. Active destination: /docs/components/breadcrumb\"\n- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Docs\":\n        - /url: /docs\n    - listitem\n    - listitem:\n      - link \"Components\":\n        - /url: /docs/components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "A",
+        "role": "link",
+        "label": null,
+        "text": "Docs",
+        "x": 490,
+        "y": 298,
+        "w": 42,
+        "h": 24,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "Docs"
+      ],
+      "state": "- text: \"Default Breadcrumb with Ellipsis Navigation landmark trail with interactive nsh/base Link items, collapsed ellipsis, and bold current-page indicator. Active destination: /docs/components/breadcrumb\"\n- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Docs\":\n        - /url: /docs\n    - listitem\n    - listitem:\n      - link \"Components\":\n        - /url: /docs/components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    },
+    {
+      "name": "activated",
+      "target": {
+        "tag": "A",
+        "role": "link",
+        "label": null,
+        "text": "Docs",
+        "x": 490,
+        "y": 298,
+        "w": 42,
+        "h": 24,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "A",
+        null,
+        "Docs"
+      ],
+      "state": "- text: \"Default Breadcrumb with Ellipsis Navigation landmark trail with interactive nsh/base Link items, collapsed ellipsis, and bold current-page indicator. Active destination: /docs\"\n- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Docs\":\n        - /url: /docs\n    - listitem\n    - listitem:\n      - link \"Components\":\n        - /url: /docs/components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    },
+    {
+      "name": "rtl",
+      "target": {
+        "tag": "DIV",
+        "role": "switch",
+        "label": "Toggle RTL layout",
+        "text": "RTL: On",
+        "x": 1320,
+        "y": 20,
+        "w": 92,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Default Breadcrumb with Ellipsis Navigation landmark trail with interactive nsh/base Link items, collapsed ellipsis, and bold current-page indicator . Active destination: /docs/components/breadcrumb\"\n- navigation \"breadcrumb\":\n  - list:\n    - listitem:\n      - link \"Docs\":\n        - /url: /docs\n    - listitem\n    - listitem:\n      - link \"Components\":\n        - /url: /docs/components\n    - listitem:\n      - link \"Breadcrumb\" [disabled]"
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "A",
+      "role": "link",
+      "label": null,
+      "text": "Docs",
+      "x": 490,
+      "y": 298,
+      "w": 42,
+      "h": 24,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(28, 28, 30)",
+      "border": "0px",
+      "weight": "400",
+      "radius": "5px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

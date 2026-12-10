@@ -1,0 +1,1129 @@
+{
+ "chrome": [
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(82, 148, 255)",
+   "size": [
+    490,
+    300,
+    512,
+    402
+   ],
+   "label": "Quick ActionsFilesCreat"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    302,
+    508,
+    30
+   ],
+   "label": "Quick Actions"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(220, 235, 254)",
+   "size": [
+    492,
+    302,
+    508,
+    30
+   ],
+   "label": "Quick Actions"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    302,
+    508,
+    30
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    504,
+    308,
+    484,
+    16
+   ],
+   "label": "Quick Actions"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset, rgb(0, 0, 0) 0px 0px 0px 4px inset",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(255, 255, 255)",
+   "size": [
+    492,
+    332,
+    508,
+    50
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    332,
+    508,
+    50
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    504,
+    348,
+    16,
+    16
+   ],
+   "label": ""
+  },
+  {
+   "role": "img",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    504,
+    348,
+    16,
+    16
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    528,
+    340,
+    460,
+    32
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "INPUT",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    528,
+    340,
+    460,
+    32
+   ],
+   "label": "Workspace commands"
+  },
+  {
+   "role": "listbox",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    382,
+    508,
+    288
+   ],
+   "label": "Workspace commands"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    382,
+    508,
+    316
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    388,
+    496,
+    304
+   ],
+   "label": "FilesCreate New File⌘NO"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    388,
+    496,
+    28
+   ],
+   "label": "Files"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    508,
+    394,
+    476,
+    16
+   ],
+   "label": "Files"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    416,
+    496,
+    40
+   ],
+   "label": "Create New File⌘N"
+  },
+  {
+   "role": "option",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    416,
+    496,
+    40
+   ],
+   "label": "Create New File"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgba(0, 0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    416,
+    496,
+    40
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    426,
+    472,
+    20
+   ],
+   "label": "Create New File⌘N"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    426,
+    472,
+    20
+   ],
+   "label": "Create New File⌘N"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    426,
+    472,
+    20
+   ],
+   "label": "Create New File⌘N"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    426,
+    443,
+    20
+   ],
+   "label": "Create New File"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    428,
+    21,
+    16
+   ],
+   "label": "⌘N"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    428,
+    21,
+    16
+   ],
+   "label": "⌘N"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    456,
+    496,
+    40
+   ],
+   "label": "Open Terminal⌘J"
+  },
+  {
+   "role": "option",
+   "tag": "DIV",
+   "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset, rgb(0, 0, 0) 0px 0px 0px 4px inset",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(255, 255, 255)",
+   "size": [
+    498,
+    456,
+    496,
+    40
+   ],
+   "label": "Open Terminal"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    456,
+    496,
+    40
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    466,
+    472,
+    20
+   ],
+   "label": "Open Terminal⌘J"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    466,
+    472,
+    20
+   ],
+   "label": "Open Terminal⌘J"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    466,
+    472,
+    20
+   ],
+   "label": "Open Terminal⌘J"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    466,
+    443,
+    20
+   ],
+   "label": "Open Terminal"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    468,
+    21,
+    16
+   ],
+   "label": "⌘J"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    468,
+    21,
+    16
+   ],
+   "label": "⌘J"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    496,
+    496,
+    10
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(0, 0, 0)",
+   "size": [
+    498,
+    500,
+    496,
+    2
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    506,
+    496,
+    28
+   ],
+   "label": "Actions"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    508,
+    512,
+    476,
+    16
+   ],
+   "label": "Actions"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    534,
+    496,
+    40
+   ],
+   "label": "Deploy Production (Lock"
+  },
+  {
+   "role": "option",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    534,
+    496,
+    40
+   ],
+   "label": "Deploy Production (Locked)"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgba(0, 0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    534,
+    496,
+    40
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    544,
+    472,
+    20
+   ],
+   "label": "Deploy Production (Lock"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    544,
+    472,
+    20
+   ],
+   "label": "Deploy Production (Lock"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    544,
+    472,
+    20
+   ],
+   "label": "Deploy Production (Lock"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    544,
+    464,
+    20
+   ],
+   "label": "Deploy Production (Locked)"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    982,
+    554,
+    0,
+    0
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    574,
+    496,
+    10
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(0, 0, 0)",
+   "size": [
+    498,
+    578,
+    496,
+    2
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    584,
+    496,
+    28
+   ],
+   "label": "Preferences"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    508,
+    590,
+    476,
+    16
+   ],
+   "label": "Preferences"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    612,
+    496,
+    40
+   ],
+   "label": "Theme: Neobrutalist Blu"
+  },
+  {
+   "role": "option",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    612,
+    496,
+    40
+   ],
+   "label": "Theme: Neobrutalist Blue"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgba(0, 0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    612,
+    496,
+    40
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    622,
+    472,
+    20
+   ],
+   "label": "Theme: Neobrutalist Blu"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    622,
+    472,
+    20
+   ],
+   "label": "Theme: Neobrutalist Blu"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    622,
+    472,
+    20
+   ],
+   "label": "Theme: Neobrutalist Blu"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    622,
+    450,
+    20
+   ],
+   "label": "Theme: Neobrutalist Blue"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    968,
+    625,
+    14,
+    14
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    968,
+    625,
+    14,
+    14
+   ],
+   "label": ""
+  },
+  {
+   "role": "img",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    968,
+    625,
+    14,
+    14
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    652,
+    496,
+    40
+   ],
+   "label": "Workspace Settings⌘,"
+  },
+  {
+   "role": "option",
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    652,
+    496,
+    40
+   ],
+   "label": "Workspace Settings"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgba(0, 0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    498,
+    652,
+    496,
+    40
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    662,
+    472,
+    20
+   ],
+   "label": "Workspace Settings⌘,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    662,
+    472,
+    20
+   ],
+   "label": "Workspace Settings⌘,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    662,
+    472,
+    20
+   ],
+   "label": "Workspace Settings⌘,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    510,
+    662,
+    443,
+    20
+   ],
+   "label": "Workspace Settings"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    664,
+    21,
+    16
+   ],
+   "label": "⌘,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    961,
+    664,
+    21,
+    16
+   ],
+   "label": "⌘,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    670,
+    508,
+    30
+   ],
+   "label": "Use arrows to navigate,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "0px none rgb(28, 28, 30)",
+   "background": "rgb(220, 235, 254)",
+   "size": [
+    492,
+    670,
+    508,
+    30
+   ],
+   "label": "Use arrows to navigate,"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    492,
+    670,
+    508,
+    30
+   ],
+   "label": ""
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    504,
+    678,
+    208,
+    16
+   ],
+   "label": "Use arrows to navigate, Enter to run"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(0, 0, 0) none 3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    962,
+    678,
+    26,
+    16
+   ],
+   "label": "Esc"
+  },
+  {
+   "role": null,
+   "tag": "DIV",
+   "shadow": "none",
+   "outline": "rgb(28, 28, 30) none 3px",
+   "border": "2px solid rgb(0, 0, 0)",
+   "background": "rgba(0, 0, 0, 0)",
+   "size": [
+    490,
+    300,
+    512,
+    402
+   ],
+   "label": ""
+  }
+ ]
+}

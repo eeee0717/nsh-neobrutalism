@@ -1,0 +1,40 @@
+{
+ "left": {
+  "held": {
+   "x": 1024,
+   "y": 802,
+   "width": 320,
+   "height": 82
+  },
+  "remaining": 1
+ },
+ "right": {
+  "held": {
+   "x": 1184,
+   "y": 802,
+   "width": 320,
+   "height": 82
+  },
+  "remaining": 0
+ },
+ "up": {
+  "held": {
+   "x": 1024,
+   "y": 802,
+   "width": 320,
+   "height": 82
+  },
+  "remaining": 1
+ },
+ "down": {
+  "held": {
+   "x": 1024,
+   "y": 802,
+   "width": 320,
+   "height": 82
+  },
+  "remaining": 1
+ },
+ "hover5700": 1,
+ "leave6300": 0
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-10",
+  "localCommit": "0bf2076436164be8c4358fba93f7e0f3bc4595a7",
+  "upstreamCommit": "d9bc68914485a1d7761c7c48a7d10c23844e8468",
+  "browser": "Google Chrome 158.0.8127.108",
+  "origins": [
+    "https://www.neobrutalism.dev/docs/<slug>",
+    "http://127.0.0.1:18765/"
+  ],
+  "browserProcedure": "独立 headless Chromium/Playwright、新建上下文，浅色，DPR 1，正常动效，1440×1000；另测 Calendar 850/768/620×980。up/local 图片为浏览器截图或原像素裁图；compare 为原图拼接。",
+  "nativeProcedure": "macos-contact.png 为该 slug 的全部原生测试 PNG 缩略接触表，下面列出原图哈希。用户负责运行 make test-macos，最终日志记载 139/139。",
+  "paletteProcedure": "本地从 Showcase 配色器逐项点击 2×15 个色板，核对按钮回显，并读取 demo 子树背景和文字色直方图；点击返回时和 +180 ms 各一次。浮层 portal 不在该遍历内。原版文档预览没有内嵌配色器，up-extra.json 在网页内按 src/components/app/styling-customizer.tsx:64 同样的方式应用 src/data/colors.ts 的 30 套 CSS 变量并采样即时/+200 ms 样式。原版为 doc 根 dir=rtl，本地为点击 Showcase RTL 开关。这两个方法不同，不能排除点击与首次采样之间的单帧闪烁。色表的有效性不是各状态 30× 全排列认证。",
+  "motionProcedure": "*-measurements.json 的 motion 逐 requestAnimationFrame 读取目标几何、透明度、变换和运行中动画。只有时间的行为目标未挂载。帧受调度影响；以源码及真实动画轨迹联合判断。*states.json 另记部分 CSS timing 和焦点/按压及方向信息。原生静态图不证明原生动画曲线。",
+  "originalPaths": "报告中 U = /tmp/neobrutalism-components/src/components/ui，E = /tmp/neobrutalism-components/src/examples/ui，L = 本仓 src/components，D = examples/showcase/demos。原版 CSS 基线 src/styling/globals.css:10-34、44-52、65-71；本仓 src/theme.ts:497-517。",
+  "macosSourceSha256": {
+    "accordion": {
+      "examples/showcase/.test-shots/macos/accordion/default.png": "99b16c5f4b42e8d4028469d09a07056b4c90afbb4338703640864760f49975f5",
+      "examples/showcase/.test-shots/macos/accordion/focus-visible.png": "4c2a0b1879a27c2c0cd3cda824aebeaca064f37c45bd816dff3accfe19a9bbb1",
+      "examples/showcase/.test-shots/macos/accordion/multiple-open.png": "0d3c5cfd3b53d238dd1ef00754293591e17cff38925f9caf92b32d95c58f2fc1",
+      "examples/showcase/.test-shots/macos/accordion/palette-emerald.png": "505dcccf02b5a2c3d849316182e7b77df717b9d3090508a657c5f69fb27937b3"
+    },
+    "calendar": {
+      "examples/showcase/.test-shots/macos/calendar/default.png": "c393cdea4a452ceb1d6d0215d2d02c6a7536dad55fbd876180dc2284a50570d4",
+      "examples/showcase/.test-shots/macos/calendar/focus-visible.png": "522d4c9735fe3527ec486022eeb912f71c363d2a562f1b56647117d6fbca6a0c",
+      "examples/showcase/.test-shots/macos/calendar/month-view.png": "c11f18b7eefac6f0f1a42a30a1af09e6fe8a89d6580170733974c7281609597d",
+      "examples/showcase/.test-shots/macos/calendar/palette-emerald.png": "e90bd6eba34a93454a67a74a21b7e4fb7773622c1fc532f7eae6b275c6005369",
+      "examples/showcase/.test-shots/macos/calendar/range-complete.png": "054158e93c26f0ab6d047770d53ead79e7952ec5dc6ff8c919854c32b04ded00",
+      "examples/showcase/.test-shots/macos/calendar/range-start.png": "7e82719dcfab4cb226beac6c49d98eeed8b6ac0fab4fffdd998e17ff8dfbe8f6",
+      "examples/showcase/.test-shots/macos/calendar/year-view.png": "6dcc0bbf8629fd7b6a89be564a3449d5d1a82eb41928fcca8c36c74dad640246"
+    },
+    "collapsible": {
+      "examples/showcase/.test-shots/macos/collapsible/default.png": "930639ec50d5395cfdd3444845fe245934c72d28a6cc62ce8c2725d6e0242207",
+      "examples/showcase/.test-shots/macos/collapsible/expanded.png": "bcaec00d0b30dd75e5d06783993b527027576a6e709ac9d3ce8b5a3ee52c0329",
+      "examples/showcase/.test-shots/macos/collapsible/focus-visible.png": "3ed92c6fdc5bda5fa535517bb2a4d03205ea16a6f9a2776e60a136056aa999e0",
+      "examples/showcase/.test-shots/macos/collapsible/palette-violet.png": "f6a86b489301977111071a8403396fffa978dc34d47e4240cdb1e79db7c742ad"
+    },
+    "combobox": {
+      "examples/showcase/.test-shots/macos/combobox/default.png": "8efc0b7a9eb9db0909d63bd0027244371279be115f150093824d4e7fbc65f9d8",
+      "examples/showcase/.test-shots/macos/combobox/focus-visible.png": "7035c97f6f3a8fe99c6a5f02618285cb3da97c56c9dc89fb5a9f88056f6841fe",
+      "examples/showcase/.test-shots/macos/combobox/multiple-open.png": "704048216b9016f1c9adf18dd2b42e8356a4c7e849b96908031e4ddb4b829a94",
+      "examples/showcase/.test-shots/macos/combobox/open-popup.png": "5f60a0ad330060e5a51be39370682d0bfa5fdd360a41b0d1756cb9da1170d2d8",
+      "examples/showcase/.test-shots/macos/combobox/open-selected.png": "4d8055011ee0b9b4905ef2cf1f9ee772d91baa444ed2c402bbae7c54d0606cbf",
+      "examples/showcase/.test-shots/macos/combobox/palette-emerald.png": "d00369f8f5af1b4ad2d011593e1def4048ceb3ab7fa28b0fb09576c61a337ccb"
+    },
+    "command": {
+      "examples/showcase/.test-shots/macos/command/default.png": "d6756c6e1cfd881f92d4a4bc0333c568929e8243dd2710e85c0d753adc35b54d",
+      "examples/showcase/.test-shots/macos/command/dialog-open.png": "04f5f0ef9e2ab91baca3526b36e47e40e4533cf226a2f0a100699baa227bb7a5",
+      "examples/showcase/.test-shots/macos/command/palette-emerald.png": "d3c3f43ee803d1e19f868484b9fddfa78973dfeeb6a8e784a8d02feb110ec7b2"
+    },
+    "context-menu": {
+      "examples/showcase/.test-shots/macos/context-menu/controlled-open.png": "204739371e1906c573f37fc47a79357940950acea8e928ad3fc966cc7b288ecd",
+      "examples/showcase/.test-shots/macos/context-menu/open-choices.png": "5fbf6b3c8218e4a03b695fa9f068a049bdb210dcb706c6b07e4036a83375a573",
+      "examples/showcase/.test-shots/macos/context-menu/open-right-click.png": "1f4343c888da58a36c360cc4609b511ba3f42025dd4272eb765819e904c8c3f2",
+      "examples/showcase/.test-shots/macos/context-menu/open-submenu.png": "f14dce16f173c2391bd4bdd6821deec6ed8641e33b570eb86fad41c1c9317400",
+      "examples/showcase/.test-shots/macos/context-menu/palette-emerald.png": "451c20d6f2dddb4aba24b132bf160140520923fad236b2f8829300e79fa1e014"
+    },
+    "dropdown-menu": {
+      "examples/showcase/.test-shots/macos/dropdown-menu/keyboard-focus.png": "a4f2549d6ab7f757c4915685eaab63803ad34bc870981f4a4fc0372c0f043f48",
+      "examples/showcase/.test-shots/macos/dropdown-menu/open-basic.png": "d9793782b578d6feadd28cbc67a4a2a6f3d7d53b1cde6b2e080812256277102e",
+      "examples/showcase/.test-shots/macos/dropdown-menu/open-choices.png": "26d168e7f5e6b35da91852e9bd91c83d8663105baff143dd69b86c35df4fad78",
+      "examples/showcase/.test-shots/macos/dropdown-menu/open-submenu.png": "dafa4505465bec6b1d5565c4250af9495f5fac2bc2e21a6eff0bdfacc428122b",
+      "examples/showcase/.test-shots/macos/dropdown-menu/palette-emerald.png": "e23fb371a7d2dca825cdf28b7b16db53d1ba13064926105816f20a19f3d82bca"
+    },
+    "spinner": {
+      "examples/showcase/.test-shots/macos/spinner/default.png": "32fa823c631fd28259ac3cebc187e012c4105129839a813b1e2f7d2e55c00449",
+      "examples/showcase/.test-shots/macos/spinner/palette-emerald.png": "c86285b3f721a98b56c99823aece0be12727a4be1fa84d876337d5756e027cd3"
+    }
+  }
+}

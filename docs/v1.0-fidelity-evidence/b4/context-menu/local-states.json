@@ -1,0 +1,62 @@
+{
+ "hover": {
+  "box": [
+   490,
+   300,
+   448,
+   144
+  ],
+  "direction": "ltr",
+  "bg": "rgb(220, 235, 254)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ },
+ "rtlTrigger": {
+  "box": [
+   758,
+   300,
+   448,
+   144
+  ],
+  "direction": "ltr",
+  "bg": "rgb(220, 235, 254)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ },
+ "rtlPopup": {
+  "box": [
+   790,
+   376,
+   192,
+   258
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ },
+ "rtlSub": {
+  "box": [
+   988,
+   536,
+   202,
+   128
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ }
+}

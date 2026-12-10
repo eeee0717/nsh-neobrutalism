@@ -1,0 +1,576 @@
+{
+ "firstSample": "after browser click resolves; settled sample +180ms; histogram of computed color/backgroundColor within demo subtree, excluding portal",
+ "rtl": "true",
+ "results": [
+  {
+   "mode": "monochromatic",
+   "swatch": "red",
+   "selected": "Palette: monochromatic / red",
+   "first": {
+    "rgb(255, 224, 224)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 97, 100)": 1
+   },
+   "settled": {
+    "rgb(255, 224, 224)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 97, 100)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "orange",
+   "selected": "Palette: monochromatic / orange",
+   "first": {
+    "rgb(255, 237, 214)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 122, 5)": 1
+   },
+   "settled": {
+    "rgb(255, 237, 214)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 122, 5)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "amber",
+   "selected": "Palette: monochromatic / amber",
+   "first": {
+    "rgb(254, 243, 200)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 191, 0)": 1
+   },
+   "settled": {
+    "rgb(254, 243, 200)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 191, 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "yellow",
+   "selected": "Palette: monochromatic / yellow",
+   "first": {
+    "rgb(253, 247, 196)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(250, 204, 0)": 1
+   },
+   "settled": {
+    "rgb(253, 247, 196)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(250, 204, 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "lime",
+   "selected": "Palette: monochromatic / lime",
+   "first": {
+    "rgb(231, 247, 207)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(138, 230, 0)": 1
+   },
+   "settled": {
+    "rgb(231, 247, 207)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(138, 230, 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "green",
+   "selected": "Palette: monochromatic / green",
+   "first": {
+    "rgb(222, 252, 233)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(5, 225, 122)": 1
+   },
+   "settled": {
+    "rgb(222, 252, 233)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(5, 225, 122)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "emerald",
+   "selected": "Palette: monochromatic / emerald",
+   "first": {
+    "rgb(208, 251, 234)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 150)": 1
+   },
+   "settled": {
+    "rgb(208, 251, 234)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 150)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "teal",
+   "selected": "Palette: monochromatic / teal",
+   "first": {
+    "rgb(204, 250, 242)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 189)": 1
+   },
+   "settled": {
+    "rgb(204, 250, 242)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 189)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "cyan",
+   "selected": "Palette: monochromatic / cyan",
+   "first": {
+    "rgb(205, 246, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 200, 240)": 1
+   },
+   "settled": {
+    "rgb(205, 246, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 200, 240)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "sky",
+   "selected": "Palette: monochromatic / sky",
+   "first": {
+    "rgb(221, 239, 253)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 153, 255)": 1
+   },
+   "settled": {
+    "rgb(221, 239, 253)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 153, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "blue",
+   "selected": "Palette: monochromatic / blue",
+   "first": {
+    "rgb(220, 235, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(82, 148, 255)": 1
+   },
+   "settled": {
+    "rgb(220, 235, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(82, 148, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "indigo",
+   "selected": "Palette: monochromatic / indigo",
+   "first": {
+    "rgb(224, 226, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(133, 141, 255)": 1
+   },
+   "settled": {
+    "rgb(224, 226, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(133, 141, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "violet",
+   "selected": "Palette: monochromatic / violet",
+   "first": {
+    "rgb(238, 230, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(169, 133, 255)": 1
+   },
+   "settled": {
+    "rgb(238, 230, 254)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(169, 133, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "purple",
+   "selected": "Palette: monochromatic / purple",
+   "first": {
+    "rgb(242, 230, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(202, 122, 255)": 1
+   },
+   "settled": {
+    "rgb(242, 230, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(202, 122, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "fuchsia",
+   "selected": "Palette: monochromatic / fuchsia",
+   "first": {
+    "rgb(251, 230, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(233, 107, 255)": 1
+   },
+   "settled": {
+    "rgb(251, 230, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(233, 107, 255)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "pink",
+   "selected": "Palette: monochromatic / pink",
+   "first": {
+    "rgb(252, 233, 243)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(252, 100, 171)": 1
+   },
+   "settled": {
+    "rgb(252, 233, 243)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(252, 100, 171)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "swatch": "rose",
+   "selected": "Palette: monochromatic / rose",
+   "first": {
+    "rgb(255, 224, 227)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 102, 120)": 1
+   },
+   "settled": {
+    "rgb(255, 224, 227)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 102, 120)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "red",
+   "selected": "Palette: duotone / red",
+   "first": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 97, 100)": 1
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 97, 100)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "orange",
+   "selected": "Palette: duotone / orange",
+   "first": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 122, 5)": 1
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 122, 5)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "amber",
+   "selected": "Palette: duotone / amber",
+   "first": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 191, 0)": 1
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 191, 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "yellow",
+   "selected": "Palette: duotone / yellow",
+   "first": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(250, 204, 0)": 1
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(250, 204, 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "lime",
+   "selected": "Palette: duotone / lime",
+   "first": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(138, 230, 0)": 1
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(138, 230, 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "green",
+   "selected": "Palette: duotone / green",
+   "first": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(5, 225, 122)": 1
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(5, 225, 122)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "emerald",
+   "selected": "Palette: duotone / emerald",
+   "first": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 150)": 1
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 150)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "teal",
+   "selected": "Palette: duotone / teal",
+   "first": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 189)": 1
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 214, 189)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "cyan",
+   "selected": "Palette: duotone / cyan",
+   "first": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 200, 240)": 1
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 200, 240)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "sky",
+   "selected": "Palette: duotone / sky",
+   "first": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 153, 255)": 1
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(0, 153, 255)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "violet",
+   "selected": "Palette: duotone / violet",
+   "first": {
+    "rgb(153, 255, 224)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(169, 133, 255)": 1
+   },
+   "settled": {
+    "rgb(153, 255, 224)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(169, 133, 255)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "fuchsia",
+   "selected": "Palette: duotone / fuchsia",
+   "first": {
+    "rgb(255, 236, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(233, 107, 255)": 1
+   },
+   "settled": {
+    "rgb(255, 236, 153)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(233, 107, 255)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "swatch": "rose",
+   "selected": "Palette: duotone / rose",
+   "first": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 102, 120)": 1
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 2,
+    "rgb(28, 28, 30)": 33,
+    "rgb(0, 0, 0)": 14,
+    "rgb(255, 255, 255)": 4,
+    "rgb(255, 102, 120)": 1
+   }
+  }
+ ]
+}

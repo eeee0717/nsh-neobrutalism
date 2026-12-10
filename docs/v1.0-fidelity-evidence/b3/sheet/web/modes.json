@@ -1,0 +1,247 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    0,
+    0,
+    1360,
+    204
+   ],
+   "text": "Sheet (top)\nModal dialog panel docked to the top edge over a dimmed backdrop.\nPress Escape, click the backdrop, click the top-right close button, or use SheetCl",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1262,
+      138,
+      1336,
+      178
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      16,
+      1344,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    1040,
+    0,
+    320,
+    900
+   ],
+   "text": "Sheet (right)\nModal dialog panel docked to the\nright edge over a dimmed\nbackdrop.\nPress Escape, click the backdrop, click\nthe top-right close button, or use\nShe",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1262,
+      836,
+      1336,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      16,
+      1344,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    0,
+    697,
+    1360,
+    203
+   ],
+   "text": "Sheet (bottom)\nModal dialog panel docked to the bottom edge over a dimmed backdrop.\nPress Escape, click the backdrop, click the top-right close button, or use S",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1262,
+      836,
+      1336,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      715,
+      1344,
+      747
+     ]
+    ]
+   ]
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    0,
+    0,
+    320,
+    900
+   ],
+   "text": "Sheet (left)\nModal dialog panel docked to the\nleft edge over a dimmed backdrop.\nPress Escape, click the backdrop, click\nthe top-right close button, or use\nSheet",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      220,
+      836,
+      294,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      270,
+      16,
+      302,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "no-close": {
+  "open": {
+   "box": [
+    1040,
+    0,
+    320,
+    900
+   ],
+   "text": "Custom Dismiss Controls\nThe top-right close button is hidden via\nshowCloseButton=false.\nDone",
+   "focus": null,
+   "controls": [
+    [
+     "Done",
+     [
+      1273,
+      840,
+      1336,
+      876
+     ]
+    ]
+   ]
+  }
+ },
+ "custom": {
+  "open": {
+   "box": [
+    0,
+    0,
+    320,
+    900
+   ],
+   "text": "Navigation Drawer\nUses a custom ArrowLeft Chrome\nIcon override on the close button.\nDismiss",
+   "focus": null,
+   "controls": [
+    [
+     "Dismiss",
+     [
+      214,
+      840,
+      294,
+      876
+     ]
+    ],
+    [
+     "Close navigation drawer",
+     [
+      270,
+      16,
+      302,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "detents": {
+  "open": {
+   "box": [
+    0,
+    450,
+    1360,
+    900
+   ],
+   "text": "Resizable Bottom Sheet\nPress or drag the top grabber to cycle between medium and large detents.\nNative detents, grabber, closeOnSwipe, and pinned footer props a",
+   "focus": "Resize sheet",
+   "controls": [
+    [
+     "Done",
+     [
+      1257,
+      832,
+      1312,
+      864
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      468,
+      1344,
+      500
+     ]
+    ]
+   ]
+  },
+  "large": {
+   "box": [
+    0,
+    0,
+    1360,
+    900
+   ],
+   "text": "Resizable Bottom Sheet\nPress or drag the top grabber to cycle between medium and large detents.\nNative detents, grabber, closeOnSwipe, and pinned footer props a",
+   "focus": "Resize sheet",
+   "controls": [
+    [
+     "Done",
+     [
+      1257,
+      832,
+      1312,
+      864
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      18,
+      1344,
+      50
+     ]
+    ]
+   ]
+  }
+ }
+}

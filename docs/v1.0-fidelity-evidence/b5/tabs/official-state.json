@@ -1,0 +1,5 @@
+{
+  "before": "- tablist:\n  - tab \"Account\"\n  - tab \"Password\" [selected]\n- tabpanel \"Password\":\n  - text: Password Change your password here. After saving, you'll be logged out. Current password\n  - textbox \"Current password\"\n  - text: New password\n  - textbox \"New password\"\n  - button \"Save password\"",
+  "focus": "Account",
+  "after": "- tablist:\n  - tab \"Account\" [selected]\n  - tab \"Password\"\n- tabpanel \"Account\":\n  - text: Account Make changes to your account here. Click save when you're done. Name\n  - textbox \"Name Name\": Pedro Duarte\n  - text: Username\n  - textbox \"Username Username\": \"@peduarte\"\n  - button \"Save changes\""
+}

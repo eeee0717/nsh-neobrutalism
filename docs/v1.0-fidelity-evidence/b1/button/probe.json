@@ -1,0 +1,340 @@
+[
+ {
+  "tag": "DIV",
+  "slot": "probe-button",
+  "text": "Button",
+  "rect": [
+   24,
+   303,
+   1402,
+   40
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   24,
+   303,
+   32,
+   32
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   24,
+   303,
+   32,
+   32
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   32,
+   311,
+   16,
+   16
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "IMG",
+  "slot": "",
+  "text": "",
+  "rect": [
+   32,
+   311,
+   16,
+   16
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "contain",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   72,
+   303,
+   40,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   72,
+   303,
+   40,
+   40
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   84,
+   315,
+   16,
+   16
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "IMG",
+  "slot": "",
+  "text": "",
+  "rect": [
+   84,
+   315,
+   16,
+   16
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "contain",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Button",
+  "rect": [
+   128,
+   303,
+   81,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "0.5"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   128,
+   303,
+   81,
+   40
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Button",
+  "rect": [
+   146,
+   313,
+   45,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Button",
+  "rect": [
+   146,
+   313.5,
+   44.203125,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ }
+]

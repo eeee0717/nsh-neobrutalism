@@ -1,0 +1,99 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/input",
+ "chrome": "158.0.8127.108",
+ "headings": [
+  "Default",
+  "File",
+  "Disabled",
+  "With Label",
+  "With Button"
+ ],
+ "gallery": [
+  {
+   "name": "default",
+   "state": "- textbox \"Email\""
+  },
+  {
+   "name": "file",
+   "state": "- text: Picture\n- button \"Picture\""
+  },
+  {
+   "name": "disabled",
+   "state": "- textbox \"Email\" [disabled]"
+  },
+  {
+   "name": "with-label",
+   "state": "- text: Email\n- textbox \"Email\""
+  },
+  {
+   "name": "with-button",
+   "state": "- textbox \"Email\"\n- button \"Subscribe\""
+  }
+ ],
+ "control": {
+  "tag": "INPUT",
+  "slot": "input",
+  "value": "",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 620,
+  "y": 474,
+  "w": 200,
+  "h": 40,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "oklch(0 0 0) none 3px",
+  "radius": "5px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "oklab(0 0 0 / 0.5)",
+  "line": "20px",
+  "padding": "8px 12px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "tab": [
+  "INPUT",
+  "input",
+  null,
+  true
+ ],
+ "focused": {
+  "tag": "INPUT",
+  "slot": "input",
+  "value": "",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 620,
+  "y": 474,
+  "w": 200,
+  "h": 40,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "rgb(0, 95, 204) none 1px",
+  "radius": "5px",
+  "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "oklab(0 0 0 / 0.5)",
+  "line": "20px",
+  "padding": "8px 12px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "value": "Audit form",
+ "rtlMethod": "dir=rtl on official preview wrapper; not provider override"
+}

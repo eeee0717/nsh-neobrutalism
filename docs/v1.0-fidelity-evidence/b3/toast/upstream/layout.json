@@ -1,0 +1,240 @@
+{
+ "rtl": {
+  "panel": [
+   960,
+   812,
+   384,
+   72
+  ],
+  "controls": [
+   [
+    "Event created",
+    [
+     1093,
+     826,
+     233,
+     20
+    ]
+   ],
+   [
+    "Sunday, December 3 at 9:00 AM",
+    [
+     1093,
+     850,
+     233,
+     20
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1018,
+     830,
+     63,
+     36
+    ]
+   ],
+   [
+    "Close toast",
+    [
+     978,
+     834,
+     28,
+     28
+    ]
+   ]
+  ],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   16,
+   632,
+   358,
+   92
+  ],
+  "controls": [
+   [
+    "Event created",
+    [
+     34,
+     646,
+     207,
+     20
+    ]
+   ],
+   [
+    "Sunday, December 3 at 9:00 AM",
+    [
+     34,
+     670,
+     207,
+     40
+    ]
+   ],
+   [
+    "Undo",
+    [
+     253,
+     660,
+     63,
+     36
+    ]
+   ],
+   [
+    "Close toast",
+    [
+     328,
+     664,
+     28,
+     28
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   450,
+   362,
+   384,
+   72
+  ],
+  "controls": [
+   [
+    "Event created",
+    [
+     468,
+     376,
+     233,
+     20
+    ]
+   ],
+   [
+    "Sunday, December 3 at 9:00 AM",
+    [
+     468,
+     400,
+     233,
+     20
+    ]
+   ],
+   [
+    "Undo",
+    [
+     713,
+     380,
+     63,
+     36
+    ]
+   ],
+   [
+    "Close toast",
+    [
+     788,
+     384,
+     28,
+     28
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   960,
+   812,
+   384,
+   72
+  ],
+  "controls": [
+   [
+    "Event created",
+    [
+     978,
+     826,
+     233,
+     20
+    ]
+   ],
+   [
+    "Sunday, December 3 at 9:00 AM",
+    [
+     978,
+     850,
+     233,
+     20
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1223,
+     830,
+     63,
+     36
+    ]
+   ],
+   [
+    "Close toast",
+    [
+     1298,
+     834,
+     28,
+     28
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BUTTON",
+   null,
+   "Show Toast",
+   null,
+   "button",
+   null
+  ],
+  [
+   "A",
+   null,
+   "Button",
+   null,
+   null,
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Shadcn CLI",
+   null,
+   "tabs-trigger",
+   "tab"
+  ],
+  [
+   "DIV",
+   null,
+   "pnpmnpmyarnbunCopypnpm dlx shadcn@late",
+   null,
+   "tabs-content",
+   "tabpanel"
+  ],
+  [
+   "BUTTON",
+   null,
+   "pnpm",
+   null,
+   "tabs-trigger",
+   "tab"
+  ],
+  [
+   "DIV",
+   null,
+   "Copypnpm dlx shadcn@latest add https:/",
+   null,
+   "tabs-content",
+   "tabpanel"
+  ]
+ ]
+}

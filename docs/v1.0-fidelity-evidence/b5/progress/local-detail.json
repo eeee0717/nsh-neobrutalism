@@ -1,0 +1,52 @@
+{
+  "demo-progress-shorthand": [
+    {
+      "top": 272,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    }
+  ],
+  "demo-progress-compound": [
+    {
+      "top": 336,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "top": 360,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    }
+  ],
+  "demo-progress-steps": [
+    {
+      "top": 424,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "top": 448,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    }
+  ],
+  "demo-progress-indeterminate": [
+    {
+      "top": 692,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "top": 716,
+      "width": 716,
+      "child": "nsh-v nsh-a185d3ab",
+      "background": "rgb(255, 255, 255)"
+    }
+  ]
+}

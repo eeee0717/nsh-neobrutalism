@@ -1,0 +1,207 @@
+{
+  "page": "http://127.0.0.1:18765/",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "INPUT",
+        "role": "textbox",
+        "label": "Search query",
+        "text": "",
+        "x": 532,
+        "y": 260,
+        "w": 273,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Inline Addons & InputRef Focus Pressing an inline-start or inline-end addon focuses the inner input automatically.\n- group \"Search input group\":\n  - button\n  - textbox:\n    - textbox \"Search query\":\n      - /placeholder: Search components...\n  - button \"0 chars Clear\":\n    - text: 0 chars\n    - button \"Clear\"\n- group \"Website domain group\":\n  - button \"https://\"\n  - textbox:\n    - textbox \"Domain name\":\n      - /placeholder: \"\"\n      - text: neobrutalism\n  - button \".nsh.dev Copy URL\":\n    - text: .nsh.dev\n    - button \"Copy URL\"\n- text: Click Copy to copy the URL"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "INPUT",
+        "role": "textbox",
+        "label": "Search query",
+        "text": "",
+        "x": 532,
+        "y": 260,
+        "w": 273,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        "Search query",
+        ""
+      ],
+      "state": "- text: Inline Addons & InputRef Focus Pressing an inline-start or inline-end addon focuses the inner input automatically.\n- group \"Search input group\":\n  - button\n  - textbox:\n    - textbox \"Search query\":\n      - /placeholder: Search components...\n  - button \"0 chars Clear\":\n    - text: 0 chars\n    - button \"Clear\"\n- group \"Website domain group\":\n  - button \"https://\"\n  - textbox:\n    - textbox \"Domain name\":\n      - /placeholder: \"\"\n      - text: neobrutalism\n  - button \".nsh.dev Copy URL\":\n    - text: .nsh.dev\n    - button \"Copy URL\"\n- text: Click Copy to copy the URL"
+    },
+    {
+      "name": "addon-focus",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "https://",
+        "x": 492,
+        "y": 317,
+        "w": 80,
+        "h": 26,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "INPUT",
+        "Domain name",
+        ""
+      ],
+      "state": "- text: Inline Addons & InputRef Focus Pressing an inline-start or inline-end addon focuses the inner input automatically.\n- group \"Search input group\":\n  - button\n  - textbox:\n    - textbox \"Search query\":\n      - /placeholder: Search components...\n  - button \"0 chars Clear\":\n    - text: 0 chars\n    - button \"Clear\"\n- group \"Website domain group\":\n  - button \"https://\"\n  - textbox:\n    - textbox \"Domain name\":\n      - /placeholder: \"\"\n      - text: neobrutalism\n  - button \".nsh.dev Copy URL\":\n    - text: .nsh.dev\n    - button \"Copy URL\"\n- text: Click Copy to copy the URL"
+    },
+    {
+      "name": "typed",
+      "target": {
+        "tag": "INPUT",
+        "role": "textbox",
+        "label": "Search query",
+        "text": "",
+        "x": 532,
+        "y": 260,
+        "w": 274,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        "Search query",
+        ""
+      ],
+      "state": "- text: Inline Addons & InputRef Focus Pressing an inline-start or inline-end addon focuses the inner input automatically.\n- group \"Search input group\":\n  - button\n  - textbox:\n    - textbox \"Search query\":\n      - /placeholder: Search components...\n      - text: Audit 5\n  - button \"7 chars Clear\":\n    - text: 7 chars\n    - button \"Clear\"\n- group \"Website domain group\":\n  - button \"https://\"\n  - textbox:\n    - textbox \"Domain name\":\n      - /placeholder: \"\"\n      - text: neobrutalism\n  - button \".nsh.dev Copy URL\":\n    - text: .nsh.dev\n    - button \"Copy URL\"\n- text: Click Copy to copy the URL"
+    },
+    {
+      "name": "textarea",
+      "target": {
+        "tag": "TEXTAREA",
+        "role": "textbox",
+        "label": "Release note body",
+        "text": "",
+        "x": 504,
+        "y": 602,
+        "w": 420,
+        "h": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "auto"
+      },
+      "focus": [
+        "TEXTAREA",
+        "Release note body",
+        ""
+      ],
+      "state": "- text: Block Addons, Textarea & Validation States Block-start/block-end headers and footers with InputGroupTextarea, invalid border, and disabled propagation.\n- group \"Message composer\":\n  - button \"Release Note Prefill\":\n    - text: Release Note\n    - button \"Prefill\"\n  - textbox:\n    - textbox \"Release note body\":\n      - /placeholder: Write release notes...\n      - text: Audit line 1 Audit line 2\n  - button \"25/200 Send\":\n    - text: 25/200\n    - button \"Send\"\n- group \"Invalid API token\":\n  - button \"Token\"\n  - textbox [invalid]:\n    - textbox \"Invalid token value\" [invalid]:\n      - /placeholder: \"\"\n      - text: invalid_token_123\n- group \"Disabled API key\" [disabled]:\n  - text: Locked\n  - textbox [disabled]:\n    - textbox \"Locked value\" [disabled]:\n      - /placeholder: \"\"\n      - text: nsh_live_readonly\n  - button \"Rotate\" [disabled]"
+    },
+    {
+      "name": "rtl",
+      "target": {
+        "tag": "DIV",
+        "role": "switch",
+        "label": "Toggle RTL layout",
+        "text": "RTL: On",
+        "x": 1320,
+        "y": 20,
+        "w": 92,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Inline Addons & InputRef Focus Pressing an inline-start or inline-end addon focuses the inner input automatically .\n- group \"Search input group\":\n  - button\n  - textbox:\n    - textbox \"Search query\":\n      - /placeholder: Search components...\n  - button \"0 chars Clear\":\n    - text: 0 chars\n    - button \"Clear\"\n- group \"Website domain group\":\n  - button \"https://\": https ://\n  - textbox:\n    - textbox \"Domain name\":\n      - /placeholder: \"\"\n      - text: neobrutalism\n  - button \".nsh.dev Copy URL\":\n    - text: . nsh.dev\n    - button \"Copy URL\"\n- text: Click Copy to copy the URL"
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "INPUT",
+      "role": "textbox",
+      "label": "Search query",
+      "text": "",
+      "x": 532,
+      "y": 260,
+      "w": 273,
+      "h": 20,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "border": "0px",
+      "weight": "500",
+      "radius": "0px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "clip"
+    }
+  },
+  "errors": []
+}

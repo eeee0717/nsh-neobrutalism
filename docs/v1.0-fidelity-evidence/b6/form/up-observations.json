@@ -1,0 +1,155 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/form",
+  "observations": {
+    "previews": 11,
+    "focus": [
+      {
+        "text": "",
+        "x": 613.5,
+        "y": 496,
+        "w": 212.984375,
+        "h": 40,
+        "scroll": [
+          0,
+          0,
+          185,
+          185,
+          36,
+          36
+        ],
+        "bg": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "rgb(0, 95, 204) none 1px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-describedby": "«Rs0p7nbetb»-form-item-description",
+          "aria-invalid": "false"
+        }
+      }
+    ],
+    "invalid": {
+      "input": [
+        {
+          "text": "",
+          "x": 586.84375,
+          "y": 496,
+          "w": 266.3125,
+          "h": 40,
+          "scroll": [
+            0,
+            0,
+            238,
+            238,
+            36,
+            36
+          ],
+          "bg": "oklch(1 0 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "radius": "5px",
+          "border": "2px",
+          "outline": "rgb(0, 95, 204) none 1px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-describedby": "«Rs0p7nbetb»-form-item-description «Rs0p7nbetb»-form-item-message",
+            "aria-invalid": "true"
+          }
+        }
+      ],
+      "text": "Username\n\nThis is your public display name.\n\nUsername must be at least 2 characters.\n\nSubmit"
+    },
+    "correct": [
+      {
+        "text": "",
+        "x": 613.5,
+        "y": 496,
+        "w": 212.984375,
+        "h": 40,
+        "scroll": [
+          0,
+          0,
+          185,
+          185,
+          36,
+          36
+        ],
+        "bg": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-describedby": "«Rs0p7nbetb»-form-item-description",
+          "aria-invalid": "false"
+        }
+      }
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-focus.png",
+    "up-invalid.png",
+    "up-corrected.png",
+    "up-basic.png",
+    "up-input.png",
+    "up-textarea.png",
+    "up-select.png",
+    "up-radio.png",
+    "up-switch.png",
+    "up-complex.png",
+    "up-array.png"
+  ],
+  "errors": [
+    [
+      "checkbox",
+      "locator.click: Timeout 3600ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"tabs-content\"] > .not-prose').nth(6).getByRole('checkbox').first()\u001b[22m\n\u001b[2m    - locator resolved to <span tabindex=\"-1\" data-checked=\"\" role=\"checkbox\" data-disabled=\"\" aria-checked=\"true\" aria-disabled=\"true\" aria-invalid=\"false\" data-slot=\"form-control\" id=\"base-ui-«R6tjcop7nbetb»\" aria-labelledby=\"«Rtjcop7nbetb»-form-item-label\" aria-describedby=\"«Rtjcop7nbetb»-form-item-description\" class=\"peer flex size-4 shrink-0 items-center justify-center outline-2 outline-border ring-offset-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 data-di…>…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m"
+    ]
+  ]
+}

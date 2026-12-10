@@ -1,0 +1,474 @@
+[
+ {
+  "mode": "monochromatic",
+  "color": "red",
+  "label": "Palette: monochromatic / red",
+  "rtl": false,
+  "bg": "rgb(255, 97, 100)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ],
+  "later": {
+   "bg": "rgb(255, 97, 100)",
+   "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "direction": "ltr",
+   "rect": [
+    450,
+    238,
+    154,
+    36
+   ]
+  }
+ },
+ {
+  "mode": "monochromatic",
+  "color": "orange",
+  "label": "Palette: monochromatic / orange",
+  "rtl": false,
+  "bg": "rgb(255, 122, 5)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "amber",
+  "label": "Palette: monochromatic / amber",
+  "rtl": false,
+  "bg": "rgb(255, 191, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "yellow",
+  "label": "Palette: monochromatic / yellow",
+  "rtl": false,
+  "bg": "rgb(250, 204, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "lime",
+  "label": "Palette: monochromatic / lime",
+  "rtl": false,
+  "bg": "rgb(138, 230, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "green",
+  "label": "Palette: monochromatic / green",
+  "rtl": false,
+  "bg": "rgb(5, 225, 122)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "emerald",
+  "label": "Palette: monochromatic / emerald",
+  "rtl": false,
+  "bg": "rgb(0, 214, 150)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "teal",
+  "label": "Palette: monochromatic / teal",
+  "rtl": false,
+  "bg": "rgb(0, 214, 189)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "cyan",
+  "label": "Palette: monochromatic / cyan",
+  "rtl": false,
+  "bg": "rgb(0, 200, 240)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "sky",
+  "label": "Palette: monochromatic / sky",
+  "rtl": false,
+  "bg": "rgb(0, 153, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "blue",
+  "label": "Palette: monochromatic / blue",
+  "rtl": false,
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "indigo",
+  "label": "Palette: monochromatic / indigo",
+  "rtl": false,
+  "bg": "rgb(133, 141, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "violet",
+  "label": "Palette: monochromatic / violet",
+  "rtl": false,
+  "bg": "rgb(169, 133, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "purple",
+  "label": "Palette: monochromatic / purple",
+  "rtl": false,
+  "bg": "rgb(202, 122, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "fuchsia",
+  "label": "Palette: monochromatic / fuchsia",
+  "rtl": false,
+  "bg": "rgb(233, 107, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "pink",
+  "label": "Palette: monochromatic / pink",
+  "rtl": false,
+  "bg": "rgb(252, 100, 171)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "monochromatic",
+  "color": "rose",
+  "label": "Palette: monochromatic / rose",
+  "rtl": false,
+  "bg": "rgb(255, 102, 120)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   450,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "red",
+  "label": "Palette: duotone / red",
+  "rtl": true,
+  "bg": "rgb(255, 97, 100)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ],
+  "later": {
+   "bg": "rgb(255, 97, 100)",
+   "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+   "direction": "ltr",
+   "rect": [
+    1012,
+    238,
+    154,
+    36
+   ]
+  }
+ },
+ {
+  "mode": "duotone",
+  "color": "orange",
+  "label": "Palette: duotone / orange",
+  "rtl": true,
+  "bg": "rgb(255, 122, 5)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "amber",
+  "label": "Palette: duotone / amber",
+  "rtl": true,
+  "bg": "rgb(255, 191, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "yellow",
+  "label": "Palette: duotone / yellow",
+  "rtl": true,
+  "bg": "rgb(250, 204, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "lime",
+  "label": "Palette: duotone / lime",
+  "rtl": true,
+  "bg": "rgb(138, 230, 0)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "green",
+  "label": "Palette: duotone / green",
+  "rtl": true,
+  "bg": "rgb(5, 225, 122)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "emerald",
+  "label": "Palette: duotone / emerald",
+  "rtl": true,
+  "bg": "rgb(0, 214, 150)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "teal",
+  "label": "Palette: duotone / teal",
+  "rtl": true,
+  "bg": "rgb(0, 214, 189)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "cyan",
+  "label": "Palette: duotone / cyan",
+  "rtl": true,
+  "bg": "rgb(0, 200, 240)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "sky",
+  "label": "Palette: duotone / sky",
+  "rtl": true,
+  "bg": "rgb(0, 153, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "violet",
+  "label": "Palette: duotone / violet",
+  "rtl": true,
+  "bg": "rgb(169, 133, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "fuchsia",
+  "label": "Palette: duotone / fuchsia",
+  "rtl": true,
+  "bg": "rgb(233, 107, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ },
+ {
+  "mode": "duotone",
+  "color": "rose",
+  "label": "Palette: duotone / rose",
+  "rtl": true,
+  "bg": "rgb(255, 102, 120)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "direction": "ltr",
+  "rect": [
+   1012,
+   238,
+   154,
+   36
+  ]
+ }
+]

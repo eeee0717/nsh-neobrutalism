@@ -1,0 +1,470 @@
+[
+ {
+  "tag": "DIV",
+  "slot": "probe-card",
+  "text": "Login to your account\nEnter your email below to login to your account\nSign ",
+  "rect": [
+   24,
+   359,
+   384,
+   199
+  ],
+  "bg": "rgb(220, 235, 254)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   24,
+   359,
+   384,
+   199
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Login to your account\nEnter your email below to login to your account\nSign ",
+  "rect": [
+   26,
+   385,
+   380,
+   64
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   26,
+   385,
+   380,
+   64
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Login to your account",
+  "rect": [
+   50,
+   385,
+   332,
+   14
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Login to your account",
+  "rect": [
+   50,
+   385.5,
+   148.90625,
+   14
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Enter your email below to login to your account",
+  "rect": [
+   50,
+   405,
+   332,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Enter your email below to login to your account",
+  "rect": [
+   50,
+   405.5,
+   309.515625,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Sign Up",
+  "rect": [
+   330,
+   431,
+   52,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Sign Up",
+  "rect": [
+   330,
+   431,
+   52,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Sign Up",
+  "rect": [
+   330,
+   431,
+   51.75,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Content",
+  "rect": [
+   26,
+   473,
+   380,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Content",
+  "rect": [
+   50,
+   473,
+   332,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Content",
+  "rect": [
+   50,
+   473,
+   52.9375,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Footer",
+  "rect": [
+   26,
+   514,
+   380,
+   18
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   26,
+   514,
+   380,
+   18
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Footer",
+  "rect": [
+   50,
+   515,
+   43,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Footer",
+  "rect": [
+   50,
+   515,
+   43,
+   17
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ }
+]

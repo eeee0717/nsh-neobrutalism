@@ -1,0 +1,424 @@
+{
+ "palettes": [
+  {
+   "mode": "monochromatic",
+   "name": "red",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 224, 224)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 224, 224)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "orange",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 237, 214)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 237, 214)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "amber",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(254, 243, 200)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(254, 243, 200)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "yellow",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(253, 247, 196)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(253, 247, 196)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "lime",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(231, 247, 207)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(231, 247, 207)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "green",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(222, 252, 233)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(222, 252, 233)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "emerald",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(208, 251, 234)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(208, 251, 234)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "teal",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(204, 250, 242)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(204, 250, 242)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "cyan",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(205, 246, 254)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(205, 246, 254)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "sky",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(221, 239, 253)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(221, 239, 253)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "blue",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(220, 235, 254)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(220, 235, 254)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "indigo",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(224, 226, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(224, 226, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "violet",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(238, 230, 254)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(238, 230, 254)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "purple",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(242, 230, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(242, 230, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "fuchsia",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(251, 230, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(251, 230, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "pink",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(252, 233, 243)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(252, 233, 243)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "rose",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 224, 227)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 224, 227)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "red",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "orange",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "amber",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "yellow",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "lime",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "green",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "emerald",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "teal",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 214, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "cyan",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 201, 153)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "sky",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "violet",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 255, 224)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 255, 224)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "fuchsia",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 236, 153)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(255, 236, 153)": 2,
+    "oklch(1 0 0)": 1
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "rose",
+   "first": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   },
+   "settled": {
+    "oklch(0 0 0)": 9,
+    "rgb(153, 160, 255)": 2,
+    "oklch(1 0 0)": 1
+   }
+  }
+ ]
+}

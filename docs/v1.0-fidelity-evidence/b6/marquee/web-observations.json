@@ -1,0 +1,512 @@
+{
+  "url": "http://127.0.0.1:18765/",
+  "observations": {
+    "loop": [
+      [
+        {
+          "text": "NSH NEOBRUTALISM",
+          "x": 467.968017578125,
+          "y": 282,
+          "w": 147,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            147,
+            147,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "NSH NEOBRUTALISM"
+          }
+        }
+      ],
+      [
+        {
+          "text": "NSH NEOBRUTALISM",
+          "x": 440.9679870605469,
+          "y": 282,
+          "w": 147.00003051757812,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            147,
+            147,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "NSH NEOBRUTALISM"
+          }
+        }
+      ]
+    ],
+    "reverse and speed": [
+      [
+        {
+          "text": "2px Borders",
+          "x": -135.33697509765625,
+          "y": 520,
+          "w": 70,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            70,
+            70,
+            17,
+            16
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "2px Borders"
+          }
+        }
+      ],
+      [
+        {
+          "text": "2px Borders",
+          "x": -107.83697509765625,
+          "y": 520,
+          "w": 70,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            70,
+            70,
+            17,
+            16
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "2px Borders"
+          }
+        }
+      ]
+    ],
+    "reduced motion": [
+      [
+        {
+          "text": "NSH NEOBRUTALISM",
+          "x": 498,
+          "y": 288,
+          "w": 147,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            147,
+            147,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "none",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "NSH NEOBRUTALISM"
+          }
+        }
+      ],
+      [
+        {
+          "text": "NSH NEOBRUTALISM",
+          "x": 498,
+          "y": 288,
+          "w": 147,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            147,
+            147,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "none",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "NSH NEOBRUTALISM"
+          }
+        }
+      ]
+    ],
+    "30 palettes": [
+      [
+        "Palette: monochromatic / red",
+        {
+          "rgb(255, 224, 224)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 97, 100)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / orange",
+        {
+          "rgb(255, 237, 214)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 122, 5)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / amber",
+        {
+          "rgb(254, 243, 200)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: monochromatic / yellow",
+        {
+          "rgb(253, 247, 196)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: monochromatic / lime",
+        {
+          "rgb(231, 247, 207)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: monochromatic / green",
+        {
+          "rgb(222, 252, 233)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(5, 225, 122)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / emerald",
+        {
+          "rgb(208, 251, 234)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 214, 150)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / teal",
+        {
+          "rgb(204, 250, 242)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 214, 189)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / cyan",
+        {
+          "rgb(205, 246, 254)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 200, 240)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / sky",
+        {
+          "rgb(221, 239, 253)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 153, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / blue",
+        {
+          "rgb(220, 235, 254)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(82, 148, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / indigo",
+        {
+          "rgb(224, 226, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(133, 141, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / violet",
+        {
+          "rgb(238, 230, 254)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(169, 133, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / purple",
+        {
+          "rgb(242, 230, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(202, 122, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / fuchsia",
+        {
+          "rgb(251, 230, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(233, 107, 255)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / pink",
+        {
+          "rgb(252, 233, 243)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(252, 100, 171)": 8
+        }
+      ],
+      [
+        "Palette: monochromatic / rose",
+        {
+          "rgb(255, 224, 227)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 102, 120)": 8
+        }
+      ],
+      [
+        "Palette: duotone / red",
+        {
+          "rgb(153, 214, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 97, 100)": 8
+        }
+      ],
+      [
+        "Palette: duotone / orange",
+        {
+          "rgb(153, 214, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 122, 5)": 8
+        }
+      ],
+      [
+        "Palette: duotone / amber",
+        {
+          "rgb(255, 201, 153)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: duotone / yellow",
+        {
+          "rgb(153, 160, 255)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: duotone / lime",
+        {
+          "rgb(153, 214, 255)": 3,
+          "rgb(255, 255, 255)": 5
+        }
+      ],
+      [
+        "Palette: duotone / green",
+        {
+          "rgb(255, 201, 153)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(5, 225, 122)": 8
+        }
+      ],
+      [
+        "Palette: duotone / emerald",
+        {
+          "rgb(153, 160, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 214, 150)": 8
+        }
+      ],
+      [
+        "Palette: duotone / teal",
+        {
+          "rgb(153, 214, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 214, 189)": 8
+        }
+      ],
+      [
+        "Palette: duotone / cyan",
+        {
+          "rgb(255, 201, 153)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 200, 240)": 8
+        }
+      ],
+      [
+        "Palette: duotone / sky",
+        {
+          "rgb(153, 160, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(0, 153, 255)": 8
+        }
+      ],
+      [
+        "Palette: duotone / violet",
+        {
+          "rgb(153, 255, 224)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(169, 133, 255)": 8
+        }
+      ],
+      [
+        "Palette: duotone / fuchsia",
+        {
+          "rgb(255, 236, 153)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(233, 107, 255)": 8
+        }
+      ],
+      [
+        "Palette: duotone / rose",
+        {
+          "rgb(153, 160, 255)": 3,
+          "rgb(255, 255, 255)": 5,
+          "rgb(255, 102, 120)": 8
+        }
+      ]
+    ],
+    "rtl": {
+      "label": "RTL: On",
+      "direction": "ltr"
+    }
+  },
+  "files": [
+    "web-default.png",
+    "web-moving-a.png",
+    "web-moving-b.png",
+    "web-reverse-110.png",
+    "web-reduce.png",
+    "web-palette.png",
+    "web-rtl.png"
+  ],
+  "errors": [
+    [
+      "hover",
+      "locator.hover: Timeout 3600ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('demo-marquee').locator('[aria-label=\"2px Borders\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <div aria-label=\"2px Borders\" class=\"nsh-v nsh-autoselect\">…</div>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m"
+    ]
+  ]
+}

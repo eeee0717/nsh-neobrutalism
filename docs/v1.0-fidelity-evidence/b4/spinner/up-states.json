@@ -1,0 +1,17 @@
+{
+ "animation": {
+  "box": [
+   708.7017822265625,
+   480.7017822265625,
+   22.596435546875,
+   22.596435546875
+  ],
+  "direction": "ltr",
+  "bg": "rgba(0, 0, 0, 0)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "matrix(0.743131, 0.669146, -0.669146, 0.743131, 0, 0)",
+  "animation": "1s linear infinite spin",
+  "transition": "all"
+ }
+}

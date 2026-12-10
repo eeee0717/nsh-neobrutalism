@@ -1,0 +1,32 @@
+{
+ "hover": {
+  "box": [
+   888,
+   280,
+   32,
+   32
+  ],
+  "direction": "ltr",
+  "bg": "rgb(255, 255, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)"
+ },
+ "pressed": {
+  "box": [
+   888,
+   280,
+   32,
+   32
+  ],
+  "direction": "ltr",
+  "bg": "rgb(255, 255, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)"
+ }
+}

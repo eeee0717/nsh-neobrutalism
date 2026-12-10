@@ -1,0 +1,513 @@
+{
+  "主题": "裸 nsh/base Carousel 在打包 Web 上的受控动画和运行时 RTL",
+  "基线": {
+    "date": "2026-12-10",
+    "chrome": "158.0.8127.108",
+    "nsh": "0.9.0",
+    "sourceCommit": "24aaed6cad66d4456cbaae5145694dd9c1aafae0",
+    "showcaseCommit": "0bf2076436164be8c4358fba93f7e0f3bc4595a7",
+    "rendererJsSha256AlsoMatchedShowcase": "ed4d4f2426996c1b04420eb34c99f967da25c0c7f8a0ebbdaedb787beed5bdae",
+    "fixtureSha256": "39d5f326aa925ee2025119cf270ee1a9df99a73198d1cf9b4446e1048a5ff15c"
+  },
+  "方法": "仅导入 nsh 与 nsh/base。每组同一非循环横轨 320px，四张 320px 卡片，零间距。受控用 index 与 onChange 立即写回；非受控只传 defaultIndex，onChange 只更新旁边读数。独立浏览器上下文，先点三次 Next，再点方向按钮，只变更祖先 View.style.direction。每个动作前及其后约 750ms 的每个 rAF 记录滚动值、中心命中页和页 1 的物理中心。no-snap 只在浏览器上下文给轨道覆盖 scroll-snap-type:none。仅 reduced 使用 prefers-reduced-motion:reduce。",
+  "结果": {
+    "默认Web复现": "固定 Chrome、正常动效，未安装 DOM setter 探针的三轮中，受控 3/3、非受控 3/3 都只绘出 0/320 两个偏移；LTR 到第 4 张正确；切 RTL 后均出现读数 4、视口中心命中 1。原滚动 DOM 节点一直保留。",
+    "受控与非受控逐帧对照": {
+      "traced": {
+        "controlled": {
+          "firstNextOffsets": [
+            0,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 0,
+          "firstDOMWrites": [
+            {
+              "op": "scrollLeft=",
+              "request": 33.330769919999845,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 80.17981481481482,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 121.62459126518534,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 157.79294473481474,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 189.45018518518515,
+              "actual": 320
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 216.54410217481484,
+              "actual": 320
+            }
+          ]
+        },
+        "uncontrolled": {
+          "firstNextOffsets": [
+            0,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 0,
+          "firstDOMWrites": [
+            {
+              "op": "scrollLeft=",
+              "request": 30.34672821932915,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 118.8196385325162,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 155.54483169223747,
+              "actual": 0
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 187.50435253207726,
+              "actual": 320
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 215.02939842092403,
+              "actual": 320
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 238.32247316915618,
+              "actual": 320
+            }
+          ]
+        }
+      },
+      "no-snap": {
+        "controlled": {
+          "firstNextOffsets": [
+            0,
+            28,
+            76,
+            117,
+            154,
+            186,
+            214,
+            237,
+            257,
+            274,
+            287,
+            297,
+            305,
+            311,
+            315,
+            318,
+            319,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 16,
+          "firstDOMWrites": [
+            {
+              "op": "scrollLeft=",
+              "request": 28.24562458105291,
+              "actual": 28
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 75.6633779518678,
+              "actual": 76
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 117.40730105331136,
+              "actual": 117
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 154.3098793845974,
+              "actual": 154
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 186.43488608945347,
+              "actual": 186
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 214.1135185367682,
+              "actual": 214
+            }
+          ]
+        },
+        "uncontrolled": {
+          "firstNextOffsets": [
+            0,
+            31,
+            78,
+            120,
+            156,
+            188,
+            215,
+            239,
+            258,
+            274,
+            288,
+            298,
+            306,
+            311,
+            315,
+            318,
+            319,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 16,
+          "firstDOMWrites": [
+            {
+              "op": "scrollLeft=",
+              "request": 31.244104254715523,
+              "actual": 31
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 78.06143003251151,
+              "actual": 78
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 119.75754074628597,
+              "actual": 120
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 156.3647146419278,
+              "actual": 156
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 188.03693819644616,
+              "actual": 188
+            },
+            {
+              "op": "scrollLeft=",
+              "request": 215.48535113138104,
+              "actual": 215
+            }
+          ]
+        }
+      },
+      "reduced": {
+        "controlled": {
+          "firstNextOffsets": [
+            0,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 0,
+          "firstDOMWrites": [
+            {
+              "op": "scrollTo",
+              "request": [
+                {
+                  "left": 320,
+                  "top": 0,
+                  "behavior": "instant"
+                }
+              ],
+              "actual": 320
+            }
+          ]
+        },
+        "uncontrolled": {
+          "firstNextOffsets": [
+            0,
+            320
+          ],
+          "firstNextDistinctIntermediateCount": 0,
+          "firstDOMWrites": [
+            {
+              "op": "scrollTo",
+              "request": [
+                {
+                  "left": 320,
+                  "top": 0,
+                  "behavior": "instant"
+                }
+              ],
+              "actual": 320
+            }
+          ]
+        }
+      }
+    },
+    "RTL一步一步": {
+      "next3": {
+        "offset": 960,
+        "label": 4,
+        "hit": 4,
+        "nextDisabled": true,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          -960,
+          -640,
+          -320,
+          0
+        ]
+      },
+      "rtl": {
+        "offset": 960,
+        "label": 4,
+        "hit": 1,
+        "nextDisabled": true,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          0,
+          -320,
+          -640,
+          -960
+        ]
+      },
+      "left": {
+        "offset": 640,
+        "label": 3,
+        "hit": 2,
+        "nextDisabled": false,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          320,
+          0,
+          -320,
+          -640
+        ]
+      },
+      "right": {
+        "offset": 960,
+        "label": 4,
+        "hit": 1,
+        "nextDisabled": true,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          0,
+          -320,
+          -640,
+          -960
+        ]
+      },
+      "rtl-prev-to-3": {
+        "offset": 640,
+        "label": 3,
+        "hit": 2,
+        "nextDisabled": false,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          320,
+          0,
+          -320,
+          -640
+        ]
+      },
+      "rtl-prev-to-2": {
+        "offset": 320,
+        "label": 2,
+        "hit": 3,
+        "nextDisabled": false,
+        "prevDisabled": false,
+        "sameTrack": true,
+        "centers": [
+          640,
+          320,
+          0,
+          -320
+        ]
+      },
+      "rtl-prev-to-1": {
+        "offset": 0,
+        "label": 1,
+        "hit": 4,
+        "nextDisabled": false,
+        "prevDisabled": true,
+        "sameTrack": true,
+        "centers": [
+          960,
+          640,
+          320,
+          0
+        ]
+      },
+      "ltrAgain": {
+        "offset": 0,
+        "label": 1,
+        "hit": 1,
+        "nextDisabled": false,
+        "prevDisabled": true,
+        "sameTrack": true,
+        "centers": [
+          0,
+          320,
+          640,
+          960
+        ]
+      }
+    },
+    "交叉验证": "仅关闭 CSS 吸附，两组立即出现中间偏移，RTL 错页照常。以 Previous 按钮逐页回退得到逻辑 4/3/2/1 对画面 1/2/3/4；切回 LTR 时页 1 对画面 1。给最外层 JSX View 同时设置 direction 的单变量对照也得到上述结果。"
+  },
+  "归因": [
+    {
+      "问题": "翻页硬切",
+      "归属": "nsh-platform-web 程序化滚动与 Chromium CSS scroll snap 的交互",
+      "证据": "Carousel 在正常动效下确实发出动画，Web renderer 在 300ms 内按 cubic ease-out 重复写 scrollLeft。x mandatory 与离散 snap marker 同时生效：中间请求被浏览器同步吸附到前/后端点。关掉单一 CSS 属性即可恢复可绘制的中间位置，两种所有权模式结果相同。减弱动效的对照走一次 behavior:instant，调用形状与正常动效不同。",
+      "修复位置": "程序化滚动生效期间临时控制原生吸附，完成或取消后恢复原策略；保留手势吸附、连续重定向和 reduced motion。"
+    },
+    {
+      "问题": "切 RTL 后页码与画面反序",
+      "归属": "nsh/base Carousel 的逻辑页与物理 snap 坐标映射，以及 Core 方向切换时的默认滚动起点",
+      "证据": "Core 重设水平 Scroll 的起始端，方向翻转时测得 instant scrollTo(960)。物理从左到右的卡变成 4,3,2,1。Carousel 把带起点的 frame 按物理坐标升序排序后生成 snaps，再直接用逻辑 index 取数。等宽案例翻转前后生成的数组均为 [0,320,640,960]，第 4 页仍取 960，实际第 4 张在 0。后续 Previous 与键盘均可复现，禁用端跟随逻辑页。",
+      "修复位置": "按稳定 slide 身份保存逻辑索引到物理偏移映射；保留按物理排序的吸附点供滚动使用，并做物理偏移到逻辑页的反向转换。方向重排后按当前逻辑页重新定位，保证在 Core 的起始位置重置之后生效。"
+    },
+    {
+      "问题": "左右键方向范围",
+      "归属": "nsh/base 的方向感知键绑定",
+      "证据": "局部 RTL 时 ArrowLeft 从逻辑 4 到 3，中心命中从 1 到 2。绑定读取 surface 的 ambient layout_rtl()。本例覆盖了局部和最外层 JSX View 的 direction；没有修改系统语言或独立强制 surface ambient 标志。只切 RTL、尚未按键就已错页。",
+      "修复位置": "键绑定读取控件实际生效方向。键位映射和选中页定位应有独立回归断言。"
+    }
+  ],
+  "源码定位": [
+    {
+      "file": "crates/nsh-platform-web/web/nsh.js",
+      "sha256": "a122fbd27531044ce91722187527219182510d2291cf19355202d1ac5734e95d",
+      "spans": [
+        {
+          "lines": "196-196",
+          "meaning": "SCROLL_MS = 300",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-platform-web/web/nsh.js#L196-L196"
+        },
+        {
+          "lines": "434-436",
+          "meaning": "x/y mandatory 与 marker 的 snap-align",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-platform-web/web/nsh.js#L434-L436"
+        },
+        {
+          "lines": "5843-5855",
+          "meaning": "生成并挂载各点 marker",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-platform-web/web/nsh.js#L5843-L5855"
+        },
+        {
+          "lines": "12008-12022",
+          "meaning": "animated 分支与 instant 分支",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-platform-web/web/nsh.js#L12008-L12022"
+        },
+        {
+          "lines": "12053-12065",
+          "meaning": "stepScroll 按帧赋值 scrollLeft/Top",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-platform-web/web/nsh.js#L12053-L12065"
+        }
+      ]
+    },
+    {
+      "file": "crates/nsh-base/src/carousel.rs",
+      "sha256": "6af03cc28d88c0949ce8611c5c3dbccd00187cb9323c4048ecf037ad6410a78e",
+      "spans": [
+        {
+          "lines": "149-152",
+          "meaning": "Track::rest 以 index 取 snaps",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L149-L152"
+        },
+        {
+          "lines": "285-315",
+          "meaning": "收集 frame，按物理起点排序后生成 snaps",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L285-L315"
+        },
+        {
+          "lines": "331-339",
+          "meaning": "选择逻辑 shown",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L331-L339"
+        },
+        {
+          "lines": "615-623",
+          "meaning": "受控与非受控的 go 分流",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L615-L623"
+        },
+        {
+          "lines": "790-799",
+          "meaning": "索引变化及 reduce_motion 决定 animated",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L790-L799"
+        },
+        {
+          "lines": "894-904",
+          "meaning": "布局或页变化后请求定位",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L894-L904"
+        },
+        {
+          "lines": "914-936",
+          "meaning": "向 Scroll 提供吸附偏移",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L914-L936"
+        },
+        {
+          "lines": "1076-1083",
+          "meaning": "键绑定",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/carousel.rs#L1076-L1083"
+        }
+      ]
+    },
+    {
+      "file": "crates/nsh-core/src/core/mod.rs",
+      "sha256": "71561bbc3106d2fb52aa7f453c023891c547a5b482aec5f10dd6378c2499f2a4",
+      "spans": [
+        {
+          "lines": "6498-6514",
+          "meaning": "flip_direction 重置水平 Scroll 内容，切 LTR 时归零",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-core/src/core/mod.rs#L6498-L6514"
+        },
+        {
+          "lines": "14152-14158",
+          "meaning": "取出之前的内容尺寸",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-core/src/core/mod.rs#L14152-L14158"
+        },
+        {
+          "lines": "14200-14211",
+          "meaning": "切 RTL 后首次内容布局命令定位到最右端",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-core/src/core/mod.rs#L14200-L14211"
+        }
+      ]
+    },
+    {
+      "file": "crates/nsh-base/src/keys.rs",
+      "sha256": "15e4d03c9dd036c36751e92eb8645abe322ec8c7c67ee52dbab6c29d8c17d57b",
+      "spans": [
+        {
+          "lines": "62-71",
+          "meaning": "按 layout_rtl() 绑定 directed key",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-base/src/keys.rs#L62-L71"
+        }
+      ]
+    },
+    {
+      "file": "crates/nsh-core/src/element/ambient.rs",
+      "sha256": "45d66750073e30075d2749a042a17c21a0c27488e9889829706f5b4931f1ba8f",
+      "spans": [
+        {
+          "lines": "447-458",
+          "meaning": "layout_rtl 是 surface root 环境方向",
+          "permalink": "https://github.com/longbridge/nsh/blob/24aaed6cad66d4456cbaae5145694dd9c1aafae0/crates/nsh-core/src/element/ambient.rs#L447-L458"
+        }
+      ]
+    }
+  ],
+  "范围": "Chrome 的打包 Web、水平非循环、等宽四页、普通桌面/减弱动效。macOS、Safari、触摸甩动、变宽及循环不在本次最小复现范围。",
+  "原始证据": "bare-web-traces.json",
+  "临时应用": "/private/tmp/nsh-v1-audit-1210/b5-bare",
+  "原始证据SHA256": "e70f4172495a3b59999014685f758080005d98ee631cb3a1bd2be05396384d89"
+}

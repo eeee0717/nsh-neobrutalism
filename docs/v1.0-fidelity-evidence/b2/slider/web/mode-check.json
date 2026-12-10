@@ -1,0 +1,42 @@
+{
+ "afterEdit": [
+  null,
+  null,
+  "55",
+  ""
+ ],
+ "afterPalette": [
+  null,
+  null,
+  "55",
+  ""
+ ],
+ "afterRTL": [
+  null,
+  null,
+  "50",
+  ""
+ ],
+ "rtlMin": {
+  "x": 494,
+  "y": 306,
+  "width": 20,
+  "height": 20
+ },
+ "rtlMax": {
+  "x": 1182,
+  "y": 306,
+  "width": 20,
+  "height": 20
+ },
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 178,
+  "width": 506,
+  "height": 798
+ }
+}

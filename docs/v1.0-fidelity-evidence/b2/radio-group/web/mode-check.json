@@ -1,0 +1,32 @@
+{
+ "arrowBefore": "Center",
+ "arrowAfter": "Right",
+ "afterEdit": [
+  null,
+  "true",
+  null,
+  "Default"
+ ],
+ "afterPalette": [
+  null,
+  "true",
+  null,
+  "Default"
+ ],
+ "afterRTL": [
+  null,
+  "false",
+  null,
+  "Default"
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 158,
+  "width": 506,
+  "height": 472
+ }
+}

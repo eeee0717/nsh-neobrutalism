@@ -1,0 +1,135 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/table",
+  "observations": {
+    "previews": 4,
+    "row hover": [
+      [
+        {
+          "text": "INV002\tPending\tPayPal\t$150.00",
+          "x": 458,
+          "y": 503,
+          "w": 524,
+          "h": 54,
+          "scroll": [
+            0,
+            0,
+            524,
+            524,
+            54,
+            54
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px 0px 2px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "INV002\tPending\tPayPal\t$150.00",
+          "x": 458,
+          "y": 503,
+          "w": 524,
+          "h": 54,
+          "scroll": [
+            0,
+            0,
+            524,
+            524,
+            54,
+            54
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px 0px 2px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {}
+        }
+      ]
+    ],
+    "footer": "A list of your recent invoices.\nInvoice\tStatus\tMethod\tAmount\nINV001\tPaid\tCredit Card\t$250.00\nINV002\tPending\tPayPal\t$150.00\nINV003\tUnpaid\tBank Transfer\t$350.00\nTotal\t$2,500.00",
+    "actions": "Product\tPrice\tActions\nWireless Mouse\t$29.99\t\nOpen menu\n\nMechanical Keyboard\t$129.99\t\nOpen menu\n\nUSB-C Hub\t$49.99\t\nOpen menu",
+    "narrow": [
+      {
+        "text": "A list of your recent invoices.\nInvoice\tStatus\tMethod\tAmount\nINV001\tPaid\tCredit Card\t$250.",
+        "x": 42,
+        "y": 101,
+        "w": 306,
+        "h": 618,
+        "scroll": [
+          51,
+          0,
+          357,
+          306,
+          618,
+          618
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {}
+      }
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-row-hover.png",
+    "up-footer.png",
+    "up-actions.png",
+    "up-narrow.png"
+  ],
+  "errors": []
+}

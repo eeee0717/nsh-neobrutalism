@@ -1,0 +1,133 @@
+{
+ "rtl": {
+  "panel": [
+   1012,
+   238,
+   154,
+   36
+  ],
+  "controls": [
+   [
+    "Copy link (Cmd+C)",
+    [
+     1027,
+     247,
+     125,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "narrow": {
+  "panel": [
+   228,
+   341,
+   154,
+   36
+  ],
+  "controls": [
+   [
+    "Copy link (Cmd+C)",
+    [
+     242,
+     350,
+     125,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   306,
+   278,
+   154,
+   36
+  ],
+  "controls": [
+   [
+    "Copy link (Cmd+C)",
+    [
+     320,
+     287,
+     125,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   450,
+   238,
+   154,
+   36
+  ],
+  "controls": [
+   [
+    "Copy link (Cmd+C)",
+    [
+     464,
+     247,
+     125,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BODY",
+   null,
+   "\nNSH Neobrutalismv1.0Palette: monochro",
+   null,
+   null,
+   null
+  ],
+  [
+   "DIV",
+   "Breadcrumb",
+   "Breadcrumbv0.3",
+   "nav-breadcrumb",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   "Pagination",
+   "Paginationv0.3",
+   "nav-pagination",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   "Sidebar",
+   "Sidebarv0.3",
+   "nav-sidebar",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   "Tabs",
+   "Tabsv0.1",
+   "nav-tabs",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   "Accordion",
+   "Accordionv0.2",
+   "nav-accordion",
+   null,
+   "button"
+  ]
+ ],
+ "escapeFromHover": true
+}

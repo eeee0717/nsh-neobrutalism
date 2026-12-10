@@ -1,0 +1,184 @@
+{
+  "page": "https://www.neobrutalism.dev/docs/input-group",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input-group-control",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 554,
+        "y": 474,
+        "w": 323.9375,
+        "h": 40,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "Available for hire.The developer of this library is ava"
+      ],
+      "state": "- group:\n  - textbox \"Search...\"\n  - group\n  - group: ⌘K"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input-group-control",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 554,
+        "y": 474,
+        "w": 323.9375,
+        "h": 40,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgb(0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - textbox \"Search...\"\n  - group\n  - group: ⌘K"
+    },
+    {
+      "name": "addon-focus",
+      "target": {
+        "tag": "DIV",
+        "slot": "input-group-addon",
+        "role": "group",
+        "label": null,
+        "text": "",
+        "x": 530,
+        "y": 480,
+        "w": 24,
+        "h": 28,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - textbox \"Search...\"\n  - group\n  - group: ⌘K"
+    },
+    {
+      "name": "typed",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input-group-control",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 554,
+        "y": 474,
+        "w": 323.9375,
+        "h": 40,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgb(0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - textbox \"Search...\": Audit 5\n  - group\n  - group: ⌘K"
+    },
+    {
+      "name": "textarea",
+      "target": {
+        "tag": "TEXTAREA",
+        "slot": "input-group-control",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 498,
+        "y": 480,
+        "w": 444,
+        "h": 80,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgb(0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "auto"
+      },
+      "focus": [
+        "TEXTAREA",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - textbox \"Ask anything...\": Audit line 1 Audit line 2\n  - group:\n    - text: Markdown supported\n    - button \"Send\""
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "INPUT",
+      "slot": "input-group-control",
+      "role": null,
+      "label": null,
+      "text": "",
+      "x": 554,
+      "y": 474,
+      "w": 323.9375,
+      "h": 40,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0 0 0)",
+      "border": "0px",
+      "weight": "500",
+      "radius": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "clip"
+    }
+  },
+  "errors": []
+}

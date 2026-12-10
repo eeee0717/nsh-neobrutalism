@@ -1,0 +1,386 @@
+{
+  "url": "http://127.0.0.1:18765/",
+  "observations": {
+    "focus": [
+      {
+        "text": "",
+        "x": 504,
+        "y": 305,
+        "w": 496,
+        "h": 20,
+        "scroll": [
+          0,
+          0,
+          496,
+          496,
+          20,
+          20
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(0, 0, 0) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-description": "Public handle shown in workspace activity.",
+          "aria-describedby": "nsh-p1-v1350"
+        }
+      }
+    ],
+    "invalid": {
+      "input": [
+        {
+          "text": "",
+          "x": 504,
+          "y": 177,
+          "w": 496,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            496,
+            496,
+            20,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-description": "Username must be at least 3 characters.",
+            "aria-describedby": "nsh-p1-v1512",
+            "aria-invalid": "true"
+          }
+        }
+      ],
+      "text": "Validated Profile Form\nZero-dependency createForm() with Standard Schema v1, default onSubmit +\nonChange revalidation, and automatic control propagation.\nUsername\nPublic handle shown in workspace activity.\nUsername must be at least 3 characters.\nEmail\nUsed for sign-in notices and billing alerts.\nEnter a valid email address.\nBio\nTell teammates what you work on.\nWorkspace Role\nAdmin\nDetermines default project permissions.\nBilling Plan\nStarter\nPro\nTeam\nSwitch tiers anytime without losing history.\nSecurity Alerts\nNotify immediately on new device sign-ins.\nI accept the workspace terms of service\nAccept the terms to continue.\nPlease resolve the highlighted validation errors.\nSave Profile\nReset"
+    },
+    "correct": [
+      {
+        "text": "",
+        "x": 504,
+        "y": 177,
+        "w": 496,
+        "h": 20,
+        "scroll": [
+          0,
+          0,
+          496,
+          496,
+          20,
+          20
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(0, 0, 0) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-description": "Public handle shown in workspace activity.",
+          "aria-describedby": "nsh-p1-v1350"
+        }
+      }
+    ],
+    "30 palettes": [
+      [
+        "Palette: monochromatic / red",
+        {
+          "rgb(255, 224, 224)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 97, 100)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / orange",
+        {
+          "rgb(255, 237, 214)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 122, 5)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / amber",
+        {
+          "rgb(254, 243, 200)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: monochromatic / yellow",
+        {
+          "rgb(253, 247, 196)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: monochromatic / lime",
+        {
+          "rgb(231, 247, 207)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: monochromatic / green",
+        {
+          "rgb(222, 252, 233)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(5, 225, 122)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / emerald",
+        {
+          "rgb(208, 251, 234)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 214, 150)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / teal",
+        {
+          "rgb(204, 250, 242)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 214, 189)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / cyan",
+        {
+          "rgb(205, 246, 254)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 200, 240)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / sky",
+        {
+          "rgb(221, 239, 253)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 153, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / blue",
+        {
+          "rgb(220, 235, 254)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(82, 148, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / indigo",
+        {
+          "rgb(224, 226, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(133, 141, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / violet",
+        {
+          "rgb(238, 230, 254)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(169, 133, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / purple",
+        {
+          "rgb(242, 230, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(202, 122, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / fuchsia",
+        {
+          "rgb(251, 230, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(233, 107, 255)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / pink",
+        {
+          "rgb(252, 233, 243)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(252, 100, 171)": 3
+        }
+      ],
+      [
+        "Palette: monochromatic / rose",
+        {
+          "rgb(255, 224, 227)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 102, 120)": 3
+        }
+      ],
+      [
+        "Palette: duotone / red",
+        {
+          "rgb(153, 214, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 97, 100)": 3
+        }
+      ],
+      [
+        "Palette: duotone / orange",
+        {
+          "rgb(153, 214, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 122, 5)": 3
+        }
+      ],
+      [
+        "Palette: duotone / amber",
+        {
+          "rgb(255, 201, 153)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: duotone / yellow",
+        {
+          "rgb(153, 160, 255)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: duotone / lime",
+        {
+          "rgb(153, 214, 255)": 1,
+          "rgb(255, 255, 255)": 9
+        }
+      ],
+      [
+        "Palette: duotone / green",
+        {
+          "rgb(255, 201, 153)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(5, 225, 122)": 3
+        }
+      ],
+      [
+        "Palette: duotone / emerald",
+        {
+          "rgb(153, 160, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 214, 150)": 3
+        }
+      ],
+      [
+        "Palette: duotone / teal",
+        {
+          "rgb(153, 214, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 214, 189)": 3
+        }
+      ],
+      [
+        "Palette: duotone / cyan",
+        {
+          "rgb(255, 201, 153)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 200, 240)": 3
+        }
+      ],
+      [
+        "Palette: duotone / sky",
+        {
+          "rgb(153, 160, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(0, 153, 255)": 3
+        }
+      ],
+      [
+        "Palette: duotone / violet",
+        {
+          "rgb(153, 255, 224)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(169, 133, 255)": 3
+        }
+      ],
+      [
+        "Palette: duotone / fuchsia",
+        {
+          "rgb(255, 236, 153)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(233, 107, 255)": 3
+        }
+      ],
+      [
+        "Palette: duotone / rose",
+        {
+          "rgb(153, 160, 255)": 1,
+          "rgb(255, 255, 255)": 9,
+          "rgb(255, 102, 120)": 3
+        }
+      ]
+    ],
+    "rtl": {
+      "label": "RTL: On",
+      "direction": "ltr"
+    }
+  },
+  "files": [
+    "web-default.png",
+    "web-focus.png",
+    "web-invalid.png",
+    "web-corrected.png",
+    "web-role-open.png",
+    "web-reset.png",
+    "web-palette.png",
+    "web-rtl.png"
+  ],
+  "errors": []
+}

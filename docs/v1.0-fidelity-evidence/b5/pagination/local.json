@@ -1,0 +1,178 @@
+{
+  "page": "http://127.0.0.1:18765/",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "1",
+        "x": 781,
+        "y": 772,
+        "w": 36,
+        "h": 36,
+        "background": "rgb(82, 148, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Declarative Sub-Component Composition Composable PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, and PaginationEllipsis. Current declarative page: 2 of 3\"\n- navigation \"Custom navigation\":\n  - list:\n    - listitem:\n      - button \"Go to previous page\": Previous\n    - listitem:\n      - button \"1\"\n    - listitem:\n      - button \"2\"\n    - listitem:\n      - button \"3\"\n    - listitem\n    - listitem:\n      - button \"Go to next page\": Next"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "1",
+        "x": 781,
+        "y": 772,
+        "w": 36,
+        "h": 36,
+        "background": "rgb(82, 148, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "1"
+      ],
+      "state": "- text: \"Declarative Sub-Component Composition Composable PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, and PaginationEllipsis. Current declarative page: 2 of 3\"\n- navigation \"Custom navigation\":\n  - list:\n    - listitem:\n      - button \"Go to previous page\": Previous\n    - listitem:\n      - button \"1\"\n    - listitem:\n      - button \"2\"\n    - listitem:\n      - button \"3\"\n    - listitem\n    - listitem:\n      - button \"Go to next page\": Next"
+    },
+    {
+      "name": "held",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "1",
+        "x": 781,
+        "y": 772,
+        "w": 36,
+        "h": 36,
+        "background": "rgb(82, 148, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "1"
+      ],
+      "state": "- text: \"Declarative Sub-Component Composition Composable PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, and PaginationEllipsis. Current declarative page: 2 of 3\"\n- navigation \"Custom navigation\":\n  - list:\n    - listitem:\n      - button \"Go to previous page\": Previous\n    - listitem:\n      - button \"1\"\n    - listitem:\n      - button \"2\"\n    - listitem:\n      - button \"3\"\n    - listitem\n    - listitem:\n      - button \"Go to next page\": Next"
+    },
+    {
+      "name": "activated",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "1",
+        "x": 781,
+        "y": 772,
+        "w": 36,
+        "h": 36,
+        "background": "rgb(82, 148, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgb(0, 0, 0) 4px 4px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "1"
+      ],
+      "state": "- text: \"Declarative Sub-Component Composition Composable PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, and PaginationEllipsis. Current declarative page: 1 of 3\"\n- navigation \"Custom navigation\":\n  - list:\n    - listitem:\n      - button \"Go to previous page\" [disabled]: Previous\n    - listitem:\n      - button \"1\"\n    - listitem:\n      - button \"2\"\n    - listitem:\n      - button \"3\"\n    - listitem\n    - listitem:\n      - button \"Go to next page\": Next"
+    },
+    {
+      "name": "rtl",
+      "target": {
+        "tag": "DIV",
+        "role": "switch",
+        "label": "Toggle RTL layout",
+        "text": "RTL: On",
+        "x": 1320,
+        "y": 20,
+        "w": 92,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Data-Driven Pagination (nsh/base) Controlled and uncontrolled page ranges with automatic Previous/Next bound disabling and ellipsis truncation . Current data-driven page: 3 of 12\"\n- navigation \"Dataset pages\":\n  - button\n  - button \"1\"\n  - button \"2\"\n  - button \"3\"\n  - button \"4\"\n  - button \"12\"\n  - button"
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "DIV",
+      "role": "button",
+      "label": null,
+      "text": "1",
+      "x": 781,
+      "y": 772,
+      "w": 36,
+      "h": 36,
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(28, 28, 30)",
+      "border": "0px",
+      "weight": "400",
+      "radius": "5px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,207 @@
+{
+  "page": "http://127.0.0.1:18765/",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "INPUT",
+        "role": "textbox",
+        "label": null,
+        "text": "",
+        "x": 587,
+        "y": 369,
+        "w": 465,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator.\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile.\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt.\n  - group:\n    - button \"Email address\"\n    - textbox [invalid]:\n      - textbox \"Account email address\" [invalid]:\n        - /placeholder: ada@nsh.dev\n        - text: ada@\n    - text: Used for security notices and billing receipts.\n    - alert: • Enter a valid email address. • Include a domain suffix (e.g. .dev).\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in.\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\"\n- button \"Hide Validation\"\n- button \"Use Valid Email\""
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "INPUT",
+        "role": "textbox",
+        "label": null,
+        "text": "",
+        "x": 587,
+        "y": 369,
+        "w": 465,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px",
+        "weight": "500",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator.\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile.\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt.\n  - group:\n    - button \"Email address\"\n    - textbox [invalid]:\n      - textbox \"Account email address\" [invalid]:\n        - /placeholder: ada@nsh.dev\n        - text: ada@\n    - text: Used for security notices and billing receipts.\n    - alert: • Enter a valid email address. • Include a domain suffix (e.g. .dev).\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in.\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\"\n- button \"Hide Validation\"\n- button \"Use Valid Email\""
+    },
+    {
+      "name": "validation-off",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Show Validation",
+        "x": 494,
+        "y": 780,
+        "w": 134,
+        "h": 36,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "matrix(1, 0, 0, 1, 4, 4)",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator.\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile.\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt.\n  - group:\n    - button \"Email address\"\n    - textbox \"Account email address\":\n      - /placeholder: ada@nsh.dev\n      - text: ada@\n    - text: Used for security notices and billing receipts.\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in.\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\"\n- button \"Show Validation\"\n- button \"Use Valid Email\""
+    },
+    {
+      "name": "valid-email",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Use Valid Email",
+        "x": 634,
+        "y": 780,
+        "w": 129,
+        "h": 36,
+        "background": "rgb(82, 148, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "matrix(1, 0, 0, 1, 4, 4)",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator.\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile.\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt.\n  - group:\n    - button \"Email address\"\n    - textbox \"Account email address\":\n      - /placeholder: ada@nsh.dev\n      - text: ada@nsh.dev\n    - text: Used for security notices and billing receipts.\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in.\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\"\n- button \"Hide Validation\"\n- button \"Use Valid Email\""
+    },
+    {
+      "name": "checkbox",
+      "target": {
+        "tag": "DIV",
+        "role": "checkbox",
+        "label": null,
+        "text": "Receive weekly product changelog",
+        "x": 490,
+        "y": 732,
+        "w": 254,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator.\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile.\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt.\n  - group:\n    - button \"Email address\"\n    - textbox \"Account email address\":\n      - /placeholder: ada@nsh.dev\n      - text: ada@nsh.dev\n    - text: Used for security notices and billing receipts.\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in.\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\" [checked]\n- button \"Hide Validation\"\n- button \"Use Valid Email\""
+    },
+    {
+      "name": "rtl",
+      "target": {
+        "tag": "DIV",
+        "role": "switch",
+        "label": "Toggle RTL layout",
+        "text": "RTL: On",
+        "x": 1320,
+        "y": 20,
+        "w": 92,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: Structured FieldSet & Validation Composes FieldSet, FieldLegend, FieldGroup, FieldLabel, FieldDescription, FieldError (role=\"alert\"), and FieldSeparator .\n- group:\n  - text: Account Details Configure how teammates identify and contact your workspace profile .\n  - group:\n    - text: Full name\n    - textbox:\n      - textbox \"Ada Lovelace\"\n    - text: Responsive orientation switches between vertical and horizontal at 640pt .\n  - group:\n    - button \"Email address\"\n    - textbox [invalid]:\n      - textbox \"Account email address\" [invalid]:\n        - /placeholder: ada@nsh.dev\n        - text: ada@\n    - text: Used for security notices and billing receipts .\n    - alert: • Enter a valid email address . • Include a domain suffix (e.g. .dev) .\n  - text: Notifications\n  - group:\n    - text: Security alerts Notify immediately when a new device signs in .\n    - switch \"Security alerts\" [checked]\n  - group:\n    - text: Digest Preferences\n    - group:\n      - checkbox \"Receive weekly product changelog\"\n- button \"Hide Validation\"\n- button \"Use Valid Email\""
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "INPUT",
+      "role": "textbox",
+      "label": null,
+      "text": "",
+      "x": 587,
+      "y": 369,
+      "w": 465,
+      "h": 20,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "border": "0px",
+      "weight": "500",
+      "radius": "0px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "clip"
+    }
+  },
+  "errors": []
+}

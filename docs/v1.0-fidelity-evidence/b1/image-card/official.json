@@ -1,0 +1,145 @@
+{
+ "component": "image-card",
+ "session": "official",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "previews": [
+  {
+   "name": "ex00",
+   "preceding": "Image Card\n\nA card component optimized for displaying images with captions.",
+   "root": {
+    "id": "FIGURE",
+    "text": "Image",
+    "rect": [
+     600,
+     432,
+     250,
+     248.5
+    ],
+    "style": {
+     "backgroundColor": "rgb(220, 235, 254)",
+     "color": "oklch(0 0 0)",
+     "borderTopWidth": "2px",
+     "borderTopStyle": "solid",
+     "borderTopColor": "oklch(0 0 0)",
+     "borderRadius": "5px",
+     "outlineWidth": "3px",
+     "outlineColor": "oklch(0 0 0)",
+     "outlineOffset": "0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+     "translate": "none",
+     "transform": "none",
+     "opacity": "1",
+     "fontSize": "16px",
+     "fontWeight": "500",
+     "fontFamily": "\"DM Sans\", sans-serif",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "gap": "normal",
+     "overflow": "hidden",
+     "direction": "ltr",
+     "transitionProperty": "all",
+     "transitionDuration": "0s",
+     "transitionTimingFunction": "ease",
+     "animationName": "none",
+     "animationDuration": "0s"
+    },
+    "focus": false,
+    "icons": [],
+    "image": null
+   },
+   "parts": [
+    {
+     "id": "IMG",
+     "text": "",
+     "rect": [
+      602,
+      434,
+      246,
+      184.5
+     ],
+     "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0 0 0)",
+      "borderTopWidth": "0px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "oklch(0 0 0)",
+      "borderRadius": "0px",
+      "outlineWidth": "3px",
+      "outlineColor": "oklch(0 0 0)",
+      "outlineOffset": "0px",
+      "boxShadow": "none",
+      "translate": "none",
+      "transform": "none",
+      "opacity": "1",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "\"DM Sans\", sans-serif",
+      "paddingTop": "0px",
+      "paddingLeft": "0px",
+      "gap": "normal",
+      "overflow": "clip",
+      "direction": "ltr",
+      "transitionProperty": "all",
+      "transitionDuration": "0s",
+      "transitionTimingFunction": "ease",
+      "animationName": "none",
+      "animationDuration": "0s"
+     },
+     "focus": false,
+     "icons": [],
+     "image": [
+      true,
+      300,
+      200
+     ]
+    },
+    {
+     "id": "FIGCAPTION",
+     "text": "Image",
+     "rect": [
+      602,
+      618.5,
+      246,
+      60
+     ],
+     "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0 0 0)",
+      "borderTopWidth": "2px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "oklch(0 0 0)",
+      "borderRadius": "0px",
+      "outlineWidth": "3px",
+      "outlineColor": "oklch(0 0 0)",
+      "outlineOffset": "0px",
+      "boxShadow": "none",
+      "translate": "none",
+      "transform": "none",
+      "opacity": "1",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "\"DM Sans\", sans-serif",
+      "paddingTop": "16px",
+      "paddingLeft": "16px",
+      "gap": "normal",
+      "overflow": "visible",
+      "direction": "ltr",
+      "transitionProperty": "all",
+      "transitionDuration": "0s",
+      "transitionTimingFunction": "ease",
+      "animationName": "none",
+      "animationDuration": "0s"
+     },
+     "focus": false,
+     "icons": [],
+     "image": null
+    }
+   ]
+  }
+ ],
+ "rtl-method": "Set html.dir=rtl on official document."
+}

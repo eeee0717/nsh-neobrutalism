@@ -1,0 +1,456 @@
+{
+  "samples": [
+    [
+      0,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      0.9,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      17.7,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      33.6,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      50.1,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      66.9,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      83.5,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      100.2,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      117.2,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      133.4,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      150.2,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      166.8,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      183.1,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      200.5,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      217.2,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      287,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      287.9,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      300.7,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      317.9,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      333.5,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      350.1,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      366.8,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      383.4,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      400.1,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      416.8,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      431.7,
+      "oklch(1 0 0)",
+      "none",
+      698,
+      474,
+      "false",
+      false
+    ],
+    [
+      450.4,
+      "oklab(1 0 0)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      467,
+      "oklab(0.989228 -0.00102919 -0.00561838)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      482.1,
+      "oklab(0.943003 -0.00544546 -0.0297268)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      499.6,
+      "oklab(0.851619 -0.0141763 -0.0773887)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      516.2,
+      "oklab(0.773952 -0.0215966 -0.117896)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      533.6,
+      "oklab(0.72768 -0.0260173 -0.142029)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      549.6,
+      "oklab(0.700434 -0.0286205 -0.15624)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      566.8,
+      "oklab(0.68488 -0.0301064 -0.164351)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      583.5,
+      "oklab(0.677025 -0.0308569 -0.168448)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      600.3,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      616.8,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      633.4,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      650.2,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      666.8,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      683.5,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      700.2,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      716.8,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      733.5,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      750.1,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      766.9,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      783.4,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      800.1,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      816.8,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ],
+    [
+      833.5,
+      "rgb(82, 148, 255)",
+      "none",
+      698,
+      474,
+      "true",
+      false
+    ]
+  ],
+  "afterClick": "true",
+  "focus": "<button type=\"button\" aria-disabled=\"false\" tabindex=\"0\" aria-pressed=\"false\" data-slot=\"toggle-group-item\" data-variant=\"default\" data-size=\"default\" data-spacing=\"2\" aria-label=\"Toggle underline\" class=\"shrink-0 group-data-[spacing=0]/tog"
+}

@@ -1,0 +1,55 @@
+{
+  "captured": "2026-12-10 Asia/Shanghai",
+  "upstream": {
+    "commit": "d9bc68914485a1d7761c7c48a7d10c23844e8468",
+    "source": "/tmp/neobrutalism-components",
+    "pagePattern": "https://www.neobrutalism.dev/docs/<slug>",
+    "additionalSelectBaseline": "/docs/native-select (ADR-0005:15)",
+    "themeBaseline": "src/styling/globals.css:10–34,44–72,108–121",
+    "deploymentCommit": "官网构建未提供可核验提交号；页面实际 computed style、动画和位图与克隆源码分别取证。"
+  },
+  "local": {
+    "commit": "0bf2076436164be8c4358fba93f7e0f3bc4595a7",
+    "url": "http://127.0.0.1:18765/",
+    "bundle": "app.7aa95e6c8e.js",
+    "themeMapping": "src/theme.ts:473–479,499–526",
+    "macos": "examples/showcase/.test-shots/macos/<slug>/*.png；本轮真实目标 make test-macos，由协调者运行。139 passed，0 failed。此处复制的 PNG 保留原尺寸。"
+  },
+  "browser": {
+    "name": "Playwright headless Chrome",
+    "version": "158.0.8127.108",
+    "deviceScaleFactor": 1,
+    "primaryViewport": [1440, 1150],
+    "localCompactViewport": [810, 890],
+    "motion": "默认系统动效，无减动态偏好。observations.json 的 Motion 字段为 requestAnimationFrame 采样，含浏览器事件时间。motion-contact.png 由连续实际截图拼接，时间为截图返回的经过时间，不能用该时间代替精确绘制帧时钟。",
+    "focus": "在目标前临时放置离屏 Tab 起点，发真实 Tab 后移除起点。局部原生组合控件以当前可 Tab 的内部控件为目标。",
+    "scope": "官网优先截 Preview 区域；官方网格和外框是示例外壳。本地截图包含 demo 卡片；卡片阴影不是其内部控件的阴影。紧凑宽度仅测试工作台 Web，macOS 图来自独立 fixture。",
+    "palette": "本地在每个挂载的 demo 中，依次操作工作台的 17 个 monochromatic 与 13 个 duotone 按钮，记录标题、swatch、demo 计算填色。官方在挂载的原版 DOM 回放 styling-customizer.tsx:64–67 中 --main 和 --background 两个赋值，数据取自 src/data/colors.ts。记录稳定态及部分中间帧；未为每次换色全程逐像素录像。checkbox/switch 另有经 aria-checked 验证的 30 次选中态采样。",
+    "rtl": "官网通过实际 Preview 容器设置 dir=rtl，不覆盖 portal 或假设组件接入全站 DirectionProvider。本地点击工作台 RTL 开关。mode-check.json 在同一实例操作、切一次色板、再切方向，三次读值；切方向前保值、切方向后复位在九项均复现。",
+    "knownLimits": "macOS 无逐帧时间序列、完整 30 色及逐项 RTL；原版 native-select 的 macOS 系统级菜单未被网页截图捕获。源码推断、可见像素、宿主 fixture 和操作结果分别在报告标注。"
+  },
+  "dimensionOrder": [
+    "01 表面、前景、透明度",
+    "02 边框及双框",
+    "03 键盘焦点",
+    "04 阴影与位移",
+    "05 尺寸、字重、间距",
+    "06 交互与错误态",
+    "07 紧凑、多模式、裁切",
+    "08 动效",
+    "09 图标或指示器",
+    "10 内部结构",
+    "11 换色及 RTL"
+  ],
+  "dimensionFindings": {
+    "checkbox": ["透明对比白底，禁用 50%", "外描边对比内边框", "方环对比圆角边框及外环", "无硬影和 4px 位移", "直角 16px 对比 5px 圆角", "勾选、禁用、混合、invalid，官网表头无 mixed", "本地全选组与窄屏", "即时切换", "Check 16 对 12，mixed 可覆写 Minus", "可选子文字", "30 色，RTL 复位"],
+    "input": ["placeholder 及选区异色", "2px 单边框", "有间隔的外环", "无硬影与位移", "高 40、14px/500，字体不同", "输入、提交、选择、禁用、只读、密码、额外 invalid", "官方文件模式缺入口", "未声明过渡", "核心文本模式无图标", "浏览器单输入与本地包装", "30 色，RTL 清空"],
+    "input-otp": ["填充变主色，disabled 格及组各 0.5", "连续分界对比六个独立边框", "活动格 ring-1 对比间隔双线", "无硬影及位移", "40px，格间 0 对 8，500 对 bold", "输入、删除、完成、掩码、禁用、invalid", "4/6 位、分组及 RTL 紧凑态", "光标渐变对比二态闪烁；格缺过渡", "Dot 16 对 20，光标 1×16 对 2×20", "中置、尾置分隔符", "30 色，RTL 清空"],
+    "label": ["继承色，disabled 0.7", "无边框", "关联输入接焦点", "无影无位移", "两端实际文字 14px/700", "原生激活 checkbox 对比显式 focus，命名差异", "关联、普通、disabled、改色示例", "无过渡", "无图标", "label 对比可按 Text", "30 色，RTL 焦点计数复位"],
+    "radio-group": ["透明对比白色，invalid 点色", "2px 圆边", "圆形外环", "无硬影或位移", "gap 8 对 12；标签 700 对 500", "单选、箭头跳项、禁用、invalid 缺已选图", "垂直、水平、choice-card 及紧凑 RTL", "即时切换", "8px 实心 Circle 对比实心 View", "可选文字和示例容器", "30 色，RTL 恢复默认项"],
+    "select": ["自绘 popup 背景/token 反转；native trigger 白底", "本地高亮行缺 2px 黑边", "触发器键盘外环", "本地 popup 多 4×4 硬影", "40/36，高亮行 padding、字号", "开关、选项、禁用、搜索空态、clearable", "官方 100 项到末行、本地小号/分组及 macOS cover", "自绘入退场缺失；原生系统菜单不适用", "Chevron 无规定旋转，Check 16 对 14", "两套官方基准；滚动箭头、本地 opt-in 搜索清除", "30 色，RTL 换边并清空"],
+    "slider": ["白轨道、主色选区；thumb 白对 secondary", "2px 轨道及 thumb", "thumb 外环", "无硬影及按压位移", "轨圆角 5 对 full、thumb 20、垂直高度", "拖动、键盘、双端、禁用，原版无 invalid 定义", "横、双端、竖和紧凑 RTL", "原版颜色过渡，数值跟手无补间", "圆形 thumb", "Track/Indicator 与 NSH 轨道及填充", "30 色，RTL 几何及左右键与契约相反"],
+    "switch": ["轨道即时换色，thumb 固定白对 secondary", "2px 圆轨、圆 thumb", "外环在轨道", "仅 thumb 有水平位移，无硬影", "48×24 对 44×24，sm 行程不同", "受控、非受控、禁用、invalid 红边", "两尺寸、本地 RTL 两端都在轨内", "滑动两端皆有，本地轨道少颜色过渡", "圆形 thumb", "本地可含标签", "30 色；原版仅 dir=rtl 时 checked thumb 出界"],
+    "textarea": ["白底，placeholder/选区/错误色不同", "2px 单边框", "输入框外环", "无硬影和按压位移", "最小高 80、14px/500", "输入多行、全选、只读、禁用、错误", "原版实拖 80→174px，本地 80→80px", "拖动改变布局，无开合动画", "原版右下拖动柄", "多行原生元素与 NSH 多行输入外层", "30 色，RTL 恢复初始文本"]
+  }
+}

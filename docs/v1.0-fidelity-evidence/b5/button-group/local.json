@@ -1,0 +1,178 @@
+{
+  "page": "http://127.0.0.1:18765/",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Archive",
+        "x": 492,
+        "y": 342,
+        "w": 82,
+        "h": 40,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Horizontal & Text Addon Groups Grouped Neobrutalist actions framed with a 2px border, 4px shadow, and perpendicular 2px dividers. Last activated: (none)\"\n- group \"Formatting actions\":\n  - text: Format\n  - button \"Bold\"\n  - button \"Italic\"\n  - button \"Underline\"\n- group \"Document actions\":\n  - button \"Archive\"\n  - button \"Publish\"\n  - button \"Locked\" [disabled]"
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Archive",
+        "x": 492,
+        "y": 342,
+        "w": 82,
+        "h": 40,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset, rgb(0, 0, 0) 0px 0px 0px 4px inset",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "Archive"
+      ],
+      "state": "- text: \"Horizontal & Text Addon Groups Grouped Neobrutalist actions framed with a 2px border, 4px shadow, and perpendicular 2px dividers. Last activated: (none)\"\n- group \"Formatting actions\":\n  - text: Format\n  - button \"Bold\"\n  - button \"Italic\"\n  - button \"Underline\"\n- group \"Document actions\":\n  - button \"Archive\"\n  - button \"Publish\"\n  - button \"Locked\" [disabled]"
+    },
+    {
+      "name": "held",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Archive",
+        "x": 492,
+        "y": 342,
+        "w": 82,
+        "h": 40,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset, rgb(0, 0, 0) 0px 0px 0px 4px inset",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "Archive"
+      ],
+      "state": "- text: \"Horizontal & Text Addon Groups Grouped Neobrutalist actions framed with a 2px border, 4px shadow, and perpendicular 2px dividers. Last activated: (none)\"\n- group \"Formatting actions\":\n  - text: Format\n  - button \"Bold\"\n  - button \"Italic\"\n  - button \"Underline\"\n- group \"Document actions\":\n  - button \"Archive\"\n  - button \"Publish\"\n  - button \"Locked\" [disabled]"
+    },
+    {
+      "name": "vertical-activated",
+      "target": {
+        "tag": "DIV",
+        "role": "button",
+        "label": null,
+        "text": "Zoom Out",
+        "x": 492,
+        "y": 596,
+        "w": 90,
+        "h": 36,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "DIV",
+        null,
+        "Archive"
+      ],
+      "state": "- text: Vertical Orientation & Nested Groups Context-propagated vertical separators and nested sub-groups without CSS sibling selectors.\n- group \"Vertical zoom controls\":\n  - button \"Zoom In\"\n  - text: 100%\n  - button \"Zoom Out\"\n- group \"Pagination button group\":\n  - group \"Back\":\n    - button \"Previous\"\n  - group \"Pages\":\n    - button \"1\"\n    - button \"2\"\n    - button \"Next\""
+    },
+    {
+      "name": "rtl",
+      "target": {
+        "tag": "DIV",
+        "role": "switch",
+        "label": "Toggle RTL layout",
+        "text": "RTL: On",
+        "x": 1320,
+        "y": 20,
+        "w": 92,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "border": "0px",
+        "weight": "400",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "\nNSH Neobrutalismv1.0Palette: monochromatic / blueRTL: "
+      ],
+      "state": "- text: \"Horizontal & Text Addon Groups Grouped Neobrutalist actions framed with a 2px border, 4px shadow, and perpendicular 2px dividers . Last activated: (none)\"\n- group \"Formatting actions\":\n  - text: Format\n  - button \"Bold\"\n  - button \"Italic\"\n  - button \"Underline\"\n- group \"Document actions\":\n  - button \"Archive\"\n  - button \"Publish\"\n  - button \"Locked\" [disabled]"
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "DIV",
+      "role": "button",
+      "label": null,
+      "text": "Archive",
+      "x": 492,
+      "y": 342,
+      "w": 82,
+      "h": 40,
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(28, 28, 30)",
+      "border": "0px",
+      "weight": "400",
+      "radius": "0px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "overflow": "visible"
+    }
+  },
+  "errors": []
+}

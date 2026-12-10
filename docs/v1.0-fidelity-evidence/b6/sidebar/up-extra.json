@@ -1,0 +1,4 @@
+{
+  "RTL harness": "rtl",
+  "samplingNote": "首次坐标采样未激活触发器，已弃用。真实图为 up-key-collapse-*、up-key-expand-*；轨迹为 up-key-motion.json。"
+}

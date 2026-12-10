@@ -1,0 +1,332 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/marquee",
+  "observations": {
+    "previews": 1,
+    "loop": [
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 180.05123901367188,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -276.949, 0)",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 97.649658203125,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -359.35, 0)",
+          "attributes": {}
+        }
+      ]
+    ],
+    "hover": [
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": -58.01055908203125,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -515.011, 0)",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": -170.1676025390625,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -627.168, 0)",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 434.1355285644531,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -22.8645, 0)",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 383.7793273925781,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -73.2207, 0)",
+          "attributes": {}
+        }
+      ]
+    ],
+    "reduced motion": [
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 324.2723693847656,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -132.728, 0)",
+          "attributes": {}
+        }
+      ],
+      [
+        {
+          "text": "Item 1Item 2Item 3Item 4Item 5",
+          "x": 292.22723388671875,
+          "y": 434,
+          "w": 686.703125,
+          "h": 136,
+          "scroll": [
+            0,
+            0,
+            687,
+            687,
+            136,
+            136
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "oklch(0 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "500"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "marquee",
+            "5s"
+          ],
+          "transform": "matrix(1, 0, 0, 1, -164.773, 0)",
+          "attributes": {}
+        }
+      ]
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-moving-a.png",
+    "up-moving-b.png",
+    "up-hover.png",
+    "up-reduce.png"
+  ],
+  "errors": []
+}

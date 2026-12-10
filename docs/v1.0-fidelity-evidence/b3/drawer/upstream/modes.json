@@ -1,0 +1,287 @@
+{
+ "scroll": {
+  "open": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "Move Goal\n\nSet your daily activity goal.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et do",
+   "focus": null,
+   "controls": [
+    [
+     "Submit",
+     [
+      994,
+      792,
+      1344,
+      832
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      994,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  },
+  "scroll": [
+   [
+    1384,
+    700,
+    2084
+   ]
+  ]
+ },
+ "left": {
+  "open": {
+   "box": [
+    0,
+    0,
+    384,
+    900
+   ],
+   "text": "Move Goal\n\nSet your daily activity goal.\n\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      16,
+      844,
+      366,
+      884
+     ]
+    ]
+   ]
+  }
+ },
+ "handle": {
+  "open": {
+   "box": [
+    0,
+    382,
+    1360,
+    518
+   ],
+   "text": "Drawer\n\nDrawer with a swipe handle.\n\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      16,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  },
+  "dragged": {
+   "box": [
+    0,
+    382,
+    1360,
+    518
+   ],
+   "text": "Drawer\n\nDrawer with a swipe handle.\n\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      16,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  }
+ },
+ "nested": {
+  "open": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "Drawer\n\nOpen another drawer from the same direction.\n\nOpen Nested Drawer\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Open Nested Drawer",
+     [
+      994,
+      792,
+      1344,
+      832
+     ]
+    ],
+    [
+     "Close",
+     [
+      994,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  },
+  "nested": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "Nested Drawer\n\nThe parent drawer stays mounted behind this one.\n\nOpen Third Drawer\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Open Third Drawer",
+     [
+      998,
+      796,
+      1348,
+      836
+     ]
+    ],
+    [
+     "Close",
+     [
+      994,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  }
+ },
+ "non-modal": {
+  "open": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "Non Modal Drawer\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      994,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  }
+ },
+ "snap": {
+  "open": {
+   "box": [
+    0,
+    404,
+    1360,
+    804
+   ],
+   "text": "Snap points\n\nDrag the drawer to snap between a compact peek and a near full-height view.\n\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      16,
+      1152,
+      1344,
+      1192
+     ]
+    ]
+   ]
+  },
+  "dragged": {
+   "box": [
+    0,
+    96,
+    1360,
+    804
+   ],
+   "text": "Snap points\n\nDrag the drawer to snap between a compact peek and a near full-height view.\n\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      16,
+      844,
+      1344,
+      884
+     ]
+    ]
+   ]
+  }
+ },
+ "responsive": {
+  "open": {
+   "box": [
+    468,
+    273,
+    425,
+    354
+   ],
+   "text": "Edit profile\n\nMake changes to your profile here. Click save when you're done.\n\nEmail\nUsername\nSave changes\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "shadcn@example.com",
+     [
+      494,
+      407,
+      867,
+      447
+     ]
+    ],
+    [
+     "@shadcn",
+     [
+      494,
+      497,
+      867,
+      537
+     ]
+    ],
+    [
+     "Save changes",
+     [
+      494,
+      561,
+      867,
+      601
+     ]
+    ],
+    [
+     "Close",
+     [
+      859,
+      291,
+      875,
+      307
+     ]
+    ]
+   ]
+  }
+ }
+}

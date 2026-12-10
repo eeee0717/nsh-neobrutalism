@@ -1,0 +1,26 @@
+{
+  "focus": [
+    null,
+    "Clear"
+  ],
+  "target": {
+    "tag": "DIV",
+    "role": "button",
+    "label": null,
+    "text": "Clear",
+    "x": 873,
+    "y": 256,
+    "w": 51,
+    "h": 28,
+    "background": "rgb(255, 255, 255)",
+    "color": "rgb(28, 28, 30)",
+    "border": "0px",
+    "weight": "400",
+    "radius": "5px",
+    "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+    "transform": "none",
+    "translate": "none",
+    "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)",
+    "overflow": "visible"
+  }
+}

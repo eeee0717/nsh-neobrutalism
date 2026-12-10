@@ -1,0 +1,210 @@
+[
+ {
+  "tag": "DIV",
+  "slot": "probe-image-card",
+  "text": "Image",
+  "rect": [
+   24,
+   574,
+   384,
+   343
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   26,
+   576,
+   380,
+   285
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "IMG",
+  "slot": "",
+  "text": "",
+  "rect": [
+   26,
+   576,
+   380,
+   285
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "cover",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Image",
+  "rect": [
+   26,
+   861,
+   380,
+   54
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   26,
+   861,
+   380,
+   54
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Image",
+  "rect": [
+   42,
+   879,
+   348,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Image",
+  "rect": [
+   42,
+   879.5,
+   40.453125,
+   20
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   24,
+   574,
+   384,
+   343
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ }
+]

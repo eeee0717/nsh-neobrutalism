@@ -1,0 +1,32 @@
+{
+ "hover": {
+  "box": [
+   492,
+   270,
+   712,
+   44
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ },
+ "pressed": {
+  "box": [
+   492,
+   270,
+   712,
+   44
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ }
+}

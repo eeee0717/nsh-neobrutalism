@@ -1,0 +1,179 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    0,
+    0,
+    1360,
+    1065
+   ],
+   "text": "Edit profile\n\nMake changes to your profile here. Click save when you're done.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eius",
+   "focus": null,
+   "controls": [
+    [
+     "Save changes",
+     [
+      18,
+      956,
+      1342,
+      996
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      18,
+      1008,
+      1342,
+      1048
+     ]
+    ],
+    [
+     "Close",
+     [
+      1326,
+      18,
+      1342,
+      34
+     ]
+    ]
+   ]
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "Edit profile\n\nMake changes to your profile here. Click save when you're done.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eius",
+   "focus": null,
+   "controls": [
+    [
+     "Save changes",
+     [
+      993,
+      790,
+      1342,
+      830
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      993,
+      842,
+      1342,
+      882
+     ]
+    ],
+    [
+     "Close",
+     [
+      1326,
+      18,
+      1342,
+      34
+     ]
+    ]
+   ]
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    0,
+    -165,
+    1360,
+    1065
+   ],
+   "text": "Edit profile\n\nMake changes to your profile here. Click save when you're done.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eius",
+   "focus": null,
+   "controls": [
+    [
+     "Save changes",
+     [
+      18,
+      790,
+      1342,
+      830
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      18,
+      842,
+      1342,
+      882
+     ]
+    ],
+    [
+     "Close",
+     [
+      1326,
+      -148,
+      1342,
+      -132
+     ]
+    ]
+   ]
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    0,
+    0,
+    384,
+    900
+   ],
+   "text": "Edit profile\n\nMake changes to your profile here. Click save when you're done.\n\nLorem Ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eius",
+   "focus": null,
+   "controls": [
+    [
+     "Save changes",
+     [
+      18,
+      790,
+      367,
+      830
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      18,
+      842,
+      367,
+      882
+     ]
+    ],
+    [
+     "Close",
+     [
+      351,
+      18,
+      367,
+      34
+     ]
+    ]
+   ]
+  }
+ },
+ "no-close": {
+  "open": {
+   "box": [
+    976,
+    0,
+    384,
+    900
+   ],
+   "text": "No Close Button\n\nThis sheet doesn't have a close button in the top-right corner. Click outside to close.",
+   "focus": null,
+   "controls": []
+  }
+ }
+}

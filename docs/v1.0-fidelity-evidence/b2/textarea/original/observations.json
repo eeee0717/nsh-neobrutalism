@@ -1,0 +1,99 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/textarea",
+ "chrome": "158.0.8127.108",
+ "headings": [
+  "Default",
+  "Field",
+  "Disabled",
+  "Invalid",
+  "Button"
+ ],
+ "gallery": [
+  {
+   "name": "default",
+   "state": "- textbox \"Type your message here.\""
+  },
+  {
+   "name": "field",
+   "state": "- group:\n  - text: Message\n  - paragraph: Enter your message below.\n  - textbox \"Message\":\n    - /placeholder: Type your message here."
+  },
+  {
+   "name": "disabled",
+   "state": "- group:\n  - text: Message\n  - textbox \"Message\" [disabled]:\n    - /placeholder: Type your message here."
+  },
+  {
+   "name": "invalid",
+   "state": "- group:\n  - text: Message\n  - textbox \"Message\" [invalid]:\n    - /placeholder: Type your message here.\n  - paragraph: Please enter a valid message."
+  },
+  {
+   "name": "button",
+   "state": "- textbox \"Type your message here.\"\n- button \"Send message\""
+  }
+ ],
+ "control": {
+  "tag": "TEXTAREA",
+  "slot": "textarea",
+  "value": "",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 457,
+  "y": 474,
+  "w": 526,
+  "h": 80,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "oklch(0 0 0) none 3px",
+  "radius": "5px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "oklab(0 0 0 / 0.5)",
+  "line": "20px",
+  "padding": "8px 12px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "vertical"
+ },
+ "tab": [
+  "TEXTAREA",
+  "textarea",
+  null,
+  true
+ ],
+ "focused": {
+  "tag": "TEXTAREA",
+  "slot": "textarea",
+  "value": "",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 457,
+  "y": 474,
+  "w": 526,
+  "h": 80,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "rgb(0, 95, 204) none 1px",
+  "radius": "5px",
+  "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "oklab(0 0 0 / 0.5)",
+  "line": "20px",
+  "padding": "8px 12px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "vertical"
+ },
+ "value": "Audit line one\nAudit line two",
+ "rtlMethod": "dir=rtl on official preview wrapper; not provider override"
+}

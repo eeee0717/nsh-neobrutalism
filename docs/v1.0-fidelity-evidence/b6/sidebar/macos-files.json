@@ -1,0 +1,65 @@
+[
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/default.png",
+    "sha256": "dbffeb89fe657b3943e9f8242e872c69ce7c04819cc60beaf190a8389c8dd34f",
+    "modified": "2026-12-10T12:58:07.238317+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/icon-collapsed.png",
+    "sha256": "36aa81fe1c4e10a6235655ba1857abcb8d6674442eb2d3b32ad72b6db3502b8f",
+    "modified": "2026-12-10T12:58:07.821158+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/mobile-sheet.png",
+    "sha256": "52921774d8bdf2ebbd30adf3bdb5d989e1e069a5a02fc68cd928242520250966",
+    "modified": "2026-12-10T12:58:22.629609+08:00",
+    "pixels": [
+      960,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/palette-emerald.png",
+    "sha256": "8eeb079bc64dc9ab95cb78fa2a4cf3499d02befea7d19a9b59f1e60aa80fc80b",
+    "modified": "2026-12-10T12:58:24.096654+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/side-right.png",
+    "sha256": "16496448927c9ce9206d80dcb9d724ab3ac7135b943e92f3ae81028cb00b0cfa",
+    "modified": "2026-12-10T12:58:12.772097+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/variant-floating.png",
+    "sha256": "c2bfabc8e6b2f2aee638c16d81f1260ad919ebec540638030c5e1da32eb67c18",
+    "modified": "2026-12-10T12:58:13.493855+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/sidebar/variant-inset.png",
+    "sha256": "9dc92522eae41a738c743e04db452e6b22fefe14c7e2f49675f2f7271d015335",
+    "modified": "2026-12-10T12:58:14.078609+08:00",
+    "pixels": [
+      1920,
+      1520
+    ]
+  }
+]

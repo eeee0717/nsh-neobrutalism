@@ -1,0 +1,140 @@
+{
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "No Projects Yet\nYou haven't created any proj",
+    296,
+    312
+   ],
+   [
+    576,
+    "Default Media Variant\nEmptyMedia with\nvarian",
+    296,
+    208
+   ],
+   [
+    542,
+    "No Projects Yet\nYou haven't created any proj",
+    228,
+    152
+   ],
+   [
+    542,
+    "Create Project\nReset\nProjects created: 0",
+    228,
+    68
+   ],
+   [
+    542,
+    "Default Media Variant\nEmptyMedia with\nvarian",
+    228,
+    140
+   ],
+   [
+    536,
+    "You haven't created any projects yet. Get started by creating your first project.",
+    216,
+    60
+   ],
+   [
+    535.859375,
+    "You haven't created any projects",
+    215.8125,
+    20
+   ],
+   [
+    534.875,
+    "yet. Get started by creating your",
+    213.84375,
+    20
+   ],
+   [
+    529,
+    "Create Project\nReset",
+    201,
+    36
+   ],
+   [
+    529,
+    "Reset",
+    66,
+    36
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "No Projects Yet\nYou haven't created\nany proj",
+    216,
+    380
+   ],
+   [
+    496,
+    "Default Media\nVariant\nEmptyMedia with\nvarian",
+    216,
+    256
+   ],
+   [
+    462,
+    "No Projects Yet\nYou haven't created\nany proj",
+    148,
+    172
+   ],
+   [
+    462,
+    "Create Project\nReset\nProjects created: 0",
+    148,
+    116
+   ],
+   [
+    462,
+    "Create Project\nReset",
+    148,
+    84
+   ],
+   [
+    462,
+    "Default Media\nVariant\nEmptyMedia with\nvarian",
+    148,
+    188
+   ],
+   [
+    457,
+    "You haven't created any projects yet. Get started by creating your first project.",
+    137,
+    80
+   ],
+   [
+    457,
+    "EmptyMedia with variant=\"default\" renders an unframed Content Icon.",
+    138,
+    80
+   ],
+   [
+    456.828125,
+    "any projects yet. Get",
+    136.703125,
+    20
+   ],
+   [
+    456.828125,
+    "renders an unframed",
+    137.703125,
+    20
+   ]
+  ]
+ }
+}

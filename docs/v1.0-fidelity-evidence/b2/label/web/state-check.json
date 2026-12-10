@@ -1,0 +1,27 @@
+{
+ "disabledBefore": [
+  null,
+  null,
+  null,
+  null,
+  "Disabled Label (opacity-70)"
+ ],
+ "disabledAfter": [
+  null,
+  null,
+  null,
+  null,
+  "Disabled Label (opacity-70)"
+ ],
+ "disabledOpacityChain": [
+  "0.7",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ]
+}

@@ -1,0 +1,1652 @@
+{
+  "address": "http://127.0.0.1:18876/",
+  "browser": "158.0.8127.108",
+  "steps": [
+    {
+      "id": "control",
+      "action": "pointer",
+      "before": {
+        "counters": "control=false headers=0 checks=0 buttons=0 selected=false,false",
+        "checks": {
+          "control": "false",
+          "check-0": "false",
+          "check-1": "false",
+          "all": "false"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "control",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            24,
+            57,
+            16,
+            16
+          ],
+          "pointerEvents": "auto"
+        },
+        "point": [
+          32,
+          65
+        ],
+        "topInsideTarget": true,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-04720533",
+            "rect": [
+              24,
+              57,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "checkbox",
+            "testID": "control",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              24,
+              57,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "BODY",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "HTML",
+            "role": null,
+            "className": "nsh-page",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=0 checks=0 buttons=0 selected=false,false",
+        "checks": {
+          "control": "true",
+          "check-0": "false",
+          "check-1": "false",
+          "all": "false"
+        }
+      },
+      "screenshot": "01-control-pointer.png"
+    },
+    {
+      "id": "check-0",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=0 checks=0 buttons=0 selected=false,false",
+        "checks": {
+          "control": "true",
+          "check-0": "false",
+          "check-1": "false",
+          "all": "false"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "check-0",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            130,
+            16,
+            16
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          33,
+          138
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=0 checks=1 buttons=0 selected=true,false",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "false",
+          "all": "mixed"
+        }
+      },
+      "screenshot": "02-check-0-pointer.png"
+    },
+    {
+      "id": "check-1",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=0 checks=1 buttons=0 selected=true,false",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "false",
+          "all": "mixed"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "check-1",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            162,
+            16,
+            16
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          33,
+          170
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=0 checks=2 buttons=0 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "03-check-1-pointer.png"
+    },
+    {
+      "id": "action-0",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=0 checks=2 buttons=0 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "button",
+          "testID": "action-0",
+          "className": "nsh-v nsh-f48c6118 nsh-press",
+          "rect": [
+            269,
+            126,
+            144,
+            24
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          341,
+          138
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=0 checks=2 buttons=1 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "04-action-0-pointer.png"
+    },
+    {
+      "id": "action-1",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=0 checks=2 buttons=1 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "button",
+          "testID": "action-1",
+          "className": "nsh-v nsh-f48c6118 nsh-press",
+          "rect": [
+            269,
+            158,
+            144,
+            24
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          341,
+          170
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=0 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "05-action-1-pointer.png"
+    },
+    {
+      "id": "all",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=0 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "all",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            98,
+            16,
+            16
+          ],
+          "pointerEvents": "auto"
+        },
+        "point": [
+          33,
+          106
+        ],
+        "topInsideTarget": true,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-ba426efc",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "checkbox",
+            "testID": "all",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              84,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "columnheader",
+            "className": "nsh-v nsh-f8ed84da nsh-press",
+            "rect": [
+              25,
+              90,
+              84,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "row",
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              388,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=1 checks=2 buttons=2 selected=false,false",
+        "checks": {
+          "control": "true",
+          "check-0": "false",
+          "check-1": "false",
+          "all": "false"
+        }
+      },
+      "screenshot": "06-all-pointer.png"
+    },
+    {
+      "id": "all",
+      "action": "pointer",
+      "before": {
+        "counters": "control=true headers=1 checks=2 buttons=2 selected=false,false",
+        "checks": {
+          "control": "true",
+          "check-0": "false",
+          "check-1": "false",
+          "all": "false"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "all",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            98,
+            16,
+            16
+          ],
+          "pointerEvents": "auto"
+        },
+        "point": [
+          33,
+          106
+        ],
+        "topInsideTarget": true,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-04720533",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "checkbox",
+            "testID": "all",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              84,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "columnheader",
+            "className": "nsh-v nsh-f8ed84da nsh-press",
+            "rect": [
+              25,
+              90,
+              84,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "row",
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              388,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=true headers=2 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "07-all-pointer.png"
+    },
+    {
+      "id": "control",
+      "action": "Space",
+      "before": {
+        "counters": "control=true headers=2 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "true",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "control",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            24,
+            57,
+            16,
+            16
+          ],
+          "pointerEvents": "auto"
+        },
+        "point": [
+          32,
+          65
+        ],
+        "topInsideTarget": true,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-ba426efc",
+            "rect": [
+              24,
+              57,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "checkbox",
+            "testID": "control",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              24,
+              57,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "BODY",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "HTML",
+            "role": null,
+            "className": "nsh-page",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=false headers=2 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "false",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "08-control-Space.png"
+    },
+    {
+      "id": "check-0",
+      "action": "Space",
+      "before": {
+        "counters": "control=false headers=2 checks=2 buttons=2 selected=true,true",
+        "checks": {
+          "control": "false",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "check-0",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            130,
+            16,
+            16
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          33,
+          138
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=false headers=2 checks=3 buttons=2 selected=false,true",
+        "checks": {
+          "control": "false",
+          "check-0": "false",
+          "check-1": "true",
+          "all": "mixed"
+        }
+      },
+      "screenshot": "09-check-0-Space.png"
+    },
+    {
+      "id": "all",
+      "action": "Space",
+      "before": {
+        "counters": "control=false headers=2 checks=3 buttons=2 selected=false,true",
+        "checks": {
+          "control": "false",
+          "check-0": "false",
+          "check-1": "true",
+          "all": "mixed"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "checkbox",
+          "testID": "all",
+          "className": "nsh-v nsh-press",
+          "rect": [
+            25,
+            98,
+            16,
+            16
+          ],
+          "pointerEvents": "auto"
+        },
+        "point": [
+          33,
+          106
+        ],
+        "topInsideTarget": true,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-04720533",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "checkbox",
+            "testID": "all",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              16,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              98,
+              84,
+              16
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "columnheader",
+            "className": "nsh-v nsh-f8ed84da nsh-press",
+            "rect": [
+              25,
+              90,
+              84,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "row",
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              388,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              25,
+              90,
+              418,
+              32
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=false headers=3 checks=3 buttons=2 selected=true,true",
+        "checks": {
+          "control": "false",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "10-all-Space.png"
+    },
+    {
+      "id": "action-1",
+      "action": "Enter",
+      "before": {
+        "counters": "control=false headers=3 checks=3 buttons=2 selected=true,true",
+        "checks": {
+          "control": "false",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "button",
+          "testID": "action-1",
+          "className": "nsh-v nsh-f48c6118 nsh-press",
+          "rect": [
+            269,
+            158,
+            144,
+            24
+          ],
+          "pointerEvents": "none"
+        },
+        "point": [
+          341,
+          170
+        ],
+        "topInsideTarget": false,
+        "hitStack": [
+          {
+            "tag": "DIV",
+            "role": "button",
+            "className": "nsh-v nsh-press",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-ox nsh-noindicator nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-scroll nsh-oy nsh-fits",
+            "rect": [
+              25,
+              122,
+              418,
+              158
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v",
+            "rect": [
+              25,
+              90,
+              418,
+              190
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": "grid",
+            "testID": "grid",
+            "className": "nsh-v nsh-f8ed84da",
+            "rect": [
+              24,
+              89,
+              420,
+              192
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-v nsh-4f746441",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "nsh-root nsh-desktop",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "className": "",
+            "rect": [
+              0,
+              0,
+              900,
+              580
+            ],
+            "pointerEvents": "auto"
+          }
+        ]
+      },
+      "after": {
+        "counters": "control=false headers=3 checks=3 buttons=3 selected=true,true",
+        "checks": {
+          "control": "false",
+          "check-0": "true",
+          "check-1": "true",
+          "all": "true"
+        }
+      },
+      "screenshot": "11-action-1-Enter.png"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/default.png",
+    "sha256": "34b3d2945397d1fec8a9b766b5e60aef9c60fa176ef9128cf9fdf02043c80cd1",
+    "modified": "2026-12-10T12:52:40.288146+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/focus-visible.png",
+    "sha256": "840d31c49625ba9af51682cfb5aa91e7a3fc754c561a5424ec4b25df60d58f45",
+    "modified": "2026-12-10T12:52:53.034391+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/palette-emerald.png",
+    "sha256": "64e25f52b962c3f5141c9e1fc07c8c0386f06c8e56f2ab6b43262476b8d9b48c",
+    "modified": "2026-12-10T12:52:51.396593+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/rtl.png",
+    "sha256": "5be9b672f9dfed5fd3c1c6d7ec8cc1dade6330850f8d5df63195b399a43a3c77",
+    "modified": "2026-12-10T12:52:44.318156+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/tooltip-first-row.png",
+    "sha256": "aaba0d9d95224329c6b5d0c58a56d47fbdf38d6f0f5c587dda8598af417685fe",
+    "modified": "2026-12-10T12:52:53.607611+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/tooltip-last-row.png",
+    "sha256": "4f85da2f1aa75f7680e5e80ed78d72694fed75a90d090956cdead9b5c7ecc32f",
+    "modified": "2026-12-10T12:52:54.763011+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/chart/tooltip-middle-row.png",
+    "sha256": "88f2c6465df55febfa72aa5ab3175b17019e08997caa99307c39acabde1c62ef",
+    "modified": "2026-12-10T12:52:54.310469+08:00",
+    "pixels": [
+      1520,
+      1782
+    ]
+  }
+]

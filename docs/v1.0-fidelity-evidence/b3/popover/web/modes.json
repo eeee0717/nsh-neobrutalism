@@ -1,0 +1,149 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    379,
+    363,
+    276,
+    137
+   ],
+   "text": "Controlled Popover\nAnchored on the top side. Press\nEscape or outside to dismiss.\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      397,
+      450,
+      637,
+      482
+     ]
+    ]
+   ]
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    601,
+    458,
+    276,
+    137
+   ],
+   "text": "Controlled Popover\nAnchored on the right side. Press\nEscape or outside to dismiss.\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      619,
+      545,
+      859,
+      577
+     ]
+    ]
+   ]
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    392,
+    552,
+    276,
+    137
+   ],
+   "text": "Controlled Popover\nAnchored on the bottom side. Press\nEscape or outside to dismiss.\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      410,
+      639,
+      650,
+      671
+     ]
+    ]
+   ]
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    166,
+    458,
+    276,
+    137
+   ],
+   "text": "Controlled Popover\nAnchored on the left side. Press\nEscape or outside to dismiss.\nClose",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      184,
+      545,
+      424,
+      577
+     ]
+    ]
+   ]
+  }
+ },
+ "external": {
+  "open": {
+   "box": [
+    979,
+    608,
+    260,
+    93
+   ],
+   "text": "External Anchor\nAnchored to the target surface on\nthe right instead of the button.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "form": {
+  "open": {
+   "box": [
+    450,
+    322,
+    324,
+    233
+   ],
+   "text": "Layer Dimensions\nAdjust width and height for the selected\nsurface.\nWidth\nHeight\nApply Changes",
+   "focus": null,
+   "controls": [
+    [
+     "320px",
+     [
+      554,
+      419,
+      742,
+      435
+     ]
+    ],
+    [
+     "180px",
+     [
+      554,
+      463,
+      742,
+      479
+     ]
+    ],
+    [
+     "Apply Changes",
+     [
+      468,
+      501,
+      756,
+      537
+     ]
+    ]
+   ]
+  },
+  "input": "312"
+ }
+}

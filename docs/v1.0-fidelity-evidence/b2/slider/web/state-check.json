@@ -1,0 +1,32 @@
+{
+ "disabledBefore": [
+  null,
+  null,
+  null,
+  "40",
+  ""
+ ],
+ "disabledAfter": [
+  null,
+  null,
+  null,
+  "40",
+  ""
+ ],
+ "disabledOpacityChain": [
+  "1",
+  "1",
+  "1",
+  "0.5",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ],
+ "rtlKeys": [
+  "50",
+  "45",
+  "50"
+ ]
+}

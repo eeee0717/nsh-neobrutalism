@@ -1,0 +1,205 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 800,
+    "height": 350
+  },
+  "cases": [
+    {
+      "locale": "en-US",
+      "surface": "ltr",
+      "surfaceInfo": [
+        "en-US",
+        "ltr",
+        "ltr"
+      ],
+      "ancestor": "ltr",
+      "keys": {
+        "Home": {
+          "value": 0,
+          "centerX": 32
+        },
+        "End": {
+          "value": 100,
+          "centerX": 768
+        },
+        "baseline": {
+          "value": 50,
+          "centerX": 400
+        },
+        "leftFrom50": {
+          "value": 45,
+          "centerX": 363
+        },
+        "returnTo50": {
+          "value": 50,
+          "centerX": 400
+        },
+        "rightFrom50": {
+          "value": 55,
+          "centerX": 437
+        }
+      },
+      "firstMarkerX": 32,
+      "secondMarkerX": 73,
+      "pointer": {
+        "0.25": {
+          "value": 25,
+          "centerX": 216
+        },
+        "0.75": {
+          "value": 75,
+          "centerX": 584
+        }
+      }
+    },
+    {
+      "locale": "en-US",
+      "surface": "ltr",
+      "surfaceInfo": [
+        "en-US",
+        "ltr",
+        "ltr"
+      ],
+      "ancestor": "rtl",
+      "keys": {
+        "Home": {
+          "value": 0,
+          "centerX": 32
+        },
+        "End": {
+          "value": 100,
+          "centerX": 768
+        },
+        "baseline": {
+          "value": 50,
+          "centerX": 400
+        },
+        "leftFrom50": {
+          "value": 45,
+          "centerX": 363
+        },
+        "returnTo50": {
+          "value": 50,
+          "centerX": 400
+        },
+        "rightFrom50": {
+          "value": 55,
+          "centerX": 437
+        }
+      },
+      "firstMarkerX": 739,
+      "secondMarkerX": 678,
+      "pointer": {
+        "0.25": {
+          "value": 25,
+          "centerX": 216
+        },
+        "0.75": {
+          "value": 75,
+          "centerX": 584
+        }
+      }
+    },
+    {
+      "locale": "ar-EG",
+      "surface": "rtl",
+      "surfaceInfo": [
+        "ar-EG",
+        "rtl",
+        "rtl"
+      ],
+      "ancestor": "ltr",
+      "keys": {
+        "Home": {
+          "value": 0,
+          "centerX": 768
+        },
+        "End": {
+          "value": 100,
+          "centerX": 32
+        },
+        "baseline": {
+          "value": 50,
+          "centerX": 400
+        },
+        "leftFrom50": {
+          "value": 55,
+          "centerX": 363
+        },
+        "returnTo50": {
+          "value": 50,
+          "centerX": 400
+        },
+        "rightFrom50": {
+          "value": 45,
+          "centerX": 437
+        }
+      },
+      "firstMarkerX": 32,
+      "secondMarkerX": 73,
+      "pointer": {
+        "0.25": {
+          "value": 75,
+          "centerX": 216
+        },
+        "0.75": {
+          "value": 25,
+          "centerX": 584
+        }
+      }
+    },
+    {
+      "locale": "ar-EG",
+      "surface": "rtl",
+      "surfaceInfo": [
+        "ar-EG",
+        "rtl",
+        "rtl"
+      ],
+      "ancestor": "rtl",
+      "keys": {
+        "Home": {
+          "value": 0,
+          "centerX": 768
+        },
+        "End": {
+          "value": 100,
+          "centerX": 32
+        },
+        "baseline": {
+          "value": 50,
+          "centerX": 400
+        },
+        "leftFrom50": {
+          "value": 55,
+          "centerX": 363
+        },
+        "returnTo50": {
+          "value": 50,
+          "centerX": 400
+        },
+        "rightFrom50": {
+          "value": 45,
+          "centerX": 437
+        }
+      },
+      "firstMarkerX": 739,
+      "secondMarkerX": 678,
+      "pointer": {
+        "0.25": {
+          "value": 75,
+          "centerX": 216
+        },
+        "0.75": {
+          "value": 25,
+          "centerX": 584
+        }
+      }
+    }
+  ],
+  "package": {
+    "app.af66046b5f.js": "f093f9f06ab70807a1415af2d9b8bbad4bf08ef393c6c841ae5293acfed71350",
+    "nsh.86962bb166.wasm": "86962bb1663cd9604b21ea09b14b25ea2c6241de33b5ce47db627522c41646d2"
+  }
+}

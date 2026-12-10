@@ -1,0 +1,292 @@
+{
+ "rest": {
+  "tag": "DIV",
+  "slot": "alert",
+  "text": "Success! Your changes have been saved\nThis is an alert with icon, title and",
+  "rect": [
+   462,
+   474,
+   526,
+   70
+  ],
+  "bg": "rgb(220, 235, 254)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "hover": {
+  "tag": "DIV",
+  "slot": "alert",
+  "text": "Success! Your changes have been saved\nThis is an alert with icon, title and",
+  "rect": [
+   462,
+   474,
+   526,
+   70
+  ],
+  "bg": "rgb(220, 235, 254)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "pressed": {
+  "tag": "DIV",
+  "slot": "alert",
+  "text": "Success! Your changes have been saved\nThis is an alert with icon, title and",
+  "rect": [
+   462,
+   474,
+   526,
+   70
+  ],
+  "bg": "rgb(220, 235, 254)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "official-css-variable-probe": [
+  [
+   "monochromatic",
+   "red",
+   "rgb(255, 224, 224)",
+   "rgb(255, 224, 224)",
+   "rgb(255, 224, 224)"
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "rgb(255, 237, 214)",
+   "rgb(255, 237, 214)",
+   "rgb(255, 237, 214)"
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "rgb(254, 243, 200)",
+   "rgb(254, 243, 200)",
+   "rgb(254, 243, 200)"
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "rgb(253, 247, 196)",
+   "rgb(253, 247, 196)",
+   "rgb(253, 247, 196)"
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "rgb(231, 247, 207)",
+   "rgb(231, 247, 207)",
+   "rgb(231, 247, 207)"
+  ],
+  [
+   "monochromatic",
+   "green",
+   "rgb(222, 252, 233)",
+   "rgb(222, 252, 233)",
+   "rgb(222, 252, 233)"
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "rgb(208, 251, 234)",
+   "rgb(208, 251, 234)",
+   "rgb(208, 251, 234)"
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "rgb(204, 250, 242)",
+   "rgb(204, 250, 242)",
+   "rgb(204, 250, 242)"
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "rgb(205, 246, 254)",
+   "rgb(205, 246, 254)",
+   "rgb(205, 246, 254)"
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "rgb(221, 239, 253)",
+   "rgb(221, 239, 253)",
+   "rgb(221, 239, 253)"
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "rgb(220, 235, 254)",
+   "rgb(220, 235, 254)",
+   "rgb(220, 235, 254)"
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "rgb(224, 226, 255)",
+   "rgb(224, 226, 255)",
+   "rgb(224, 226, 255)"
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "rgb(238, 230, 254)",
+   "rgb(238, 230, 254)",
+   "rgb(238, 230, 254)"
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "rgb(242, 230, 255)",
+   "rgb(242, 230, 255)",
+   "rgb(242, 230, 255)"
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "rgb(251, 230, 255)",
+   "rgb(251, 230, 255)",
+   "rgb(251, 230, 255)"
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "rgb(252, 233, 243)",
+   "rgb(252, 233, 243)",
+   "rgb(252, 233, 243)"
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "rgb(255, 224, 227)",
+   "rgb(255, 224, 227)",
+   "rgb(255, 224, 227)"
+  ],
+  [
+   "duotone",
+   "red",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  [
+   "duotone",
+   "orange",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  [
+   "duotone",
+   "amber",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  [
+   "duotone",
+   "yellow",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  [
+   "duotone",
+   "lime",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  [
+   "duotone",
+   "green",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  [
+   "duotone",
+   "emerald",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  [
+   "duotone",
+   "teal",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)",
+   "rgb(153, 214, 255)"
+  ],
+  [
+   "duotone",
+   "cyan",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)",
+   "rgb(255, 201, 153)"
+  ],
+  [
+   "duotone",
+   "sky",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ],
+  [
+   "duotone",
+   "violet",
+   "rgb(153, 255, 224)",
+   "rgb(153, 255, 224)",
+   "rgb(153, 255, 224)"
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "rgb(255, 236, 153)",
+   "rgb(255, 236, 153)",
+   "rgb(255, 236, 153)"
+  ],
+  [
+   "duotone",
+   "rose",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)",
+   "rgb(153, 160, 255)"
+  ]
+ ]
+}

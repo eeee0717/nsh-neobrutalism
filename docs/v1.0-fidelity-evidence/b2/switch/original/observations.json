@@ -1,0 +1,834 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/switch",
+ "chrome": "158.0.8127.108",
+ "headings": [
+  "Default",
+  "Description",
+  "Choice Card",
+  "Disabled",
+  "Invalid",
+  "Size"
+ ],
+ "gallery": [
+  {
+   "name": "default",
+   "state": "- switch \"Airplane Mode\"\n- text: Airplane Mode"
+  },
+  {
+   "name": "description",
+   "state": "- group:\n  - text: Share across devices\n  - paragraph: Focus is shared across devices, and turns off when you leave the app.\n  - switch \"Share across devices\""
+  },
+  {
+   "name": "choice-card",
+   "state": "- group:\n  - text: Share across devices\n  - paragraph: Focus is shared across devices, and turns off when you leave the app.\n  - switch \"Share across devices Focus is shared across devices, and turns off when you leave the app.\"\n- group:\n  - text: Enable notifications\n  - paragraph: Receive notifications when focus mode is enabled or disabled.\n  - switch \"Enable notifications Receive notifications when focus mode is enabled or disabled.\" [checked]"
+  },
+  {
+   "name": "disabled",
+   "state": "- group:\n  - switch \"Disabled\" [disabled]\n  - text: Disabled"
+  },
+  {
+   "name": "invalid",
+   "state": "- group:\n  - text: Accept terms and conditions\n  - paragraph: You must accept the terms and conditions to continue.\n  - switch \"Accept terms and conditions\" [invalid]"
+  },
+  {
+   "name": "size",
+   "state": "- group:\n  - switch \"Small\"\n  - text: Small\n- group:\n  - switch \"Default\"\n  - text: Default"
+  }
+ ],
+ "control": {
+  "tag": "SPAN",
+  "slot": "switch",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 642.25,
+  "y": 480,
+  "w": 48,
+  "h": 24,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "oklch(0 0 0) none 3px",
+  "radius": "3.35544e+07px",
+  "shadow": "none",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "oklch(0 0 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "resize": "none"
+ },
+ "tab": [
+  "SPAN",
+  "switch",
+  null,
+  true
+ ],
+ "focused": {
+  "tag": "SPAN",
+  "slot": "switch",
+  "value": null,
+  "checked": "false",
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 642.25,
+  "y": 480,
+  "w": 48,
+  "h": 24,
+  "color": "oklch(0 0 0)",
+  "background": "oklch(1 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "outline": "rgb(0, 87, 188) none 1px",
+  "radius": "3.35544e+07px",
+  "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "opacity": "1",
+  "weight": "500",
+  "font": "\"DM Sans\", sans-serif",
+  "fontSize": "16px",
+  "placeholder": "oklch(0 0 0)",
+  "line": "26px",
+  "padding": "0px",
+  "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "resize": "none"
+ },
+ "toggleMotion": {
+  "columns": [
+   "elapsedMs",
+   "per selector: x,y,width,opacity,bg,transform,translate,animation,shadow"
+  ],
+  "events": [
+   [
+    2.2,
+    "pointerup",
+    ""
+   ],
+   [
+    2.3,
+    "click",
+    ""
+   ],
+   [
+    2.4,
+    "click",
+    ""
+   ],
+   [
+    2.7,
+    "input",
+    ""
+   ]
+  ],
+  "frames": [
+   [
+    -1.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklch(1 0 0)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     648.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "4px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    15,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(1 0 0)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     648.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "4px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    31.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.989372 -0.00101541 -0.00554314)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     648.9,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "4.65345px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    48.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.942999 -0.00544588 -0.0297291)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     651.75,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "7.50462px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    64.9,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.851613 -0.0141769 -0.0773917)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     657.37,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "13.1233px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    81.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.773948 -0.0215969 -0.117898)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     662.15,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "17.8984px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    98.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.727678 -0.0260175 -0.14203)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     664.99,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "20.7432px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    115,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.700432 -0.0286206 -0.15624)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     666.67,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "22.4184px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    131.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.68488 -0.0301065 -0.164352)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     667.62,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "23.3746px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    148.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "oklab(0.676996 -0.0308597 -0.168463)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.11,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "23.8593px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    165,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    181.7,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    198.2,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    215,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    231.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    248.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    264.9,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    281.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    298.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    314.9,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    331.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    348.2,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    364.9,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    381.7,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    398.3,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    415,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    431.6,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ],
+   [
+    448.2,
+    [
+     642.25,
+     480,
+     48,
+     "1",
+     "rgb(82, 148, 255)",
+     "none",
+     "none",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0 0 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ],
+    [
+     668.25,
+     484,
+     16,
+     "1",
+     "rgb(255, 255, 255)",
+     "none",
+     "24px",
+     "none",
+     "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    ]
+   ]
+  ]
+ },
+ "after": "- switch \"Airplane Mode\" [checked]\n- text: Airplane Mode",
+ "rtlMethod": "dir=rtl on official preview wrapper; not provider override"
+}

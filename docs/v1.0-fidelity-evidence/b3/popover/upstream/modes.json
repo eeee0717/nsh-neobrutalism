@@ -1,0 +1,87 @@
+{
+ "basic": {
+  "open": {
+   "box": [
+    615,
+    474,
+    288,
+    76
+   ],
+   "text": "Dimensions\n\nSet the dimensions for the layer.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "start": {
+  "open": {
+   "box": [
+    562,
+    472,
+    160,
+    60
+   ],
+   "text": "Aligned to start",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "center": {
+  "open": {
+   "box": [
+    604,
+    472,
+    160,
+    84
+   ],
+   "text": "Aligned to center",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "end": {
+  "open": {
+   "box": [
+    638,
+    472,
+    160,
+    60
+   ],
+   "text": "Aligned to end",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "form": {
+  "open": {
+   "box": [
+    615,
+    570,
+    256,
+    188
+   ],
+   "text": "Dimensions\n\nSet the dimensions for the layer.\n\nWidth\nHeight",
+   "focus": null,
+   "controls": [
+    [
+     "100%",
+     [
+      708,
+      644,
+      853,
+      684
+     ]
+    ],
+    [
+     "25px",
+     [
+      708,
+      700,
+      853,
+      740
+     ]
+    ]
+   ]
+  },
+  "input": "312"
+ }
+}

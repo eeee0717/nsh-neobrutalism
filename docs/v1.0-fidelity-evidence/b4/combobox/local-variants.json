@@ -1,0 +1,4 @@
+{
+ "invalid": "- combobox \"Invalid combobox\" [expanded]",
+ "disabled": "- combobox [disabled]:\n  - combobox \"Disabled combobox\" [disabled]"
+}

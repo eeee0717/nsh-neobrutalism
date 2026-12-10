@@ -33,6 +33,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
   - Remove `#[cfg(not(target_arch = "wasm32"))]` from `Screen::chain` in `nsh-testing/src/screen.rs` (it is pure `self.nodes` tree traversal with no non-wasm dependencies).
 - **Local workaround**:
   - Use `make preview-web` (`nsh package --target web --run`, which uses `nsh-platform-web/browser` without `nsh-testing`) and CI `pages.yml` (`nsh package --target web`). `make test-web` is temporarily waived on `nsh 0.9.0` in Spec `#22`.
+- **2026-12-10 release audit**: Reproduced the same `E0599` with `nsh 0.9.0 (24aaed6)` at `nsh-testing/src/screen.rs:2789`. The packaged Showcase built and ran in Chrome. The audit compares browser interactions on that package with the real macOS fixtures. [Web test failure](v1.0-fidelity-evidence/shared/test-web.log) · [Web package build](v1.0-fidelity-evidence/shared/package-web.log)
 
 ---
 
@@ -144,6 +145,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: Under `style={{ direction: "rtl" }}`, `Carousel` reverses slide layout (`rtl1.x < rtl0.x`) and control order (`CarouselPrevious` to the right of `CarouselNext`), and `base.d.ts` JSDoc documents `"in a right-to-left layout, where the slides run from the right, Right and Left"` move to previous and next slide. However, on both headless `nsh test` and `nsh test --target macos`, `ArrowRight` still advances `0 -> 1` (next) and `ArrowLeft` still decrements `1 -> 0` (previous).
 - **Proposed upstream fix**: Flip `ArrowLeft`/`ArrowRight` slide stepping in `nsh/base` `Carousel` when the carousel layout direction is RTL (matching its JSDoc and native horizontal RTL scroll semantics), or update the JSDoc if logical-order keys were intended.
 - **Local workaround**: `src/components/Carousel.tsx` forwards native RTL styles unchanged; `examples/showcase/tests/carousel.test.tsx` verifies reversed RTL slide/control geometry alongside `ArrowRight`/`ArrowLeft` stepping.
+- **2026-12-10 release audit**: Runtime RTL also displays the wrong slide before a key is pressed. In a bare four-slide horizontal Carousel on packaged Web, navigate to logical page 4 and flip the ancestor direction. The readout stays on 4, Next remains disabled, and the visible center hits page 1. Controlled and uncontrolled modes both reproduce. `nsh-base/src/carousel.rs:149–152,285–315` sorts positions by physical origin and indexes that list by the logical page. The equal-width snap list stays `[0,320,640,960]` when the slide order reverses. Map stable slide identity to its physical offset on re-layout and verify the reverse mapping after navigation. This Web observation extends the earlier keyboard repro. [Bare repro and source locations](v1.0-fidelity-evidence/b5/carousel/bare-web-repro.json) · [Frame traces](v1.0-fidelity-evidence/b5/carousel/bare-web-traces.json)
 
 ### 15. `nsh/base` `Carousel` `onBlur` fires after adjacent `Carousel` `onFocus` and `app.press` focus differs between headless and macOS
 
@@ -208,3 +210,30 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: When `<DataTable>` is rendered inside an ancestor with `style={{ direction: "rtl" }}` (observed in `data-table/rtl.png` on macOS), column order remains LTR (`Name`, `Role`, `Plan`, `Score` from left to right) while `headerContent` inherits `direction: "rtl"` padding/alignment that causes header titles to drift toward the right edge of each cell and overlap column dividers.
 - **Proposed upstream fix**: Either support full RTL column mirroring in `nsh/base` `DataTable` with symmetric `headerContent` inline padding/alignment, or isolate `DataTable` header/cell directional layout consistently so `headerContent` never overlaps column dividers under ancestor `direction: "rtl"`.
 - **Local workaround**: `src/components/DataTable.tsx` preserves `nsh/base` `DataTable` defaults (without adding `headerContent: "px-2"` overrides that could alter LTR column-header alignment) while Showcase toolbar/pagination controls mirror natively under RTL.
+
+### 23. Horizontal Slider uses surface direction for geometry, hit testing and arrow keys inside a locally mirrored subtree
+
+- **Status**: Candidate (reproduced independently on packaged Web).
+- **Affected `nsh` version**: `0.9.0 (24aaed6)`, Chrome 158.
+- **Symptom / repro**: Put a bare horizontal `nsh/base` Slider under a View with locally overridden `direction`. On an LTR surface with an RTL ancestor, Home places 0 at x=32 and End places 100 at x=768. Left from 50 gives 45. Clicking the left quarter gives 25. An RTL surface with an LTR ancestor gives the reverse results. A reference text in the same container mirrors correctly. The two same-direction combinations behave as expected.
+- **Upstream location**: `nsh-base/src/slider.rs:626,649,693` and `nsh-base/src/keys.rs:67` consult `layout_rtl()`. `nsh-core/src/element/ambient.rs:447–458` reads the owning surface's `env.rtl`. The primitive uses this value for several related decisions.
+- **Proposed fix**: Resolve the slider node's effective direction and share it between track/selection geometry, hit-to-value conversion and keyboard mapping. Exercise all four surface/ancestor combinations. Extend coverage to range sliders and native macOS before making cross-platform claims.
+- **Local impact**: The Showcase's RTL switch changes an ancestor on an LTR surface. `src/components/Slider.tsx` delegates to the primitive. The current wrapper exposes this mismatch. [Bare repro, source and results](v1.0-fidelity-evidence/b2/slider/web/bare-slider/upstream-feedback.md)
+
+### 24. Sheet exposes native detents and gestures but keeps its opening and closing timing internal
+
+- **Status**: Candidate (enhancement).
+- **Affected `nsh` version**: `0.9.0 (24aaed6)`.
+- **Symptom / repro**: Open and close a bottom or side Sheet with normal motion. The public `SheetProps` has panel and backdrop style slots plus detent configuration. The timings of the containing sheet motion cannot be configured through them. The reference Sheet uses 500 ms on open and 300 ms on close. The reference Drawer uses a 450 ms entrance and a release-sensitive exit.
+- **Upstream location**: `nsh-base/src/sheet.rs:38–132,238` constructs the native Sheet motion. `nsh-base/src/popup.rs:547–548,691–693,758–759` sets 280 ms/ease-out for entry and 200 ms/ease-in for exit. These timing controls differ from the detent spring.
+- **Proposed fix**: Expose optional enter/exit timing and easing on `SheetProps`. Preserve the current defaults, reduce-motion behavior and interruption semantics. Document how the options apply when a gesture or detent operation starts during an entry or exit.
+- **Local impact**: `Sheet` and `Drawer` retain native modal focus handling, gestures and detents per ADR-0003. Their wrappers currently inherit these timings. Their short-window content/footer bugs are tracked separately in the component audit. [Sheet motion evidence](v1.0-fidelity-evidence/b3/sheet) · [Drawer motion evidence](v1.0-fidelity-evidence/b3/drawer)
+
+### 25. Web mandatory scroll snapping collapses Carousel's animated Next/Previous scroll into a jump
+
+- **Status**: Candidate (reproduced with the bare primitive).
+- **Affected `nsh` version**: `0.9.0 (24aaed6)`, packaged Web, Chrome 158, normal motion preference.
+- **Symptom / repro**: Use four equal 320px slides with no gaps. A single Next in the bare Carousel paints scroll offsets 0 and 320 only, across three trials each for controlled and uncontrolled configurations.
+- **Upstream location**: `nsh-platform-web/web/nsh.js:434–436,5843–5855` sets mandatory snapping and creates snap markers. `nsh.js:12008–12022,12053–12065` drives a 300ms animated scroll by assigning intermediate offsets. Instrumenting the DOM setter shows intermediate requests snapping directly to 0 or 320. Disabling only CSS snap for the diagnostic restores intermediate positions. Reduced motion uses the separate instant-scroll path.
+- **Proposed fix**: Coordinate programmatic animation with browser scroll snapping for its duration. Restore the original snapping policy on completion or interruption and retain user-gesture snapping, re-targeting and reduced-motion behavior.
+- **Local impact**: The wrapper delegates slide movement to `nsh/base` Carousel in both ownership modes. The audit changes only the isolated browser control to establish the cause. [Controlled and uncontrolled repro](v1.0-fidelity-evidence/b5/carousel/bare-web-repro.json) · [Raw samples](v1.0-fidelity-evidence/b5/carousel/bare-web-traces.json)

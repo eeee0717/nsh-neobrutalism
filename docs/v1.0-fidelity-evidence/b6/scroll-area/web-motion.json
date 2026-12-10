@@ -1,0 +1,52 @@
+{
+  "idle": {
+    "tabindex": -1,
+    "focused": false,
+    "bar": [
+      "block",
+      "1",
+      14,
+      "<div class=\"nsh-v nsh-60353906 nsh-press\" aria-label=\"Vertical scrollbar\" style=\"left: 432px; top: 2px; width: 14px; height: 236px; opacity: 1;\"><div class=\"nsh-v nsh-box-none\" style=\"left: 4px; top: "
+    ]
+  },
+  "hover": {
+    "tabindex": -1,
+    "focused": false,
+    "bar": [
+      "block",
+      "1",
+      14,
+      "<div class=\"nsh-v nsh-60353906 nsh-press\" aria-label=\"Vertical scrollbar\" style=\"left: 432px; top: 2px; width: 14px; height: 236px; opacity: 1;\"><div class=\"nsh-v nsh-box-none\" style=\"left: 4px; top: "
+    ]
+  },
+  "scroll": {
+    "tabindex": -1,
+    "focused": false,
+    "bar": [
+      "block",
+      "1",
+      14,
+      "<div class=\"nsh-v nsh-60353906 nsh-press\" aria-label=\"Vertical scrollbar\" style=\"left: 432px; top: 2px; width: 14px; height: 236px; opacity: 1;\"><div class=\"nsh-v nsh-box-none\" style=\"left: 4px; top: "
+    ]
+  },
+  "left": {
+    "tabindex": -1,
+    "focused": false,
+    "bar": [
+      "block",
+      "1",
+      14,
+      "<div class=\"nsh-v nsh-60353906 nsh-press\" aria-label=\"Vertical scrollbar\" style=\"left: 432px; top: 2px; width: 14px; height: 236px; opacity: 1;\"><div class=\"nsh-v nsh-box-none\" style=\"left: 4px; top: "
+    ]
+  },
+  "focus": {
+    "tabindex": -1,
+    "focused": false,
+    "bar": [
+      "block",
+      "1",
+      14,
+      "<div class=\"nsh-v nsh-60353906 nsh-press\" aria-label=\"Vertical scrollbar\" style=\"left: 432px; top: 2px; width: 14px; height: 236px; opacity: 1;\"><div class=\"nsh-v nsh-box-none\" style=\"left: 4px; top: "
+    ]
+  }
+}

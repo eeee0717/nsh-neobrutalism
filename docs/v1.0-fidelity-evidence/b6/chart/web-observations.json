@@ -1,0 +1,453 @@
+{
+  "url": "http://127.0.0.1:18765/",
+  "observations": {
+    "move plot": [
+      "Grouped Bar Chart\nComposes nsh/base/plot Bar, Grid, and PlotAxis directly inside ChartPlot with reactive chart-1/chart-2\ncolors.\nHovered month: Feb\nJan\nFeb\nMar\nApr\nMay\nJun\n0\n100\n200\n300\nFeb\nDesktop\n305\nMobile\n200\nDesktop\nMobile\nLine & Area Chart\nArea + Line series with Neobrutalism cross-line, bordered hover dots, and line tooltip indicator.\nJan\nFeb\nMar\nApr\nMay\nJun\n100\n150\n200\n250\n300\nDesktop\nMobile\nDonut Pie Chart\nPie slices mapped via ChartConfig keys with category-row tooltip resolution.\nChrome\nSafari\nFirefox\nEdge",
+      "Grouped Bar Chart\nComposes nsh/base/plot Bar, Grid, and PlotAxis directly inside ChartPlot with reactive chart-1/chart-2\ncolors.\nHovered month: Apr\nJan\nFeb\nMar\nApr\nMay\nJun\n0\n100\n200\n300\nApr\nDesktop\n173\nMobile\n190\nDesktop\nMobile\nLine & Area Chart\nArea + Line series with Neobrutalism cross-line, bordered hover dots, and line tooltip indicator.\nJan\nFeb\nMar\nApr\nMay\nJun\n100\n150\n200\n250\n300\nDesktop\nMobile\nDonut Pie Chart\nPie slices mapped via ChartConfig keys with category-row tooltip resolution.\nChrome\nSafari\nFirefox\nEdge",
+      "Grouped Bar Chart\nComposes nsh/base/plot Bar, Grid, and PlotAxis directly inside ChartPlot with reactive chart-1/chart-2\ncolors.\nHovered month: Jun\nJan\nFeb\nMar\nApr\nMay\nJun\n0\n100\n200\n300\nJun\nDesktop\n214\nMobile\n140\nDesktop\nMobile\nLine & Area Chart\nArea + Line series with Neobrutalism cross-line, bordered hover dots, and line tooltip indicator.\nJan\nFeb\nMar\nApr\nMay\nJun\n100\n150\n200\n250\n300\nDesktop\nMobile\nDonut Pie Chart\nPie slices mapped via ChartConfig keys with category-row tooltip resolution.\nChrome\nSafari\nFirefox\nEdge"
+    ],
+    "keyboard": [
+      {
+        "text": "Jan\nFeb\nMar\nApr\nMay\nJun\n0\n100\n200\n300\nJun\nDesktop\n214\nMobile\n140",
+        "x": 548,
+        "y": 318,
+        "w": 632,
+        "h": 256,
+        "scroll": [
+          0,
+          0,
+          640,
+          632,
+          504,
+          256
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Monthly desktop and mobile visitors bar chart"
+        }
+      }
+    ],
+    "line": [
+      {
+        "text": "Jan\nFeb\nMar\nApr\nMay\nJun\n100\n150\n200\n250\n300\nMar\nDesktop\n237\nMobile\n120",
+        "x": 548,
+        "y": 776,
+        "w": 632,
+        "h": 224,
+        "scroll": [
+          0,
+          0,
+          646,
+          632,
+          428,
+          224
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Monthly traffic trend line chart"
+        }
+      }
+    ],
+    "donut": [
+      {
+        "text": "",
+        "x": 508,
+        "y": 660,
+        "w": 680,
+        "h": 240,
+        "scroll": [
+          0,
+          0,
+          688,
+          680,
+          248,
+          240
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Browser share donut chart"
+        }
+      }
+    ],
+    "30 palettes": [
+      [
+        "Palette: monochromatic / red",
+        {
+          "rgb(255, 224, 224)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 97, 100)": 3,
+          "rgb(82, 148, 255)": 3,
+          "rgb(5, 225, 122)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / orange",
+        {
+          "rgb(255, 237, 214)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / amber",
+        {
+          "rgb(254, 243, 200)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(255, 122, 5)": 1,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / yellow",
+        {
+          "rgb(253, 247, 196)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(255, 77, 80)": 1,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / lime",
+        {
+          "rgb(231, 247, 207)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / green",
+        {
+          "rgb(222, 252, 233)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(5, 225, 122)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(0, 153, 255)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / emerald",
+        {
+          "rgb(208, 251, 234)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 214, 150)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / teal",
+        {
+          "rgb(204, 250, 242)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 214, 189)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(122, 131, 255)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / cyan",
+        {
+          "rgb(205, 246, 254)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 200, 240)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(122, 131, 255)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / sky",
+        {
+          "rgb(221, 239, 253)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(255, 77, 80)": 3,
+          "rgb(5, 225, 122)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / blue",
+        {
+          "rgb(220, 235, 254)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(82, 148, 255)": 3,
+          "rgb(255, 77, 80)": 3,
+          "rgb(5, 225, 122)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / indigo",
+        {
+          "rgb(224, 226, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(133, 141, 255)": 3,
+          "rgb(255, 77, 80)": 1,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / violet",
+        {
+          "rgb(238, 230, 254)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(169, 133, 255)": 3,
+          "rgb(0, 214, 150)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / purple",
+        {
+          "rgb(242, 230, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(202, 122, 255)": 3,
+          "rgb(0, 214, 150)": 1,
+          "rgb(255, 122, 5)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / fuchsia",
+        {
+          "rgb(251, 230, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(233, 107, 255)": 3,
+          "rgb(255, 122, 5)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / pink",
+        {
+          "rgb(252, 233, 243)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(252, 100, 171)": 3,
+          "rgb(255, 122, 5)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: monochromatic / rose",
+        {
+          "rgb(255, 224, 227)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 102, 120)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: duotone / red",
+        {
+          "rgb(153, 214, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 97, 100)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(5, 225, 122)": 1
+        }
+      ],
+      [
+        "Palette: duotone / orange",
+        {
+          "rgb(153, 214, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: duotone / amber",
+        {
+          "rgb(255, 201, 153)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(0, 153, 255)": 1,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: duotone / yellow",
+        {
+          "rgb(153, 160, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(255, 77, 80)": 1,
+          "rgb(0, 214, 150)": 1
+        }
+      ],
+      [
+        "Palette: duotone / lime",
+        {
+          "rgb(153, 214, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / green",
+        {
+          "rgb(255, 201, 153)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(5, 225, 122)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(0, 153, 255)": 1
+        }
+      ],
+      [
+        "Palette: duotone / emerald",
+        {
+          "rgb(153, 160, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 214, 150)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / teal",
+        {
+          "rgb(153, 214, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 214, 189)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(122, 131, 255)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / cyan",
+        {
+          "rgb(255, 201, 153)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 200, 240)": 3,
+          "rgb(255, 122, 5)": 3,
+          "rgb(122, 131, 255)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / sky",
+        {
+          "rgb(153, 160, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(0, 153, 255)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(5, 225, 122)": 1
+        }
+      ],
+      [
+        "Palette: duotone / violet",
+        {
+          "rgb(153, 255, 224)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(169, 133, 255)": 3,
+          "rgb(0, 214, 150)": 3,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / fuchsia",
+        {
+          "rgb(255, 236, 153)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(233, 107, 255)": 3,
+          "rgb(255, 122, 5)": 1,
+          "rgb(255, 77, 80)": 1
+        }
+      ],
+      [
+        "Palette: duotone / rose",
+        {
+          "rgb(153, 160, 255)": 6,
+          "rgb(255, 255, 255)": 3,
+          "rgb(255, 102, 120)": 3,
+          "rgb(122, 131, 255)": 3,
+          "rgb(0, 214, 150)": 1
+        }
+      ]
+    ],
+    "rtl": {
+      "label": "RTL: On",
+      "direction": "ltr"
+    }
+  },
+  "files": [
+    "web-default.png",
+    "web-tooltip-1.png",
+    "web-tooltip-2.png",
+    "web-tooltip-3.png",
+    "web-keyboard-focus.png",
+    "web-line.png",
+    "web-donut.png",
+    "web-palette.png",
+    "web-rtl.png"
+  ],
+  "errors": []
+}

@@ -1,0 +1,4 @@
+{
+  "last": "- navigation \"Dataset pages\":\n  - button\n  - button \"1\"\n  - button \"10\"\n  - button \"11\"\n  - button \"12\"\n  - button [disabled]",
+  "compact": "- navigation \"Compact results\":\n  - button\n  - text: Page 3 of 8\n  - button"
+}

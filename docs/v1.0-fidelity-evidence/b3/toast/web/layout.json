@@ -1,0 +1,285 @@
+{
+ "rtl": {
+  "panel": [
+   1024,
+   802,
+   320,
+   82
+  ],
+  "controls": [
+   [
+    "Message archived",
+    [
+     1207,
+     820,
+     119,
+     19
+    ]
+   ],
+   [
+    "Moved to archive folder",
+    [
+     1171,
+     844,
+     155,
+     23
+    ]
+   ],
+   [
+    ".",
+    [
+     1167,
+     844,
+     4,
+     23
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1078,
+     827,
+     55,
+     32
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1090,
+     836,
+     31,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     1042,
+     820,
+     24,
+     24
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "narrow": {
+  "panel": [
+   54,
+   642,
+   320,
+   82
+  ],
+  "controls": [
+   [
+    "Message archived",
+    [
+     72,
+     660,
+     119,
+     19
+    ]
+   ],
+   [
+    "Moved to archive folder.",
+    [
+     72,
+     684,
+     158,
+     23
+    ]
+   ],
+   [
+    "Undo",
+    [
+     265,
+     667,
+     55,
+     32
+    ]
+   ],
+   [
+    "Undo",
+    [
+     277,
+     676,
+     31,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     332,
+     660,
+     24,
+     24
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   514,
+   352,
+   320,
+   82
+  ],
+  "controls": [
+   [
+    "Message archived",
+    [
+     532,
+     370,
+     119,
+     19
+    ]
+   ],
+   [
+    "Moved to archive folder.",
+    [
+     532,
+     394,
+     158,
+     23
+    ]
+   ],
+   [
+    "Undo",
+    [
+     725,
+     377,
+     55,
+     32
+    ]
+   ],
+   [
+    "Undo",
+    [
+     737,
+     386,
+     31,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     792,
+     370,
+     24,
+     24
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   1024,
+   802,
+   320,
+   82
+  ],
+  "controls": [
+   [
+    "Message archived",
+    [
+     1042,
+     820,
+     119,
+     19
+    ]
+   ],
+   [
+    "Moved to archive folder.",
+    [
+     1042,
+     844,
+     158,
+     23
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1235,
+     827,
+     55,
+     32
+    ]
+   ],
+   [
+    "Undo",
+    [
+     1247,
+     836,
+     31,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     1302,
+     820,
+     24,
+     24
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BODY",
+   null,
+   "\nMessage archived. Moved to archive fo",
+   null,
+   null,
+   null
+  ],
+  [
+   "DIV",
+   null,
+   "Dismiss All",
+   "demo-toast-dismiss-all",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   null,
+   "Promise (Resolve)",
+   "demo-toast-promise-ok",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   null,
+   "Promise (Reject)",
+   "demo-toast-promise-err",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   null,
+   "topLeft",
+   "demo-toast-pos-topLeft",
+   null,
+   "button"
+  ],
+  [
+   "DIV",
+   null,
+   "topCenter",
+   "demo-toast-pos-topCenter",
+   null,
+   "button"
+  ]
+ ]
+}

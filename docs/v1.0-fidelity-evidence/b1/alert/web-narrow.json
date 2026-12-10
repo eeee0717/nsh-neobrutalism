@@ -1,0 +1,140 @@
+{
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "Alert Variants\nStatus banners with role=\"ale",
+    296,
+    714
+   ],
+   [
+    574,
+    "Alert Variants\nStatus banners with role=\"ale",
+    292,
+    80
+   ],
+   [
+    574,
+    "Heads up!\nYou can add components\nto your NSH",
+    292,
+    558
+   ],
+   [
+    550,
+    "Alert Variants",
+    244,
+    14
+   ],
+   [
+    550,
+    "Status banners with role=\"alert\", 2px borders, 4px offset shadows, and optional leading Content Icons.",
+    244,
+    60
+   ],
+   [
+    550,
+    "Heads up!\nYou can add components\nto your NSH",
+    244,
+    128
+   ],
+   [
+    550,
+    "Error\nYour session has expired.\nPlease sign ",
+    244,
+    127
+   ],
+   [
+    550,
+    "Custom Neutral Surface\nConsumer classes over",
+    244,
+    128
+   ],
+   [
+    550,
+    "Text-Only Alert\nOmitting the icon prop keeps",
+    244,
+    127
+   ],
+   [
+    549.75,
+    "Status banners with role=\"alert\", 2px",
+    243.75,
+    20
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "Alert Variants\nStatus banners with\nrole=\"ale",
+    216,
+    1043
+   ],
+   [
+    494,
+    "Alert Variants\nStatus banners with\nrole=\"ale",
+    212,
+    120
+   ],
+   [
+    494,
+    "Heads up!\nYou can add\ncomponents to\nyour NSH",
+    212,
+    847
+   ],
+   [
+    470,
+    "Alert Variants",
+    164,
+    14
+   ],
+   [
+    470,
+    "Status banners with role=\"alert\", 2px borders, 4px offset shadows, and optional leading Content Icons.",
+    164,
+    100
+   ],
+   [
+    470,
+    "Heads up!\nYou can add\ncomponents to\nyour NSH",
+    164,
+    219
+   ],
+   [
+    470,
+    "Error\nYour session\nhas expired.\nPlease sign ",
+    164,
+    173
+   ],
+   [
+    470,
+    "Custom\nNeutral\nSurface\nConsumer\nclasses\nover",
+    164,
+    257
+   ],
+   [
+    470,
+    "Text-Only Alert\nOmitting the icon\nprop keeps",
+    164,
+    150
+   ],
+   [
+    454.25,
+    "leading Content Icons.",
+    148.25,
+    20
+   ]
+  ]
+ }
+}

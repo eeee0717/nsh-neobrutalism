@@ -1,0 +1,343 @@
+[
+  {
+    "file": "01-area-chart-stacked.png",
+    "name": "Area Chart - Stacked",
+    "tooltip": [
+      "April\nMobile\n190\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "02-bar-chart-multiple.png",
+    "name": "Bar Chart - Multiple",
+    "tooltip": [
+      "April\nDesktop\n73\nMobile\n190"
+    ]
+  },
+  {
+    "file": "03-pie-chart-donut-with-text.png",
+    "name": "Pie Chart - Donut with Text",
+    "tooltip": [
+      ""
+    ]
+  },
+  {
+    "file": "04-area-chart.png",
+    "name": "Area Chart",
+    "tooltip": [
+      "April\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "05-area-chart-linear.png",
+    "name": "Area Chart - Linear",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "06-area-chart-step.png",
+    "name": "Area Chart - Step",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "07-area-chart-stacked-expanded.png",
+    "name": "Area Chart - Stacked Expanded",
+    "tooltip": [
+      "April\nOther\n50\nMobile\n190\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "08-area-chart-legend.png",
+    "name": "Area Chart - Legend",
+    "tooltip": [
+      "April\nMobile\n190\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "09-area-chart-icons.png",
+    "name": "Area Chart - Icons",
+    "tooltip": [
+      "April\nMobile\n190\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "10-area-chart-axes.png",
+    "name": "Area Chart - Axes",
+    "tooltip": [
+      "April\nMobile\n190\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "11-area-chart-interactive.png",
+    "name": "Area Chart - Interactive",
+    "tooltip": [
+      "May 26\nMobile\n170\nDesktop\n213"
+    ]
+  },
+  {
+    "file": "12-bar-chart.png",
+    "name": "Bar Chart",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "13-bar-chart-horizontal.png",
+    "name": "Bar Chart - Horizontal",
+    "tooltip": [
+      "Desktop\n237"
+    ]
+  },
+  {
+    "file": "14-bar-chart-multiple.png",
+    "name": "Bar Chart - Multiple",
+    "tooltip": [
+      "April\nDesktop\n73\nMobile\n190"
+    ]
+  },
+  {
+    "file": "15-bar-chart-label.png",
+    "name": "Bar Chart - Label",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "16-bar-chart-custom-label.png",
+    "name": "Bar Chart - Custom Label",
+    "tooltip": [
+      "March\nDesktop\n237"
+    ]
+  },
+  {
+    "file": "17-bar-chart-mixed.png",
+    "name": "Bar Chart - Mixed",
+    "tooltip": [
+      "Visitors\n187"
+    ]
+  },
+  {
+    "file": "18-bar-chart-stacked-legend.png",
+    "name": "Bar Chart - Stacked + Legend",
+    "tooltip": [
+      "Desktop\n73\nMobile\n190"
+    ]
+  },
+  {
+    "file": "19-bar-chart-active.png",
+    "name": "Bar Chart - Active",
+    "tooltip": [
+      "Visitors\n173"
+    ]
+  },
+  {
+    "file": "20-bar-chart-negative.png",
+    "name": "Bar Chart - Negative",
+    "tooltip": [
+      "Visitors\n173"
+    ]
+  },
+  {
+    "file": "21-bar-chart-interactive.png",
+    "name": "Bar Chart - Interactive",
+    "tooltip": [
+      "May 26, 2024\nPage Views\n213"
+    ]
+  },
+  {
+    "file": "22-line-chart.png",
+    "name": "Line Chart",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "23-line-chart-linear.png",
+    "name": "Line Chart - Linear",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "24-line-chart-step.png",
+    "name": "Line Chart - Step",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "25-line-chart-multiple.png",
+    "name": "Line Chart - Multiple",
+    "tooltip": [
+      "April\nDesktop\n73\nMobile\n190"
+    ]
+  },
+  {
+    "file": "26-line-chart-dots.png",
+    "name": "Line Chart - Dots",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "27-line-chart-custom-dots.png",
+    "name": "Line Chart - Custom Dots",
+    "tooltip": [
+      "Desktop\n73"
+    ]
+  },
+  {
+    "file": "28-line-chart-dots-colors.png",
+    "name": "Line Chart - Dots Colors",
+    "tooltip": [
+      "Visitors\n173"
+    ]
+  },
+  {
+    "file": "29-line-chart-label.png",
+    "name": "Line Chart - Label",
+    "tooltip": [
+      "April\nDesktop\n73"
+    ]
+  },
+  {
+    "file": "30-line-chart-custom-label.png",
+    "name": "Line Chart - Custom Label",
+    "tooltip": [
+      "Visitors\n173"
+    ]
+  },
+  {
+    "file": "31-line-chart-interactive.png",
+    "name": "Line Chart - Interactive",
+    "tooltip": [
+      "May 26, 2024\nPage Views\n213"
+    ]
+  },
+  {
+    "file": "32-pie-chart.png",
+    "name": "Pie Chart",
+    "tooltip": [
+      "Chrome\n275"
+    ]
+  },
+  {
+    "file": "33-pie-chart-label.png",
+    "name": "Pie Chart - Label",
+    "tooltip": [
+      "Chrome\n275"
+    ]
+  },
+  {
+    "file": "34-pie-chart-custom-label.png",
+    "name": "Pie Chart - Custom Label",
+    "tooltip": [
+      "Visitors\n275"
+    ]
+  },
+  {
+    "file": "35-pie-chart-label-list.png",
+    "name": "Pie Chart - Label List",
+    "tooltip": [
+      "Visitors\n275"
+    ]
+  },
+  {
+    "file": "36-pie-chart-legend.png",
+    "name": "Pie Chart - Legend",
+    "tooltip": []
+  },
+  {
+    "file": "37-pie-chart-donut.png",
+    "name": "Pie Chart - Donut",
+    "tooltip": [
+      ""
+    ]
+  },
+  {
+    "file": "38-pie-chart-donut-active.png",
+    "name": "Pie Chart - Donut Active",
+    "tooltip": [
+      ""
+    ]
+  },
+  {
+    "file": "39-pie-chart-donut-with-text.png",
+    "name": "Pie Chart - Donut with Text",
+    "tooltip": [
+      ""
+    ]
+  },
+  {
+    "file": "40-pie-chart-stacked.png",
+    "name": "Pie Chart - Stacked",
+    "tooltip": [
+      "Desktop\nJanuary\n186"
+    ]
+  },
+  {
+    "file": "41-tooltip-default.png",
+    "name": "Tooltip - Default",
+    "tooltip": [
+      "2024-07-18\nRunning\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "42-tooltip-line-indicator.png",
+    "name": "Tooltip - Line Indicator",
+    "tooltip": [
+      "2024-07-18\nRunning\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "43-tooltip-no-indicator.png",
+    "name": "Tooltip - No Indicator",
+    "tooltip": [
+      "2024-07-18\nRunning\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "44-tooltip-custom-label.png",
+    "name": "Tooltip - Custom label",
+    "tooltip": [
+      "Activities\nRunning\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "45-tooltip-label-formatter.png",
+    "name": "Tooltip - Label Formatter",
+    "tooltip": [
+      "July 18, 2024\nRunning\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "46-tooltip-no-label.png",
+    "name": "Tooltip - No Label",
+    "tooltip": [
+      "Running\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "47-tooltip-formatter.png",
+    "name": "Tooltip - Formatter",
+    "tooltip": [
+      "Running\n140\nkcal\nSwimming\n550\nkcal"
+    ]
+  },
+  {
+    "file": "48-tooltip-icons.png",
+    "name": "Tooltip - Icons",
+    "tooltip": [
+      "Running\n140\nSwimming\n550"
+    ]
+  },
+  {
+    "file": "49-tooltip-advanced.png",
+    "name": "Tooltip - Advanced",
+    "tooltip": [
+      "Running\n140\nkcal\nSwimming\n550\nkcal\nTotal\n690\nkcal"
+    ]
+  }
+]

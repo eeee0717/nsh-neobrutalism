@@ -1,0 +1,77 @@
+{
+ "hover": {
+  "box": [
+   494,
+   304,
+   171,
+   40
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "matrix(1, 0, 0, 1, 4, 4)",
+  "animation": "none",
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)"
+ },
+ "pressed": {
+  "box": [
+   494,
+   304,
+   171,
+   40
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "matrix(1, 0, 0, 1, 4, 4)",
+  "animation": "none",
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)"
+ },
+ "rtlTrigger": {
+  "box": [
+   1039,
+   304,
+   171,
+   40
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "matrix(1, 0, 0, 1, 4, 4)",
+  "animation": "none",
+  "transition": "transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)"
+ },
+ "rtlPopup": {
+  "box": [
+   1030,
+   346,
+   176,
+   296
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ },
+ "rtlSub": {
+  "box": [
+   1212,
+   544,
+   176,
+   90
+  ],
+  "direction": "ltr",
+  "bg": "rgb(82, 148, 255)",
+  "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "translate": "none",
+  "transform": "none",
+  "animation": "none",
+  "transition": "all"
+ }
+}

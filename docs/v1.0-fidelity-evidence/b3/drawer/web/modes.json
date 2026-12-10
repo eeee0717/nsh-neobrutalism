@@ -1,0 +1,228 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    0,
+    0,
+    1360,
+    200
+   ],
+   "text": "Drawer (top)\nDocked to the top edge with an opt-in top-right close button.\nSwipe-to-dismiss, detents, and the default swipe handle apply on bottom drawers per n",
+   "focus": null,
+   "controls": [
+    [
+     "Done",
+     [
+      1273,
+      138,
+      1336,
+      174
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      16,
+      1344,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    1040,
+    0,
+    320,
+    900
+   ],
+   "text": "Drawer (right)\nDocked to the right edge with an\nopt-in top-right close button.\nSwipe-to-dismiss, detents, and the\ndefault swipe handle apply on bottom\ndrawers p",
+   "focus": null,
+   "controls": [
+    [
+     "Done",
+     [
+      1273,
+      840,
+      1336,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      16,
+      1344,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    0,
+    665,
+    1360,
+    235
+   ],
+   "text": "Drawer (bottom)\nDocked to the bottom edge with an opt-in top-right close button.\nSwipe-to-dismiss, detents, and the default swipe handle apply on bottom drawers",
+   "focus": "Resize drawer",
+   "controls": [
+    [
+     "Done",
+     [
+      1273,
+      840,
+      1336,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      1312,
+      683,
+      1344,
+      715
+     ]
+    ]
+   ]
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    0,
+    0,
+    320,
+    900
+   ],
+   "text": "Drawer (left)\nDocked to the left edge with an\nopt-in top-right close button.\nSwipe-to-dismiss, detents, and the\ndefault swipe handle apply on bottom\ndrawers per",
+   "focus": null,
+   "controls": [
+    [
+     "Done",
+     [
+      231,
+      840,
+      294,
+      876
+     ]
+    ],
+    [
+     "Close",
+     [
+      270,
+      16,
+      302,
+      48
+     ]
+    ]
+   ]
+  }
+ },
+ "detents": {
+  "open": {
+   "box": [
+    0,
+    450,
+    1360,
+    900
+   ],
+   "text": "Move Goal\nSet your daily activity goal. Press or drag the grabber to switch detents.\n350\nCALORIES / DAY\nCancel\nSubmit",
+   "focus": "Resize drawer",
+   "controls": [
+    [
+     "Decrease goal",
+     [
+      560,
+      606,
+      600,
+      646
+     ]
+    ],
+    [
+     "Increase goal",
+     [
+      760,
+      606,
+      800,
+      646
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      1175,
+      694,
+      1249,
+      730
+     ]
+    ],
+    [
+     "Submit",
+     [
+      1261,
+      694,
+      1336,
+      730
+     ]
+    ]
+   ]
+  },
+  "large": {
+   "box": [
+    0,
+    0,
+    1360,
+    900
+   ],
+   "text": "Move Goal\nSet your daily activity goal. Press or drag the grabber to switch detents.\n350\nCALORIES / DAY\nCancel\nSubmit",
+   "focus": "Resize drawer",
+   "controls": [
+    [
+     "Decrease goal",
+     [
+      560,
+      156,
+      600,
+      196
+     ]
+    ],
+    [
+     "Increase goal",
+     [
+      760,
+      156,
+      800,
+      196
+     ]
+    ],
+    [
+     "Cancel",
+     [
+      1175,
+      244,
+      1249,
+      280
+     ]
+    ],
+    [
+     "Submit",
+     [
+      1261,
+      244,
+      1336,
+      280
+     ]
+    ]
+   ]
+  }
+ }
+}

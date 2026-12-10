@@ -1,0 +1,172 @@
+{
+ "before": {
+  "sc": [
+   [
+    "nsh-v nsh-modal",
+    0,
+    450,
+    675,
+    "visible"
+   ]
+  ],
+  "bounds": [
+   [
+    null,
+    [
+     0,
+     0,
+     850,
+     450
+    ]
+   ],
+   [
+    "Resizable Bottom Sheet",
+    [
+     24,
+     290,
+     195,
+     25
+    ]
+   ],
+   [
+    "Press or drag the top grabber to cycle between medium and large detents.",
+    [
+     24,
+     321,
+     491,
+     23
+    ]
+   ],
+   [
+    "Native detents, grabber, closeOnSwipe, and pinned footer props are forwarded directly to nsh/base Sheet.",
+    [
+     24,
+     360,
+     700,
+     20
+    ]
+   ],
+   [
+    "Pinned Native Sheet Footer",
+    [
+     48,
+     391,
+     164,
+     16
+    ]
+   ],
+   [
+    "Done",
+    [
+     747,
+     382,
+     55,
+     32
+    ]
+   ],
+   [
+    "Done",
+    [
+     759,
+     391,
+     30,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     802,
+     243,
+     32,
+     32
+    ]
+   ]
+  ]
+ },
+ "after": {
+  "sc": [
+   [
+    "nsh-v nsh-modal",
+    0,
+    450,
+    675,
+    "visible"
+   ]
+  ],
+  "bounds": [
+   [
+    null,
+    [
+     0,
+     0,
+     850,
+     450
+    ]
+   ],
+   [
+    "Resizable Bottom Sheet",
+    [
+     24,
+     290,
+     195,
+     25
+    ]
+   ],
+   [
+    "Press or drag the top grabber to cycle between medium and large detents.",
+    [
+     24,
+     321,
+     491,
+     23
+    ]
+   ],
+   [
+    "Native detents, grabber, closeOnSwipe, and pinned footer props are forwarded directly to nsh/base Sheet.",
+    [
+     24,
+     360,
+     700,
+     20
+    ]
+   ],
+   [
+    "Pinned Native Sheet Footer",
+    [
+     48,
+     391,
+     164,
+     16
+    ]
+   ],
+   [
+    "Done",
+    [
+     747,
+     382,
+     55,
+     32
+    ]
+   ],
+   [
+    "Done",
+    [
+     759,
+     391,
+     30,
+     16
+    ]
+   ],
+   [
+    "Close",
+    [
+     802,
+     243,
+     32,
+     32
+    ]
+   ]
+  ]
+ }
+}

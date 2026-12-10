@@ -1,0 +1,314 @@
+[
+ {
+  "tag": "DIV",
+  "slot": "probe-alert",
+  "text": "This is an extremely long alert title that\nspans multiple lines to demonstr",
+  "rect": [
+   24,
+   24,
+   320,
+   159
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "This is an extremely long alert title that\nspans multiple lines to demonstr",
+  "rect": [
+   24,
+   24,
+   320,
+   159
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "5px",
+  "boxShadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "",
+  "rect": [
+   24,
+   24,
+   320,
+   159
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "2px solid rgb(0, 0, 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "This is an extremely long alert title that\nspans multiple lines to demonstr",
+  "rect": [
+   42,
+   42,
+   284,
+   123
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(28, 28, 30)",
+  "border": "0px none rgb(28, 28, 30)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "This is an extremely long alert title that\nspans multiple lines to demonstr",
+  "rect": [
+   42,
+   42,
+   284,
+   96
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "This is an extremely long alert title that",
+  "rect": [
+   42,
+   42.125,
+   253.84375,
+   19.25
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "spans multiple lines to demonstrate how",
+  "rect": [
+   42,
+   61.375,
+   264.6875,
+   19.25
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "the component handles very lengthy",
+  "rect": [
+   42,
+   80.625,
+   239.40625,
+   19.25
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "headings while maintaining readability and",
+  "rect": [
+   42,
+   99.875,
+   279.46875,
+   19.25
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "proper text wrapping behavior",
+  "rect": [
+   42,
+   119.125,
+   198.6875,
+   19.25
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "DIV",
+  "slot": "",
+  "text": "Following paragraph",
+  "rect": [
+   42,
+   142,
+   284,
+   23
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "Times",
+   "16px",
+   "400"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ {
+  "tag": "SPAN",
+  "slot": "",
+  "text": "Following paragraph",
+  "rect": [
+   42,
+   142.875,
+   134.375,
+   22.75
+  ],
+  "bg": "rgba(0, 0, 0, 0)",
+  "fg": "rgb(0, 0, 0)",
+  "border": "0px none rgb(0, 0, 0)",
+  "borderRadius": "0px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ }
+]

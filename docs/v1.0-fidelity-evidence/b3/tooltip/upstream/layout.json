@@ -1,0 +1,133 @@
+{
+ "rtl": {
+  "panel": [
+   621,
+   462,
+   118,
+   36
+  ],
+  "controls": [
+   [
+    "Add to library",
+    [
+     635,
+     470,
+     90,
+     20
+    ]
+   ]
+  ],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   136,
+   432,
+   118,
+   36
+  ],
+  "controls": [
+   [
+    "Add to library",
+    [
+     150,
+     440,
+     90,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   366,
+   165,
+   118,
+   36
+  ],
+  "controls": [
+   [
+    "Add to library",
+    [
+     380,
+     173,
+     90,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   621,
+   462,
+   118,
+   36
+  ],
+  "controls": [
+   [
+    "Add to library",
+    [
+     635,
+     470,
+     90,
+     20
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BODY",
+   null,
+   "Available for hire.The developer of th",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Learn moreGet in touch →",
+   null,
+   "button",
+   "button"
+  ],
+  [
+   "BUTTON",
+   "Dismiss banner",
+   "",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "N",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Docs",
+   null,
+   null,
+   null
+  ],
+  [
+   "A",
+   null,
+   "Components",
+   null,
+   null,
+   null
+  ]
+ ],
+ "escapeFromHover": false
+}

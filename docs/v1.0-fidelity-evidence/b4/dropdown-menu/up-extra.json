@@ -1,0 +1,364 @@
+{
+ "palettes": [
+  {
+   "mode": "monochromatic",
+   "name": "red",
+   "first": {
+    "rgb(255, 224, 224)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 224, 224)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "orange",
+   "first": {
+    "rgb(255, 237, 214)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 237, 214)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "amber",
+   "first": {
+    "rgb(254, 243, 200)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(254, 243, 200)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "yellow",
+   "first": {
+    "rgb(253, 247, 196)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(253, 247, 196)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "lime",
+   "first": {
+    "rgb(231, 247, 207)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(231, 247, 207)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "green",
+   "first": {
+    "rgb(222, 252, 233)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(222, 252, 233)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "emerald",
+   "first": {
+    "rgb(208, 251, 234)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(208, 251, 234)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "teal",
+   "first": {
+    "rgb(204, 250, 242)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(204, 250, 242)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "cyan",
+   "first": {
+    "rgb(205, 246, 254)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(205, 246, 254)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "sky",
+   "first": {
+    "rgb(221, 239, 253)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(221, 239, 253)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "blue",
+   "first": {
+    "rgb(220, 235, 254)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(220, 235, 254)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "indigo",
+   "first": {
+    "rgb(224, 226, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(224, 226, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "violet",
+   "first": {
+    "rgb(238, 230, 254)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(238, 230, 254)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "purple",
+   "first": {
+    "rgb(242, 230, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(242, 230, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "fuchsia",
+   "first": {
+    "rgb(251, 230, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(251, 230, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "pink",
+   "first": {
+    "rgb(252, 233, 243)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(252, 233, 243)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "monochromatic",
+   "name": "rose",
+   "first": {
+    "rgb(255, 224, 227)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 224, 227)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "red",
+   "first": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "orange",
+   "first": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "amber",
+   "first": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "yellow",
+   "first": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "lime",
+   "first": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "green",
+   "first": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "emerald",
+   "first": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "teal",
+   "first": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 214, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "cyan",
+   "first": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 201, 153)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "sky",
+   "first": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "violet",
+   "first": {
+    "rgb(153, 255, 224)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 255, 224)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "fuchsia",
+   "first": {
+    "rgb(255, 236, 153)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(255, 236, 153)": 1,
+    "oklch(0 0 0)": 91
+   }
+  },
+  {
+   "mode": "duotone",
+   "name": "rose",
+   "first": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   },
+   "settled": {
+    "rgb(153, 160, 255)": 1,
+    "oklch(0 0 0)": 91
+   }
+  }
+ ]
+}

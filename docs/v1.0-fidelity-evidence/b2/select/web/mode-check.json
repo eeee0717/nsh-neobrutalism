@@ -1,0 +1,30 @@
+{
+ "afterEdit": [
+  null,
+  null,
+  null,
+  "SolidJS"
+ ],
+ "afterPalette": [
+  null,
+  null,
+  null,
+  "SolidJS"
+ ],
+ "afterRTL": [
+  null,
+  null,
+  null,
+  "Choose a framework\n..."
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 178,
+  "width": 506,
+  "height": 592
+ }
+}

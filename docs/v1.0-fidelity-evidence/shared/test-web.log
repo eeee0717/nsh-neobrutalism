@@ -1,0 +1,31 @@
+. ./scripts/web-env.sh && mkdir -p examples/showcase/.test-shots/web/showcase && for f in examples/showcase/tests/fixtures/*.tsx; do mkdir -p examples/showcase/.test-shots/web/$(basename $f .tsx); done && cd examples/showcase && NSH_TEST_TARGET=web nsh test --target web
+error building the web runtime of nsh-icon, nsh-icon-lucide failed
+   Compiling nsh-testing v0.9.0
+   Compiling nsh-app-nsh-icon-4c850265-web v0.0.0 (/Users/eeee/.nsh/builds/c078851b7c28f486/web)
+error[E0599]: `&screen::Screen` is not an iterator
+    --> /Users/eeee/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nsh-testing-0.9.0/src/screen.rs:2789:14
+     |
+ 154 | pub struct Screen {
+     | ----------------- doesn't satisfy `screen::Screen: Iterator`
+...
+2788 |         let accessory = self
+2789 |             .chain(target)
+     |              ^^^^^ `&screen::Screen` is not an iterator
+     |
+     = note: the following trait bounds were not satisfied:
+             `&screen::Screen: Iterator`
+             which is required by `&mut &screen::Screen: Iterator`
+             `screen::Screen: Iterator`
+             which is required by `&mut screen::Screen: Iterator`
+note: the trait `Iterator` must be implemented
+    --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:42:0
+     = help: items from traits can only be used if the trait is implemented and in scope
+     = note: the following traits define an item `chain`, perhaps you need to implement one of them:
+             candidate #1: `bytes::buf::buf_impl::Buf`
+             candidate #2: `digest::Update`
+             candidate #3: `std::io::Read`
+     = note: the trait `Iterator` defines an item `chain`, but is explicitly unimplemented
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `nsh-testing` (lib) due to 1 previous error
+make: *** [test-web] Error 1

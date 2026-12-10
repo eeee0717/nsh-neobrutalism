@@ -1,0 +1,16 @@
+{
+  "roi": [
+    525,
+    335,
+    1170,
+    560
+  ],
+  "differenceBoundingBoxes": {
+    "web-entry-0.png": null,
+    "web-entry-150.png": null,
+    "web-entry-350.png": null,
+    "web-entry-600.png": null,
+    "web-entry-1100.png": null,
+    "web-entry-1800.png": null
+  }
+}

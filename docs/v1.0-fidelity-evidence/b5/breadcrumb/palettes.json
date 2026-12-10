@@ -1,0 +1,692 @@
+[
+  {
+    "mode": "monochromatic",
+    "name": "red",
+    "label": "Palette: monochromatic / red",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 224, 224)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 224, 224)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "orange",
+    "label": "Palette: monochromatic / orange",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 237, 214)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 237, 214)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "amber",
+    "label": "Palette: monochromatic / amber",
+    "early": {
+      "backgrounds": [
+        "rgb(254, 243, 200)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(254, 243, 200)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "yellow",
+    "label": "Palette: monochromatic / yellow",
+    "early": {
+      "backgrounds": [
+        "rgb(253, 247, 196)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(253, 247, 196)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "lime",
+    "label": "Palette: monochromatic / lime",
+    "early": {
+      "backgrounds": [
+        "rgb(231, 247, 207)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(231, 247, 207)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "green",
+    "label": "Palette: monochromatic / green",
+    "early": {
+      "backgrounds": [
+        "rgb(222, 252, 233)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(222, 252, 233)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "emerald",
+    "label": "Palette: monochromatic / emerald",
+    "early": {
+      "backgrounds": [
+        "rgb(208, 251, 234)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(208, 251, 234)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "teal",
+    "label": "Palette: monochromatic / teal",
+    "early": {
+      "backgrounds": [
+        "rgb(204, 250, 242)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(204, 250, 242)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "cyan",
+    "label": "Palette: monochromatic / cyan",
+    "early": {
+      "backgrounds": [
+        "rgb(205, 246, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(205, 246, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "sky",
+    "label": "Palette: monochromatic / sky",
+    "early": {
+      "backgrounds": [
+        "rgb(221, 239, 253)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(221, 239, 253)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "blue",
+    "label": "Palette: monochromatic / blue",
+    "early": {
+      "backgrounds": [
+        "rgb(220, 235, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(220, 235, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "indigo",
+    "label": "Palette: monochromatic / indigo",
+    "early": {
+      "backgrounds": [
+        "rgb(224, 226, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(224, 226, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "violet",
+    "label": "Palette: monochromatic / violet",
+    "early": {
+      "backgrounds": [
+        "rgb(238, 230, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(238, 230, 254)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "purple",
+    "label": "Palette: monochromatic / purple",
+    "early": {
+      "backgrounds": [
+        "rgb(242, 230, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(242, 230, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "fuchsia",
+    "label": "Palette: monochromatic / fuchsia",
+    "early": {
+      "backgrounds": [
+        "rgb(251, 230, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(251, 230, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "pink",
+    "label": "Palette: monochromatic / pink",
+    "early": {
+      "backgrounds": [
+        "rgb(252, 233, 243)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(252, 233, 243)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "monochromatic",
+    "name": "rose",
+    "label": "Palette: monochromatic / rose",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 224, 227)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 224, 227)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "red",
+    "label": "Palette: duotone / red",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "orange",
+    "label": "Palette: duotone / orange",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "amber",
+    "label": "Palette: duotone / amber",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "yellow",
+    "label": "Palette: duotone / yellow",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "lime",
+    "label": "Palette: duotone / lime",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "green",
+    "label": "Palette: duotone / green",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "emerald",
+    "label": "Palette: duotone / emerald",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "teal",
+    "label": "Palette: duotone / teal",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 214, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "cyan",
+    "label": "Palette: duotone / cyan",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 201, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "sky",
+    "label": "Palette: duotone / sky",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "violet",
+    "label": "Palette: duotone / violet",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 255, 224)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 255, 224)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "fuchsia",
+    "label": "Palette: duotone / fuchsia",
+    "early": {
+      "backgrounds": [
+        "rgb(255, 236, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(255, 236, 153)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  },
+  {
+    "mode": "duotone",
+    "name": "rose",
+    "label": "Palette: duotone / rose",
+    "early": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    },
+    "late": {
+      "backgrounds": [
+        "rgb(153, 160, 255)"
+      ],
+      "foregrounds": [
+        "rgb(0, 0, 0)"
+      ],
+      "colorTransitions": []
+    }
+  }
+]

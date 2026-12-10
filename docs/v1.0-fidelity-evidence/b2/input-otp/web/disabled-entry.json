@@ -1,0 +1,60 @@
+{
+ "valueBefore": "90",
+ "valueAfter": "907",
+ "focused": true,
+ "slot": {
+  "tag": "INPUT",
+  "slot": null,
+  "value": "907",
+  "checked": null,
+  "selected": null,
+  "disabled": null,
+  "invalid": null,
+  "x": 490,
+  "y": 852,
+  "w": 716,
+  "h": 40,
+  "color": "rgba(0, 0, 0, 0)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgba(0, 0, 0, 0)",
+  "outline": "rgba(0, 0, 0, 0) none 3px",
+  "radius": "0px",
+  "shadow": "none",
+  "opacity": "0",
+  "weight": "500",
+  "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+  "fontSize": "14px",
+  "placeholder": "rgb(117, 117, 117)",
+  "line": "normal",
+  "padding": "0px",
+  "transition": "all",
+  "animation": "none",
+  "resize": "none"
+ },
+ "paintOpacityChain": [
+  [
+   "nsh-v nsh-1b0e6ff6",
+   "0.5"
+  ],
+  [
+   "nsh-v nsh-c8926dd6",
+   "0.5"
+  ],
+  [
+   "nsh-v",
+   "1"
+  ],
+  [
+   "nsh-v",
+   "1"
+  ],
+  [
+   "nsh-v",
+   "1"
+  ],
+  [
+   "nsh-v",
+   "1"
+  ]
+ ]
+}

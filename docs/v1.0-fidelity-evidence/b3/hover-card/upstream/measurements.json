@@ -1,0 +1,1562 @@
+{
+ "enter": {
+  "selector": "[data-slot=\"hover-card-content\"]",
+  "inputEpochMs": 1796878444903.0999,
+  "compositorEpochMs": 1796878445661.459,
+  "samples": [
+   {
+    "ms": 9
+   },
+   {
+    "ms": 26
+   },
+   {
+    "ms": 44
+   },
+   {
+    "ms": 59
+   },
+   {
+    "ms": 75
+   },
+   {
+    "ms": 92
+   },
+   {
+    "ms": 109
+   },
+   {
+    "ms": 126
+   },
+   {
+    "ms": 143
+   },
+   {
+    "ms": 159
+   },
+   {
+    "ms": 176
+   },
+   {
+    "ms": 193
+   },
+   {
+    "ms": 209
+   },
+   {
+    "ms": 226
+   },
+   {
+    "ms": 243
+   },
+   {
+    "ms": 259
+   },
+   {
+    "ms": 276
+   },
+   {
+    "ms": 293
+   },
+   {
+    "ms": 309
+   },
+   {
+    "ms": 326
+   },
+   {
+    "ms": 343
+   },
+   {
+    "ms": 359
+   },
+   {
+    "ms": 376
+   },
+   {
+    "ms": 392
+   },
+   {
+    "ms": 409
+   },
+   {
+    "ms": 426
+   },
+   {
+    "ms": 442
+   },
+   {
+    "ms": 459
+   },
+   {
+    "ms": 476
+   },
+   {
+    "ms": 493
+   },
+   {
+    "ms": 509
+   },
+   {
+    "ms": 526
+   },
+   {
+    "ms": 543
+   },
+   {
+    "ms": 559
+   },
+   {
+    "ms": 576
+   },
+   {
+    "ms": 593
+   },
+   {
+    "ms": 609
+   },
+   {
+    "ms": 626
+   },
+   {
+    "ms": 643
+   },
+   {
+    "ms": 693,
+    "rect": [
+     558.4,
+     509.8,
+     243.2,
+     102.6
+    ],
+    "opacity": "0",
+    "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open",
+     "data-starting-style"
+    ]
+   },
+   {
+    "ms": 696,
+    "rect": [
+     556.2,
+     512.6,
+     247.6,
+     104.5
+    ],
+    "opacity": "0.347049",
+    "transform": "matrix3d(0.967352, 0, 0, 0, 0, 0.967352, 0, 0, 0, 0, 0.967352, 0, 0, -5.22361, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 709,
+    "rect": [
+     554.7,
+     514.5,
+     250.6,
+     105.7
+    ],
+    "opacity": "0.577049",
+    "transform": "matrix3d(0.978852, 0, 0, 0, 0, 0.978852, 0, 0, 0, 0, 0.978852, 0, 0, -3.3836, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 726,
+    "rect": [
+     553.7,
+     515.9,
+     252.7,
+     106.6
+    ],
+    "opacity": "0.741429",
+    "transform": "matrix3d(0.987071, 0, 0, 0, 0, 0.987071, 0, 0, 0, 0, 0.987071, 0, 0, -2.06857, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 742,
+    "rect": [
+     552.9,
+     516.8,
+     254.1,
+     107.2
+    ],
+    "opacity": "0.852103",
+    "transform": "matrix3d(0.992605, 0, 0, 0, 0, 0.992605, 0, 0, 0, 0, 0.992605, 0, 0, -1.18317, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 759,
+    "rect": [
+     552.5,
+     517.4,
+     255,
+     107.6
+    ],
+    "opacity": "0.925166",
+    "transform": "matrix3d(0.996258, 0, 0, 0, 0, 0.996258, 0, 0, 0, 0, 0.996258, 0, 0, -0.598668, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 776,
+    "rect": [
+     552.2,
+     517.7,
+     255.6,
+     107.8
+    ],
+    "opacity": "0.969476",
+    "transform": "matrix3d(0.998474, 0, 0, 0, 0, 0.998474, 0, 0, 0, 0, 0.998474, 0, 0, -0.244196, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 793,
+    "rect": [
+     552,
+     517.9,
+     255.9,
+     108
+    ],
+    "opacity": "0.99299",
+    "transform": "matrix3d(0.999649, 0, 0, 0, 0, 0.999649, 0, 0, 0, 0, 0.999649, 0, 0, -0.0560834, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "enter"
+    ],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 810,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 826,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 842,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 859,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 876,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 892,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 910,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 925,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 942,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 959,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 976,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 992,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1009,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1026,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1042,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1059,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1076,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1092,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1109,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1126,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1142,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1159,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1176,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1193,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1209,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1226,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1242,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1259,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1276,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1292,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1309,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1325,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1342,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1359,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1376,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1392,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1409,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1425,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 1442,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   }
+  ]
+ },
+ "open": true,
+ "surface": {
+  "box": [
+   552,
+   518,
+   256,
+   108
+  ],
+  "background": "rgb(220, 235, 254)",
+  "color": "oklch(0 0 0)",
+  "shadow": "none",
+  "outline": "oklch(0 0 0) none 3px",
+  "border": "2px solid oklch(0 0 0)",
+  "radius": "5px",
+  "focus": "<body class=\"isolate\"",
+  "text": "The React Framework – created and maintained by @vercel."
+ },
+ "exit": {
+  "selector": "[data-slot=\"hover-card-content\"]",
+  "inputEpochMs": 1796878446439.4,
+  "compositorEpochMs": 1796878446811.422,
+  "samples": [
+   {
+    "ms": 6,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 22,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 39,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 56,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 73,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 90,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 106,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 122,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 139,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 156,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 173,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 189,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 206,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 223,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 240,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 256,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 273,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 289,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 306,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "none",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [],
+    "state": [
+     "data-open"
+    ]
+   },
+   {
+    "ms": 322,
+    "rect": [
+     552,
+     518,
+     256,
+     108
+    ],
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 339,
+    "rect": [
+     552.7,
+     518,
+     254.6,
+     107.4
+    ],
+    "opacity": "0.886999",
+    "transform": "matrix3d(0.99435, 0, 0, 0, 0, 0.99435, 0, 0, 0, 0, 0.99435, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 356,
+    "rect": [
+     554.2,
+     517.9,
+     251.6,
+     106.1
+    ],
+    "opacity": "0.654471",
+    "transform": "matrix3d(0.982724, 0, 0, 0, 0, 0.982724, 0, 0, 0, 0, 0.982724, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 373,
+    "rect": [
+     555.7,
+     517.9,
+     248.6,
+     104.9
+    ],
+    "opacity": "0.424138",
+    "transform": "matrix3d(0.971207, 0, 0, 0, 0, 0.971207, 0, 0, 0, 0, 0.971207, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 389,
+    "rect": [
+     556.7,
+     517.9,
+     246.5,
+     104
+    ],
+    "opacity": "0.258571",
+    "transform": "matrix3d(0.962929, 0, 0, 0, 0, 0.962929, 0, 0, 0, 0, 0.962929, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 406,
+    "rect": [
+     557.5,
+     517.8,
+     245.1,
+     103.4
+    ],
+    "opacity": "0.147359",
+    "transform": "matrix3d(0.957368, 0, 0, 0, 0, 0.957368, 0, 0, 0, 0, 0.957368, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 423,
+    "rect": [
+     557.9,
+     517.8,
+     244.2,
+     103
+    ],
+    "opacity": "0.075176",
+    "transform": "matrix3d(0.953759, 0, 0, 0, 0, 0.953759, 0, 0, 0, 0, 0.953759, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 439,
+    "rect": [
+     558.2,
+     517.8,
+     243.6,
+     102.8
+    ],
+    "opacity": "0.0305245",
+    "transform": "matrix3d(0.951526, 0, 0, 0, 0, 0.951526, 0, 0, 0, 0, 0.951526, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 456,
+    "rect": [
+     558.4,
+     517.8,
+     243.3,
+     102.6
+    ],
+    "opacity": "0.00709832",
+    "transform": "matrix3d(0.950355, 0, 0, 0, 0, 0.950355, 0, 0, 0, 0, 0.950355, 0, 0, 0, 0, 1)",
+    "parentOpacity": "1",
+    "parentTransform": "matrix(1, 0, 0, 1, 552, 518)",
+    "animations": [
+     "exit"
+    ],
+    "state": [
+     "data-closed",
+     "data-ending-style"
+    ]
+   },
+   {
+    "ms": 475
+   },
+   {
+    "ms": 490
+   },
+   {
+    "ms": 506
+   },
+   {
+    "ms": 523
+   },
+   {
+    "ms": 539
+   },
+   {
+    "ms": 556
+   },
+   {
+    "ms": 573
+   },
+   {
+    "ms": 589
+   },
+   {
+    "ms": 606
+   },
+   {
+    "ms": 623
+   },
+   {
+    "ms": 639
+   },
+   {
+    "ms": 656
+   },
+   {
+    "ms": 672
+   },
+   {
+    "ms": 689
+   },
+   {
+    "ms": 706
+   },
+   {
+    "ms": 723
+   },
+   {
+    "ms": 739
+   },
+   {
+    "ms": 756
+   },
+   {
+    "ms": 773
+   },
+   {
+    "ms": 790
+   },
+   {
+    "ms": 806
+   },
+   {
+    "ms": 823
+   },
+   {
+    "ms": 840
+   },
+   {
+    "ms": 856
+   },
+   {
+    "ms": 872
+   },
+   {
+    "ms": 889
+   },
+   {
+    "ms": 906
+   },
+   {
+    "ms": 922
+   },
+   {
+    "ms": 939
+   },
+   {
+    "ms": 956
+   }
+  ]
+ },
+ "after": false,
+ "keyboardOpen": true,
+ "keyboardTarget": true
+}

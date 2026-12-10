@@ -1,0 +1,195 @@
+{
+ "default": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "Event has been created.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "success": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "Event has been created.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "info": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "Arrive 10 minutes before the event.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "warning": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "The event cannot start before 8:00 AM.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "error": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "The event could not be created.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "promise": {
+  "open": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "Creating event…",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  },
+  "settled": {
+   "box": [
+    960,
+    828,
+    384,
+    56
+   ],
+   "text": "Event created.",
+   "focus": null,
+   "controls": [
+    [
+     "Close toast",
+     [
+      1298,
+      842,
+      1326,
+      870
+     ]
+    ]
+   ]
+  }
+ },
+ "stack-swipe": {
+  "open": {
+   "box": [
+    960,
+    812,
+    384,
+    72
+   ],
+   "text": "Event created\n\nSunday, December 3 at 9:00 AM\n\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      1223,
+      830,
+      1286,
+      866
+     ]
+    ],
+    [
+     "Close toast",
+     [
+      1298,
+      834,
+      1326,
+      862
+     ]
+    ]
+   ]
+  },
+  "collapsed": 3,
+  "afterSwipe": 2
+ }
+}

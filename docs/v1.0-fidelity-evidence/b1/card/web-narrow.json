@@ -1,0 +1,140 @@
+{
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "Default Card\nUses default spacing (gap-6,\npy",
+    296,
+    328
+   ],
+   [
+    576,
+    "Compact Card (size=\"sm\")\nPropagates size=\"sm",
+    296,
+    244
+   ],
+   [
+    574,
+    "Default Card\nUses default spacing (gap-6,\npy",
+    292,
+    80
+   ],
+   [
+    574,
+    "Saved interactions: 0\nCompose CardHeader, Ca",
+    292,
+    112
+   ],
+   [
+    574,
+    "Save Draft\nClear",
+    292,
+    36
+   ],
+   [
+    574,
+    "Compact Card (size=\"sm\")\nPropagates size=\"sm",
+    292,
+    100
+   ],
+   [
+    574,
+    "All child slots inherit compact\nhorizontal s",
+    292,
+    40
+   ],
+   [
+    574,
+    "Compact Action",
+    292,
+    36
+   ],
+   [
+    558,
+    "Info",
+    47,
+    32
+   ],
+   [
+    558,
+    "Info",
+    47,
+    32
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "Default Card\nUses default\nspacing (gap-6,\npy",
+    216,
+    476
+   ],
+   [
+    496,
+    "Compact Card\n(size=\"sm\")\nPropagates\nsize=\"sm",
+    216,
+    318
+   ],
+   [
+    494,
+    "Default Card\nUses default\nspacing (gap-6,\npy",
+    212,
+    140
+   ],
+   [
+    494,
+    "Saved interactions: 0\nCompose CardHeader,\nCa",
+    212,
+    152
+   ],
+   [
+    494,
+    "Save Draft\nClear",
+    212,
+    84
+   ],
+   [
+    494,
+    "Compact Card\n(size=\"sm\")\nPropagates\nsize=\"sm",
+    212,
+    154
+   ],
+   [
+    494,
+    "All child slots inherit\ncompact horizontal\ns",
+    212,
+    60
+   ],
+   [
+    494,
+    "Compact Action",
+    212,
+    36
+   ],
+   [
+    478,
+    "Info",
+    47,
+    32
+   ],
+   [
+    478,
+    "Info",
+    47,
+    32
+   ]
+  ]
+ }
+}

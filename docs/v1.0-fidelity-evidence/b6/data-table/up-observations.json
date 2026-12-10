@@ -1,0 +1,304 @@
+{
+  "url": "https://www.neobrutalism.dev/docs/data-table",
+  "observations": {
+    "previews": 1,
+    "search focus": [
+      {
+        "text": "",
+        "x": 457,
+        "y": 490,
+        "w": 384,
+        "h": 40,
+        "scroll": [
+          0,
+          0,
+          356,
+          356,
+          36,
+          36
+        ],
+        "bg": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "rgb(0, 95, 204) none 1px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {}
+      }
+    ],
+    "row selected mixed all": [
+      [
+        {
+          "text": "",
+          "x": 475,
+          "y": 563,
+          "w": 16,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            16,
+            16,
+            16,
+            16
+          ],
+          "bg": "oklch(1 0 0)",
+          "color": "rgb(255, 255, 255)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) solid 2px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "700"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-checked": "mixed",
+            "aria-label": "Select all"
+          }
+        }
+      ],
+      [
+        {
+          "text": "",
+          "x": 475,
+          "y": 563,
+          "w": 16,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            16,
+            16,
+            16,
+            16
+          ],
+          "bg": "oklch(1 0 0)",
+          "color": "rgb(255, 255, 255)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "oklch(0 0 0) solid 2px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "14px",
+            "700"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-checked": "true",
+            "aria-label": "Select all"
+          }
+        }
+      ]
+    ],
+    "sort": "Columns\n\tStatus\tEmail\n\t\nAmount\n\t\n\n\t\nSuccess\n\t\nabe45@gmail.com\n\t\n$242.00\n\t\nOpen menu\n\n\n\t\nFailed\n\t\ncarmella@hotmail.com\n\t\n$721.00\n\t\nOpen menu\n\n\n\t\nSuccess\n\t\nken99@yahoo.com\n\t\n$316.00\n\t\nOpen menu\n\n\n\t\nProcessing\n\t\nmonserrat44@gmail.com\n\t\n$837.00\n\t\nOpen menu\n\n\n\t\nSuccess\n\t\nsilas22@gmail.com\n\t\n$874.00\n\t\nOpen menu\n5 of 5 row(s) selected.\nPreviousNext",
+    "columns": [
+      {
+        "text": "Status",
+        "x": 861,
+        "y": 540,
+        "w": 116,
+        "h": 36,
+        "scroll": [
+          0,
+          0,
+          112,
+          112,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "8px",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-checked": "true"
+        }
+      },
+      {
+        "text": "Email",
+        "x": 861,
+        "y": 576,
+        "w": 116,
+        "h": 36,
+        "scroll": [
+          0,
+          0,
+          112,
+          112,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "8px",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-checked": "true"
+        }
+      },
+      {
+        "text": "Amount",
+        "x": 861,
+        "y": 612,
+        "w": 116,
+        "h": 36,
+        "scroll": [
+          0,
+          0,
+          112,
+          112,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "1",
+        "gap": "8px",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-checked": "true"
+        }
+      }
+    ],
+    "empty and filter": "Columns\n\tEmail\n\t\nAmount\n\t\nNo results.\n0 of 0 row(s) selected.\nPreviousNext",
+    "pagination": [
+      {
+        "text": "Next",
+        "x": 924.484375,
+        "y": 862,
+        "w": 58.515625,
+        "h": 36,
+        "scroll": [
+          0,
+          0,
+          55,
+          55,
+          32,
+          32
+        ],
+        "bg": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "shadow": "none",
+        "radius": "5px",
+        "border": "2px",
+        "outline": "oklch(0 0 0) none 3px",
+        "opacity": "0.5",
+        "gap": "8px",
+        "font": [
+          "14px",
+          "500"
+        ],
+        "transition": [
+          "all",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "data-disabled": ""
+        }
+      }
+    ]
+  },
+  "files": [
+    "up-default.png",
+    "up-search-focus.png",
+    "up-mixed.png",
+    "up-select-all.png",
+    "up-sort.png",
+    "up-columns-open.png",
+    "up-column-toggle.png",
+    "up-empty.png"
+  ],
+  "errors": []
+}

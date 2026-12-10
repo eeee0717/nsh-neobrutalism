@@ -1,0 +1,34 @@
+{
+ "small": {
+  "open": {
+   "box": [
+    488,
+    329,
+    384,
+    242
+   ],
+   "text": "Revoke API Key?\nActive clients using this key will immediately fail\nauthentication.\nKeep Key\nRevoke",
+   "focus": null,
+   "controls": [
+    [
+     "Keep Key",
+     [
+      583,
+      505,
+      681,
+      545
+     ]
+    ],
+    [
+     "Revoke",
+     [
+      693,
+      505,
+      777,
+      545
+     ]
+    ]
+   ]
+  }
+ }
+}

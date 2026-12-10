@@ -1,0 +1,1105 @@
+{
+  "origin": "临时 React fixture，非官网文档截图。",
+  "upstream": "d9bc68914485a1d7761c7c48a7d10c23844e8468",
+  "viewport": [
+    1200,
+    820
+  ],
+  "pixelRatio": 1,
+  "colorScheme": "light",
+  "reducedMotion": "no-preference",
+  "capturedAtLocal": "2026-12-10T13:19:59.034045+08:00",
+  "layout": "上游 AppSidebar 与 UI 源文件原样加载。由官方 page.tsx 派生的 fixture 传 variant/side/collapsible；用 className=\"\" 覆盖文档展示用 static，右侧组给 provider flexDirection=row-reverse，使 gap 与 fixed 面板同侧。两项单独对照也保留。",
+  "states": "expanded → 鼠标实点 SidebarTrigger → closing → after-click → ⌘B → opening → after-shortcut。none 的阶段名只指操作时间。",
+  "measurement": "每个目录 capture.json 记录原始 rAF 坐标（CSS px）、CSS transitionstart/end、按键后 provider cookie、文本范围与裁切边界交集及截图时窗。截图文件名不是固定毫秒数。Count 以离端点 >0.5px 的实际 panel X(offcanvas) 或 width(icon) 计。",
+  "cases": [
+    {
+      "id": "left-floating-icon",
+      "params": {
+        "side": "left",
+        "variant": "floating",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-floating-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 66,
+          "visiblePanelWidth": 66,
+          "gapWidth": 64,
+          "innerWidth": 50,
+          "insetX": 64,
+          "insetWidth": 1136
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-floating-none",
+      "params": {
+        "side": "left",
+        "variant": "floating",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-floating-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "left-floating-offcanvas",
+      "params": {
+        "side": "left",
+        "variant": "floating",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-floating-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": -256,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 1200
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-inset-icon",
+      "params": {
+        "side": "left",
+        "variant": "inset",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-inset-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 936
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 66,
+          "visiblePanelWidth": 66,
+          "gapWidth": 64,
+          "innerWidth": 50,
+          "insetX": 72,
+          "insetWidth": 1120
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 936
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-inset-none",
+      "params": {
+        "side": "left",
+        "variant": "inset",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-inset-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "left-inset-offcanvas",
+      "params": {
+        "side": "left",
+        "variant": "inset",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-inset-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 936
+        },
+        {
+          "panelX": -256,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 240,
+          "insetX": 8,
+          "insetWidth": 1184
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 256,
+          "insetWidth": 936
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-sidebar-icon",
+      "params": {
+        "side": "left",
+        "variant": "sidebar",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-sidebar-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 48,
+          "visiblePanelWidth": 48,
+          "gapWidth": 48,
+          "innerWidth": 46,
+          "insetX": 48,
+          "insetWidth": 1152
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-sidebar-none",
+      "params": {
+        "side": "left",
+        "variant": "sidebar",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-sidebar-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "left-sidebar-offcanvas",
+      "params": {
+        "side": "left",
+        "variant": "sidebar",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "left-sidebar-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": -256,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 1200
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "left-sidebar-offcanvas-demo",
+      "params": {
+        "side": "left",
+        "variant": "sidebar",
+        "collapsible": "offcanvas",
+        "position": "demo"
+      },
+      "kind": "composition control in fixture",
+      "frames": "left-sidebar-offcanvas-demo/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 0,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 0,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "right-floating-icon",
+      "params": {
+        "side": "right",
+        "variant": "floating",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-floating-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 1134,
+          "panelWidth": 66,
+          "visiblePanelWidth": 66,
+          "gapWidth": 64,
+          "innerWidth": 50,
+          "insetX": 0,
+          "insetWidth": 1136
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-floating-none",
+      "params": {
+        "side": "right",
+        "variant": "floating",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-floating-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "right-floating-offcanvas",
+      "params": {
+        "side": "right",
+        "variant": "floating",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-floating-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 1200,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 1200
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-inset-icon",
+      "params": {
+        "side": "right",
+        "variant": "inset",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-inset-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 936
+        },
+        {
+          "panelX": 1134,
+          "panelWidth": 66,
+          "visiblePanelWidth": 66,
+          "gapWidth": 64,
+          "innerWidth": 50,
+          "insetX": 8,
+          "insetWidth": 1120
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 936
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-inset-none",
+      "params": {
+        "side": "right",
+        "variant": "inset",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-inset-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "right-inset-offcanvas",
+      "params": {
+        "side": "right",
+        "variant": "inset",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-inset-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 936
+        },
+        {
+          "panelX": 1200,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 240,
+          "insetX": 8,
+          "insetWidth": 1184
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 240,
+          "insetX": 0,
+          "insetWidth": 936
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-sidebar-icon",
+      "params": {
+        "side": "right",
+        "variant": "sidebar",
+        "collapsible": "icon"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-sidebar-icon/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 1152,
+          "panelWidth": 48,
+          "visiblePanelWidth": 48,
+          "gapWidth": 48,
+          "innerWidth": 46,
+          "insetX": 0,
+          "insetWidth": 1152
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-sidebar-none",
+      "params": {
+        "side": "right",
+        "variant": "sidebar",
+        "collapsible": "none"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-sidebar-none/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": null,
+          "innerWidth": 256,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        0,
+        0
+      ],
+      "transitionEndElapsedSeconds": [
+        [],
+        []
+      ],
+      "visibleAfterClick": [
+        "Acme Inc",
+        "Enterprise",
+        "Platform",
+        "Playground",
+        "History",
+        "Projects",
+        "Design Engineering",
+        "shadcn",
+        "m@example.com"
+      ]
+    },
+    {
+      "id": "right-sidebar-offcanvas",
+      "params": {
+        "side": "right",
+        "variant": "sidebar",
+        "collapsible": "offcanvas"
+      },
+      "kind": "API combination in fixture",
+      "frames": "right-sidebar-offcanvas/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 1200,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 1200
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    },
+    {
+      "id": "right-sidebar-offcanvas-unadjusted",
+      "params": {
+        "side": "right",
+        "variant": "sidebar",
+        "collapsible": "offcanvas",
+        "flow": "unadjusted"
+      },
+      "kind": "composition control in fixture",
+      "frames": "right-sidebar-offcanvas-unadjusted/capture.json",
+      "beforeAfterRestored": [
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        },
+        {
+          "panelX": 1200,
+          "panelWidth": 256,
+          "visiblePanelWidth": 0,
+          "gapWidth": 0,
+          "innerWidth": 254,
+          "insetX": 0,
+          "insetWidth": 1200
+        },
+        {
+          "panelX": 944,
+          "panelWidth": 256,
+          "visiblePanelWidth": 256,
+          "gapWidth": 256,
+          "innerWidth": 254,
+          "insetX": 256,
+          "insetWidth": 944
+        }
+      ],
+      "distinctIntermediateValuesExcludingEndpointTolerancePx0_5": [
+        11,
+        11
+      ],
+      "transitionEndElapsedSeconds": [
+        [
+          0.2
+        ],
+        [
+          0.2
+        ]
+      ],
+      "visibleAfterClick": []
+    }
+  ]
+}

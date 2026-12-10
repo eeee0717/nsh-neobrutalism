@@ -1,0 +1,140 @@
+{
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    626,
+    "",
+    256,
+    16
+   ],
+   [
+    576,
+    "Skeleton Placeholders\nAnimated pulse placeho",
+    296,
+    388
+   ],
+   [
+    574,
+    "Skeleton Placeholders\nAnimated pulse placeho",
+    292,
+    100
+   ],
+   [
+    574,
+    "",
+    292,
+    212
+   ],
+   [
+    562,
+    "",
+    192,
+    16
+   ],
+   [
+    550,
+    "Skeleton Placeholders",
+    244,
+    14
+   ],
+   [
+    550,
+    "Animated pulse placeholders with Neobrutalism borders and accessibilityElementsHidden enabled by default.",
+    244,
+    80
+   ],
+   [
+    550,
+    "",
+    244,
+    48
+   ],
+   [
+    550,
+    "",
+    180,
+    40
+   ],
+   [
+    550,
+    "",
+    244,
+    140
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    626,
+    "",
+    256,
+    16
+   ],
+   [
+    562,
+    "",
+    192,
+    16
+   ],
+   [
+    542,
+    "",
+    128,
+    16
+   ],
+   [
+    496,
+    "Skeleton Placeholders\nAnimated pulse\nplaceho",
+    216,
+    428
+   ],
+   [
+    494,
+    "Skeleton Placeholders\nAnimated pulse\nplaceho",
+    212,
+    140
+   ],
+   [
+    494,
+    "",
+    212,
+    212
+   ],
+   [
+    470,
+    "Skeleton Placeholders",
+    164,
+    14
+   ],
+   [
+    470,
+    "Animated pulse placeholders with Neobrutalism borders and accessibilityElementsHidden enabled by default.",
+    164,
+    120
+   ],
+   [
+    470,
+    "",
+    164,
+    48
+   ],
+   [
+    470,
+    "",
+    100,
+    40
+   ]
+  ]
+ }
+}

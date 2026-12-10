@@ -1,0 +1,80 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    570,
+    390,
+    118,
+    36
+   ],
+   "text": "Add to library",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    834,
+    432,
+    118,
+    36
+   ],
+   "text": "Add to library",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    651,
+    474,
+    118,
+    36
+   ],
+   "text": "Add to library",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    407,
+    432,
+    118,
+    36
+   ],
+   "text": "Add to library",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "disabled": {
+  "open": {
+   "box": [
+    549,
+    486,
+    261,
+    36
+   ],
+   "text": "This feature is currently unavailable",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "shortcut": {
+  "open": {
+   "box": [
+    608,
+    389,
+    144,
+    37
+   ],
+   "text": "Save Changes S",
+   "focus": null,
+   "controls": []
+  }
+ }
+}

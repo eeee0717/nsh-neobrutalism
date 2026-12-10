@@ -1,0 +1,17 @@
+{
+ "animation": {
+  "box": [
+   598.006591796875,
+   273.0065612792969,
+   21.98681640625,
+   21.98687744140625
+  ],
+  "direction": "ltr",
+  "bg": "rgba(0, 0, 0, 0)",
+  "shadow": "none",
+  "translate": "none",
+  "transform": "matrix(0.994487, 0.104855, -0.104855, 0.994487, 0, 0)",
+  "animation": "1s cubic-bezier(0, 0, 1, 1) infinite nsh-spin",
+  "transition": "all"
+ }
+}

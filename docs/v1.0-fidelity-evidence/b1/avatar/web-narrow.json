@@ -1,0 +1,140 @@
+{
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "Sizes & Fallbacks\nCircular 2px-bordered avat",
+    296,
+    224
+   ],
+   [
+    576,
+    "Presence Badges\nAvatarBadge overlays scale\np",
+    296,
+    204
+   ],
+   [
+    576,
+    "Avatar Groups & Overflow Counts\nOverlapping ",
+    296,
+    244
+   ],
+   [
+    574,
+    "Sizes & Fallbacks\nCircular 2px-bordered avat",
+    292,
+    100
+   ],
+   [
+    574,
+    "AL\n?",
+    292,
+    48
+   ],
+   [
+    574,
+    "Presence Badges\nAvatarBadge overlays scale\np",
+    292,
+    80
+   ],
+   [
+    574,
+    "LT\nKT",
+    292,
+    48
+   ],
+   [
+    574,
+    "Avatar Groups & Overflow Counts\nOverlapping ",
+    292,
+    80
+   ],
+   [
+    574,
+    "AT\n+2\nDK\nED\n+5",
+    292,
+    88
+   ],
+   [
+    550,
+    "Sizes & Fallbacks",
+    244,
+    14
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "Sizes & Fallbacks\nCircular 2px-bordered\navat",
+    216,
+    324
+   ],
+   [
+    496,
+    "Presence Badges\nAvatarBadge overlays\nscale p",
+    216,
+    288
+   ],
+   [
+    496,
+    "Avatar Groups &\nOverflow Counts\nOverlapping ",
+    216,
+    298
+   ],
+   [
+    494,
+    "Sizes & Fallbacks\nCircular 2px-bordered\navat",
+    212,
+    140
+   ],
+   [
+    494,
+    "AL\n?",
+    212,
+    108
+   ],
+   [
+    494,
+    "Presence Badges\nAvatarBadge overlays\nscale p",
+    212,
+    100
+   ],
+   [
+    494,
+    "LT\nKT",
+    212,
+    112
+   ],
+   [
+    494,
+    "Avatar Groups &\nOverflow Counts\nOverlapping ",
+    212,
+    134
+   ],
+   [
+    494,
+    "AT\n+2\nDK\nED\n+5",
+    212,
+    88
+   ],
+   [
+    470,
+    "Sizes & Fallbacks",
+    164,
+    14
+   ]
+  ]
+ }
+}

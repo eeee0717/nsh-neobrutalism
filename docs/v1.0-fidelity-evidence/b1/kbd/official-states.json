@@ -1,0 +1,292 @@
+{
+ "rest": {
+  "tag": "KBD",
+  "slot": "kbd",
+  "text": "Ctrl",
+  "rect": [
+   648.421875,
+   482,
+   40.90625,
+   20
+  ],
+  "bg": "oklch(1 0 0)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+   "12px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "hover": {
+  "tag": "KBD",
+  "slot": "kbd",
+  "text": "Ctrl",
+  "rect": [
+   648.421875,
+   482,
+   40.90625,
+   20
+  ],
+  "bg": "oklch(1 0 0)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+   "12px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "pressed": {
+  "tag": "KBD",
+  "slot": "kbd",
+  "text": "Ctrl",
+  "rect": [
+   648.421875,
+   482,
+   40.90625,
+   20
+  ],
+  "bg": "oklch(1 0 0)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "none",
+  "objectFit": "fill",
+  "font": [
+   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+   "12px",
+   "700"
+  ],
+  "transition": "all",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "official-css-variable-probe": [
+  [
+   "monochromatic",
+   "red",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "green",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "red",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "orange",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "amber",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "yellow",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "lime",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "green",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "emerald",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "teal",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "cyan",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "sky",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "violet",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ],
+  [
+   "duotone",
+   "rose",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)",
+   "oklch(1 0 0)"
+  ]
+ ]
+}

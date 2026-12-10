@@ -1,0 +1,83 @@
+{
+ "top": {
+  "open": {
+   "box": [
+    385,
+    432,
+    184,
+    36
+   ],
+   "text": "Top placement override",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "right": {
+  "open": {
+   "box": [
+    741,
+    476,
+    194,
+    36
+   ],
+   "text": "Right placement override",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "bottom": {
+  "open": {
+   "box": [
+    448,
+    520,
+    212,
+    36
+   ],
+   "text": "Inherited bottom placement",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "left": {
+  "open": {
+   "box": [
+    410,
+    476,
+    186,
+    36
+   ],
+   "text": "Left placement override",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "disabled": {
+  "open": null
+ },
+ "controlled": {
+  "open": {
+   "box": [
+    599,
+    540,
+    193,
+    36
+   ],
+   "text": "Controlled tooltip bubble",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "wrapper": {
+  "open": {
+   "box": [
+    594,
+    238,
+    172,
+    36
+   ],
+   "text": "Save current changes",
+   "focus": null,
+   "controls": []
+  }
+ }
+}

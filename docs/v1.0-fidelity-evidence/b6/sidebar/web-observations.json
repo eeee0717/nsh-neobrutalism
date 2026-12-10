@@ -1,0 +1,1591 @@
+{
+  "url": "http://127.0.0.1:18765/",
+  "observations": {
+    "desktop": {
+      "panel": [
+        {
+          "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+          "x": 492,
+          "y": 270,
+          "w": 256,
+          "h": 456,
+          "scroll": [
+            0,
+            0,
+            256,
+            256,
+            456,
+            456
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Sidebar",
+            "aria-expanded": "true"
+          }
+        }
+      ],
+      "trigger": [
+        {
+          "text": "",
+          "x": 764,
+          "y": 286,
+          "w": 36,
+          "h": 36,
+          "scroll": [
+            0,
+            0,
+            36,
+            36,
+            36,
+            36
+          ],
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "transform, box-shadow",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Toggle Sidebar",
+            "aria-expanded": "true"
+          }
+        }
+      ],
+      "menu": [
+        {
+          "text": "Overview",
+          "x": 504,
+          "y": 404,
+          "w": 230,
+          "h": 36,
+          "scroll": [
+            0,
+            0,
+            230,
+            230,
+            36,
+            36
+          ],
+          "bg": "rgb(82, 148, 255)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "transform, box-shadow",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-selected": "true"
+          }
+        }
+      ]
+    },
+    "hover and focus": [
+      {
+        "text": "Inbox",
+        "x": 504,
+        "y": 444,
+        "w": 230,
+        "h": 36,
+        "scroll": [
+          0,
+          0,
+          230,
+          230,
+          36,
+          36
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "rgba(255, 255, 255, 0.85) 0px 0px 0px 1.70455px, rgba(0, 0, 0, 0.85) 0px 0px 0px 3.4091px",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "transform, box-shadow",
+          "0.15s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {}
+      }
+    ],
+    "collapse trajectory": [
+      [
+        0.1,
+        492,
+        256,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        11.6,
+        492,
+        256,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        26.6,
+        492,
+        256,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        45.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        61.8,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        78.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        94.1,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        111.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        128.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        143.1,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        161.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        177.8,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        194.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        209.7,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        226.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        244.4,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        261.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        277.1,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        294.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        311.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        326.8,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        344.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        359.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        376.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        394.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        410.4,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        427.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        444.8,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        461.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        478.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        494.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        510.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        528.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        543.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        561.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        578.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        594.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        610.4,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        627.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        644.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        661.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        676.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        694.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        710.4,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        728.3,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        744.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        761.6,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        778.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        794.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        811.4,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        827,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        843.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        860.7,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        878.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        894.8,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        911.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        927.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        943.7,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        961.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        978.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        994.9,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        1011.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        1028.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        1043.2,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ],
+      [
+        1061.5,
+        492,
+        64,
+        "1",
+        "rgb(220, 235, 254)"
+      ]
+    ],
+    "collapsed": {
+      "pane": [
+        {
+          "text": "Acme Shell\nv0.3\nOverview\nInbox\nProjects\nSearch\nSettings\nShortcut\nCmd+B",
+          "x": 492,
+          "y": 270,
+          "w": 64,
+          "h": 456,
+          "scroll": [
+            0,
+            0,
+            95,
+            64,
+            456,
+            456
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Sidebar",
+            "aria-expanded": "false"
+          }
+        }
+      ],
+      "mode": [
+        {
+          "text": "Acme Shell\nv0.3\nOverview\nInbox\nProjects\nSearch\nSettings\nShortcut\nCmd+B",
+          "x": 492,
+          "y": 270,
+          "w": 64,
+          "h": 456,
+          "scroll": [
+            0,
+            0,
+            95,
+            64,
+            456,
+            456
+          ],
+          "bg": "rgb(220, 235, 254)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Sidebar",
+            "aria-expanded": "false"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "text": "Acme Shell",
+          "x": 459,
+          "y": 278,
+          "w": 77,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            77,
+            77,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Acme Shell"
+          }
+        },
+        {
+          "text": "v0.3",
+          "x": 552,
+          "y": 280,
+          "w": 27,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            27,
+            27,
+            17,
+            16
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "v0.3"
+          }
+        },
+        {
+          "text": "Overview",
+          "x": 505,
+          "y": 314,
+          "w": 36,
+          "h": 36,
+          "scroll": [
+            0,
+            0,
+            100,
+            36,
+            36,
+            36
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(28, 28, 30)",
+          "shadow": "none",
+          "radius": "5px",
+          "border": "0px",
+          "outline": "rgb(28, 28, 30) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "transform, box-shadow",
+            "0.15s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Overview"
+          }
+        },
+        {
+          "text": "Overview",
+          "x": 543,
+          "y": 322,
+          "w": 62,
+          "h": 20,
+          "scroll": [
+            0,
+            0,
+            62,
+            62,
+            21,
+            20
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Overview"
+          }
+        },
+        {
+          "text": "Shortcut",
+          "x": 467,
+          "y": 698,
+          "w": 51,
+          "h": 16,
+          "scroll": [
+            0,
+            0,
+            51,
+            51,
+            17,
+            16
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Shortcut"
+          }
+        },
+        {
+          "text": "Cmd+B",
+          "x": 534,
+          "y": 700,
+          "w": 37,
+          "h": 12,
+          "scroll": [
+            0,
+            0,
+            37,
+            37,
+            13,
+            12
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "border": "0px",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "opacity": "1",
+          "gap": "normal",
+          "font": [
+            "16px",
+            "400"
+          ],
+          "transition": [
+            "all",
+            "0s"
+          ],
+          "animation": [
+            "none",
+            "0s"
+          ],
+          "transform": "none",
+          "attributes": {
+            "aria-label": "Cmd+B"
+          }
+        }
+      ]
+    },
+    "collapsed hover": [],
+    "expand by shortcut": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 492,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "variant-floating": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 500,
+        "y": 278,
+        "w": 256,
+        "h": 440,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          440,
+          440
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "rgb(0, 0, 0) 4px 4px 0px 0px",
+        "radius": "5px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "variant-inset": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 492,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "variant-sidebar": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 492,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "side-right": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 948,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "side-left": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 492,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "true"
+        }
+      }
+    ],
+    "mode-offcanvas": [],
+    "mode-none": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 492,
+        "y": 270,
+        "w": 256,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          256,
+          256,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar"
+        }
+      }
+    ],
+    "mode-icon": [
+      {
+        "text": "Acme Shell\nv0.3\nOverview\nInbox\nProjects\nSearch\nSettings\nShortcut\nCmd+B",
+        "x": 492,
+        "y": 270,
+        "w": 64,
+        "h": 456,
+        "scroll": [
+          0,
+          0,
+          95,
+          64,
+          456,
+          456
+        ],
+        "bg": "rgb(220, 235, 254)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "all",
+          "0s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-label": "Sidebar",
+          "aria-expanded": "false"
+        }
+      }
+    ],
+    "mobile": [
+      {
+        "text": "Acme Shell\nv0.3\nWORKSPACE\nOverview\nInbox\n12\nProjects\nRoadmap\nBilling\nSYSTEM\nSearch\nSetting",
+        "x": 0,
+        "y": 0,
+        "w": 740,
+        "h": 880,
+        "scroll": [
+          0,
+          0,
+          740,
+          740,
+          880,
+          880
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 28, 30)",
+        "shadow": "none",
+        "radius": "0px",
+        "border": "0px",
+        "outline": "rgb(28, 28, 30) none 3px",
+        "opacity": "1",
+        "gap": "normal",
+        "font": [
+          "16px",
+          "400"
+        ],
+        "transition": [
+          "transform, opacity",
+          "0.35s, 0.25s"
+        ],
+        "animation": [
+          "none",
+          "0s"
+        ],
+        "transform": "none",
+        "attributes": {
+          "aria-modal": "true",
+          "aria-label": "Workspace Navigation"
+        }
+      }
+    ],
+    "30 palettes": [
+      [
+        "Palette: monochromatic / red",
+        {
+          "rgb(255, 224, 224)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 97, 100)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / orange",
+        {
+          "rgb(255, 237, 214)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 122, 5)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / amber",
+        {
+          "rgb(254, 243, 200)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: monochromatic / yellow",
+        {
+          "rgb(253, 247, 196)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: monochromatic / lime",
+        {
+          "rgb(231, 247, 207)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: monochromatic / green",
+        {
+          "rgb(222, 252, 233)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(5, 225, 122)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / emerald",
+        {
+          "rgb(208, 251, 234)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 214, 150)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / teal",
+        {
+          "rgb(204, 250, 242)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 214, 189)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / cyan",
+        {
+          "rgb(205, 246, 254)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 200, 240)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / sky",
+        {
+          "rgb(221, 239, 253)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 153, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / blue",
+        {
+          "rgb(220, 235, 254)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(82, 148, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / indigo",
+        {
+          "rgb(224, 226, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(133, 141, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / violet",
+        {
+          "rgb(238, 230, 254)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(169, 133, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / purple",
+        {
+          "rgb(242, 230, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(202, 122, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / fuchsia",
+        {
+          "rgb(251, 230, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(233, 107, 255)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / pink",
+        {
+          "rgb(252, 233, 243)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(252, 100, 171)": 6
+        }
+      ],
+      [
+        "Palette: monochromatic / rose",
+        {
+          "rgb(255, 224, 227)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 102, 120)": 6
+        }
+      ],
+      [
+        "Palette: duotone / red",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 97, 100)": 6
+        }
+      ],
+      [
+        "Palette: duotone / orange",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 122, 5)": 6
+        }
+      ],
+      [
+        "Palette: duotone / amber",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: duotone / yellow",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: duotone / lime",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 255, 255)": 14
+        }
+      ],
+      [
+        "Palette: duotone / green",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(5, 225, 122)": 6
+        }
+      ],
+      [
+        "Palette: duotone / emerald",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 214, 150)": 6
+        }
+      ],
+      [
+        "Palette: duotone / teal",
+        {
+          "rgb(153, 214, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 214, 189)": 6
+        }
+      ],
+      [
+        "Palette: duotone / cyan",
+        {
+          "rgb(255, 201, 153)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 200, 240)": 6
+        }
+      ],
+      [
+        "Palette: duotone / sky",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(0, 153, 255)": 6
+        }
+      ],
+      [
+        "Palette: duotone / violet",
+        {
+          "rgb(153, 255, 224)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(169, 133, 255)": 6
+        }
+      ],
+      [
+        "Palette: duotone / fuchsia",
+        {
+          "rgb(255, 236, 153)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(233, 107, 255)": 6
+        }
+      ],
+      [
+        "Palette: duotone / rose",
+        {
+          "rgb(153, 160, 255)": 4,
+          "rgb(255, 255, 255)": 14,
+          "rgb(255, 102, 120)": 6
+        }
+      ]
+    ],
+    "rtl": {
+      "label": "RTL: On",
+      "direction": "ltr"
+    }
+  },
+  "files": [
+    "web-default.png",
+    "web-menu-hover.png",
+    "web-menu-focus.png",
+    "web-selected-inbox.png",
+    "web-icon-collapsed.png",
+    "web-collapsed-hover.png",
+    "web-variant-floating.png",
+    "web-variant-inset.png",
+    "web-variant-sidebar.png",
+    "web-side-right.png",
+    "web-side-left.png",
+    "web-mode-offcanvas.png",
+    "web-mode-none.png",
+    "web-mode-icon.png",
+    "web-mobile-open.png",
+    "web-mobile-closed.png",
+    "web-palette.png",
+    "web-rtl.png"
+  ],
+  "errors": [],
+  "samplingNote": "预点击采样可能在实际激活前结束。键盘激活实测见 up-key-motion.json；本地指针激活实测见 web-extra.json。"
+}

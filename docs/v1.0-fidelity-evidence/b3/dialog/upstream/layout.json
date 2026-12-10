@@ -1,0 +1,349 @@
+{
+ "rtl": {
+  "panel": [
+   468,
+   281,
+   425,
+   338
+  ],
+  "controls": [
+   [
+    "Edit profile",
+    [
+     494,
+     307,
+     373,
+     18
+    ]
+   ],
+   [
+    "Make changes to your profile here. Click save when you're do",
+    [
+     494,
+     333,
+     373,
+     40
+    ]
+   ],
+   [
+    "Pedro Duarte",
+    [
+     494,
+     415,
+     373,
+     40
+    ]
+   ],
+   [
+    "@peduarte",
+    [
+     494,
+     497,
+     373,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     632,
+     553,
+     82,
+     40
+    ]
+   ],
+   [
+    "Save changes",
+    [
+     494,
+     553,
+     126,
+     40
+    ]
+   ],
+   [
+    "Close",
+    [
+     859,
+     299,
+     16,
+     16
+    ]
+   ]
+  ],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   16,
+   175,
+   358,
+   390
+  ],
+  "controls": [
+   [
+    "Edit profile",
+    [
+     42,
+     201,
+     306,
+     18
+    ]
+   ],
+   [
+    "Make changes to your profile here. Click save when you're do",
+    [
+     42,
+     227,
+     306,
+     40
+    ]
+   ],
+   [
+    "Pedro Duarte",
+    [
+     42,
+     309,
+     306,
+     40
+    ]
+   ],
+   [
+    "@peduarte",
+    [
+     42,
+     391,
+     306,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     42,
+     499,
+     306,
+     40
+    ]
+   ],
+   [
+    "Save changes",
+    [
+     46,
+     451,
+     306,
+     40
+    ]
+   ],
+   [
+    "Close",
+    [
+     340,
+     193,
+     16,
+     16
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   213,
+   56,
+   425,
+   338
+  ],
+  "controls": [
+   [
+    "Edit profile",
+    [
+     239,
+     82,
+     373,
+     18
+    ]
+   ],
+   [
+    "Make changes to your profile here. Click save when you're do",
+    [
+     239,
+     108,
+     373,
+     40
+    ]
+   ],
+   [
+    "Pedro Duarte",
+    [
+     239,
+     190,
+     373,
+     40
+    ]
+   ],
+   [
+    "@peduarte",
+    [
+     239,
+     272,
+     373,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     392,
+     328,
+     82,
+     40
+    ]
+   ],
+   [
+    "Save changes",
+    [
+     485,
+     328,
+     126,
+     40
+    ]
+   ],
+   [
+    "Close",
+    [
+     604,
+     74,
+     16,
+     16
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   468,
+   281,
+   425,
+   338
+  ],
+  "controls": [
+   [
+    "Edit profile",
+    [
+     494,
+     307,
+     373,
+     18
+    ]
+   ],
+   [
+    "Make changes to your profile here. Click save when you're do",
+    [
+     494,
+     333,
+     373,
+     40
+    ]
+   ],
+   [
+    "Pedro Duarte",
+    [
+     494,
+     415,
+     373,
+     40
+    ]
+   ],
+   [
+    "@peduarte",
+    [
+     494,
+     497,
+     373,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     647,
+     553,
+     82,
+     40
+    ]
+   ],
+   [
+    "Save changes",
+    [
+     740,
+     553,
+     126,
+     40
+    ]
+   ],
+   [
+    "Close",
+    [
+     859,
+     299,
+     16,
+     16
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "INPUT",
+   null,
+   "",
+   null,
+   "input",
+   null
+  ],
+  [
+   "INPUT",
+   null,
+   "",
+   null,
+   "input",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Cancel",
+   null,
+   "button",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Save changes",
+   null,
+   "button",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Close",
+   null,
+   "dialog-close",
+   null
+  ],
+  [
+   "SPAN",
+   null,
+   "",
+   null,
+   null,
+   null
+  ]
+ ],
+ "escapeFromInput": false
+}

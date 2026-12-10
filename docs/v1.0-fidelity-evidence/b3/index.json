@@ -1,0 +1,724 @@
+{
+  "localCommit": "0bf2076436164be8c4358fba93f7e0f3bc4595a7",
+  "upstreamCommit": "d9bc68914485a1d7761c7c48a7d10c23844e8468",
+  "date": "2026-12-10",
+  "browser": "headless Chrome 158.0.8127.108, Playwright",
+  "source": "https://www.neobrutalism.dev/docs/",
+  "showcase": "http://127.0.0.1:18765/",
+  "viewportCssPx": [
+    [
+      1360,
+      900
+    ],
+    [
+      390,
+      740
+    ],
+    [
+      850,
+      450
+    ]
+  ],
+  "deviceScaleFactor": 1,
+  "macosSource": "examples/showcase/.test-shots/macos/",
+  "macosRun": "139/139 passed",
+  "frameMethod": "JPEG from Chromium Page.screencastFrame. measurements.json has epoch timestamps for input and captured frame and rAF observations in ms relative to that input. Missing rect means no matching mounted panel on that frame.",
+  "paletteMethod": "17 monochromatic LTR and 13 duotone RTL selected via the web showcase before opening each component. Only toast/web/extra.json captures a live switch while the same overlay stays open.",
+  "rtlMethod": "Native showcase toggle; upstream document.dir=rtl without a Base UI DirectionProvider.",
+  "components": [
+    {
+      "slug": "alert-dialog",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-basic.png",
+            "mode-destructive.png",
+            "mode-media.png",
+            "mode-sm-media.png",
+            "mode-small.png",
+            "open.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-small.png",
+            "open.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "focus-visible.png",
+            "open-default.png",
+            "open-sm.png",
+            "palette-emerald.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "dialog",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "close-x-hover.png",
+            "close-x-keyboard.png",
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-input.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-scroll-scrolled.png",
+            "mode-scroll.png",
+            "mode-sticky-scrolled.png",
+            "mode-sticky.png",
+            "open.png",
+            "outside-press.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "close-x-hover.png",
+            "close-x-keyboard.png",
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-input.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-controlled.png",
+            "mode-no-close.png",
+            "open.png",
+            "outside-press.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "focus-close-btn.png",
+            "focus-visible.png",
+            "open-default.png",
+            "palette-emerald.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "drawer",
+      "priority": "P0",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-handle-drag.png",
+            "mode-handle.png",
+            "mode-left.png",
+            "mode-nested-second.png",
+            "mode-nested.png",
+            "mode-non-modal.png",
+            "mode-responsive.png",
+            "mode-scroll-scrolled.png",
+            "mode-scroll.png",
+            "mode-snap-drag.png",
+            "mode-snap.png",
+            "open.png",
+            "responsive-narrow.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "minimum-disabled.png",
+            "mode-bottom.png",
+            "mode-detents-large.png",
+            "mode-detents.png",
+            "mode-left.png",
+            "mode-right.png",
+            "mode-top.png",
+            "open.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "short-after-drag.png",
+            "short-direct-medium.png",
+            "short-drag-up.png",
+            "short-scrolled.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json",
+            "short-detent.json",
+            "short-scroll.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "bottom-default.png",
+            "custom-close-icon.png",
+            "default.png",
+            "detent-large.png",
+            "detent-medium.png",
+            "focus-visible.png",
+            "palette-emerald.png",
+            "side-left.png",
+            "side-right.png",
+            "side-top.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "hover-card",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-hover.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-basic.png",
+            "mode-bottom.png",
+            "mode-left.png",
+            "mode-right.png",
+            "mode-top.png",
+            "open.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-hover.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-controlled.png",
+            "mode-follow-applied.png",
+            "mode-follow.png",
+            "mode-right.png",
+            "open.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "trigger-click.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "open-default.png",
+            "palette-emerald.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "popover",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "input-escape.png",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-basic.png",
+            "mode-center.png",
+            "mode-end.png",
+            "mode-form-edited.png",
+            "mode-form.png",
+            "mode-start.png",
+            "open.png",
+            "outside-press.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-input.png",
+            "exit-sample.jpg",
+            "input-escape.png",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-bottom.png",
+            "mode-external.png",
+            "mode-form-edited.png",
+            "mode-form.png",
+            "mode-left.png",
+            "mode-right.png",
+            "mode-top.png",
+            "open.png",
+            "outside-press.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "controlled-top.png",
+            "open-default.png",
+            "palette-emerald.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "sheet",
+      "priority": "P0",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "close-x-hover.png",
+            "close-x-keyboard.png",
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-input.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-bottom.png",
+            "mode-left.png",
+            "mode-no-close.png",
+            "mode-right.png",
+            "mode-top.png",
+            "open.png",
+            "outside-press.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "close-x-hover.png",
+            "close-x-keyboard.png",
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-input.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-bottom.png",
+            "mode-custom.png",
+            "mode-detents-large.png",
+            "mode-detents.png",
+            "mode-left.png",
+            "mode-no-close.png",
+            "mode-right.png",
+            "mode-top.png",
+            "open.png",
+            "outside-press.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "short-after-drag.png",
+            "short-direct-medium.png",
+            "short-drag-up.png",
+            "short-scrolled.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json",
+            "short-detent.json",
+            "short-scroll.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "bottom-detents.png",
+            "custom-close-icon.png",
+            "default.png",
+            "focus-close-x.png",
+            "focus-visible.png",
+            "palette-emerald.png",
+            "side-bottom.png",
+            "side-left.png",
+            "side-right.png",
+            "side-top.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "toast",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "hover-paused.png",
+            "keyboard-f6.png",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "loading-spin.png",
+            "mode-default.png",
+            "mode-error.png",
+            "mode-info.png",
+            "mode-promise-settled.png",
+            "mode-promise.png",
+            "mode-stack-swipe-collapsed.png",
+            "mode-stack-swipe-drag.png",
+            "mode-stack-swipe-expanded.png",
+            "mode-stack-swipe-released.png",
+            "mode-stack-swipe.png",
+            "mode-success.png",
+            "mode-warning.png",
+            "open.png",
+            "swipe-down-held.png",
+            "swipe-left-held.png",
+            "swipe-right-held.png",
+            "swipe-up-held.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "keyboard.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "swipe-pause.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "exit-sample.jpg",
+            "hover-paused.png",
+            "keyboard-f6.png",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "loading-spin.png",
+            "mode-bottomCenter.png",
+            "mode-bottomLeft.png",
+            "mode-bottomRight.png",
+            "mode-default.png",
+            "mode-error.png",
+            "mode-info.png",
+            "mode-loading.png",
+            "mode-promise-err-settled.png",
+            "mode-promise-err.png",
+            "mode-promise-ok-settled.png",
+            "mode-promise-ok.png",
+            "mode-stack-swipe-collapsed.png",
+            "mode-stack-swipe-drag.png",
+            "mode-stack-swipe-expanded.png",
+            "mode-stack-swipe-released.png",
+            "mode-stack-swipe.png",
+            "mode-success.png",
+            "mode-topCenter.png",
+            "mode-topLeft.png",
+            "mode-topRight.png",
+            "mode-warning.png",
+            "open.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-live-loading.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "swipe-down-held.png",
+            "swipe-left-held.png",
+            "swipe-right-held.png",
+            "swipe-up-held.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "keyboard.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json",
+            "swipe-pause.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "bottom-center-loading.png",
+            "info-warning-loading.png",
+            "palette-emerald.png",
+            "promise-error.png",
+            "stack-expanded.png",
+            "stack-variants.png",
+            "top-center-success.png",
+            "with-action.png"
+          ],
+          "logs": []
+        }
+      }
+    },
+    {
+      "slug": "tooltip",
+      "priority": "P1",
+      "artifacts": {
+        "upstream": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-hover.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-bottom.png",
+            "mode-disabled.png",
+            "mode-left.png",
+            "mode-right.png",
+            "mode-shortcut.png",
+            "mode-top.png",
+            "open.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "layout.json",
+            "measurements.json",
+            "modes.json"
+          ]
+        },
+        "web": {
+          "images": [
+            "default.png",
+            "dismissed.png",
+            "enter-sample.jpg",
+            "escape-from-hover.png",
+            "exit-sample.jpg",
+            "keyboard-focus.png",
+            "layout-keys.png",
+            "layout-narrow.png",
+            "layout-rtl.png",
+            "layout-short.png",
+            "mode-bottom.png",
+            "mode-controlled.png",
+            "mode-disabled.png",
+            "mode-left.png",
+            "mode-right.png",
+            "mode-top.png",
+            "mode-wrapper.png",
+            "open.png",
+            "palette-duotone-emerald-rtl.png",
+            "palette-duotone-red-rtl.png",
+            "palette-monochromatic-emerald.png",
+            "palette-monochromatic-red.png",
+            "trigger-click.png",
+            "trigger-hover.png",
+            "trigger-pressed.png"
+          ],
+          "logs": [
+            "extra.json",
+            "layout.json",
+            "measurements.json",
+            "modes.json",
+            "palettes.json"
+          ]
+        },
+        "macos": {
+          "images": [
+            "open-default.png",
+            "palette-emerald.png"
+          ],
+          "logs": []
+        }
+      }
+    }
+  ],
+  "images": {
+    "upstream": 170,
+    "web": 216,
+    "macos": 43
+  }
+}

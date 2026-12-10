@@ -1,0 +1,30 @@
+{
+ "afterEdit": [
+  "123",
+  null,
+  null,
+  ""
+ ],
+ "afterPalette": [
+  "123",
+  null,
+  null,
+  ""
+ ],
+ "afterRTL": [
+  "",
+  null,
+  null,
+  ""
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 178,
+  "width": 506,
+  "height": 800
+ }
+}

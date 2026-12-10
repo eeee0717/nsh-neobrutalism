@@ -1,0 +1,454 @@
+{
+ "default": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Event created\nSunday, December 03 at 9:00 AM",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "success": {
+  "open": {
+   "box": [
+    1024,
+    779,
+    320,
+    105
+   ],
+   "text": "Changes saved\nWorkspace settings updated\ncleanly.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      797,
+      1326,
+      821
+     ]
+    ]
+   ]
+  }
+ },
+ "info": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Update available\nVersion 0.2 overlays are ready.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "warning": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Storage almost full\n92% of workspace quota used.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "error": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Deployment failed\nCould not reach build worker.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "loading": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Syncing changes...\nWaiting for remote confirmation.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "promise-ok": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Publishing release...\nUploading bundle artifacts.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  },
+  "settled": {
+   "box": [
+    1024,
+    783,
+    320,
+    101
+   ],
+   "text": "Published nsh-\nneobrutalism@0.2.0\nPackage is now live.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      801,
+      1326,
+      825
+     ]
+    ]
+   ]
+  }
+ },
+ "promise-err": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Deploying release...\nUploading bundle artifacts.",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  },
+  "settled": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Publish failed\nBuild worker unreachable",
+   "focus": null,
+   "controls": [
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "stack-swipe": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      1235,
+      827,
+      1290,
+      859
+     ]
+    ],
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  },
+  "collapsed": 3,
+  "afterSwipe": 2
+ },
+ "topLeft": {
+  "open": {
+   "box": [
+    16,
+    16,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      227,
+      41,
+      282,
+      73
+     ]
+    ],
+    [
+     "Close",
+     [
+      294,
+      34,
+      318,
+      58
+     ]
+    ]
+   ]
+  }
+ },
+ "topCenter": {
+  "open": {
+   "box": [
+    520,
+    16,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      731,
+      41,
+      786,
+      73
+     ]
+    ],
+    [
+     "Close",
+     [
+      798,
+      34,
+      822,
+      58
+     ]
+    ]
+   ]
+  }
+ },
+ "topRight": {
+  "open": {
+   "box": [
+    1024,
+    16,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      1235,
+      41,
+      1290,
+      73
+     ]
+    ],
+    [
+     "Close",
+     [
+      1302,
+      34,
+      1326,
+      58
+     ]
+    ]
+   ]
+  }
+ },
+ "bottomLeft": {
+  "open": {
+   "box": [
+    16,
+    802,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      227,
+      827,
+      282,
+      859
+     ]
+    ],
+    [
+     "Close",
+     [
+      294,
+      820,
+      318,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "bottomCenter": {
+  "open": {
+   "box": [
+    520,
+    802,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      731,
+      827,
+      786,
+      859
+     ]
+    ],
+    [
+     "Close",
+     [
+      798,
+      820,
+      822,
+      844
+     ]
+    ]
+   ]
+  }
+ },
+ "bottomRight": {
+  "open": {
+   "box": [
+    1024,
+    802,
+    320,
+    82
+   ],
+   "text": "Message archived\nMoved to archive folder.\nUndo",
+   "focus": null,
+   "controls": [
+    [
+     "Undo",
+     [
+      1235,
+      827,
+      1290,
+      859
+     ]
+    ],
+    [
+     "Close",
+     [
+      1302,
+      820,
+      1326,
+      844
+     ]
+    ]
+   ]
+  }
+ }
+}

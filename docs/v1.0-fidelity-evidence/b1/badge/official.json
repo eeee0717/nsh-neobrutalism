@@ -1,0 +1,243 @@
+{
+ "component": "badge",
+ "session": "official",
+ "browser": "158.0.8127.108",
+ "viewport": {
+  "width": 1450,
+  "height": 1180
+ },
+ "previews": [
+  {
+   "name": "ex00",
+   "preceding": "Badge\n\nDisplays a badge or a component that looks like a badge.\n\nshadcn/ui docs",
+   "root": {
+    "id": "badge",
+    "text": "Badge",
+    "rect": [
+     695.375,
+     480,
+     59.234375,
+     24
+    ],
+    "style": {
+     "backgroundColor": "rgb(220, 235, 254)",
+     "color": "oklch(0 0 0)",
+     "borderTopWidth": "2px",
+     "borderTopStyle": "solid",
+     "borderTopColor": "oklch(0 0 0)",
+     "borderRadius": "5px",
+     "outlineWidth": "3px",
+     "outlineColor": "oklch(0 0 0)",
+     "outlineOffset": "0px",
+     "boxShadow": "none",
+     "translate": "none",
+     "transform": "none",
+     "opacity": "1",
+     "fontSize": "12px",
+     "fontWeight": "500",
+     "fontFamily": "\"DM Sans\", sans-serif",
+     "paddingTop": "2px",
+     "paddingLeft": "10px",
+     "gap": "4px",
+     "overflow": "hidden",
+     "direction": "ltr",
+     "transitionProperty": "all",
+     "transitionDuration": "0s",
+     "transitionTimingFunction": "ease",
+     "animationName": "none",
+     "animationDuration": "0s"
+    },
+    "focus": false,
+    "icons": [],
+    "image": null
+   },
+   "parts": []
+  },
+  {
+   "name": "ex01",
+   "preceding": "Default",
+   "root": {
+    "id": "badge",
+    "text": "Badge",
+    "rect": [
+     695.375,
+     578,
+     59.234375,
+     24
+    ],
+    "style": {
+     "backgroundColor": "rgb(220, 235, 254)",
+     "color": "oklch(0 0 0)",
+     "borderTopWidth": "2px",
+     "borderTopStyle": "solid",
+     "borderTopColor": "oklch(0 0 0)",
+     "borderRadius": "5px",
+     "outlineWidth": "3px",
+     "outlineColor": "oklch(0 0 0)",
+     "outlineOffset": "0px",
+     "boxShadow": "none",
+     "translate": "none",
+     "transform": "none",
+     "opacity": "1",
+     "fontSize": "12px",
+     "fontWeight": "500",
+     "fontFamily": "\"DM Sans\", sans-serif",
+     "paddingTop": "2px",
+     "paddingLeft": "10px",
+     "gap": "4px",
+     "overflow": "hidden",
+     "direction": "ltr",
+     "transitionProperty": "all",
+     "transitionDuration": "0s",
+     "transitionTimingFunction": "ease",
+     "animationName": "none",
+     "animationDuration": "0s"
+    },
+    "focus": false,
+    "icons": [],
+    "image": null
+   },
+   "parts": []
+  },
+  {
+   "name": "ex02",
+   "preceding": "Neutral",
+   "root": {
+    "id": "badge",
+    "text": "Neutral",
+    "rect": [
+     692.296875,
+     578,
+     65.40625,
+     24
+    ],
+    "style": {
+     "backgroundColor": "oklch(1 0 0)",
+     "color": "oklch(0 0 0)",
+     "borderTopWidth": "2px",
+     "borderTopStyle": "solid",
+     "borderTopColor": "oklch(0 0 0)",
+     "borderRadius": "5px",
+     "outlineWidth": "3px",
+     "outlineColor": "oklch(0 0 0)",
+     "outlineOffset": "0px",
+     "boxShadow": "none",
+     "translate": "none",
+     "transform": "none",
+     "opacity": "1",
+     "fontSize": "12px",
+     "fontWeight": "500",
+     "fontFamily": "\"DM Sans\", sans-serif",
+     "paddingTop": "2px",
+     "paddingLeft": "10px",
+     "gap": "4px",
+     "overflow": "hidden",
+     "direction": "ltr",
+     "transitionProperty": "all",
+     "transitionDuration": "0s",
+     "transitionTimingFunction": "ease",
+     "animationName": "none",
+     "animationDuration": "0s"
+    },
+    "focus": false,
+    "icons": [],
+    "image": null
+   },
+   "parts": []
+  },
+  {
+   "name": "ex03",
+   "preceding": "With Icon",
+   "root": {
+    "id": "badge",
+    "text": "Badge",
+    "rect": [
+     687.375,
+     816,
+     75.234375,
+     24
+    ],
+    "style": {
+     "backgroundColor": "rgb(220, 235, 254)",
+     "color": "oklch(0 0 0)",
+     "borderTopWidth": "2px",
+     "borderTopStyle": "solid",
+     "borderTopColor": "oklch(0 0 0)",
+     "borderRadius": "5px",
+     "outlineWidth": "3px",
+     "outlineColor": "oklch(0 0 0)",
+     "outlineOffset": "0px",
+     "boxShadow": "none",
+     "translate": "none",
+     "transform": "none",
+     "opacity": "1",
+     "fontSize": "12px",
+     "fontWeight": "500",
+     "fontFamily": "\"DM Sans\", sans-serif",
+     "paddingTop": "2px",
+     "paddingLeft": "10px",
+     "gap": "4px",
+     "overflow": "hidden",
+     "direction": "ltr",
+     "transitionProperty": "all",
+     "transitionDuration": "0s",
+     "transitionTimingFunction": "ease",
+     "animationName": "none",
+     "animationDuration": "0s"
+    },
+    "focus": false,
+    "icons": [
+     [
+      "lucide lucide-check",
+      12
+     ]
+    ],
+    "image": null
+   },
+   "parts": [
+    {
+     "id": "svg",
+     "text": "",
+     "rect": [
+      699.375,
+      822,
+      12,
+      12
+     ],
+     "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0 0 0)",
+      "borderTopWidth": "0px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "oklch(0 0 0)",
+      "borderRadius": "0px",
+      "outlineWidth": "3px",
+      "outlineColor": "oklch(0 0 0)",
+      "outlineOffset": "0px",
+      "boxShadow": "none",
+      "translate": "none",
+      "transform": "none",
+      "opacity": "1",
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "fontFamily": "\"DM Sans\", sans-serif",
+      "paddingTop": "0px",
+      "paddingLeft": "0px",
+      "gap": "normal",
+      "overflow": "hidden",
+      "direction": "ltr",
+      "transitionProperty": "all",
+      "transitionDuration": "0s",
+      "transitionTimingFunction": "ease",
+      "animationName": "none",
+      "animationDuration": "0s"
+     },
+     "focus": false,
+     "icons": [],
+     "image": null
+    }
+   ]
+  }
+ ],
+ "rtl-method": "Set html.dir=rtl on official document."
+}

@@ -1,0 +1,344 @@
+{
+ "rest": {
+  "tag": "BUTTON",
+  "slot": "button",
+  "text": "Button",
+  "rect": [
+   684.71875,
+   474,
+   80.5625,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "hover": {
+  "tag": "BUTTON",
+  "slot": "button",
+  "text": "Button",
+  "rect": [
+   688.71875,
+   478,
+   80.5625,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "pressed": {
+  "tag": "BUTTON",
+  "slot": "button",
+  "text": "Button",
+  "rect": [
+   688.71875,
+   478,
+   80.5625,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "1"
+ },
+ "space-held": {
+  "tag": "BUTTON",
+  "slot": "button",
+  "text": "Button",
+  "rect": [
+   684.71875,
+   474,
+   80.5625,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "focusVisible": true,
+  "opacity": "1"
+ },
+ "disabled-attribute": {
+  "tag": "BUTTON",
+  "slot": "button",
+  "text": "Button",
+  "rect": [
+   684.71875,
+   474,
+   80.5625,
+   40
+  ],
+  "bg": "rgb(82, 148, 255)",
+  "fg": "oklch(0 0 0)",
+  "border": "2px solid oklch(0 0 0)",
+  "borderRadius": "5px",
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0) 4px 4px 0px 0px",
+  "objectFit": "fill",
+  "font": [
+   "\"DM Sans\", sans-serif",
+   "14px",
+   "500"
+  ],
+  "transition": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+  "animation": "none",
+  "focusVisible": false,
+  "opacity": "0.5"
+ },
+ "official-css-variable-probe": [
+  [
+   "monochromatic",
+   "red",
+   "rgb(82, 148, 255)",
+   "rgb(82, 148, 255)",
+   "rgb(255, 97, 100)"
+  ],
+  [
+   "monochromatic",
+   "orange",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)",
+   "rgb(255, 122, 5)"
+  ],
+  [
+   "monochromatic",
+   "amber",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)",
+   "rgb(255, 191, 0)"
+  ],
+  [
+   "monochromatic",
+   "yellow",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  [
+   "monochromatic",
+   "lime",
+   "rgb(250, 204, 0)",
+   "rgb(250, 204, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  [
+   "monochromatic",
+   "green",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)",
+   "rgb(5, 225, 122)"
+  ],
+  [
+   "monochromatic",
+   "emerald",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)",
+   "rgb(0, 214, 150)"
+  ],
+  [
+   "monochromatic",
+   "teal",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 189)"
+  ],
+  [
+   "monochromatic",
+   "cyan",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)",
+   "rgb(0, 200, 240)"
+  ],
+  [
+   "monochromatic",
+   "sky",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)",
+   "rgb(0, 153, 255)"
+  ],
+  [
+   "monochromatic",
+   "blue",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)",
+   "rgb(82, 148, 255)"
+  ],
+  [
+   "monochromatic",
+   "indigo",
+   "rgb(82, 148, 255)",
+   "rgb(82, 148, 255)",
+   "rgb(133, 141, 255)"
+  ],
+  [
+   "monochromatic",
+   "violet",
+   "rgb(133, 141, 255)",
+   "rgb(133, 141, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  [
+   "monochromatic",
+   "purple",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)",
+   "rgb(202, 122, 255)"
+  ],
+  [
+   "monochromatic",
+   "fuchsia",
+   "rgb(202, 122, 255)",
+   "rgb(202, 122, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  [
+   "monochromatic",
+   "pink",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)",
+   "rgb(252, 100, 171)"
+  ],
+  [
+   "monochromatic",
+   "rose",
+   "rgb(252, 100, 171)",
+   "rgb(252, 100, 171)",
+   "rgb(255, 102, 120)"
+  ],
+  [
+   "duotone",
+   "red",
+   "rgb(255, 102, 120)",
+   "rgb(255, 102, 120)",
+   "rgb(255, 97, 100)"
+  ],
+  [
+   "duotone",
+   "orange",
+   "rgb(255, 97, 100)",
+   "rgb(255, 97, 100)",
+   "rgb(255, 122, 5)"
+  ],
+  [
+   "duotone",
+   "amber",
+   "rgb(255, 122, 5)",
+   "rgb(255, 122, 5)",
+   "rgb(255, 191, 0)"
+  ],
+  [
+   "duotone",
+   "yellow",
+   "rgb(255, 191, 0)",
+   "rgb(255, 191, 0)",
+   "rgb(250, 204, 0)"
+  ],
+  [
+   "duotone",
+   "lime",
+   "rgb(250, 204, 0)",
+   "rgb(246, 205, 0)",
+   "rgb(138, 230, 0)"
+  ],
+  [
+   "duotone",
+   "green",
+   "rgb(138, 230, 0)",
+   "rgb(138, 230, 0)",
+   "rgb(5, 225, 122)"
+  ],
+  [
+   "duotone",
+   "emerald",
+   "rgb(5, 225, 122)",
+   "rgb(5, 225, 122)",
+   "rgb(0, 214, 150)"
+  ],
+  [
+   "duotone",
+   "teal",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 150)",
+   "rgb(0, 214, 189)"
+  ],
+  [
+   "duotone",
+   "cyan",
+   "rgb(0, 214, 189)",
+   "rgb(0, 214, 189)",
+   "rgb(0, 200, 240)"
+  ],
+  [
+   "duotone",
+   "sky",
+   "rgb(0, 200, 240)",
+   "rgb(0, 200, 240)",
+   "rgb(0, 153, 255)"
+  ],
+  [
+   "duotone",
+   "violet",
+   "rgb(0, 153, 255)",
+   "rgb(0, 153, 255)",
+   "rgb(169, 133, 255)"
+  ],
+  [
+   "duotone",
+   "fuchsia",
+   "rgb(169, 133, 255)",
+   "rgb(169, 133, 255)",
+   "rgb(233, 107, 255)"
+  ],
+  [
+   "duotone",
+   "rose",
+   "rgb(233, 107, 255)",
+   "rgb(233, 107, 255)",
+   "rgb(255, 102, 120)"
+  ]
+ ]
+}

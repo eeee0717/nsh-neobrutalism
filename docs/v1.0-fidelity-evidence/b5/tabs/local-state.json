@@ -1,0 +1,5 @@
+{
+  "before": "- text: Default Tabs (Uncontrolled) Bordered pill list with automatic arrow-key roving selection and disabled trigger support.\n- tablist \"Account settings\":\n  - tab \"Account\" [selected]\n  - tab \"Password\"\n  - tab \"Billing (Disabled)\" [disabled]\n- tabpanel: Account Profile Manage your display name, workspace handle, and public avatar settings.",
+  "focus": "Account",
+  "after": "- text: Default Tabs (Uncontrolled) Bordered pill list with automatic arrow-key roving selection and disabled trigger support.\n- tablist \"Account settings\":\n  - tab \"Account\" [selected]\n  - tab \"Password\"\n  - tab \"Billing (Disabled)\" [disabled]\n- tabpanel: Account Profile Manage your display name, workspace handle, and public avatar settings."
+}

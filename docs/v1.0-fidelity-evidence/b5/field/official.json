@@ -1,0 +1,184 @@
+{
+  "page": "https://www.neobrutalism.dev/docs/field",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "actions": [
+    {
+      "name": "hover",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 496,
+        "y": 500,
+        "w": 448,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "BODY",
+        null,
+        "Available for hire.The developer of this library is ava"
+      ],
+      "state": "- group \"Contact us\":\n  - text: Contact us\n  - paragraph: Fill in the form and we will get back to you.\n  - group:\n    - text: Name\n    - textbox \"Name Name\":\n      - /placeholder: John Doe\n  - group:\n    - text: Email\n    - textbox \"Email Email\":\n      - /placeholder: john@example.com\n    - paragraph: We will never share your email with anyone.\n  - group:\n    - text: Message\n    - textbox \"Message Message\":\n      - /placeholder: Your message...\n  - group:\n    - button \"Send message\"\n    - button \"Cancel\""
+    },
+    {
+      "name": "keyboard-focus",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 496,
+        "y": 392,
+        "w": 448,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group \"Contact us\":\n  - text: Contact us\n  - paragraph: Fill in the form and we will get back to you.\n  - group:\n    - text: Name\n    - textbox \"Name Name\":\n      - /placeholder: John Doe\n  - group:\n    - text: Email\n    - textbox \"Email Email\":\n      - /placeholder: john@example.com\n    - paragraph: We will never share your email with anyone.\n  - group:\n    - text: Message\n    - textbox \"Message Message\":\n      - /placeholder: Your message...\n  - group:\n    - button \"Send message\"\n    - button \"Cancel\""
+    },
+    {
+      "name": "choice-team",
+      "target": {
+        "tag": "DIV",
+        "slot": "field-label",
+        "role": null,
+        "label": null,
+        "text": "Team",
+        "x": 540,
+        "y": 510,
+        "w": 36.90625,
+        "h": 20,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0 0 0)",
+        "border": "0px",
+        "weight": "700",
+        "radius": "0px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "visible"
+      },
+      "focus": [
+        "SPAN",
+        null,
+        ""
+      ],
+      "state": "- group \"Subscription plan\":\n  - text: Subscription plan\n  - radiogroup:\n    - group:\n      - text: Free\n      - paragraph: For hobby projects and experiments.\n      - radio \"Free For hobby projects and experiments.\"\n    - group:\n      - text: Pro\n      - paragraph: For professionals and small teams.\n      - radio \"Pro For professionals and small teams.\"\n    - group:\n      - text: Team\n      - paragraph: For growing organizations.\n      - radio \"Team For growing organizations.\" [checked]"
+    },
+    {
+      "name": "error-focus",
+      "target": {
+        "tag": "INPUT",
+        "slot": "input",
+        "role": null,
+        "label": null,
+        "text": "",
+        "x": 528,
+        "y": 589,
+        "w": 384,
+        "h": 40,
+        "background": "oklch(1 0 0)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "5px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "transform": "none",
+        "translate": "none",
+        "transition": "all",
+        "overflow": "clip"
+      },
+      "focus": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - text: Username\n  - textbox \"Username\" [invalid]: ab\n  - paragraph: Pick a unique username.\n  - alert:\n    - list:\n      - listitem: Username must be at least 3 characters.\n      - listitem: Username is already taken."
+    },
+    {
+      "name": "horizontal-switch",
+      "target": {
+        "tag": "SPAN",
+        "slot": "switch",
+        "role": "switch",
+        "label": null,
+        "text": "",
+        "x": 896,
+        "y": 508,
+        "w": 48,
+        "h": 24,
+        "background": "rgb(82, 148, 255)",
+        "color": "oklch(0 0 0)",
+        "border": "2px",
+        "weight": "500",
+        "radius": "3.35544e+07px",
+        "shadow": "none",
+        "transform": "none",
+        "translate": "none",
+        "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "overflow": "visible"
+      },
+      "focus": [
+        "SPAN",
+        null,
+        ""
+      ],
+      "state": "- group:\n  - text: Airplane Mode\n  - paragraph: Turn on airplane mode to disable all connections.\n  - switch \"Airplane Mode\" [checked]\n- group:\n  - checkbox \"Subscribe to newsletter\" [checked]\n  - text: Subscribe to newsletter\n  - paragraph: Receive weekly updates about new features and promotions."
+    }
+  ],
+  "measurements": {
+    "rest": {
+      "tag": "INPUT",
+      "slot": "input",
+      "role": null,
+      "label": null,
+      "text": "",
+      "x": 496,
+      "y": 500,
+      "w": 448,
+      "h": 40,
+      "background": "oklch(1 0 0)",
+      "color": "oklch(0 0 0)",
+      "border": "2px",
+      "weight": "500",
+      "radius": "5px",
+      "shadow": "none",
+      "transform": "none",
+      "translate": "none",
+      "transition": "all",
+      "overflow": "clip"
+    }
+  },
+  "errors": []
+}

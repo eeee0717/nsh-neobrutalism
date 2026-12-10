@@ -1,0 +1,6 @@
+✓ built the Rust crates nsh-icon, nsh-icon-lucide (271ms)
+warn app id `com.example.nshneobrutalismshowcase` is a placeholder: give the app an id under a domain you own before releasing it, as apps with one id share their data
+✓ built App.tsx (352.4 KB js, 55ms)
+✓ built the web runtime of nsh-icon, nsh-icon-lucide (278ms)
+✓ packaged .nsh/out/NSH Neobrutalism Showcase, 8.4 MB (6.8s)
+  under a Content-Security-Policy it needs script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:

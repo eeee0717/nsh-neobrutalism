@@ -1,0 +1,52 @@
+{
+  "idle": {
+    "tabindex": 0,
+    "focused": false,
+    "bar": [
+      "flex",
+      "1",
+      10,
+      "<div data-has-overflow-y=\"\" data-overflow-y-end=\"\" data-orientation=\"vertical\" data-id=\"base-ui-«R30p7nbetb»-scrollbar\" aria-hidden=\"true\" data-slot=\"scroll-area-scrollbar\" class=\"flex touch-none sele"
+    ]
+  },
+  "hover": {
+    "tabindex": 0,
+    "focused": false,
+    "bar": [
+      "flex",
+      "1",
+      10,
+      "<div data-has-overflow-y=\"\" data-overflow-y-end=\"\" data-orientation=\"vertical\" data-id=\"base-ui-«R30p7nbetb»-scrollbar\" aria-hidden=\"true\" data-slot=\"scroll-area-scrollbar\" class=\"flex touch-none sele"
+    ]
+  },
+  "scroll": {
+    "tabindex": 0,
+    "focused": false,
+    "bar": [
+      "flex",
+      "1",
+      10,
+      "<div data-has-overflow-y=\"\" data-orientation=\"vertical\" data-id=\"base-ui-«R30p7nbetb»-scrollbar\" aria-hidden=\"true\" data-slot=\"scroll-area-scrollbar\" class=\"flex touch-none select-none transition-colo"
+    ]
+  },
+  "left": {
+    "tabindex": 0,
+    "focused": false,
+    "bar": [
+      "flex",
+      "1",
+      10,
+      "<div data-has-overflow-y=\"\" data-orientation=\"vertical\" data-id=\"base-ui-«R30p7nbetb»-scrollbar\" aria-hidden=\"true\" data-slot=\"scroll-area-scrollbar\" class=\"flex touch-none select-none transition-colo"
+    ]
+  },
+  "focus": {
+    "tabindex": 0,
+    "focused": true,
+    "bar": [
+      "flex",
+      "1",
+      10,
+      "<div data-has-overflow-y=\"\" data-orientation=\"vertical\" data-id=\"base-ui-«R30p7nbetb»-scrollbar\" aria-hidden=\"true\" data-slot=\"scroll-area-scrollbar\" class=\"flex touch-none select-none transition-colo"
+    ]
+  }
+}

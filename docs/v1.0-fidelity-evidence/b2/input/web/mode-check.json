@@ -1,0 +1,32 @@
+{
+ "afterEdit": [
+  "Audit state",
+  null,
+  null,
+  ""
+ ],
+ "afterPalette": [
+  "Audit state",
+  null,
+  null,
+  ""
+ ],
+ "afterRTL": [
+  "",
+  null,
+  null,
+  ""
+ ],
+ "disabledBefore": 0,
+ "disabledValue": "Disabled input",
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 158,
+  "width": 506,
+  "height": 770
+ }
+}

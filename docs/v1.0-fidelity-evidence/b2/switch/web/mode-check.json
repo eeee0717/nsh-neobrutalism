@@ -1,0 +1,58 @@
+{
+ "afterEdit": [
+  null,
+  "true",
+  null,
+  "Airplane Mode (On)"
+ ],
+ "afterPalette": [
+  null,
+  "true",
+  null,
+  "Airplane Mode (On)"
+ ],
+ "afterRTL": [
+  null,
+  "false",
+  null,
+  "Airplane Mode (Off)"
+ ],
+ "rtlOff": [
+  {
+   "x": 1162,
+   "y": 248,
+   "width": 44,
+   "height": 24
+  },
+  {
+   "x": 1186,
+   "y": 252,
+   "width": 16,
+   "height": 16
+  }
+ ],
+ "rtlOn": [
+  {
+   "x": 1162,
+   "y": 248,
+   "width": 44,
+   "height": 24
+  },
+  {
+   "x": 1166,
+   "y": 252,
+   "width": 16,
+   "height": 16
+  }
+ ],
+ "compactViewport": {
+  "width": 810,
+  "height": 890
+ },
+ "demoBounds": {
+  "x": 280,
+  "y": 158,
+  "width": 506,
+  "height": 540
+ }
+}

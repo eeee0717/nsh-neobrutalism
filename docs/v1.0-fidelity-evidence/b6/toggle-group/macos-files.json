@@ -1,0 +1,38 @@
+[
+  {
+    "file": "examples/showcase/.test-shots/macos/toggle-group/default.png",
+    "sha256": "79cb527f550192e8076d8fb4b7d3396e599456f984f9a712bf9c78ef823696f4",
+    "modified": "2026-12-10T12:59:19.391378+08:00",
+    "pixels": [
+      1280,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/toggle-group/focus-visible.png",
+    "sha256": "31db6e254a66040a4b69fe5f38e4663a5ff40f88d1a4f6e9c1f624e644f8dd72",
+    "modified": "2026-12-10T12:59:21.461664+08:00",
+    "pixels": [
+      1280,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/toggle-group/palette-emerald.png",
+    "sha256": "e86d20b433a176843a1285c06f2a29a936257da7286b073ad3420e98d52cff91",
+    "modified": "2026-12-10T12:59:25.613514+08:00",
+    "pixels": [
+      1280,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/toggle-group/rtl.png",
+    "sha256": "e2d142b1f74710913cbc0e7d833e9cb2483e6de46791a01e6e70646d147cf19c",
+    "modified": "2026-12-10T12:59:25.129968+08:00",
+    "pixels": [
+      1280,
+      1520
+    ]
+  }
+]

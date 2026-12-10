@@ -1,0 +1,240 @@
+{
+ "rtl": {
+  "panel": [
+   424,
+   358,
+   512,
+   184
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     450,
+     384,
+     460,
+     28
+    ]
+   ],
+   [
+    "This action cannot be undone. This will permanently delete y",
+    [
+     450,
+     420,
+     460,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     558,
+     476,
+     82,
+     40
+    ]
+   ],
+   [
+    "Continue",
+    [
+     450,
+     476,
+     96,
+     40
+    ]
+   ]
+  ],
+  "dir": "rtl"
+ },
+ "narrow": {
+  "panel": [
+   16,
+   242,
+   358,
+   256
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     42,
+     268,
+     306,
+     28
+    ]
+   ],
+   [
+    "This action cannot be undone. This will permanently delete y",
+    [
+     42,
+     304,
+     306,
+     60
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     46,
+     436,
+     306,
+     40
+    ]
+   ],
+   [
+    "Continue",
+    [
+     42,
+     380,
+     306,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "short": {
+  "panel": [
+   169,
+   133,
+   512,
+   184
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     195,
+     159,
+     460,
+     28
+    ]
+   ],
+   [
+    "This action cannot be undone. This will permanently delete y",
+    [
+     195,
+     195,
+     460,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     465,
+     251,
+     82,
+     40
+    ]
+   ],
+   [
+    "Continue",
+    [
+     559,
+     251,
+     96,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "keys": {
+  "panel": [
+   424,
+   358,
+   512,
+   184
+  ],
+  "controls": [
+   [
+    "Are you absolutely sure?",
+    [
+     450,
+     384,
+     460,
+     28
+    ]
+   ],
+   [
+    "This action cannot be undone. This will permanently delete y",
+    [
+     450,
+     420,
+     460,
+     40
+    ]
+   ],
+   [
+    "Cancel",
+    [
+     720,
+     476,
+     82,
+     40
+    ]
+   ],
+   [
+    "Continue",
+    [
+     814,
+     476,
+     96,
+     40
+    ]
+   ]
+  ],
+  "dir": "ltr"
+ },
+ "focusSequence": [
+  [
+   "BUTTON",
+   null,
+   "Cancel",
+   null,
+   "alert-dialog-cancel",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Continue",
+   null,
+   "alert-dialog-action",
+   null
+  ],
+  [
+   "SPAN",
+   null,
+   "",
+   null,
+   null,
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Cancel",
+   null,
+   "alert-dialog-cancel",
+   null
+  ],
+  [
+   "BUTTON",
+   null,
+   "Continue",
+   null,
+   "alert-dialog-action",
+   null
+  ],
+  [
+   "SPAN",
+   null,
+   "",
+   null,
+   null,
+   null
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "root": {
+  "tabIndex": -1,
+  "role": "alert"
+ },
+ "f6": {
+  "tag": "BODY",
+  "name": null,
+  "role": null,
+  "slot": null,
+  "text": "Message archived. Moved to archive folder.\nN"
+ },
+ "tabFromUndo": {
+  "tag": "DIV",
+  "name": "Close",
+  "role": "button",
+  "slot": null,
+  "text": ""
+ }
+}

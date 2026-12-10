@@ -1,0 +1,63 @@
+{
+  "keyboard resize isolated": [
+    [
+      "ArrowRight",
+      [
+        719,
+        476,
+        2,
+        200,
+        "oklch(0 0 0)",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "0px",
+        "16px",
+        "500",
+        "1"
+      ],
+      [
+        741.09375,
+        476,
+        2,
+        200,
+        "oklch(0 0 0)",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "0px",
+        "16px",
+        "500",
+        "1"
+      ],
+      "55",
+      true
+    ],
+    [
+      "ArrowDown",
+      [
+        743.09375,
+        525.5,
+        198.90625,
+        2,
+        "oklch(0 0 0)",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "0px",
+        "16px",
+        "500",
+        "1"
+      ],
+      [
+        743.09375,
+        535.40625,
+        198.90625,
+        2,
+        "oklch(0 0 0)",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "0px",
+        "16px",
+        "500",
+        "1"
+      ],
+      "30",
+      true
+    ]
+  ],
+  "RTL harness": "rtl"
+}

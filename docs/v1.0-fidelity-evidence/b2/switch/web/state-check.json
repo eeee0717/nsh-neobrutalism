@@ -1,0 +1,27 @@
+{
+ "disabledBefore": [
+  null,
+  "true",
+  null,
+  null,
+  "Disabled switch"
+ ],
+ "disabledAfter": [
+  null,
+  "true",
+  null,
+  null,
+  "Disabled switch"
+ ],
+ "disabledOpacityChain": [
+  "0.5",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ]
+}

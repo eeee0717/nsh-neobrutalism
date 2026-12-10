@@ -1,0 +1,52 @@
+{
+ "right": {
+  "open": {
+   "box": [
+    802,
+    256,
+    256,
+    124
+   ],
+   "text": "Quick Summary\nCustom openDelay and\ncloseDelay tune hover\nresponsiveness.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "controlled": {
+  "open": {
+   "box": [
+    450,
+    346,
+    288,
+    124
+   ],
+   "text": "v0.2 Overlays & Menus\nIncludes Popover, HoverCard, Tooltip,\nDialog, AlertDialog, Sheet, Menus,\nand Toast.",
+   "focus": null,
+   "controls": []
+  }
+ },
+ "follow": {
+  "open": {
+   "box": [
+    402,
+    342,
+    256,
+    188
+   ],
+   "text": "@nsh_neobrutalism\nv0.2\nBold borders, 4px hard offset\nshadows, and 30 palettes for\nNative Shell desktop & web\napps.\nFollow",
+   "focus": null,
+   "controls": [
+    [
+     "Follow",
+     [
+      420,
+      480,
+      640,
+      512
+     ]
+    ]
+   ]
+  },
+  "followed": 2
+ }
+}

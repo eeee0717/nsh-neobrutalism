@@ -1,0 +1,934 @@
+{
+ "url": "https://www.neobrutalism.dev/docs/calendar",
+ "viewport": {
+  "width": 1440,
+  "height": 1000
+ },
+ "observations": {
+  "first-buttons": [
+   {
+    "label": "Sunday, November 29th, 2026",
+    "role": null,
+    "xywh": [
+     594,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Monday, November 30th, 2026",
+    "role": null,
+    "xywh": [
+     630,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Tuesday, December 1st, 2026",
+    "role": null,
+    "xywh": [
+     666,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Wednesday, December 2nd, 2026",
+    "role": null,
+    "xywh": [
+     702,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Thursday, December 3rd, 2026",
+    "role": null,
+    "xywh": [
+     738,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Friday, December 4th, 2026",
+    "role": null,
+    "xywh": [
+     774,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Saturday, December 5th, 2026",
+    "role": null,
+    "xywh": [
+     810,
+     560.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Sunday, December 6th, 2026",
+    "role": null,
+    "xywh": [
+     594,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Monday, December 7th, 2026",
+    "role": null,
+    "xywh": [
+     630,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Tuesday, December 8th, 2026",
+    "role": null,
+    "xywh": [
+     666,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Wednesday, December 9th, 2026",
+    "role": null,
+    "xywh": [
+     702,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Today, Thursday, December 10th, 2026, selected",
+    "role": null,
+    "xywh": [
+     738,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "rgb(82, 148, 255)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Friday, December 11th, 2026",
+    "role": null,
+    "xywh": [
+     774,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Saturday, December 12th, 2026",
+    "role": null,
+    "xywh": [
+     810,
+     604.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Sunday, December 13th, 2026",
+    "role": null,
+    "xywh": [
+     594,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Monday, December 14th, 2026",
+    "role": null,
+    "xywh": [
+     630,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Tuesday, December 15th, 2026",
+    "role": null,
+    "xywh": [
+     666,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Wednesday, December 16th, 2026",
+    "role": null,
+    "xywh": [
+     702,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Thursday, December 17th, 2026",
+    "role": null,
+    "xywh": [
+     738,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Friday, December 18th, 2026",
+    "role": null,
+    "xywh": [
+     774,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Saturday, December 19th, 2026",
+    "role": null,
+    "xywh": [
+     810,
+     648.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Sunday, December 20th, 2026",
+    "role": null,
+    "xywh": [
+     594,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Monday, December 21st, 2026",
+    "role": null,
+    "xywh": [
+     630,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Tuesday, December 22nd, 2026",
+    "role": null,
+    "xywh": [
+     666,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Wednesday, December 23rd, 2026",
+    "role": null,
+    "xywh": [
+     702,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Thursday, December 24th, 2026",
+    "role": null,
+    "xywh": [
+     738,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Friday, December 25th, 2026",
+    "role": null,
+    "xywh": [
+     774,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Saturday, December 26th, 2026",
+    "role": null,
+    "xywh": [
+     810,
+     692.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Sunday, December 27th, 2026",
+    "role": null,
+    "xywh": [
+     594,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Monday, December 28th, 2026",
+    "role": null,
+    "xywh": [
+     630,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Tuesday, December 29th, 2026",
+    "role": null,
+    "xywh": [
+     666,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Wednesday, December 30th, 2026",
+    "role": null,
+    "xywh": [
+     702,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Thursday, December 31st, 2026",
+    "role": null,
+    "xywh": [
+     738,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Friday, January 1st, 2027",
+    "role": null,
+    "xywh": [
+     774,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   },
+   {
+    "label": "Saturday, January 2nd, 2027",
+    "role": null,
+    "xywh": [
+     810,
+     736.78125,
+     36,
+     36
+    ],
+    "focus": false,
+    "selected": null,
+    "color": "oklch(0 0 0)",
+    "background": "oklch(1 0 0)",
+    "border": "2px solid oklch(0 0 0)",
+    "shadow": "none",
+    "overflowY": "visible",
+    "scroll": [
+     0,
+     32,
+     32
+    ],
+    "outline": "oklch(0 0 0) none 3px"
+   }
+  ]
+ },
+ "motion": {
+  "month-change": {
+   "selector": "[role=grid]",
+   "columns": [
+    "ms",
+    "x",
+    "y",
+    "width",
+    "height",
+    "opacity",
+    "transform",
+    "rotate",
+    "animation"
+   ],
+   "frames": [
+    [
+     0.1,
+     594,
+     532,
+     252,
+     240.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     15.1,
+     594,
+     532,
+     252,
+     240.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     31.2,
+     594,
+     532,
+     252,
+     240.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     73.1,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     74.2,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     289.6,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     298.4,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     314.8,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ],
+    [
+     331.8,
+     594,
+     532,
+     252,
+     284.78,
+     "1",
+     "none",
+     "none",
+     ""
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "file": "examples/showcase/.test-shots/macos/scroll-area/default.png",
+    "sha256": "5b274444df1fbbc3954f90ad956c5536d79693ed6f664385f88539d958548d11",
+    "modified": "2026-12-10T12:57:24.844383+08:00",
+    "pixels": [
+      1360,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/scroll-area/palette-emerald.png",
+    "sha256": "501bc87e414b41882ea59c7ece3b44b0ae4aa1a5e510e40485bdc3ac381d3470",
+    "modified": "2026-12-10T12:57:26.874931+08:00",
+    "pixels": [
+      1360,
+      1520
+    ]
+  },
+  {
+    "file": "examples/showcase/.test-shots/macos/scroll-area/scrolled.png",
+    "sha256": "c29ee9fe30149b81d7ec08b6bead8483cb8f94c26df8fff1c24de4cffc069412",
+    "modified": "2026-12-10T12:57:26.298338+08:00",
+    "pixels": [
+      1360,
+      1520
+    ]
+  }
+]

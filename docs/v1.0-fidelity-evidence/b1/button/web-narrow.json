@@ -1,0 +1,156 @@
+{
+ "space-held": {
+  "before": {
+   "x": 495,
+   "y": 284,
+   "width": 84,
+   "height": 40
+  },
+  "held": {
+   "x": 499,
+   "y": 288,
+   "width": 84,
+   "height": 40
+  },
+  "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 0, 0) 0px 0px 0px 4px",
+  "active": true
+ },
+ "600": {
+  "viewport": 600,
+  "container": [
+   280,
+   296
+  ],
+  "rightmost": [
+   [
+    576,
+    "Button Variants &\nInteractive Counter\nAll 4 ",
+    296,
+    430
+   ],
+   [
+    576,
+    "All 8 Button Sizes\nText sizes (xs, sm, defau",
+    296,
+    312
+   ],
+   [
+    574,
+    "Button Variants &\nInteractive Counter\nAll 4 ",
+    292,
+    114
+   ],
+   [
+    574,
+    "Pressed count: 1\nDefault\nNeutral\nNo Shadow\nR",
+    292,
+    180
+   ],
+   [
+    574,
+    "Reset Counter",
+    292,
+    36
+   ],
+   [
+    574,
+    "All 8 Button Sizes\nText sizes (xs, sm, defau",
+    292,
+    80
+   ],
+   [
+    574,
+    "XS\nSM\nDefault Size\nLG\n\u00d7\n\u2212\n+\n\u2605",
+    292,
+    156
+   ],
+   [
+    550,
+    "Reset",
+    57,
+    32
+   ],
+   [
+    550,
+    "Reset",
+    57,
+    32
+   ],
+   [
+    550,
+    "Pressed count: 1",
+    244,
+    24
+   ]
+  ]
+ },
+ "520": {
+  "viewport": 520,
+  "container": [
+   280,
+   216
+  ],
+  "rightmost": [
+   [
+    496,
+    "Button\nVariants &\nInteractive\nCounter\nAll 4\n",
+    216,
+    642
+   ],
+   [
+    496,
+    "All 8 Button Sizes\nText sizes (xs, sm,\ndefau",
+    216,
+    432
+   ],
+   [
+    494,
+    "Button\nVariants &\nInteractive\nCounter\nAll 4\n",
+    212,
+    222
+   ],
+   [
+    494,
+    "Pressed count: 1\nDefault\nNeutral\nNo Shadow\nR",
+    212,
+    284
+   ],
+   [
+    494,
+    "Reset Counter",
+    212,
+    36
+   ],
+   [
+    494,
+    "All 8 Button Sizes\nText sizes (xs, sm,\ndefau",
+    212,
+    100
+   ],
+   [
+    494,
+    "XS\nSM\nDefault Size\nLG\n\u00d7\n\u2212\n+\n\u2605",
+    212,
+    256
+   ],
+   [
+    470,
+    "Reset",
+    57,
+    32
+   ],
+   [
+    470,
+    "Reset",
+    57,
+    32
+   ],
+   [
+    470,
+    "Pressed count: 1",
+    164,
+    24
+   ]
+  ]
+ }
+}

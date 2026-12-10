@@ -1,0 +1,178 @@
+{
+ "alert/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/alert/default.png",
+  "size": [
+   1280,
+   1200
+  ],
+  "sha256": "68facebfdc7723f9c89ac811f0511d0cf81e6477944c056807fcbf78c3bd3741"
+ },
+ "alert/macos-palette-emerald.png": {
+  "source": "examples/showcase/.test-shots/macos/alert/palette-emerald.png",
+  "size": [
+   1280,
+   1200
+  ],
+  "sha256": "1a198f96f5b63a465679cfefc16e51d31baac70d3421834123996ba24fadc763"
+ },
+ "avatar/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/avatar/default.png",
+  "size": [
+   1360,
+   1520
+  ],
+  "sha256": "87348d0caffda373bd13cb7d6d80272600a1b399824f7707295d9da029011209"
+ },
+ "avatar/macos-palette-rose.png": {
+  "source": "examples/showcase/.test-shots/macos/avatar/palette-rose.png",
+  "size": [
+   1360,
+   1520
+  ],
+  "sha256": "ee8b39468b0de243fb477b352fe6bf72bfb64daf9ebc793dfc53ddac1fb69af9"
+ },
+ "badge/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/badge/default.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "d1e3115e27e8b5305bafc533164728f4643a50aaeb6bc754de9b545b0aa7fb25"
+ },
+ "badge/macos-focus-visible.png": {
+  "source": "examples/showcase/.test-shots/macos/badge/focus-visible.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "c6f32213047fa49ed7cd4398e6669e2a06a8eb08b569b62abcaabeab3b20f089"
+ },
+ "badge/macos-palette-amber.png": {
+  "source": "examples/showcase/.test-shots/macos/badge/palette-amber.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "450dc1202f1d2b6fa3f8b477692eb36fcdcb020cb9a5fe667954cbc8c95e927f"
+ },
+ "button/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/button/default.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "a13cb3b6f1b9a03495b7ec16fbaa903323921d9ec97b6090f04ef23806b06b34"
+ },
+ "button/macos-focus-visible.png": {
+  "source": "examples/showcase/.test-shots/macos/button/focus-visible.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "c1183ba6c251c1b283ea67a9e865a9662e8fc29e9e5c5c5f2744e0aa98c2becd"
+ },
+ "button/macos-hover-reverse.png": {
+  "source": "examples/showcase/.test-shots/macos/button/hover-reverse.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "18b6aa35cff407804773dd8d6d37f06075d99fddab35c1b69b70b95de94cba91"
+ },
+ "button/macos-palette-emerald.png": {
+  "source": "examples/showcase/.test-shots/macos/button/palette-emerald.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "50f160709d29f0e6297d282f8c33d6b0669680cc24db6714bccdd7588a486384"
+ },
+ "card/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/card/default.png",
+  "size": [
+   1280,
+   1200
+  ],
+  "sha256": "f057cc40b69e01d7d079f09e4e07ceab849d4b6cfe5b965eae562c9ca4f0e555"
+ },
+ "card/macos-palette-rose.png": {
+  "source": "examples/showcase/.test-shots/macos/card/palette-rose.png",
+  "size": [
+   1280,
+   1200
+  ],
+  "sha256": "270926ae09f08619cf8eb87c4ff235ea6d12634a90f51bda5d87ec09aa44ae66"
+ },
+ "empty/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/empty/default.png",
+  "size": [
+   1280,
+   1280
+  ],
+  "sha256": "52628e9108b7e39fe2004c29a3fb818bf586bd2121db9f04c2840371b9031ef0"
+ },
+ "empty/macos-palette-rose.png": {
+  "source": "examples/showcase/.test-shots/macos/empty/palette-rose.png",
+  "size": [
+   1280,
+   1280
+  ],
+  "sha256": "422a129029b2e3c824bc15a5bb350cf56f6bafe976078e308cfeda0705c63a4c"
+ },
+ "image-card/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/image-card/default.png",
+  "size": [
+   1360,
+   1040
+  ],
+  "sha256": "bc6fe128108cbfa2cf82404a4b055ee285ef8e884d8a3a28f94d5a96a9ba672e"
+ },
+ "image-card/macos-palette-rose.png": {
+  "source": "examples/showcase/.test-shots/macos/image-card/palette-rose.png",
+  "size": [
+   1360,
+   1040
+  ],
+  "sha256": "463e66b05477180c010969beb89d3b0173f57aa2649e85e6f9e4bf528f533775"
+ },
+ "kbd/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/kbd/default.png",
+  "size": [
+   1200,
+   880
+  ],
+  "sha256": "61650263c94d3e1f1798dbe99b515390adaf6af6ac35c7c4005e73e2396e48b4"
+ },
+ "kbd/macos-palette-rose.png": {
+  "source": "examples/showcase/.test-shots/macos/kbd/palette-rose.png",
+  "size": [
+   1200,
+   880
+  ],
+  "sha256": "ef6a49fe3e140f42751aa8415b4759ad15ada6e9cf24fd2dcdfdf6a5bd82d827"
+ },
+ "kbd/macos-rtl.png": {
+  "source": "examples/showcase/.test-shots/macos/kbd/rtl.png",
+  "size": [
+   1200,
+   880
+  ],
+  "sha256": "47aef9601ac72bc11aaa8699cf1357f9842b49e1bc049ba277aa7651a8d22d53"
+ },
+ "skeleton/macos-default.png": {
+  "source": "examples/showcase/.test-shots/macos/skeleton/default.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "4250b68cb05befb8b6ed233a124984ee1a8c53641a4e497396682acdd88c3be9"
+ },
+ "skeleton/macos-palette-violet.png": {
+  "source": "examples/showcase/.test-shots/macos/skeleton/palette-violet.png",
+  "size": [
+   1280,
+   960
+  ],
+  "sha256": "a012c7f8af87126c9455021cc116fee3ca94ef0ef9097c7b3eeae7cb95070149"
+ }
+}
