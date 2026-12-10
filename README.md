@@ -81,7 +81,7 @@ mount(App);
 
 To get typed `token("main")` / `token("secondary-background")` lookups in your own app code, copy [`theme.json`](./theme.json) into your app and reference `"theme": "theme.json"` in `nsh.json`. You can also customize any palette with `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
 
-## Components & Exports (v0.2.0 — 31 Components)
+## Components & Exports (v0.3.0 — 48 Components)
 
 ### Package Entry Points (`nsh.json`)
 
@@ -93,11 +93,11 @@ To get typed `token("main")` / `token("secondary-background")` lookups in your o
 
 | Category | Components & Subpath |
 |---|---|
-| Layout & Display | `Alert` (`/alert`), `Avatar` (`/avatar`), `Badge` (`/badge`), `Card` (`/card`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Kbd` (`/kbd`), `Skeleton` (`/skeleton`) |
-| Actions, Navigation & Disclosure | `Accordion` (`/accordion`), `Button` (`/button`), `Collapsible` (`/collapsible`), `Tabs` (`/tabs`) |
+| Layout & Display | `Alert` (`/alert`), `Avatar` (`/avatar`), `Badge` (`/badge`), `Card` (`/card`), `Carousel` (`/carousel`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Item` (`/item`), `Kbd` (`/kbd`), `Resizable` (`/resizable`), `ScrollArea` (`/scroll-area`), `Skeleton` (`/skeleton`), `Table` (`/table`) |
+| Actions, Navigation & Disclosure | `Accordion` (`/accordion`), `Breadcrumb` (`/breadcrumb`), `Button` (`/button`), `ButtonGroup` (`/button-group`), `Collapsible` (`/collapsible`), `Pagination` (`/pagination`), `Sidebar` (`/sidebar`), `Tabs` (`/tabs`) |
 | Overlays & Dialogs | `AlertDialog` (`/alert-dialog`), `Dialog` (`/dialog`), `HoverCard` (`/hover-card`), `Popover` (`/popover`), `Sheet` (`/sheet`), `Tooltip` (`/tooltip`) |
 | Menus | `ContextMenu` (`/context-menu`), `DropdownMenu` (`/dropdown-menu`) |
-| Form Inputs & Selection | `Checkbox` (`/checkbox`), `Input` (`/input`), `Label` (`/label`), `RadioGroup` (`/radio-group`), `Select` (`/select`), `Slider` (`/slider`), `Switch` (`/switch`), `Textarea` (`/textarea`) |
+| Form Inputs & Selection | `Calendar` (`/calendar`), `Checkbox` (`/checkbox`), `Combobox` (`/combobox`), `Command` (`/command`), `Field` (`/field`), `Input` (`/input`), `InputGroup` (`/input-group`), `InputOTP` (`/input-otp`), `Label` (`/label`), `RadioGroup` (`/radio-group`), `Select` (`/select`), `Slider` (`/slider`), `Switch` (`/switch`), `Textarea` (`/textarea`), `Toggle` (`/toggle`), `ToggleGroup` (`/toggle-group`) |
 | Feedback | `Progress` (`/progress`), `Spinner` (`/spinner`), `Toast` (`/toast`) |
 
 ## Showcase & Development
