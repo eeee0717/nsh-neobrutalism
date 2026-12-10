@@ -1,5 +1,5 @@
 import { expect, open, test, type App } from "nsh/test";
-import { isRealTarget, snap } from "./helpers/visual";
+import { snap } from "./helpers/visual";
 
 const WIDTH = 800;
 const HEIGHT = 600;
@@ -191,14 +191,12 @@ test("Drawer exposes modal role=dialog semantics, traps Tab focus, dismisses on 
     label: "Move Goal",
   });
 
-  const realTarget = await isRealTarget(app);
-
-  // In headless mode, `autoFocus={true}` focuses the drawer's first focusable stop
-  // (`Resize drawer` grabber, before `Save Goal` and `Cancel`), so 1 `Tab` moves to
-  // `Save Goal` and wrapping takes 3 `Tab`s. On real macOS (`nsh 0.9.0`), `autoFocus`
-  // stays on the trigger until the first `Tab` (Upstream Issue #8) AND `Sheet`'s
-  // `grabber` is skipped by the `NSWindow` key-view loop, so 1 `Tab` lands directly
-  // on `Save Goal` and wrapping takes 2 `Tab`s (`Save Goal` -> `Cancel` -> `Save Goal`).
+  // Both headless and real macOS (`nsh 0.9.0`) have 3 modal Tab stops (`Save Goal`, `Cancel`,
+  // and the `Resize drawer` grabber). In headless mode, `autoFocus={true}` focuses the
+  // `Resize drawer` grabber first so 1 `Tab` moves to `Save Goal`; on real macOS, `autoFocus`
+  // stays on the background trigger until the first `Tab` (Upstream Issue #8), which enters
+  // at `Save Goal` rather than the grabber (Upstream Issue #19). On both targets, 1 `Tab`
+  // reaches `Save Goal` and 3 `Tab`s wrap cleanly (`Save Goal` -> `Cancel` -> `Resize drawer` -> `Save Goal`).
   await app.keyboard.press("Tab");
   await app.keyboard.press("Space");
   expect(app.texts()).toContain("InnerClicks: 1");
@@ -206,9 +204,7 @@ test("Drawer exposes modal role=dialog semantics, traps Tab focus, dismisses on 
 
   await app.keyboard.press("Tab");
   await app.keyboard.press("Tab");
-  if (!realTarget) {
-    await app.keyboard.press("Tab");
-  }
+  await app.keyboard.press("Tab");
   await app.keyboard.press("Space");
   expect(app.texts()).toContain("InnerClicks: 2");
   expect(app.texts()).toContain("BgClicks: 0");
