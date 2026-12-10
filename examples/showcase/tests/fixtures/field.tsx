@@ -14,6 +14,7 @@ import {
   FieldTitle,
 } from "nsh-neobrutalism/field";
 import { Input } from "nsh-neobrutalism/input";
+import { RadioGroup, RadioGroupItem } from "nsh-neobrutalism/radio-group";
 import { Select } from "nsh-neobrutalism/select";
 import { Switch } from "nsh-neobrutalism/switch";
 import { Textarea } from "nsh-neobrutalism/textarea";
@@ -233,7 +234,23 @@ function FieldFixture() {
                   { value: "member", title: "Member" },
                 ]}
               />
+              <RadioGroup
+                testID="field-auto-radio"
+                accessibilityLabel="Plan radio group"
+                defaultValue="pro"
+              >
+                <RadioGroupItem testID="field-auto-radio-free" value="free">
+                  Free
+                </RadioGroupItem>
+                <RadioGroupItem testID="field-auto-radio-pro" value="pro">
+                  Pro
+                </RadioGroupItem>
+              </RadioGroup>
               <FieldDescription>Public workspace profile.</FieldDescription>
+              <FieldError
+                testID="field-auto-extra-error"
+                errors={autoInvalid() ? [{ message: "Profile selection invalid." }] : []}
+              />
             </Field>
           </FieldGroup>
         </FieldSet>

@@ -1,4 +1,4 @@
-import { context, signal, split, Text, View, type JSX } from "nsh";
+import { context, signal, split, Text, View, type JSX, type ViewRef } from "nsh";
 import {
   Radio as BaseRadio,
   RadioGroup as BaseRadioGroup,
@@ -6,6 +6,7 @@ import {
   type RadioProps as BaseRadioProps,
 } from "nsh/base";
 import { cn } from "../cn";
+import { resolveFieldControl } from "../internal/field";
 
 export type RadioGroupOrientation = "horizontal" | "vertical";
 
@@ -35,6 +36,7 @@ interface RadioGroupContextValue {
   value: () => string | undefined;
   disabled: () => boolean;
   invalid: () => boolean;
+  describedBy: () => ViewRef | null | undefined;
   select: (value: string) => void;
 }
 
@@ -42,6 +44,7 @@ const RadioGroupContext = context<RadioGroupContextValue>({
   value: () => undefined,
   disabled: () => false,
   invalid: () => false,
+  describedBy: () => undefined,
   select: () => {},
 });
 
@@ -59,13 +62,21 @@ export function RadioGroup(props: RadioGroupProps) {
     "disabled",
     "invalid",
     "orientation",
+    "accessibilityState",
+    "accessibilityDescribedBy",
     "class",
     "children",
   ]);
 
+  const field = resolveFieldControl(
+    () => own.invalid,
+    () => own.accessibilityDescribedBy,
+  );
+
   const internalValue = signal<string | undefined>(own.defaultValue);
   const currentValue = () => (own.value !== undefined ? own.value : internalValue());
   const orientation: RadioGroupOrientation = own.orientation ?? "vertical";
+  const isInvalid = () => Boolean(field.invalid());
 
   const select = (next: string) => {
     if (own.value === undefined) {
@@ -84,11 +95,22 @@ export function RadioGroup(props: RadioGroupProps) {
       value={{
         value: currentValue,
         disabled: () => Boolean(own.disabled),
-        invalid: () => Boolean(own.invalid),
+        invalid: isInvalid,
+        describedBy: field.describedBy,
         select,
       }}
     >
-      <BaseRadioGroup {...rest} axis={orientation} class={cn(layoutClass, own.class)}>
+      <BaseRadioGroup
+        {...rest}
+        axis={orientation}
+        accessibilityState={
+          field.invalid() !== undefined
+            ? { invalid: field.invalid(), ...own.accessibilityState }
+            : own.accessibilityState
+        }
+        accessibilityDescribedBy={field.describedBy()}
+        class={cn(layoutClass, own.class)}
+      >
         {own.children}
       </BaseRadioGroup>
     </RadioGroupContext.Provider>
@@ -103,6 +125,7 @@ export function RadioGroupItem(props: RadioGroupItemProps) {
     "indicator",
     "onChange",
     "accessibilityState",
+    "accessibilityDescribedBy",
     "class",
     "children",
   ]);
@@ -111,6 +134,8 @@ export function RadioGroupItem(props: RadioGroupItemProps) {
   const isChecked = () => ctx.value() === own.value;
   const isDisabled = () => Boolean(own.disabled || ctx.disabled());
   const isInvalid = () => ctx.invalid();
+  const describedBy = () =>
+    own.accessibilityDescribedBy !== undefined ? own.accessibilityDescribedBy : ctx.describedBy();
 
   const handleChange = (event: { checked: boolean }) => {
     if (event.checked && !isDisabled()) {
@@ -128,6 +153,7 @@ export function RadioGroupItem(props: RadioGroupItemProps) {
       accessibilityState={
         isInvalid() ? { ...own.accessibilityState, invalid: true } : own.accessibilityState
       }
+      accessibilityDescribedBy={describedBy()}
       class={cn(ITEM_ROOT_CLASSES, own.class)}
     >
       <View class={cn(CIRCLE_CLASSES, isInvalid() && "border-destructive")}>
