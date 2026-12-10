@@ -1,0 +1,47 @@
+---
+title: Button Group
+description: "Arrange related actions together with shared edges."
+---
+
+## Usage
+
+Put buttons inside `ButtonGroup`. Use `ButtonGroupSeparator` between distinct actions, or set `orientation="vertical"` to stack them.
+
+```tsx
+import { signal } from "nsh"
+import { Button, ButtonGroup, ButtonGroupSeparator } from "nsh-neobrutalism"
+
+export function Example() {
+  const size = signal(14)
+
+  return (
+    <ButtonGroup accessibilityLabel="Text size">
+      <Button label="Smaller" onPress={() => size.update(value => value - 1)} />
+      <ButtonGroupSeparator />
+      <Button label="Larger" onPress={() => size.update(value => value + 1)} />
+    </ButtonGroup>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="button-group" name="default" title="Default" />
+
+### With Text
+
+<NativeSample component="button-group" name="with-text" title="With Text" />
+
+### With Input
+
+<NativeSample component="button-group" name="with-input" title="With Input" />
+
+### With Dropdown
+
+<NativeSample component="button-group" name="with-dropdown" title="With Dropdown" />
+
+### Vertical
+
+<NativeSample component="button-group" name="vertical" title="Vertical" />

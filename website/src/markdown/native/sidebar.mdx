@@ -1,0 +1,37 @@
+---
+title: Sidebar
+description: "Compose collapsible navigation beside the main content."
+---
+
+## Usage
+
+Place `Sidebar` and `SidebarInset` under one `SidebarProvider`. Put `SidebarTrigger` inside the provider to toggle the panel. Use the `icon` prop on menu buttons to supply the content retained in icon mode.
+
+```tsx
+import { Text } from "nsh"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <SidebarProvider defaultOpen>
+      <Sidebar collapsible="icon">
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem><SidebarMenuButton icon={<Text>P</Text>}>Projects</SidebarMenuButton></SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset><SidebarTrigger /></SidebarInset>
+    </SidebarProvider>
+  )
+}
+```

@@ -1,0 +1,38 @@
+---
+title: Popover
+description: "Anchor a small interactive panel to a trigger."
+---
+
+## Usage
+
+Pass a trigger element to `Popover` and put its content in `PopoverContent`. Use `align` to position the popup relative to the trigger.
+
+```tsx
+import { Button, Popover, PopoverContent, PopoverTitle } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Popover trigger={<Button label="Details" />} align="start">
+      <PopoverContent><PopoverTitle>Workspace details</PopoverTitle></PopoverContent>
+    </Popover>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="popover" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="popover" name="basic" title="Basic" />
+
+### Align
+
+<NativeSample component="popover" name="align" title="Align" />
+
+### With Form
+
+<NativeSample component="popover" name="with-form" title="With Form" />

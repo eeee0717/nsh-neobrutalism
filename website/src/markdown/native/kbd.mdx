@@ -1,0 +1,39 @@
+---
+title: Kbd
+description: "Display a key or keyboard shortcut."
+---
+
+## Usage
+
+Place each key inside its own `Kbd` and group the keys with `KbdGroup`. The group displays the shortcut; bind the command in your app's keyboard handler.
+
+```tsx
+import { Kbd, KbdGroup } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <KbdGroup>
+      <Kbd>Ctrl</Kbd>
+      <Kbd>S</Kbd>
+    </KbdGroup>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="kbd" name="default" title="Default" />
+
+### Group
+
+<NativeSample component="kbd" name="group" title="Group" />
+
+### With Icon
+
+<NativeSample component="kbd" name="with-icon" title="With Icon" />
+
+### In Tooltip
+
+<NativeSample component="kbd" name="in-tooltip" title="In Tooltip" />

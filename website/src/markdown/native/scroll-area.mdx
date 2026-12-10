@@ -1,0 +1,31 @@
+---
+title: Scroll Area
+description: "Scroll content inside a bounded native viewport."
+---
+
+## Usage
+
+Set a height on a vertical `ScrollArea`. Apply spacing to `contentClass` so it moves with the rows. Set `orientation` for horizontal scrolling.
+
+```tsx
+import { Text } from "nsh"
+import { ScrollArea } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <ScrollArea class="h-32" contentClass="gap-2">
+      {Array.from({ length: 20 }, (_, index) => <Text>{`Row ${index + 1}`}</Text>)}
+    </ScrollArea>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="scroll-area" name="default" title="Default" />
+
+### Horizontal
+
+<NativeSample component="scroll-area" name="horizontal" title="Horizontal" />

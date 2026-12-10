@@ -1,0 +1,43 @@
+---
+title: Card
+description: "Group a title, description, body and optional actions on one surface."
+---
+
+## Usage
+
+Put `CardTitle` and `CardDescription` in `CardHeader`. Place the main content in `CardContent` and actions in `CardFooter`.
+
+```tsx
+import { Text } from "nsh"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Workspace</CardTitle>
+        <CardDescription>Members with access to this project.</CardDescription>
+      </CardHeader>
+      <CardContent><Text>3 members</Text></CardContent>
+    </Card>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="card" name="default" title="Default" />
+
+### Size
+
+<NativeSample component="card" name="size" title="Size" />
+
+### Spacing
+
+<NativeSample component="card" name="spacing" title="Spacing" />
+
+### Image
+
+<NativeSample component="card" name="image" title="Image" />

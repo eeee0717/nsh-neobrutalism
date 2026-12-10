@@ -107,7 +107,7 @@ function rtlPageMap(frames: SlideFrame[], viewport: number, looping: boolean) {
 }
 
 const CONTROL_BUTTON_CLASSES =
-  "flex flex-row items-center justify-center size-9 rounded-(--radius) border-2 border-border bg-secondary text-foreground shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "flex flex-row items-center justify-center size-8 rounded-(--radius) border-2 border-border bg-primary text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const CONTROL_TEXT_CLASSES = "text-sm font-semibold text-foreground";
 

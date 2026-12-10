@@ -1,9 +1,9 @@
 # nsh-neobrutalism
 
 [![CI](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml)
-[![Deploy Showcase](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml)
+[![Deploy Docs](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml)
 
-**Live Web Showcase**: https://eeee0717.github.io/nsh-neobrutalism/
+**Project site** · https://eeee0717.github.io/nsh-neobrutalism/
 
 A Native Shell (`longbridge/nsh`, `nsh >= 0.8`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) (`neobrutalism.dev`), layered on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
 
@@ -20,6 +20,8 @@ A Native Shell (`longbridge/nsh`, `nsh >= 0.8`) port of [ekmas/neobrutalism-comp
 - **Zero-Warning Theme DX**: Components map internally to NSH's built-in `default-theme.json` slots (`primary`, `secondary`, `background`, `border`, `ring`, `radius`) while `applyPalette()` / `applyTheme()` dual-write both NSH and upstream Neobrutalism tokens (`main`, `main-foreground`, `secondary-background`, `radius-base`, etc.) at runtime with zero `unknown class` build warnings.
 
 ## Installation (`nshm`)
+
+From a sibling NSH app, use `nsh add --path ../nsh-neobrutalism` to install this checkout. To use the published package, run:
 
 ```sh
 nsh add github:eeee0717/nsh-neobrutalism
@@ -81,7 +83,7 @@ mount(App);
 
 To get typed `token("main")` / `token("secondary-background")` lookups in your own app code, copy [`theme.json`](./theme.json) into your app and reference `"theme": "theme.json"` in `nsh.json`. You can also customize any palette with `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
 
-## Components & Exports (v0.3.0 — 48 Components)
+## Components & Exports (53 Components)
 
 ### Package Entry Points (`nsh.json`)
 
@@ -95,21 +97,26 @@ To get typed `token("main")` / `token("secondary-background")` lookups in your o
 |---|---|
 | Layout & Display | `Alert` (`/alert`), `Avatar` (`/avatar`), `Badge` (`/badge`), `Card` (`/card`), `Carousel` (`/carousel`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Item` (`/item`), `Kbd` (`/kbd`), `Resizable` (`/resizable`), `ScrollArea` (`/scroll-area`), `Skeleton` (`/skeleton`), `Table` (`/table`) |
 | Actions, Navigation & Disclosure | `Accordion` (`/accordion`), `Breadcrumb` (`/breadcrumb`), `Button` (`/button`), `ButtonGroup` (`/button-group`), `Collapsible` (`/collapsible`), `Pagination` (`/pagination`), `Sidebar` (`/sidebar`), `Tabs` (`/tabs`) |
-| Overlays & Dialogs | `AlertDialog` (`/alert-dialog`), `Dialog` (`/dialog`), `HoverCard` (`/hover-card`), `Popover` (`/popover`), `Sheet` (`/sheet`), `Tooltip` (`/tooltip`) |
+| Overlays & Dialogs | `AlertDialog` (`/alert-dialog`), `Dialog` (`/dialog`), `Drawer` (`/drawer`), `HoverCard` (`/hover-card`), `Popover` (`/popover`), `Sheet` (`/sheet`), `Tooltip` (`/tooltip`) |
 | Menus | `ContextMenu` (`/context-menu`), `DropdownMenu` (`/dropdown-menu`) |
 | Form Inputs & Selection | `Calendar` (`/calendar`), `Checkbox` (`/checkbox`), `Combobox` (`/combobox`), `Command` (`/command`), `Field` (`/field`), `Input` (`/input`), `InputGroup` (`/input-group`), `InputOTP` (`/input-otp`), `Label` (`/label`), `RadioGroup` (`/radio-group`), `Select` (`/select`), `Slider` (`/slider`), `Switch` (`/switch`), `Textarea` (`/textarea`), `Toggle` (`/toggle`), `ToggleGroup` (`/toggle-group`) |
 | Feedback | `Progress` (`/progress`), `Spinner` (`/spinner`), `Toast` (`/toast`) |
+| Charts, Data & Forms | `ChartContainer` (`/chart`), `DataTable` (`/data-table`), `Form` (`/form`) |
+| Motion | `Marquee` (`/marquee`) |
 
-## Showcase & Development
+## Component documentation
 
-The `examples/showcase` app is a registry-driven multi-component workbench featuring category/milestone filtering, a live 30-palette switcher, and RTL toggle.
+The Web documentation in `website/` adapts the layout from `ekmas/neobrutalism-components` at `d9bc689`. Each component page includes the NSH preview, its TSX source, installation instructions and a usage guide. Select **Original docs** to open the corresponding upstream page in a new tab for comparison.
+
+Native documentation examples live in `examples/docs/samples/<component>/`. Both the macOS app and the Web embeds run `default.tsx` in the opening preview. Each variant under **Examples** runs its own TSX file and shows that file in its **Code** tab. The NSH guides in `website/src/markdown/native/` set the order of the examples. Use Node.js 22 with Corepack, Python 3, and the project's NSH toolchain. Set `PORT` to change the local Web server port.
 
 ```sh
-make check        # Type-check root tsconfig.json + examples/showcase
+make check        # Type-check the library and native examples
 make test         # Run headless nsh/test suite
-make dev-macos    # Launch macOS native showcase with hot reload
-make preview-web  # Build & serve static Web showcase (nsh package --target web --run)
-make dev-web      # Launch Web dev server (note: blocked on nsh 0.9.0 upstream nsh-testing wasm32 bug; use preview-web)
+make dev-macos    # Open native component previews and code on macOS
+make dev-web      # Start the documentation development server
+make docs-previews # Repackage Web embeds after changing NSH examples
+make preview-web  # Build and serve the static documentation site
 make test-macos   # Run tests + macOS screenshots
 make test-web     # Run tests + Web screenshots
 ```

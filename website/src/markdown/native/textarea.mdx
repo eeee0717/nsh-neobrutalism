@@ -1,0 +1,41 @@
+---
+title: Textarea
+description: "Edit multiline text in a native input."
+---
+
+## Usage
+
+Set `minHeight` to reserve writing space. Bind `value` and `onChange` when the text is used elsewhere, such as a character count or submit action.
+
+```tsx
+import { signal } from "nsh"
+import { Textarea } from "nsh-neobrutalism"
+
+export function Example() {
+  const notes = signal("")
+
+  return <Textarea minHeight={96} accessibilityLabel="Notes" value={notes()} onChange={({ value }) => notes.set(value)} />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="textarea" name="default" title="Default" />
+
+### Field
+
+<NativeSample component="textarea" name="field" title="Field" />
+
+### Disabled
+
+<NativeSample component="textarea" name="disabled" title="Disabled" />
+
+### Invalid
+
+<NativeSample component="textarea" name="invalid" title="Invalid" />
+
+### Button
+
+<NativeSample component="textarea" name="button" title="Button" />

@@ -1,6 +1,13 @@
 .nsh/
 .test-shots/
-examples/showcase/.test-shots/
+examples/docs/sources.json
+examples/docs/sample-registry.ts
+website/.next/
+website/.velite/
+website/out/
+website/public/native/
+website/next-env.d.ts
+website/tsconfig.tsbuildinfo
 target/
 node_modules/
 .DS_Store

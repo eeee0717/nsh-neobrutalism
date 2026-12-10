@@ -1,4 +1,5 @@
 import {
+  split,
   type JSX,
   type TextProps,
   type ViewProps,
@@ -7,6 +8,7 @@ import {
   type SheetDetent,
   type SheetProps as BaseSheetProps,
 } from "nsh/base";
+import { cn } from "../cn";
 import {
   PanelClose,
   PanelContent,
@@ -20,6 +22,7 @@ import {
   type PanelSide,
 } from "../internal/modal";
 import { type ButtonProps } from "./Button";
+import { DISPLACEMENT_RESET_CLASSES } from "../internal/style";
 
 export type SheetSide = PanelSide;
 export type { SheetDetent };
@@ -62,7 +65,7 @@ export function sheetContentVariants(options?: {
   class?: string;
 }): string {
   return panelContentVariants({
-    defaultSide: "right",
+    variant: "sheet",
     side: options?.side,
     class: options?.class,
   });
@@ -85,10 +88,12 @@ export function SheetClose(props: SheetCloseProps) {
 
 /** Edge-docked modal sheet panel over `nsh/base` `Sheet`. */
 export function SheetContent(props: SheetContentProps) {
+  const [own, rest] = split(props, ["closeButtonClass"]);
   return (
     <PanelContent
-      {...props}
-      defaultSide="right"
+      {...rest}
+      closeButtonClass={cn("size-4 border-0 bg-transparent", DISPLACEMENT_RESET_CLASSES, own.closeButtonClass)}
+      variant="sheet"
       defaultShowCloseButton={true}
     />
   );
@@ -96,20 +101,24 @@ export function SheetContent(props: SheetContentProps) {
 
 /** Header section inside `SheetContent`. */
 export function SheetHeader(props: SheetHeaderProps) {
-  return <PanelHeader {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelHeader {...rest} class={cn("p-4", own.class)} />;
 }
 
 /** Footer action bar inside `SheetContent`. */
 export function SheetFooter(props: SheetFooterProps) {
-  return <PanelFooter {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelFooter {...rest} class={cn("flex-col flex-nowrap items-stretch p-4", own.class)} />;
 }
 
 /** Bold title heading inside `SheetHeader`. */
 export function SheetTitle(props: SheetTitleProps) {
-  return <PanelTitle {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelTitle {...rest} class={cn("text-base leading-normal tracking-normal", own.class)} />;
 }
 
 /** Secondary description copy inside `SheetHeader`. */
 export function SheetDescription(props: SheetDescriptionProps) {
-  return <PanelDescription {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelDescription {...rest} class={cn("leading-normal", own.class)} />;
 }

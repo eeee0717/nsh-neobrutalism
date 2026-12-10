@@ -1,0 +1,26 @@
+---
+title: Calendar
+description: "Select a date or range in a monthly calendar."
+---
+
+## Usage
+
+Pass an ISO date string as `defaultValue` for a single selection. `defaultMonth` sets the initial visible month. The full example also handles range selection and two-month views.
+
+```tsx
+import { Calendar } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Calendar defaultMonth="2026-06-01" defaultValue="2026-06-15" accessibilityLabel="Travel date" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="calendar" name="default" title="Default" />
+
+### Range
+
+<NativeSample component="calendar" name="range" title="Range" />

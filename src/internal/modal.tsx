@@ -151,13 +151,20 @@ export const PanelContentContext = context<PanelContentContextValue>({
 });
 
 const PANEL_CONTENT_BASE_CLASSES =
-  "relative flex flex-col bg-background text-foreground border-border p-6 gap-4";
+  "relative flex flex-col bg-background text-foreground border-border";
 
 const PANEL_SIDE_CLASSES: Record<PanelSide, string> = {
-  right: "border-l-2 w-80 max-w-full",
-  left: "border-r-2 w-80 max-w-full",
-  top: "border-b-2 w-full",
-  bottom: "border-t-2 w-full",
+  right: "border-l-2",
+  left: "border-r-2",
+  top: "border-b-2",
+  bottom: "border-t-2",
+};
+
+const DRAWER_CORNERS: Record<PanelSide, string> = {
+  right: "rounded-l-(--radius)",
+  left: "rounded-r-(--radius)",
+  top: "rounded-b-(--radius)",
+  bottom: "rounded-t-(--radius)",
 };
 
 // Keep the top-right close button above panel content while matching top-to-bottom Tab order.
@@ -167,12 +174,22 @@ const PANEL_CLOSE_BUTTON_Z_STYLE: ViewStyle = {
 
 /** Compute Neobrutalism edge-docked panel Tailwind classes for `SheetContent` / `DrawerContent`. */
 export function panelContentVariants(options: {
-  defaultSide: PanelSide;
+  variant: "sheet" | "drawer";
   side?: PanelSide;
+  narrow?: boolean;
   class?: string;
 }): string {
-  const side = options.side ?? options.defaultSide;
-  return cn(PANEL_CONTENT_BASE_CLASSES, PANEL_SIDE_CLASSES[side], options.class);
+  const drawer = options.variant === "drawer";
+  const side = options.side ?? (drawer ? "bottom" : "right");
+  const width = side === "top" || side === "bottom"
+    ? "w-full"
+    : cn("max-w-full", options.narrow ? "w-3/4" : "w-96");
+  return cn(
+    PANEL_CONTENT_BASE_CLASSES,
+    width,
+    drawer ? cn("gap-0", PANEL_SIDE_CLASSES[side], DRAWER_CORNERS[side]) : "gap-4 border-2",
+    options.class,
+  );
 }
 
 export interface ModalContentControllerOptions {
@@ -375,7 +392,7 @@ export function PanelClose(props: ButtonProps) {
 }
 
 export interface PanelContentProps extends Omit<BaseSheetProps, "side"> {
-  defaultSide: PanelSide;
+  variant: "sheet" | "drawer";
   defaultShowCloseButton: boolean;
   side?: PanelSide;
   showCloseButton?: boolean;
@@ -403,7 +420,7 @@ function sameDetent(left: SheetDetent, right: SheetDetent | null | undefined): b
 /** Shared edge-docked panel over `nsh/base` `Sheet` used by `SheetContent` and `DrawerContent`. */
 export function PanelContent(props: PanelContentProps) {
   const [own, rest] = split(props, [
-    "defaultSide",
+    "variant",
     "defaultShowCloseButton",
     "side",
     "detents",
@@ -426,7 +443,7 @@ export function PanelContent(props: PanelContentProps) {
     "children",
   ]);
   const ctx = SheetModalContext();
-  const side = (): PanelSide => own.side ?? own.defaultSide;
+  const side = (): PanelSide => own.side ?? (own.variant === "drawer" ? "bottom" : "right");
   const showCloseButton = () => own.showCloseButton ?? own.defaultShowCloseButton;
   const hasDetents = () => Boolean(own.detents && own.detents.length > 0);
   const restingDetent = signal(props.defaultDetent);
@@ -434,13 +451,15 @@ export function PanelContent(props: PanelContentProps) {
   const hiddenHeight = () => {
     const detents = own.detents;
     if (!detents?.length || keyboardFrame().height > 0) return 0;
-    const screen = windowSize().height;
-    const room = Math.max(0, screen - safeArea().top);
+    const measured = panelHeight();
+    const inset = safeArea().top;
+    const screen = measured !== undefined && detents.includes("large") ? measured + inset : windowSize().height;
+    const room = Math.max(0, screen - inset);
     const heights = detents.map((detent) => detentHeight(detent, screen, room));
     const selected = props.detent ?? restingDetent();
     const index = detents.findIndex(detent => sameDetent(detent, selected));
     const visible = index < 0 ? Math.min(...heights) : heights[index];
-    return Math.max(0, (panelHeight() ?? Math.max(...heights)) - visible);
+    return Math.max(0, (measured ?? Math.max(...heights)) - visible);
   };
 
   const controller = createModalContentController({
@@ -466,8 +485,9 @@ export function PanelContent(props: PanelContentProps) {
             own.backdropClass === null ? null : cn("bg-black/80", own.backdropClass)
           }
           popupClass={panelContentVariants({
-            defaultSide: own.defaultSide,
+            variant: own.variant,
             side: side(),
+            narrow: windowSize().width < 512,
             class: cn(own.class, own.popupClass),
           })}
           popupStyle={mergeStyleProps(own.style, own.popupStyle)}

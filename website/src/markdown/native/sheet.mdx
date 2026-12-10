@@ -1,0 +1,47 @@
+---
+title: Sheet
+description: "Present content from the edge of the window."
+---
+
+## Usage
+
+Set `side` on `SheetContent`. Use `SheetFooter` for actions that stay visible and `SheetClose` to dismiss the panel.
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetTitle,
+  SheetTrigger,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Sheet>
+      <SheetTrigger>Preferences</SheetTrigger>
+      <SheetContent side="right">
+        <SheetTitle>Preferences</SheetTitle>
+        <SheetDescription>Workspace display settings</SheetDescription>
+        <SheetFooter><SheetClose>Done</SheetClose></SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="sheet" name="default" title="Default" />
+
+### Side
+
+<NativeSample component="sheet" name="side" title="Side" />
+
+### No Close Button
+
+<NativeSample component="sheet" name="no-close-button" title="No Close Button" />

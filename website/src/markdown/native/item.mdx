@@ -1,0 +1,41 @@
+---
+title: Item
+description: "Present a title, description and optional actions in one row."
+---
+
+## Usage
+
+Put the text in `ItemContent`. Use `ItemMedia` for a leading visual and `ItemActions` for controls associated with the row.
+
+```tsx
+import { Item, ItemContent, ItemDescription, ItemTitle } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Item>
+      <ItemContent>
+        <ItemTitle>Design review</ItemTitle>
+        <ItemDescription>Tomorrow at 10 AM</ItemDescription>
+      </ItemContent>
+    </Item>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="item" name="default" title="Default" />
+
+### With Image
+
+<NativeSample component="item" name="with-image" title="With Image" />
+
+### As Link
+
+<NativeSample component="item" name="as-link" title="As Link" />
+
+### Group
+
+<NativeSample component="item" name="group" title="Group" />

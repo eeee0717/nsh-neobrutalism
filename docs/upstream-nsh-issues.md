@@ -237,7 +237,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / repro**: Use four equal 320px slides with no gaps. A single Next in the bare Carousel paints scroll offsets 0 and 320 only, across three trials each for controlled and uncontrolled configurations.
 - **Upstream location**: `nsh-platform-web/web/nsh.js:434–436,5843–5855` sets mandatory snapping and creates snap markers. `nsh.js:12008–12022,12053–12065` drives a 300ms animated scroll by assigning intermediate offsets. Instrumenting the DOM setter shows intermediate requests snapping directly to 0 or 320. Disabling only CSS snap for the diagnostic restores intermediate positions. Reduced motion uses the separate instant-scroll path.
 - **Proposed fix**: Coordinate programmatic animation with browser scroll snapping for its duration. Restore the original snapping policy on completion or interruption and retain user-gesture snapping, re-targeting and reduced-motion behavior.
-- **Local impact**: The wrapper delegates slide movement to `nsh/base` Carousel in both ownership modes. The audit changes only the isolated browser control to establish the cause. [Controlled and uncontrolled repro](v1.0-fidelity-evidence/b5/carousel/bare-web-repro.json) · [Raw samples](v1.0-fidelity-evidence/b5/carousel/bare-web-traces.json)
+- **Local workaround**: The documentation Web player temporarily disables CSS snap on tracks during the runtime's programmatic scroll animation, restoring it on completion or interruption. The Carousel component continues to use the primitive for movement, drag, keyboard and reduced motion. Standalone consumers using the packaged NSH runtime need the upstream fix. [Controlled and uncontrolled repro](v1.0-fidelity-evidence/b5/carousel/bare-web-repro.json) · [Raw samples](v1.0-fidelity-evidence/b5/carousel/bare-web-traces.json)
 
 ### 26. Multi-month Calendar puts every month caption in a shared header
 
@@ -246,7 +246,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / repro**: Use two months, a wrapping `bodyClass` and a container that fits one seven-day grid. Both months remain selectable. Their titles stay together in the navigation header across the top.
 - **Upstream location**: `nsh-base/src/calendar.rs` constructs the titles and arrows together in `calendar_view`; `month` constructs the weekday and date rows. `CalendarProps` exposes item, header and month styles.
 - **Proposed fix**: Offer a caption inside each month group, preserving the shared paging/selection model, keyboard navigation and custom item renderers.
-- **Local handling**: The wrapper wraps whole seven-column grids and keeps the native shared captions. [Month bounds and selection](v1.0-p0-evidence/after/web/calendar.json)
+- **Local handling**: The docs give two 252px grids, the 8px gutter and the calendar frame 540px in the desktop Range preview. The wrapper keeps the grids compact when stacked. Captions still occupy the native shared header. [Month bounds and selection](v1.0-p0-evidence/after/web/calendar.json)
 
 ### 27. Detented Sheet has no public measurement for a body viewport above its pinned footer
 
@@ -256,3 +256,31 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Upstream location**: `nsh-base/src/sheet.rs:18–29,349–372,685–699` resolves the detent heights, places content between grabber and footer and translates the footer.
 - **Proposed fix**: Expose the visible body height or a body slot with a scroll viewport constrained to the current detent, including while dragging.
 - **Local workaround**: `src/internal/modal.tsx` reserves the offscreen portion at the resting detent below a flexing body Scroll. Drawer uses the native footer slot for its persistent actions. [Sheet](v1.0-p0-evidence/after/web/sheet.json) · [Drawer](v1.0-p0-evidence/after/web/drawer.json)
+
+### 28. Native sheet has no non-modal presentation mode
+
+`nsh/base` 0.9.0 exposes `closeOnBackdropPress` and `closeOnEscape` on `SheetProps`. Neither option makes the surrounding controls interactive while a sheet is open. The NSH **Drawer → Non Modal** documentation example composes `DrawerTrigger` and `DrawerClose` with a right-aligned `Overlay`. On Web the anchored overlay goes to the page's viewport layer, leaving the rest of the document interactive. A native non-modal presentation option would let the example use `DrawerContent`.
+
+### 29. Context menu placement cannot be requested per trigger
+
+`ContextMenuProps` in NSH 0.9.0 exposes `onPosition`, `margin` and `offset`. The pointer and available space determine the side. The upstream **Context Menu → Sides** example explicitly requests top, right, bottom and left. The NSH example provides four positions to try and describes the automatic placement. An optional preferred placement with collision fallback would support the original example directly.
+
+### 30. macOS Sheet does not dismiss on the first Escape after programmatically focusing an Input
+
+In the **Sheet → Default** preview on NSH 0.9.0, calling `InputRef.focus()` from the Sheet's `onOpen` puts focus in the Name field. The first Escape press in the macOS test window leaves the Sheet open. The preview uses the primitive's initial focus handling so Escape can dismiss it immediately after opening.
+
+### 31. The Web player lifecycle is tied to the page
+
+The NSH Web player registers window input, environment and viewport listeners when it loads. `stop()` and `reset()` stop the app but leave those listeners installed for the next run in the same player. The documentation site reuses idle players across previews so client-side route changes can reuse these listeners and the WASM instance. A disposal method for the player would let the site release those resources when a preview unmounts permanently.
+
+### 32. Nested Sheets have no parent stack geometry
+
+Each nested `nsh/base` Sheet has a separate modal layer but they share the same edge and dimensions. Each also draws a backdrop. The **Drawer → Nested** preview keeps the native focus and dismissal of each sheet, dims the page once, and uses the stack depth to offset and scale the parent panels.
+
+### 33. Viewport Sheet detents are capped at the embedded player height
+
+On NSH Web, a player with `dialogs: "viewport"` can render a 1000px-tall modal layer from a 200px-tall player. `Sheet` resolves the heights in `Detents::new` against `window().height` of the player, so `{ height: 496 }` and `"large"` both resolve to 200px. The **Drawer → Snap Points** preview gives the player browser-viewport height and clips its ordinary content to the fitted preview. The modal itself uses the viewport layer and the native pinned footer.
+
+### 34. Progress value changes need a layout animation
+
+`nsh/base` Progress applies determinate `value` as the fill's layout width. A `transition-all` indicator class does not animate that layout change in the Web player. The wrapper requests `ViewRef.animateLayout()` on the track or fill when the determinate value changes. This keeps the native progress semantics, and reduced-motion mode uses the updated width immediately.

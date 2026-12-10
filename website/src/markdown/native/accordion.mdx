@@ -1,0 +1,47 @@
+---
+title: Accordion
+description: "Organize related sections into a keyboard-accessible set of disclosures."
+---
+
+## Usage
+
+Give each `AccordionItem` a unique `value`. Pass the initially open item in `defaultValue`. For several open sections, set `multiple` and bind `value` and `onValueChange` to an array of item values.
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Accordion defaultValue={["shipping"]}>
+      <AccordionItem value="shipping">
+        <AccordionTrigger>When will my order ship?</AccordionTrigger>
+        <AccordionContent>Orders ship within two working days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="accordion" name="default" title="Default" />
+
+### Basic
+
+The first section starts open. Opening another section closes it.
+
+<NativeSample component="accordion" name="basic" title="Basic" />
+
+### Multiple
+
+Several sections can stay open at once.
+
+<NativeSample component="accordion" name="multiple" title="Multiple" />
+
+### Disabled
+
+The disabled section ignores pointer and keyboard activation.
+
+<NativeSample component="accordion" name="disabled" title="Disabled" />

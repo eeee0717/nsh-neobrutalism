@@ -1,0 +1,59 @@
+---
+title: Alert
+description: "Place a status message in the current view."
+---
+
+## Usage
+
+Compose the heading and message inside `Alert`. Use `variant="destructive"` for errors and pass an icon through the `icon` prop when the message needs one.
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Alert variant="destructive">
+      <AlertTitle>Upload failed</AlertTitle>
+      <AlertDescription>Check your connection and try again.</AlertDescription>
+    </Alert>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="alert" name="default" title="Default" />
+
+### Destructive
+
+<NativeSample component="alert" name="destructive" title="Destructive" />
+
+### Only Icon and Description
+
+<NativeSample component="alert" name="icon-description" title="Only Icon and Description" />
+
+### Only Description
+
+<NativeSample component="alert" name="description-only" title="Only Description" />
+
+### Only Icon and Title
+
+<NativeSample component="alert" name="icon-title" title="Only Icon and Title" />
+
+### Long Description
+
+<NativeSample component="alert" name="long-description" title="Long Description" />
+
+### Long Title
+
+<NativeSample component="alert" name="long-title" title="Long Title" />
+
+### Long Title and Description
+
+<NativeSample component="alert" name="long-title-and-description" title="Long Title and Description" />
+
+### With Button
+
+<NativeSample component="alert" name="with-button" title="With Button" />

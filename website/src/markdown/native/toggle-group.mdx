@@ -1,0 +1,55 @@
+---
+title: Toggle Group
+description: "Select one or several related toggles."
+---
+
+## Usage
+
+Choose `type="single"` or `type="multiple"` on the group and give each item a distinct `value`. Use the group value to read the current selection.
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <ToggleGroup type="single" defaultValue="left" accessibilityLabel="Text alignment">
+      <ToggleGroupItem value="left">Left</ToggleGroupItem>
+      <ToggleGroupItem value="right">Right</ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="toggle-group" name="default" title="Default" />
+
+### Single
+
+<NativeSample component="toggle-group" name="single" title="Single" />
+
+### Outline
+
+<NativeSample component="toggle-group" name="outline" title="Outline" />
+
+### Size
+
+<NativeSample component="toggle-group" name="size" title="Size" />
+
+### Spacing
+
+<NativeSample component="toggle-group" name="spacing" title="Spacing" />
+
+### Vertical
+
+<NativeSample component="toggle-group" name="vertical" title="Vertical" />
+
+### Disabled
+
+<NativeSample component="toggle-group" name="disabled" title="Disabled" />
+
+### Custom
+
+<NativeSample component="toggle-group" name="custom" title="Custom" />

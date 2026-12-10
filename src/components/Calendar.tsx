@@ -10,6 +10,7 @@ import {
 import { Icon } from "nsh-icon";
 import { ChevronLeft, ChevronRight } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 export type { CalendarEntry, CalendarItemKind, CalendarValue, DateMatcher };
 
@@ -53,20 +54,23 @@ const SHORT_MONTH_NAMES = [
 const WEEKDAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
 
 const CALENDAR_CONTAINER_CLASSES =
-  "border-2 border-border rounded-(--radius) bg-primary p-3 text-primary-foreground shadow-[4px_4px_0_0_var(--border)]";
+  "border-2 border-border rounded-(--radius) bg-background p-3 text-foreground shadow-[4px_4px_0_0_var(--border)]";
 
-const CALENDAR_HEADER_CLASSES = "flex flex-row items-center justify-between gap-1 pb-2";
-const CALENDAR_SINGLE_BODY_CLASSES = "flex flex-col gap-1";
-const CALENDAR_MULTI_BODY_CLASSES = "flex flex-row flex-wrap gap-4";
-const CALENDAR_MONTH_CLASSES = "flex flex-col gap-1";
-const CALENDAR_ROW_CLASSES = "flex flex-row items-center justify-between gap-1";
-const MONTH_GRID_WIDTH = 7 * 32 + 6 * 4;
+const CALENDAR_HEADER_CLASSES = "flex flex-row items-center justify-between pb-3.5";
+const CALENDAR_SINGLE_BODY_CLASSES = "flex flex-col";
+const CALENDAR_MULTI_BODY_CLASSES = "flex flex-row flex-wrap items-start justify-center gap-2";
+const CALENDAR_MONTH_CLASSES = "flex flex-col gap-2";
+const CALENDAR_ROW_CLASSES = "flex flex-row items-center justify-center";
+const MONTH_GRID_WIDTH = 7 * 36;
 
 const CALENDAR_ITEM_CLASSES =
-  "group min-w-8 h-8 px-1.5 flex items-center justify-center rounded-(--radius) border-2 border-transparent text-sm font-medium text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 selected:bg-secondary selected:text-foreground selected:border-border selected:font-bold data-today:border-border data-outside:opacity-50 disabled:opacity-40 data-range-middle:bg-secondary/60 data-range-middle:text-foreground data-range-middle:border-transparent data-range-middle:font-medium data-range-start:bg-secondary data-range-start:text-foreground data-range-start:border-border data-range-start:font-bold data-range-end:bg-secondary data-range-end:text-foreground data-range-end:border-border data-range-end:font-bold data-range-preview-middle:bg-secondary/40 data-range-preview-middle:text-foreground data-range-preview-middle:border-transparent data-range-preview-start:bg-secondary/80 data-range-preview-start:text-foreground data-range-preview-end:bg-secondary/80 data-range-preview-end:text-foreground";
+  "group p-0 flex items-center justify-center rounded-(--radius) text-sm font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-outside:opacity-50 disabled:opacity-50";
 
-const ITEM_TEXT_CLASSES =
-  "text-sm font-medium text-primary-foreground group-selected:text-foreground group-selected:font-bold group-data-range-middle:text-foreground group-data-range-middle:font-medium group-data-range-start:text-foreground group-data-range-start:font-bold group-data-range-end:text-foreground group-data-range-end:font-bold group-data-range-preview-start:text-foreground group-data-range-preview-end:text-foreground group-data-range-preview-middle:text-foreground";
+const DAY_CLASSES =
+  "h-9 w-full items-center justify-center rounded-(--radius) border-2 border-border bg-secondary group-data-today:bg-transparent group-selected:bg-primary group-data-today:group-selected:bg-primary group-data-range-preview-middle:bg-primary/40 group-data-range-preview-start:bg-primary/60 group-data-range-preview-end:bg-primary/60";
+const NAV_CLASSES =
+  "size-7 items-center justify-center rounded-(--radius) border-2 border-border bg-secondary text-foreground";
+const ITEM_TEXT_CLASSES = "text-sm font-medium text-foreground";
 
 /**
  * Neobrutalist date & range calendar wrapping `nsh/base` `Calendar`.
@@ -85,6 +89,7 @@ export function Calendar(props: CalendarProps) {
     "headerClass",
     "bodyClass",
     "monthClass",
+    "monthStyle",
     "rowClass",
     "itemClass",
     "renderItem",
@@ -94,30 +99,28 @@ export function Calendar(props: CalendarProps) {
   const width = signal(0);
   const idealWidth = () => {
     const months = own.numberOfMonths ?? 1;
-    return months * MONTH_GRID_WIDTH + (months - 1) * 16 + 28;
+    return months * MONTH_GRID_WIDTH + (months - 1) * 8 + 28;
   };
-  const compact = () => isMultiMonth() && width() > 0 && width() < idealWidth();
+  const cellWidth = () => width() > 0 && width() < MONTH_GRID_WIDTH + 28
+    ? Math.max(1, Math.floor((width() - 28) / 7)) : 36;
+  const navigationWidth = () => isMultiMonth() ? 28 : Math.max(28, cellWidth() * 2 - 6);
 
   const defaultRenderItem = (entry: CalendarEntry): JSX.Element => {
     switch (entry.kind) {
       case "previous":
         return (
-          <View class="flex items-center justify-center text-primary-foreground">
-            {own.previousIcon !== undefined ? (
-              own.previousIcon
-            ) : (
-              <Icon icon={ChevronLeft} size={16} />
-            )}
+          <View class="items-start" style={{ width: navigationWidth() }}>
+            <View class={NAV_CLASSES}>
+              {own.previousIcon ?? <Icon icon={ChevronLeft} size={16} />}
+            </View>
           </View>
         );
       case "next":
         return (
-          <View class="flex items-center justify-center text-primary-foreground">
-            {own.nextIcon !== undefined ? (
-              own.nextIcon
-            ) : (
-              <Icon icon={ChevronRight} size={16} />
-            )}
+          <View class="items-end" style={{ width: navigationWidth() }}>
+            <View class={NAV_CLASSES}>
+              {own.nextIcon ?? <Icon icon={ChevronRight} size={16} />}
+            </View>
           </View>
         );
       case "monthToggle": {
@@ -132,9 +135,9 @@ export function Calendar(props: CalendarProps) {
         return <Text class={cn(ITEM_TEXT_CLASSES, "font-bold")}>{String(entry.year)}</Text>;
       case "weekday":
         return (
-          <Text class="text-xs font-bold text-primary-foreground opacity-80">
-            {WEEKDAY_NAMES[entry.value] ?? ""}
-          </Text>
+          <View class="items-center justify-center" style={{ width: cellWidth() }}>
+            <Text class="text-[13px] font-medium text-foreground">{WEEKDAY_NAMES[entry.value] ?? ""}</Text>
+          </View>
         );
       case "month":
         return (
@@ -143,8 +146,20 @@ export function Calendar(props: CalendarProps) {
           </Text>
         );
       case "year":
-      case "day":
-        return <Text class={ITEM_TEXT_CLASSES}>{String(entry.value)}</Text>;
+        return <Text class={cn(ITEM_TEXT_CLASSES, "px-2 py-1 group-selected:font-bold")}>{String(entry.value)}</Text>;
+      case "day": {
+        const date = new Date(`${entry.date}T12:00:00Z`);
+        const column = (date.getUTCDay() - (props.firstDayOfWeek ?? 0) + 7) % 7;
+        return (
+          <View class={cn(
+            DAY_CLASSES,
+            column > 0 && "group-data-range-middle:rounded-s-none group-data-range-middle:border-s-0 group-data-range-end:rounded-s-none group-data-range-end:border-s-0",
+            column < 6 && "group-data-range-middle:rounded-e-none group-data-range-middle:border-e-0 group-data-range-start:rounded-e-none group-data-range-start:border-e-0",
+          )} style={{ width: cellWidth() }}>
+            <Text class={ITEM_TEXT_CLASSES}>{String(entry.value)}</Text>
+          </View>
+        );
+      }
     }
   };
 
@@ -156,7 +171,7 @@ export function Calendar(props: CalendarProps) {
         width.set(event.bounds.size.width);
         own.onLayout?.(event);
       }}
-      class={cn(CALENDAR_CONTAINER_CLASSES, isMultiMonth() && `w-[${idealWidth()}px]`, "max-w-full", own.class)}
+      class={cn(CALENDAR_CONTAINER_CLASSES, isMultiMonth() ? `w-[${idealWidth()}px]` : "w-[280px]", "max-w-full", own.class)}
       headerClass={cn(CALENDAR_HEADER_CLASSES, isMultiMonth() && "flex-wrap", own.headerClass)}
       bodyClass={cn(
         isMultiMonth() ? CALENDAR_MULTI_BODY_CLASSES : CALENDAR_SINGLE_BODY_CLASSES,
@@ -164,11 +179,12 @@ export function Calendar(props: CalendarProps) {
       )}
       monthClass={cn(
         CALENDAR_MONTH_CLASSES,
-        isMultiMonth() && "basis-[248px] shrink min-w-0 max-w-full",
+        isMultiMonth() && "basis-[252px] shrink min-w-0 max-w-full",
         own.monthClass,
       )}
+      monthStyle={mergeStyleProps(isMultiMonth() ? { maxWidth: MONTH_GRID_WIDTH } : undefined, own.monthStyle)}
       rowClass={cn(CALENDAR_ROW_CLASSES, own.rowClass)}
-      itemClass={cn(CALENDAR_ITEM_CLASSES, compact() && "min-w-0 px-0", own.itemClass)}
+      itemClass={cn(CALENDAR_ITEM_CLASSES, own.itemClass)}
       renderItem={own.renderItem !== undefined ? own.renderItem : defaultRenderItem}
     />
   );

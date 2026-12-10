@@ -1,0 +1,33 @@
+---
+title: Pagination
+description: "Navigate a known number of pages."
+---
+
+## Usage
+
+Give `Pagination` a page count and bind the current page to a signal. Its change event reports the one-based page number to load.
+
+```tsx
+import { signal } from "nsh"
+import { Pagination } from "nsh-neobrutalism"
+
+export function Example() {
+  const page = signal(1)
+
+  return <Pagination page={page()} totalPages={12} onChange={({ page: next }) => page.set(next)} />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="pagination" name="default" title="Default" />
+
+### Simple
+
+<NativeSample component="pagination" name="simple" title="Simple" />
+
+### Icons Only
+
+<NativeSample component="pagination" name="icons-only" title="Icons Only" />

@@ -1,0 +1,49 @@
+---
+title: Button
+description: "Trigger an action with a labeled native button."
+---
+
+## Usage
+
+Set `label` and handle `onPress`. Signals read in the label update it after each press. Use `disabled` when the action is unavailable.
+
+```tsx
+import { signal } from "nsh"
+import { Button } from "nsh-neobrutalism"
+
+export function Example() {
+  const count = signal(0)
+
+  return <Button label={`Saved ${count()} times`} onPress={() => count.update(value => value + 1)} />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="button" name="default" title="Default" />
+
+### Size
+
+<NativeSample component="button" name="size" title="Size" />
+
+### Reverse
+
+<NativeSample component="button" name="reverse" title="Reverse" />
+
+### No Shadow
+
+<NativeSample component="button" name="no-shadow" title="No Shadow" />
+
+### Neutral
+
+<NativeSample component="button" name="neutral" title="Neutral" />
+
+### With Icon
+
+<NativeSample component="button" name="with-icon" title="With Icon" />
+
+### Icon
+
+<NativeSample component="button" name="icon" title="Icon" />

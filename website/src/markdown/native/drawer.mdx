@@ -1,0 +1,69 @@
+---
+title: Drawer
+description: "Open an edge-docked panel with selectable heights."
+---
+
+## Usage
+
+Set `detents` and `defaultDetent` on `DrawerContent`. Put actions in `DrawerFooter` to keep them reachable while the body scrolls.
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerTrigger,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Drawer>
+      <DrawerTrigger>Activity</DrawerTrigger>
+      <DrawerContent detents={["medium", "large"]} defaultDetent="medium">
+        <DrawerTitle>Recent activity</DrawerTitle>
+        <DrawerDescription>Two files changed today.</DrawerDescription>
+        <DrawerFooter><DrawerClose>Done</DrawerClose></DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="drawer" name="default" title="Default" />
+
+### With Scrollable Content
+
+<NativeSample component="drawer" name="scrollable-content" title="With Scrollable Content" />
+
+### Position
+
+<NativeSample component="drawer" name="position" title="Position" />
+
+### Swipe Handle
+
+<NativeSample component="drawer" name="swipe-handle" title="Swipe Handle" />
+
+### Nested
+
+<NativeSample component="drawer" name="nested" title="Nested" />
+
+### Non Modal
+
+This example uses an NSH overlay for a right-side panel. The document remains interactive while the drawer is open.
+
+<NativeSample component="drawer" name="non-modal" title="Non Modal" />
+
+### Snap Points
+
+<NativeSample component="drawer" name="snap-points" title="Snap Points" />
+
+### Responsive
+
+<NativeSample component="drawer" name="responsive" title="Responsive" />

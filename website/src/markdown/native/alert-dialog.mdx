@@ -1,0 +1,66 @@
+---
+title: Alert Dialog
+description: "Ask for confirmation before performing an action."
+---
+
+## Usage
+
+Place the trigger and content in the same `AlertDialog`. Give the dialog a title and describe the consequence. Handle the confirmed action on `AlertDialogAction` and use `AlertDialogCancel` for the dismissal path.
+
+```tsx
+import { signal } from "nsh"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  const archived = signal(false)
+
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger label="Archive draft" />
+      <AlertDialogContent>
+        <AlertDialogTitle>Archive this draft?</AlertDialogTitle>
+        <AlertDialogDescription>You can restore it from the archive.</AlertDialogDescription>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onPress={() => archived.set(true)}>Archive</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="alert-dialog" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="alert-dialog" name="basic" title="Basic" />
+
+### Small
+
+<NativeSample component="alert-dialog" name="small" title="Small" />
+
+### Media
+
+<NativeSample component="alert-dialog" name="media" title="Media" />
+
+### Small with Media
+
+<NativeSample component="alert-dialog" name="small-with-media" title="Small with Media" />
+
+### Destructive
+
+<NativeSample component="alert-dialog" name="destructive" title="Destructive" />

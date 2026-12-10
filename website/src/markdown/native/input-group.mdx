@@ -1,0 +1,39 @@
+---
+title: Input Group
+description: "Attach text or buttons to a single input surface."
+---
+
+## Usage
+
+Place `InputGroupInput` and `InputGroupAddon` in the same group. Use `align` to put the addon before or after the editable area.
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon align="inline-start"><InputGroupText>@</InputGroupText></InputGroupAddon>
+      <InputGroupInput accessibilityLabel="Username" placeholder="username" />
+    </InputGroup>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="input-group" name="default" title="Default" />
+
+### With Button
+
+<NativeSample component="input-group" name="with-button" title="With Button" />
+
+### Textarea
+
+<NativeSample component="input-group" name="textarea" title="Textarea" />
+
+### Block Start
+
+<NativeSample component="input-group" name="block-start" title="Block Start" />

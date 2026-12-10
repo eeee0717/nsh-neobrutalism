@@ -1,0 +1,16 @@
+---
+title: Marquee
+description: "Scroll a repeating sequence of text or views."
+---
+
+## Usage
+
+Pass an array of strings to `items` for a ticker. Set `gap` for spacing, or supply JSX children when each item needs its own appearance.
+
+```tsx
+import { Marquee } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Marquee items={["Design", "Build", "Review"]} gap={32} />
+}
+```

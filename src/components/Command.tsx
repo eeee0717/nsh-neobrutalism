@@ -11,6 +11,7 @@ import { Icon } from "nsh-icon";
 import { Check, Search } from "nsh-icon-lucide";
 import { cn } from "../cn";
 import { createModalState } from "../internal/modal";
+import { DISPLACEMENT_RESET_CLASSES } from "../internal/style";
 import { Dialog, DialogContent } from "./Dialog";
 import { Spinner } from "./Spinner";
 
@@ -46,6 +47,7 @@ export interface CommandDialogProps extends CommandProps {
   closeButtonAccessibilityLabel?: string;
   /** Optional testID for the close button when `showCloseButton` is `true`. */
   closeButtonTestID?: string;
+  closeButtonClass?: string;
   /** Accessible modal title linked to `DialogContent` `accessibilityLabel` (defaults to `"Command Palette"`). */
   title?: string;
   /** Accessible modal description linked to `DialogContent` `accessibilityDescription` (defaults to `"Search for a command to run..."`). */
@@ -193,6 +195,7 @@ export function CommandDialog(props: CommandDialogProps) {
     "closeIcon",
     "closeButtonAccessibilityLabel",
     "closeButtonTestID",
+    "closeButtonClass",
     "title",
     "description",
     "dialogTestID",
@@ -203,6 +206,10 @@ export function CommandDialog(props: CommandDialogProps) {
     "autoFocus",
     "accessibilityLabel",
     "searchBarClass",
+    "itemClass",
+    "groupClass",
+    "separatorClass",
+    "searchPrefix",
     "class",
     "onSelect",
     "onCancel",
@@ -234,12 +241,17 @@ export function CommandDialog(props: CommandDialogProps) {
         closeIcon={own.closeIcon}
         closeButtonAccessibilityLabel={own.closeButtonAccessibilityLabel}
         closeButtonTestID={own.closeButtonTestID}
+        closeButtonClass={cn(
+          "top-4 end-4 size-4 border-0 bg-transparent",
+          DISPLACEMENT_RESET_CLASSES,
+          own.closeButtonClass,
+        )}
         closeOnEscape={own.closeOnEscape ?? true}
         closeOnBackdropPress={own.closeOnBackdropPress ?? true}
         accessibilityLabel={own.title ?? "Command Palette"}
         accessibilityDescription={own.description ?? "Search for a command to run..."}
         onCancel={own.onDialogCancel}
-        class={cn("p-0 rounded-none overflow-hidden", own.dialogClass)}
+        class={cn("p-0 rounded-none border-0 overflow-hidden", own.dialogClass)}
       >
         <Command
           {...rest}
@@ -250,6 +262,10 @@ export function CommandDialog(props: CommandDialogProps) {
             own.showCloseButton ? "pe-12" : undefined,
             own.searchBarClass,
           )}
+          searchPrefix={own.searchPrefix ?? <Icon icon={Search} size={20} class="shrink-0 text-foreground" />}
+          itemClass={cn("py-3", own.itemClass)}
+          groupClass={cn("py-2", own.groupClass)}
+          separatorClass={cn("my-1", own.separatorClass)}
           class={cn("border-0 rounded-none shadow-none", own.class)}
           onSelect={(event) => {
             own.onSelect?.(event);

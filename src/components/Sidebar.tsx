@@ -653,7 +653,7 @@ export function SidebarGroup(props: SidebarGroupProps) {
   );
 }
 
-/** Uppercase section heading inside `SidebarGroup` (hidden when collapsed in `icon` mode). */
+/** Section heading inside `SidebarGroup` (hidden when collapsed in `icon` mode). */
 export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
   const [own, rest] = split(props, ["class", "children"]);
   const sidebarCtx = SidebarInstanceContext();
@@ -662,14 +662,14 @@ export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
     <View
       {...rest}
       class={cn(
-        "flex flex-row items-center h-8 px-2 text-xs font-bold tracking-wider uppercase text-foreground",
+        "flex flex-row items-center h-8 px-2 text-sm font-bold text-foreground",
         sidebarCtx.isIconCollapsed() && "hidden",
         own.class,
       )}
     >
       {wrapPrimitiveTextChildren(
         own.children,
-        "text-xs font-bold tracking-wider uppercase text-foreground",
+        "text-sm font-bold text-foreground",
       )}
     </View>
   );
@@ -905,7 +905,7 @@ export function SidebarMenuSub(props: SidebarMenuSubProps) {
       role={own.role ?? "list"}
       {...rest}
       class={cn(
-        "ms-3.5 ps-2.5 py-0.5 flex flex-col gap-1 border-s-2 border-border",
+        "mx-3.5 ps-2.5 py-0.5 flex flex-col gap-1 border-s-2 border-foreground/50",
         sidebarCtx.isIconCollapsed() && "hidden",
         own.class,
       )}
@@ -943,11 +943,11 @@ export function SidebarMenuSubButton(props: SidebarMenuSubButtonProps) {
       selected={own.isActive}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={cn(
-        "flex flex-row items-center justify-start gap-2 w-full overflow-hidden rounded-(--radius) border-2 px-2.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
-        size() === "sm" ? "h-7 text-xs" : "h-8 text-sm",
+        "flex flex-row items-center justify-start gap-2 w-full overflow-hidden h-7 rounded-(--radius) outline-2 px-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        size() === "sm" ? "text-xs" : "text-sm",
         own.isActive
-          ? "border-border bg-primary text-primary-foreground"
-          : "border-transparent bg-transparent text-foreground font-medium hover:border-border hover:bg-secondary",
+          ? "outline-border bg-primary text-primary-foreground"
+          : "outline-transparent bg-transparent text-foreground font-medium hover:bg-primary hover:text-primary-foreground hover:outline-border",
         own.class,
       )}
     >

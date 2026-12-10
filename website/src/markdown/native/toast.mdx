@@ -1,0 +1,42 @@
+---
+title: Toast
+description: "Show brief notifications without interrupting the current task."
+---
+
+## Usage
+
+Mount a `Toaster` with a toast manager and send events to that same manager. Dispose of a locally owned manager when its view unmounts. The full example covers actions, promises and placement.
+
+```tsx
+import { cleanup } from "nsh"
+import { Button, Toaster, createToastManager } from "nsh-neobrutalism"
+
+export function Example() {
+  const manager = createToastManager({ timeout: 4000 })
+  cleanup(() => manager.dispose())
+
+  return (
+    <Toaster manager={manager}>
+      <Button label="Save" onPress={() => manager.success({ title: "Changes saved" })} />
+    </Toaster>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="toast" name="default" title="Default" />
+
+### Types
+
+<NativeSample component="toast" name="types" title="Types" />
+
+### Action
+
+<NativeSample component="toast" name="action" title="Action" />
+
+### Promise
+
+<NativeSample component="toast" name="promise" title="Promise" />

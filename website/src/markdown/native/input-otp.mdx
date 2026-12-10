@@ -1,0 +1,50 @@
+---
+title: Input OTP
+description: "Collect a verification code in a fixed number of slots."
+---
+
+## Usage
+
+Set `length` to the required number of characters. Use `onComplete` for submission when all slots are filled and `onChange` when tracking partial input.
+
+```tsx
+import { InputOTP } from "nsh-neobrutalism"
+
+export function Example() {
+  return <InputOTP length={6} accessibilityLabel="Six-digit verification code" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="input-otp" name="default" title="Default" />
+
+### Pattern
+
+<NativeSample component="input-otp" name="pattern" title="Pattern" />
+
+### Separator
+
+<NativeSample component="input-otp" name="separator" title="Separator" />
+
+### Disabled
+
+<NativeSample component="input-otp" name="disabled" title="Disabled" />
+
+### Controlled
+
+<NativeSample component="input-otp" name="controlled" title="Controlled" />
+
+### Invalid
+
+<NativeSample component="input-otp" name="invalid" title="Invalid" />
+
+### Four Digits
+
+<NativeSample component="input-otp" name="four-digits" title="Four Digits" />
+
+### Alphanumeric
+
+<NativeSample component="input-otp" name="alphanumeric" title="Alphanumeric" />

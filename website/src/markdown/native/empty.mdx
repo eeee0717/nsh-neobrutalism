@@ -1,0 +1,33 @@
+---
+title: Empty
+description: "Explain an empty result and offer a next step."
+---
+
+## Usage
+
+Group the title and description in `EmptyHeader`. Add `EmptyContent` when the user can take an action to populate the view.
+
+```tsx
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>No saved searches</EmptyTitle>
+        <EmptyDescription>Save a search to see it here.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="empty" name="default" title="Default" />
+
+### With Input
+
+<NativeSample component="empty" name="with-input" title="With Input" />

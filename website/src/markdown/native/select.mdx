@@ -1,0 +1,40 @@
+---
+title: Select
+description: "Choose an option from a dropdown list."
+---
+
+## Usage
+
+Give each item a `value` and a display `title`. Set a placeholder for the empty state and read the selection from the `onChange` event.
+
+```tsx
+import { Select } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Select
+      accessibilityLabel="Priority"
+      placeholder="Choose a priority"
+      items={[{ value: "normal", title: "Normal" }, { value: "high", title: "High" }]}
+    />
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="select" name="default" title="Default" />
+
+### Large List
+
+<NativeSample component="select" name="large-list" title="Large List" />
+
+### Disabled
+
+<NativeSample component="select" name="disabled" title="Disabled" />
+
+### With Icon
+
+<NativeSample component="select" name="with-icon" title="With Icon" />

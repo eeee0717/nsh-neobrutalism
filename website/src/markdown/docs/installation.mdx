@@ -1,0 +1,54 @@
+---
+title: Installation
+description: Add the NSH package to your app, apply a palette and run it on macOS or Web.
+---
+
+Start in a Native Shell TSX app with an `nsh.json` manifest. The library declares NSH 0.8 or newer. Install the [Native Shell CLI](https://nsh.dev/docs/installation/) and Rust toolchain before building the native icon dependencies.
+
+## Add the package
+
+To use the exact components documented by this checkout, point your app at the local library. Adjust the path to the directory containing the library's `nsh.json`. The following command assumes your app and the checkout are sibling directories.
+
+```sh
+nsh add --path ../nsh-neobrutalism
+```
+
+To use a published version instead, install from GitHub. The CLI resolves a release and records it in the app's `nsh.lock`. The available components depend on that release.
+
+```sh
+nsh add github:eeee0717/nsh-neobrutalism
+```
+
+The package declares `nsh-icon` and `nsh-icon-lucide` as dependencies. Individual component imports use the same installed package.
+
+## Theme
+
+Call `applyPalette()` before `mount()` to initialize the default blue palette. Pass a palette name such as `"emerald"` to change it. The package also exports `applyTheme` from `nsh-neobrutalism/theme` for custom colors.
+
+## Your first component
+
+Place this in your app's `App.tsx`. Pressing the button updates the signal and its label.
+
+```tsx
+import { mount, signal } from "nsh"
+import { applyPalette, Button } from "nsh-neobrutalism"
+
+function App() {
+  const count = signal(0)
+  return <Button label={`Count: ${count()}`} onPress={() => count.update(value => value + 1)} />
+}
+
+applyPalette()
+mount(App)
+```
+
+## Run your app
+
+On macOS, run `nsh dev` in the app directory. To package the Web version, install the Rust Web target and run `nsh package --target web --run`. On macOS the icon build also uses Homebrew LLVM. From an app next to this checkout, the commands are:
+
+```sh
+rustup target add wasm32-unknown-unknown
+brew install llvm
+. ../nsh-neobrutalism/scripts/web-env.sh
+nsh package --target web --run
+```

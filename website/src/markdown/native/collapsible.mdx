@@ -1,0 +1,36 @@
+---
+title: Collapsible
+description: "Show or hide one region of content."
+---
+
+## Usage
+
+Place a trigger and content inside `Collapsible`. Set `defaultOpen` for the initial state or use `open` and `onOpenChange` to control the region from another part of the app.
+
+```tsx
+import { Text } from "nsh"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+      <CollapsibleContent><Text>Sync is enabled.</Text></CollapsibleContent>
+    </Collapsible>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="collapsible" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="collapsible" name="basic" title="Basic" />
+
+### Settings Panel
+
+<NativeSample component="collapsible" name="settings-panel" title="Settings Panel" />

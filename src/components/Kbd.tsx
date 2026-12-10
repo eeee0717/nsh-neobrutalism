@@ -16,7 +16,7 @@ const VARIANT_CLASSES: Record<KbdVariant, string> = {
   inverted: "bg-foreground text-background",
 };
 
-const TEXT_CLASSES = "font-mono text-xs font-bold leading-none";
+const TEXT_CLASSES = "font-sans text-xs font-bold leading-none";
 
 /** Accessible keyboard shortcut badge (`role="keyboardkey"`) with `default` and `inverted` variants. */
 export function Kbd(props: KbdProps) {
@@ -28,7 +28,7 @@ export function Kbd(props: KbdProps) {
       role="keyboardkey"
       {...rest}
       class={cn(
-        "flex flex-row items-center justify-center gap-1 h-6 min-w-6 px-1.5 rounded-(--radius) border-2 border-border",
+        "flex flex-row items-center justify-center gap-1 h-5 min-w-5 px-1 rounded-(--radius) border-2 border-border",
         VARIANT_CLASSES[variant],
         own.class,
       )}

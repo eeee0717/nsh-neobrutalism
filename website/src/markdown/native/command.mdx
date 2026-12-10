@@ -1,0 +1,46 @@
+---
+title: Command
+description: "Find and execute commands from a searchable list."
+---
+
+## Usage
+
+Give each item an `id` and `label`. Use `onSelect` to dispatch by ID. Use `CommandDialog` for a modal command palette with the same item model.
+
+```tsx
+import { Text, View, signal } from "nsh"
+import { Command } from "nsh-neobrutalism"
+
+export function Example() {
+  const selected = signal("none")
+
+  return (
+    <View>
+      <Command items={[{ id: "settings", label: "Workspace settings" }]} onSelect={({ id }) => selected.set(id)} />
+      <Text>{`Selected: ${selected()}`}</Text>
+    </View>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="command" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="command" name="basic" title="Basic" />
+
+### Shortcuts
+
+<NativeSample component="command" name="shortcuts" title="Shortcuts" />
+
+### Groups
+
+<NativeSample component="command" name="groups" title="Groups" />
+
+### Scrollable
+
+<NativeSample component="command" name="scrollable" title="Scrollable" />

@@ -1,0 +1,20 @@
+---
+title: Image Card
+description: "Frame an image with an accessible description and caption."
+---
+
+## Usage
+
+Supply an image URL through `src` or `imageUrl`. Use `alt` for the image description and `caption` for the visible label. The card constrains itself to its available width.
+
+```tsx
+import { ImageCard } from "nsh-neobrutalism"
+
+export function Example() {
+  const image = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120"><rect width="160" height="120" fill="#5294ff"/></svg>',
+  )
+
+  return <ImageCard src={image} alt="Blue square" caption="Blue swatch" />
+}
+```

@@ -1,0 +1,45 @@
+---
+title: Switch
+description: "Toggle a setting that has two states."
+---
+
+## Usage
+
+Bind `checked` to a boolean signal and update it from `onChange`. Use `defaultChecked` when the switch can manage its own state.
+
+```tsx
+import { signal } from "nsh"
+import { Switch } from "nsh-neobrutalism"
+
+export function Example() {
+  const enabled = signal(true)
+
+  return <Switch checked={enabled()} onChange={({ checked }) => enabled.set(checked)} accessibilityLabel="Email notifications" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="switch" name="default" title="Default" />
+
+### Description
+
+<NativeSample component="switch" name="description" title="Description" />
+
+### Choice Card
+
+<NativeSample component="switch" name="choice-card" title="Choice Card" />
+
+### Disabled
+
+<NativeSample component="switch" name="disabled" title="Disabled" />
+
+### Invalid
+
+<NativeSample component="switch" name="invalid" title="Invalid" />
+
+### Size
+
+<NativeSample component="switch" name="size" title="Size" />

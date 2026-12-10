@@ -68,12 +68,12 @@ export interface DrawerTitleProps extends TextProps {}
 export interface DrawerDescriptionProps extends TextProps {}
 
 const GRABBER_CONTAINER_CLASSES =
-  "mx-auto flex items-center justify-center rounded-(--radius) px-4 py-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "mx-auto flex items-center justify-center rounded-(--radius) px-4 pt-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /** Compute Neobrutalism `DrawerContent` panel Tailwind classes for a given edge side. */
 export function drawerContentVariants(options?: DrawerContentVariantsOptions): string {
   return panelContentVariants({
-    defaultSide: "bottom",
+    variant: "drawer",
     side: options?.side,
     class: options?.class,
   });
@@ -101,7 +101,7 @@ export function DrawerSwipeHandle(props: DrawerSwipeHandleProps) {
   return (
     <View
       {...rest}
-      class={cn("mx-auto h-2 w-24 rounded-full bg-border", own.class)}
+      class={cn("mx-auto h-2 w-[100px] rounded-full bg-border", own.class)}
     />
   );
 }
@@ -121,7 +121,7 @@ export function DrawerContent(props: DrawerContentProps) {
   return (
     <PanelContent
       {...rest}
-      defaultSide="bottom"
+      variant="drawer"
       defaultShowCloseButton={false}
       side={side()}
       closeOnSwipe={own.closeOnSwipe ?? true}
@@ -145,20 +145,24 @@ export function DrawerContent(props: DrawerContentProps) {
 
 /** Header section inside `DrawerContent`. */
 export function DrawerHeader(props: DrawerHeaderProps) {
-  return <PanelHeader {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelHeader {...rest} class={cn("p-4", own.class)} />;
 }
 
 /** Footer action bar inside `DrawerContent`. */
 export function DrawerFooter(props: DrawerFooterProps) {
-  return <PanelFooter {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelFooter {...rest} class={cn("flex-col flex-nowrap items-stretch p-4", own.class)} />;
 }
 
 /** Bold title heading inside `DrawerHeader`. */
 export function DrawerTitle(props: DrawerTitleProps) {
-  return <PanelTitle {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelTitle {...rest} class={cn("leading-none", own.class)} />;
 }
 
 /** Secondary description copy inside `DrawerHeader`. */
 export function DrawerDescription(props: DrawerDescriptionProps) {
-  return <PanelDescription {...props} />;
+  const [own, rest] = split(props, ["class"]);
+  return <PanelDescription {...rest} class={cn("leading-normal", own.class)} />;
 }
