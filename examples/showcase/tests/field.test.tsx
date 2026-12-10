@@ -110,17 +110,31 @@ test("Field renders 10-part composition, label targetRef focus, error alert & em
     label: "Security alerts toggle",
     description: "Receive instant warnings for unusual sign-ins.",
   });
+  expect(app.accessibility("id:field-auto-radio")).toMatchObject({
+    role: "radiogroup",
+    label: "Plan radio group",
+  });
+  expect(app.accessibility("id:field-auto-radio-free")).toMatchObject({
+    role: "radio",
+    description: "Public workspace profile.",
+  });
 
   await app.press("id:field-auto-invalid-btn");
   expect(app.shows("id:field-auto-error")).toBe(true);
   expect(app.accessibility("id:field-auto-input")).toMatchObject({
     description: "Handle is already taken.",
   });
+  expect(app.accessibility("id:field-auto-radio-free")).toMatchObject({
+    description: "Profile selection invalid.",
+  });
   await snap(app, "field", "auto-invalid");
   await app.press("id:field-auto-invalid-btn");
   expect(app.shows("id:field-auto-error")).toBe(false);
   expect(app.accessibility("id:field-auto-input")).toMatchObject({
     description: "Choose a unique handle.",
+  });
+  expect(app.accessibility("id:field-auto-radio-free")).toMatchObject({
+    description: "Public workspace profile.",
   });
 
   // Live palette switching
