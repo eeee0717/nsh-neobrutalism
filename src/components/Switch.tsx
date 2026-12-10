@@ -28,8 +28,8 @@ const TRACK_SIZE_CLASSES: Record<SwitchSize, string> = {
 const THUMB_BASE_CLASSES = "rounded-full border-2 border-border bg-secondary";
 
 const THUMB_SIZE_CLASSES: Record<SwitchSize, string> = {
-  default: "size-4 checked:translate-x-5",
-  sm: "size-3 checked:translate-x-4",
+  default: "size-4 checked:translate-x-5 rtl:checked:-translate-x-5",
+  sm: "size-3 checked:translate-x-4 rtl:checked:-translate-x-4",
 };
 
 // Scope transition strictly to `transform` so track background updates snap on palette switches.

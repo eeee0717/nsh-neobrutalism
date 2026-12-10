@@ -200,3 +200,11 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Symptom / Repro**: When `<Plot>` is rendered inside an ancestor with `style={{ direction: "rtl" }}` (such as Showcase's RTL mode or an RTL `<ChartContainer>`), `<PlotAxis placement="left" />` with default `labelPlacement="outside"` inherits `direction: "rtl"` and aligns its Y-axis tick labels (`0`, `100`, `200`, `300`) inward over the plot's gridlines and leftmost bars instead of outside to the left of the plot edge.
 - **Proposed upstream fix**: Keep `PlotAxis` `labelPlacement="outside"` positioned outside its edge regardless of inherited `direction` (or isolate Cartesian `Plot` / `PlotAxis` layout direction so `placement="left"` tick labels stay left of the left plot edge).
 - **Local workaround**: `ChartPlot` in `src/components/Chart.tsx` defaults `style={mergeStyleProps({ direction: "ltr" }, own.style)}` on `<Plot>` (so explicit `style={{ direction: "rtl" }}` on `ChartPlot` still overrides if requested), while `ChartContainer`, `ChartLegend`, and `ChartTooltipContent` continue to mirror natively under ancestor RTL.
+
+### 22. `nsh/base` `DataTable` keeps LTR column order and misaligns `headerContent` padding under `direction: "rtl"`
+
+- **Status**: Candidate
+- **Affected `nsh` version**: `0.9.0` (`nsh/base` `DataTable` on `nsh-platform-macos 0.9.0`)
+- **Symptom / Repro**: When `<DataTable>` is rendered inside an ancestor with `style={{ direction: "rtl" }}` (observed in `data-table/rtl.png` on macOS), column order remains LTR (`Name`, `Role`, `Plan`, `Score` from left to right) while `headerContent` inherits `direction: "rtl"` padding/alignment that causes header titles to drift toward the right edge of each cell and overlap column dividers.
+- **Proposed upstream fix**: Either support full RTL column mirroring in `nsh/base` `DataTable` with symmetric `headerContent` inline padding/alignment, or isolate `DataTable` header/cell directional layout consistently so `headerContent` never overlaps column dividers under ancestor `direction: "rtl"`.
+- **Local workaround**: `src/components/DataTable.tsx` preserves `nsh/base` `DataTable` defaults (without adding `headerContent: "px-2"` overrides that could alter LTR column-header alignment) while Showcase toolbar/pagination controls mirror natively under RTL.
