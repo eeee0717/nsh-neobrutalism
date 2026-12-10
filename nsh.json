@@ -38,6 +38,7 @@
     "nsh-neobrutalism/item": "src/components/Item.tsx",
     "nsh-neobrutalism/kbd": "src/components/Kbd.tsx",
     "nsh-neobrutalism/label": "src/components/Label.tsx",
+    "nsh-neobrutalism/marquee": "src/components/Marquee.tsx",
     "nsh-neobrutalism/pagination": "src/components/Pagination.tsx",
     "nsh-neobrutalism/popover": "src/components/Popover.tsx",
     "nsh-neobrutalism/progress": "src/components/Progress.tsx",

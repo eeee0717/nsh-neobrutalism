@@ -391,6 +391,11 @@ export {
 } from "./components/Label";
 
 export {
+  Marquee,
+  type MarqueeProps,
+} from "./components/Marquee";
+
+export {
   Pagination,
   PaginationContent,
   PaginationEllipsis,

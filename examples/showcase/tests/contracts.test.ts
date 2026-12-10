@@ -48,6 +48,7 @@ import * as itemSubpath from "nsh-neobrutalism/item";
 import { itemMediaVariants, itemVariants } from "nsh-neobrutalism/item";
 import * as kbdSubpath from "nsh-neobrutalism/kbd";
 import * as labelSubpath from "nsh-neobrutalism/label";
+import * as marqueeSubpath from "nsh-neobrutalism/marquee";
 import * as paginationSubpath from "nsh-neobrutalism/pagination";
 import * as popoverSubpath from "nsh-neobrutalism/popover";
 import * as progressSubpath from "nsh-neobrutalism/progress";
@@ -269,10 +270,13 @@ const V03_COMPONENT_IDS = [
   "toggle-group",
 ] as const;
 
+const V10_COMPONENT_IDS = ["marquee"] as const;
+
 const ALL_COMPONENT_IDS = [
   ...V01_COMPONENT_IDS,
   ...V02_COMPONENT_IDS,
   ...V03_COMPONENT_IDS,
+  ...V10_COMPONENT_IDS,
 ] as const;
 
 const COMPONENT_SUBPATH_MODULES: Record<
@@ -307,6 +311,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   item: itemSubpath,
   kbd: kbdSubpath,
   label: labelSubpath,
+  marquee: marqueeSubpath,
   pagination: paginationSubpath,
   popover: popoverSubpath,
   progress: progressSubpath,
@@ -369,7 +374,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 51 exports for all 48 registered components", () => {
+test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 52 exports for all 49 registered components", () => {
   expect(pkgManifest.version).toBe("0.3.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
@@ -383,7 +388,8 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBe(17);
-  expect(ALL_COMPONENT_IDS.length).toBe(48);
+  expect(V10_COMPONENT_IDS.length).toBe(1);
+  expect(ALL_COMPONENT_IDS.length).toBe(49);
 
   const expectedExports = [
     "nsh-neobrutalism",
@@ -393,7 +399,7 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
-  expect(actualExports.length).toBe(51);
+  expect(actualExports.length).toBe(52);
   expect(actualExports).toEqual(expectedExports);
   expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
@@ -442,24 +448,28 @@ test("root barrel matches every runtime export across all 48 component subpaths,
   }
 });
 
-test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17 v0.3) with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all 49 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 1 v1.0) with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
 
-  expect(DEMO_REGISTRY.length).toBe(48);
-  expect(new Set(ids).size).toBe(48);
+  expect(DEMO_REGISTRY.length).toBe(49);
+  expect(new Set(ids).size).toBe(49);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
   const v03Set = new Set<string>(V03_COMPONENT_IDS);
+  const v10Set = new Set<string>(V10_COMPONENT_IDS);
   let v01Count = 0;
   let v02Count = 0;
   let v03Count = 0;
+  let v10Count = 0;
   for (const entry of DEMO_REGISTRY) {
-    const expectedMilestone = v03Set.has(entry.id)
-      ? "v0.3"
-      : v02Set.has(entry.id)
-        ? "v0.2"
-        : "v0.1";
+    const expectedMilestone = v10Set.has(entry.id)
+      ? "v1.0"
+      : v03Set.has(entry.id)
+        ? "v0.3"
+        : v02Set.has(entry.id)
+          ? "v0.2"
+          : "v0.1";
     expect(entry.milestone).toBe(expectedMilestone);
     if (entry.milestone === "v0.1") {
       v01Count += 1;
@@ -467,6 +477,8 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
       v02Count += 1;
     } else if (entry.milestone === "v0.3") {
       v03Count += 1;
+    } else if (entry.milestone === "v1.0") {
+      v10Count += 1;
     }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
@@ -474,6 +486,7 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
   expect(v01Count).toBe(18);
   expect(v02Count).toBe(13);
   expect(v03Count).toBe(17);
+  expect(v10Count).toBe(1);
 });
 
 test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
