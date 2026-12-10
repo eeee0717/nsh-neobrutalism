@@ -10,6 +10,7 @@ import {
 } from "nsh";
 import { Plot, type ColorScale, type PlotProps } from "nsh/base/plot";
 import { cn } from "../cn";
+import { mergeStyleProps } from "../internal/style";
 
 const CHART_TOKEN_NAMES = [
   "chart-1",
@@ -376,6 +377,7 @@ export function ChartPlot<T = any>(props: ChartPlotProps<T>) {
     "dotClass",
     "tooltipOffset",
     "onHoverChange",
+    "style",
     "class",
     "children",
   ]);
@@ -424,6 +426,7 @@ export function ChartPlot<T = any>(props: ChartPlotProps<T>) {
         }
         tooltipOffset={own.tooltipOffset ?? 8}
         onHoverChange={handleHoverChange}
+        style={mergeStyleProps({ direction: "ltr" }, own.style)}
         class={cn(
           "w-full rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           own.class,
