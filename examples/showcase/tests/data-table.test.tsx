@@ -236,3 +236,53 @@ test("createDataTable() unit controller handles searchKeys, custom filterFn, ini
   ctrl.setPageSize(3);
   expect(ctrl.pageCount()).toBe(1);
 });
+
+test("createDataTable() preserves stable fallback row keys across pagination, filtering, and sorting when rows omit .id and getRowKey", () => {
+  const keylessRows = [
+    { title: "Row 0", group: "A", score: 30 },
+    { title: "Row 1", group: "B", score: 10 },
+    { title: "Row 2", group: "A", score: 40 },
+    { title: "Row 3", group: "B", score: 20 },
+    { title: "Row 4", group: "A", score: 50 },
+  ];
+
+  const ctrl = createDataTable({
+    data: keylessRows,
+    columns: [
+      { key: "title", title: "Title" },
+      { key: "group", title: "Group" },
+      { key: "score", title: "Score" },
+    ],
+    pageSize: 2,
+    selectableRows: true,
+  });
+
+  // Page 2 rows (source indices 2 and 3) must not collide with page 1 ("0", "1")
+  ctrl.setPage(2);
+  ctrl.toggleAllSelection("page");
+  expect(ctrl.selectedRowKeys()).toEqual(["2", "3"]);
+  expect(ctrl.selectedRows()).toEqual([keylessRows[2], keylessRows[3]]);
+  expect(ctrl.tableProps.getRowKey?.(keylessRows[2], 0)).toBe("2");
+  expect(ctrl.tableProps.getRowKey?.(keylessRows[3], 1)).toBe("3");
+
+  // Filtering and sorting must preserve source indices for selection and tableProps.getRowKey
+  ctrl.setSearch("A");
+  ctrl.setSort({ key: "score", direction: "descending" });
+  expect(ctrl.rows().map((r) => r.title)).toEqual(["Row 4", "Row 2"]);
+  expect(ctrl.tableProps.getRowKey?.(keylessRows[4], 0)).toBe("4");
+  expect(ctrl.tableProps.getRowKey?.(keylessRows[2], 1)).toBe("2");
+
+  // Selecting filtered/sorted page 1 selects Row 4 ("4") and keeps Row 2 ("2") and Row 3 ("3")
+  ctrl.toggleAllSelection("page");
+  expect(ctrl.selectedRowKeys()).toEqual(["2", "3", "4"]);
+  expect(ctrl.selectedRows()).toEqual([
+    keylessRows[2],
+    keylessRows[3],
+    keylessRows[4],
+  ]);
+
+  // Toggling page again deselects only Row 4 and Row 2, leaving Row 3 selected
+  ctrl.toggleAllSelection("page");
+  expect(ctrl.selectedRowKeys()).toEqual(["3"]);
+  expect(ctrl.selectedRows()).toEqual([keylessRows[3]]);
+});

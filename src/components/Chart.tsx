@@ -20,13 +20,23 @@ const CHART_TOKEN_NAMES = [
   "chart-5",
 ] as const;
 
+/** Optional field-mapping keys shared across chart tooltip and legend resolution. */
+export interface ChartFieldKeys<T = any> {
+  /** Property name on the row used for the header label. */
+  labelKey?: Extract<keyof T, string> | string;
+  /** Property name on the row (or fallback config key) identifying the series key. */
+  nameKey?: Extract<keyof T, string> | string;
+  /** Property name on the row identifying the numeric value (useful alongside `nameKey`). */
+  valueKey?: Extract<keyof T, string> | string;
+}
+
 /** Configuration for a single chart series in `ChartConfig`. */
 export interface ChartConfigItem {
   /** Human-readable display label for legend and tooltip entries. */
   label?: string;
   /** Explicit CSS color override; defaults to reactive `token("chart-1")`–`token("chart-5")`. */
   color?: string;
-  /** Optional custom icon element rendered in place of a color swatch in legend/tooltip. */
+  /** Optional Content Icon rendered in place of a color swatch in legend/tooltip. */
   icon?: JSX.Element;
 }
 
@@ -43,19 +53,15 @@ export interface ChartContainerProps extends ViewProps {
 
 export interface ChartPlotProps<T = any> extends PlotProps<T> {}
 
-export interface ChartTooltipContentProps<T = any> extends ViewProps {
+export interface ChartTooltipContentProps<T = any>
+  extends ViewProps,
+    ChartFieldKeys<T> {
   /** Optional `ChartConfig` override; defaults to the enclosing `ChartContainer` config. */
   config?: ChartConfig;
   /** Explicit data row override; bypasses context `hoveredIndex` lookup when provided. */
   row?: T | null;
   /** Explicit tooltip header label override. */
   label?: string;
-  /** Property name on the row used for the tooltip header label. */
-  labelKey?: Extract<keyof T, string> | string;
-  /** Property name on the row identifying the series key (e.g. for Pie charts). */
-  nameKey?: Extract<keyof T, string> | string;
-  /** Property name on the row identifying the value (useful alongside `nameKey`). */
-  valueKey?: Extract<keyof T, string> | string;
   /** Hides the header label row when `true`. */
   hideLabel?: boolean;
   /** Hides the color/icon series indicator when `true`. */
@@ -147,11 +153,7 @@ function resolveTooltipItems<T>(
   row: T,
   config: ChartConfig,
   activeIndex: number | null,
-  options: {
-    labelKey?: string;
-    nameKey?: string;
-    valueKey?: string;
-  },
+  options: ChartFieldKeys,
 ): { items: ResolvedTooltipItem[]; isCategoryRow: boolean; matchedNameKey?: string } {
   if (!isRecord(row)) {
     return { items: [], isCategoryRow: false };
@@ -254,11 +256,8 @@ function resolveTooltipItems<T>(
 function resolveRawTooltipLabel<T>(
   row: T,
   config: ChartConfig,
-  options: {
+  options: ChartFieldKeys & {
     label?: string;
-    labelKey?: string;
-    nameKey?: string;
-    valueKey?: string;
     isCategoryRow: boolean;
     matchedNameKey?: string;
   },
@@ -653,10 +652,21 @@ export function ChartLegendContent(props: ChartLegendContentProps) {
       {() => {
         const cfg = own.config ?? config();
         const keys = own.keys ?? Object.keys(cfg);
+        const nameKey = own.nameKey;
         return keys.map((key, index) => {
-          const item = cfg[key];
-          const label = item?.label ?? (own.nameKey ? own.nameKey : key);
-          const color = () => resolveSeriesColor(cfg, key, index);
+          const resolvedKey =
+            nameKey &&
+            !Object.prototype.hasOwnProperty.call(cfg, key) &&
+            Object.prototype.hasOwnProperty.call(cfg, nameKey)
+              ? nameKey
+              : key;
+          const item = cfg[resolvedKey];
+          const rawCustom =
+            nameKey && isRecord(item) ? item[nameKey] : undefined;
+          const customLabel =
+            typeof rawCustom === "string" ? rawCustom : undefined;
+          const label = customLabel ?? item?.label ?? resolvedKey;
+          const color = () => resolveSeriesColor(cfg, resolvedKey, index);
 
           return (
             <View

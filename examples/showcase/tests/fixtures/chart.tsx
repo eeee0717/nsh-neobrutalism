@@ -63,6 +63,11 @@ const SIX_SERIES_CONFIG: ChartConfig = {
   s6: { label: "S6" },
 };
 
+const LABELLESS_CONFIG: ChartConfig = {
+  alpha: {},
+  beta: {},
+};
+
 function ChartFixture() {
   const paletteLabel = signal("blue");
   const hoveredIndex = signal<number | null>(null);
@@ -199,10 +204,22 @@ function ChartFixture() {
           </ChartContainer>
         </View>
 
-        {/* 4. 6-series mod-5 cycling */}
+        {/* 4. 6-series mod-5 cycling & nameKey fallback */}
         <ChartContainer config={SIX_SERIES_CONFIG}>
           <ChartLegend>
             <ChartLegendContent testID="chart-six-legend" />
+          </ChartLegend>
+        </ChartContainer>
+
+        <ChartContainer config={LABELLESS_CONFIG}>
+          <ChartLegend>
+            <ChartLegendContent testID="chart-namekey-fallback-legend" nameKey="browser" />
+            <ChartLegendContent
+              testID="chart-namekey-override-legend"
+              config={{ firefox: { label: "Firefox" } }}
+              keys={["visitors"]}
+              nameKey="firefox"
+            />
           </ChartLegend>
         </ChartContainer>
 
