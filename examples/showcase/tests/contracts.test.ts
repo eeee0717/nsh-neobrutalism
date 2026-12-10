@@ -29,6 +29,8 @@ import * as commandSubpath from "nsh-neobrutalism/command";
 import * as contextMenuSubpath from "nsh-neobrutalism/context-menu";
 import * as dialogSubpath from "nsh-neobrutalism/dialog";
 import { dialogContentVariants } from "nsh-neobrutalism/dialog";
+import * as drawerSubpath from "nsh-neobrutalism/drawer";
+import { drawerContentVariants } from "nsh-neobrutalism/drawer";
 import * as dropdownMenuSubpath from "nsh-neobrutalism/dropdown-menu";
 import { menuItemVariants } from "nsh-neobrutalism/dropdown-menu";
 import * as emptySubpath from "nsh-neobrutalism/empty";
@@ -269,10 +271,13 @@ const V03_COMPONENT_IDS = [
   "toggle-group",
 ] as const;
 
+const V10_COMPONENT_IDS = ["drawer"] as const;
+
 const ALL_COMPONENT_IDS = [
   ...V01_COMPONENT_IDS,
   ...V02_COMPONENT_IDS,
   ...V03_COMPONENT_IDS,
+  ...V10_COMPONENT_IDS,
 ] as const;
 
 const COMPONENT_SUBPATH_MODULES: Record<
@@ -296,6 +301,7 @@ const COMPONENT_SUBPATH_MODULES: Record<
   command: commandSubpath,
   "context-menu": contextMenuSubpath,
   dialog: dialogSubpath,
+  drawer: drawerSubpath,
   "dropdown-menu": dropdownMenuSubpath,
   empty: emptySubpath,
   field: fieldSubpath,
@@ -369,7 +375,7 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 51 exports for all 48 registered components", () => {
+test("nsh.json declares version 0.3.0, official icon-only dependencies, and exact 52 exports for all 49 registered components", () => {
   expect(pkgManifest.version).toBe("0.3.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
@@ -383,7 +389,8 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   expect(V01_COMPONENT_IDS.length).toBe(18);
   expect(V02_COMPONENT_IDS.length).toBe(13);
   expect(V03_COMPONENT_IDS.length).toBe(17);
-  expect(ALL_COMPONENT_IDS.length).toBe(48);
+  expect(V10_COMPONENT_IDS.length).toBe(1);
+  expect(ALL_COMPONENT_IDS.length).toBe(49);
 
   const expectedExports = [
     "nsh-neobrutalism",
@@ -393,13 +400,13 @@ test("nsh.json declares version 0.3.0, official icon-only dependencies, and exac
   ].sort();
 
   const actualExports = Object.keys(pkgManifest.exports).sort();
-  expect(actualExports.length).toBe(51);
+  expect(actualExports.length).toBe(52);
   expect(actualExports).toEqual(expectedExports);
   expect("nsh-neobrutalism/utils" in pkgManifest.exports).toBe(false);
   expect("nsh-neobrutalism/theme/init" in pkgManifest.exports).toBe(false);
 });
 
-test("root barrel matches every runtime export across all 48 component subpaths, /theme, and /cn, and never re-exports icons", () => {
+test("root barrel matches every runtime export across all 49 component subpaths, /theme, and /cn, and never re-exports icons", () => {
   const barrel = rootBarrel as Record<string, unknown>;
   const subpathIds = Object.keys(COMPONENT_SUBPATH_MODULES).sort();
   expect(subpathIds).toEqual([...ALL_COMPONENT_IDS].sort());
@@ -424,8 +431,12 @@ test("root barrel matches every runtime export across all 48 component subpaths,
     }
   }
 
-  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 48 component subpaths
+  // Bidirectional parity: root barrel exports nothing outside /cn, /theme, and the 49 component subpaths
   expect(Object.keys(barrel).sort()).toEqual([...seenBarrelKeys].sort());
+
+  // Drawer uses NSH-native detents directly without a snapPoints alias (ADR-0003)
+  expect("snapPoints" in drawerSubpath).toBe(false);
+  expect("snapPoints" in barrel).toBe(false);
 
   // menuItemVariants belongs on /dropdown-menu and root barrel only (not /context-menu per Spec #22)
   expect("menuItemVariants" in contextMenuSubpath).toBe(false);
@@ -442,24 +453,28 @@ test("root barrel matches every runtime export across all 48 component subpaths,
   }
 });
 
-test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17 v0.3) with valid categories", () => {
+test("Showcase DEMO_REGISTRY registers all 49 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 1 v1.0) with valid categories", () => {
   const ids = DEMO_REGISTRY.map((entry) => entry.id);
 
-  expect(DEMO_REGISTRY.length).toBe(48);
-  expect(new Set(ids).size).toBe(48);
+  expect(DEMO_REGISTRY.length).toBe(49);
+  expect(new Set(ids).size).toBe(49);
   expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
 
   const v02Set = new Set<string>(V02_COMPONENT_IDS);
   const v03Set = new Set<string>(V03_COMPONENT_IDS);
+  const v10Set = new Set<string>(V10_COMPONENT_IDS);
   let v01Count = 0;
   let v02Count = 0;
   let v03Count = 0;
+  let v10Count = 0;
   for (const entry of DEMO_REGISTRY) {
-    const expectedMilestone = v03Set.has(entry.id)
-      ? "v0.3"
-      : v02Set.has(entry.id)
-        ? "v0.2"
-        : "v0.1";
+    const expectedMilestone = v10Set.has(entry.id)
+      ? "v1.0"
+      : v03Set.has(entry.id)
+        ? "v0.3"
+        : v02Set.has(entry.id)
+          ? "v0.2"
+          : "v0.1";
     expect(entry.milestone).toBe(expectedMilestone);
     if (entry.milestone === "v0.1") {
       v01Count += 1;
@@ -467,6 +482,8 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
       v02Count += 1;
     } else if (entry.milestone === "v0.3") {
       v03Count += 1;
+    } else if (entry.milestone === "v1.0") {
+      v10Count += 1;
     }
     expect(CATEGORIES).toContain(entry.category);
     expect(typeof entry.demo).toBe("function");
@@ -474,6 +491,7 @@ test("Showcase DEMO_REGISTRY registers all 48 components (18 v0.1 + 13 v0.2 + 17
   expect(v01Count).toBe(18);
   expect(v02Count).toBe(13);
   expect(v03Count).toBe(17);
+  expect(v10Count).toBe(1);
 });
 
 test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {
@@ -488,6 +506,7 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
     "buttonGroupVariants",
     "buttonVariants",
     "dialogContentVariants",
+    "drawerContentVariants",
     "emptyMediaVariants",
     "fieldVariants",
     "inputGroupAddonVariants",
@@ -528,6 +547,9 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
         ),
     ),
     dialogContentVariants(),
+    ...(["top", "bottom", "left", "right"] as const).map((side) =>
+      drawerContentVariants({ side }),
+    ),
     ...(["default", "icon"] as const).map((variant) =>
       emptyMediaVariants({ variant }),
     ),
@@ -766,6 +788,44 @@ test("sheetContentVariants defaults to right, maps all four edges with 2px inner
     expect(classes).not.toContain("bg-secondary-background");
     expect(classes).not.toContain("bg-overlay");
     expect(classes).not.toContain("#000000");
+  }
+});
+
+test("drawerContentVariants defaults to bottom, maps all four edges with 2px inner borders, uses zero-warning tokens, and appends class last", () => {
+  const def = drawerContentVariants();
+  for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+    expect(def).not.toContain(forbidden);
+  }
+  expect(def).toContain("bg-background");
+  expect(def).toContain("text-foreground");
+  expect(def).toContain("border-border");
+  expect(def).toContain("border-t-2");
+  expect(def).toContain("w-full");
+  expect(def).toContain("p-6");
+  expect(def).toContain("gap-4");
+
+  const top = drawerContentVariants({ side: "top", class: "p-8" });
+  expect(top).toContain("border-b-2");
+  expect(top).toContain("w-full");
+  expect(top.endsWith("p-8")).toBe(true);
+
+  const left = drawerContentVariants({ side: "left", class: "w-96" });
+  expect(left).toContain("border-r-2");
+  expect(left).toContain("w-80");
+  expect(left).toContain("max-w-full");
+  expect(left.endsWith("w-96")).toBe(true);
+
+  const right = drawerContentVariants({ side: "right", class: "gap-6" });
+  expect(right).toContain("border-l-2");
+  expect(right).toContain("w-80");
+  expect(right).toContain("max-w-full");
+  expect(right.endsWith("gap-6")).toBe(true);
+
+  for (const side of ["top", "bottom", "left", "right"] as const) {
+    const classes = drawerContentVariants({ side });
+    for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
+      expect(classes).not.toContain(forbidden);
+    }
   }
 });
 

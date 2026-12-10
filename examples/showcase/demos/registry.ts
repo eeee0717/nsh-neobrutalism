@@ -16,6 +16,7 @@ import { ComboboxDemo } from "./combobox";
 import { CommandDemo } from "./command";
 import { ContextMenuDemo } from "./context-menu";
 import { DialogDemo } from "./dialog";
+import { DrawerDemo } from "./drawer";
 import { DropdownMenuDemo } from "./dropdown-menu";
 import { EmptyDemo } from "./empty";
 import { FieldDemo } from "./field";
@@ -225,6 +226,14 @@ export const DEMO_REGISTRY: readonly DemoEntry[] = [
     milestone: "v0.2",
     description: "Centered modal dialog with bg-black/80 backdrop, focus trap, and close button.",
     demo: DialogDemo,
+  },
+  {
+    id: "drawer",
+    name: "Drawer",
+    category: "Overlays",
+    milestone: "v1.0",
+    description: "Bottom-first edge-docked drawer with DrawerSwipeHandle grabber, swipe-to-dismiss, and detents.",
+    demo: DrawerDemo,
   },
   {
     id: "dropdown-menu",
