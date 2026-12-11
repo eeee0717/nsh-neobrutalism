@@ -12,12 +12,11 @@ export interface AlertTitleProps extends TextProps {}
 export interface AlertDescriptionProps extends TextProps {}
 
 const BASE_CLASSES =
-  "w-full rounded-(--radius) border-2 border-border p-4 shadow-[4px_4px_0_0_var(--border)] flex flex-row items-start gap-3";
+  "w-full rounded-(--radius) border-2 border-border px-4 py-3 shadow-[4px_4px_0_0_var(--border)] flex flex-row items-start gap-3";
 
 const VARIANT_CLASSES: Record<AlertVariant, string> = {
-  default: "bg-primary text-primary-foreground",
-  // NSH default-theme.json defines `destructive` and `foreground` (not `destructive-foreground`).
-  destructive: "bg-destructive text-foreground",
+  default: "bg-background text-foreground",
+  destructive: "bg-black text-white",
 };
 
 /** Compute Neobrutalism alert Tailwind classes for a given variant. */
@@ -42,7 +41,7 @@ export function Alert(props: AlertProps) {
       {own.icon !== undefined && own.icon !== null && own.icon !== false ? (
         <View class="shrink-0 pt-0.5">{own.icon}</View>
       ) : null}
-      <View class="flex-1 flex flex-col gap-1">{own.children}</View>
+      <View class="flex-1 min-w-0 flex flex-col gap-0.5">{own.children}</View>
     </View>
   );
 }
@@ -54,7 +53,7 @@ export function AlertTitle(props: AlertTitleProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-bold leading-snug tracking-tight", own.class)}
+      class={cn("line-clamp-1 text-sm font-bold leading-[20px] tracking-tight", own.class)}
     >
       {own.children}
     </Text>
@@ -68,7 +67,7 @@ export function AlertDescription(props: AlertDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-medium leading-relaxed", own.class)}
+      class={cn("text-sm font-medium leading-[20px]", own.class)}
     >
       {own.children}
     </Text>

@@ -60,9 +60,9 @@ test("Avatar renders sm/default/lg sizes, initials and custom fallbacks, AvatarB
   expect(badgeSm).not.toBeNull();
   expect(badgeDef).not.toBeNull();
   expect(badgeLg).not.toBeNull();
-  expect(badgeSm!.width).toBe(10);
-  expect(badgeDef!.width).toBe(12);
-  expect(badgeLg!.width).toBe(14);
+  expect(badgeSm!.width).toBe(12);
+  expect(badgeDef!.width).toBe(16);
+  expect(badgeLg!.width).toBe(20);
   expect(badgeSm!.clipped).toBe(false);
   expect(badgeDef!.clipped).toBe(false);
   expect(badgeLg!.clipped).toBe(false);

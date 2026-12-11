@@ -16,19 +16,19 @@ import {
 export default function Example() {
   return (
     <Breadcrumb>
-      <BreadcrumbList>
+      <BreadcrumbList class="min-[480px]:gap-2.5">
         <BreadcrumbItem>
           <BreadcrumbLink href="https://www.neobrutalism.dev">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <Icon icon={Dot} size={16} />
+          <Icon icon={Dot} size={14} />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <DropdownMenu
             trigger={
-              <Button variant="neutral">
+              <Button variant="noShadow" class="h-5 gap-1 border-0 bg-transparent p-0 text-foreground">
                 Components
-                <Icon icon={ChevronDown} size={16} />
+                <Icon icon={ChevronDown} size={14} />
               </Button>
             }
           >
@@ -40,7 +40,7 @@ export default function Example() {
           </DropdownMenu>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <Icon icon={Dot} size={16} />
+          <Icon icon={Dot} size={14} />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <BreadcrumbPage>Breadcrumb</BreadcrumbPage>

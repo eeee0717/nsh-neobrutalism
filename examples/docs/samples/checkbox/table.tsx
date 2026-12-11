@@ -60,34 +60,36 @@ export default function Example() {
   };
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead class="w-8">
-            <Checkbox checked={selectAll()} onChange={({ checked }) => handleSelectAll(checked)} />
-          </TableHead>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Role</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {tableData.map((row) => (
+      <Table class="min-w-[504px]" containerTestID="checkbox-table-scroll">
+        <TableHeader>
           <TableRow>
-            <TableCell>
-              <Checkbox
-                checked={selectedRows().has(row.id)}
-                onChange={({ checked }) =>
-                  ((checked) => handleSelectRow(row.id, checked === true))(checked)
-                }
-              />
-            </TableCell>
-            <TableCell class="font-bold">{row.name}</TableCell>
-            <TableCell>{row.email}</TableCell>
-            <TableCell>{row.role}</TableCell>
+            <TableHead class="h-12 w-[33px] flex-none pe-0">
+              <Checkbox accessibilityLabel="Select all rows" checked={selectAll()} onChange={({ checked }) => handleSelectAll(checked)} />
+            </TableHead>
+            <TableHead class="w-[144px] flex-none">Name</TableHead>
+            <TableHead class="min-w-[245px]">Email</TableHead>
+            <TableHead class="w-[78px] flex-none">Role</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {tableData.map((row) => (
+            <TableRow
+              accessibilityState={{ selected: selectedRows().has(row.id) }}
+              class={selectedRows().has(row.id) ? "bg-primary" : undefined}
+            >
+              <TableCell class="w-[33px] flex-none py-4 pe-0">
+                <Checkbox
+                  accessibilityLabel={`Select ${row.email}`}
+                  checked={selectedRows().has(row.id)}
+                  onChange={({ checked }) => handleSelectRow(row.id, checked)}
+                />
+              </TableCell>
+              <TableCell class="w-[144px] flex-none py-4 font-bold">{row.name}</TableCell>
+              <TableCell class="min-w-[245px] py-4">{row.email}</TableCell>
+              <TableCell class="w-[78px] flex-none py-4">{row.role}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
   );
 }

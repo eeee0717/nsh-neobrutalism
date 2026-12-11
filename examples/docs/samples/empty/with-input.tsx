@@ -1,4 +1,5 @@
-import { Text, View } from "nsh";
+import { Text, View, windowSize } from "nsh";
+import { Link } from "nsh/base";
 import {
   Button,
   Empty,
@@ -11,7 +12,7 @@ import {
 
 export default function Example() {
   return (
-    <Empty class="max-w-md">
+    <Empty class={windowSize().width >= 480 ? "max-w-md p-12" : "max-w-md"}>
       <EmptyHeader>
         <EmptyTitle>404 - Not Found</EmptyTitle>
         <EmptyDescription>
@@ -21,14 +22,16 @@ export default function Example() {
       </EmptyHeader>
       <EmptyContent>
         <View class="flex-row flex w-full items-center gap-2">
-          <Input placeholder="Try searching for pages..." />
-          <Button variant="noShadow" size="sm">
+          <Input class="w-auto min-w-0 flex-1" placeholder="Try searching for pages..." />
+          <Button class="shrink-0" variant="noShadow" size="sm">
             Search
           </Button>
         </View>
         <EmptyDescription>
-          Need help?
-          <Text>Contact support</Text>
+          Need help?{" "}
+          <Link href="#" openWith="app">
+            <Text class="text-sm underline underline-offset-4">Contact support</Text>
+          </Link>
         </EmptyDescription>
       </EmptyContent>
     </Empty>

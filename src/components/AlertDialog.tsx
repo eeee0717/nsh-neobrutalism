@@ -3,6 +3,7 @@ import {
   split,
   Text,
   View,
+  windowSize,
   type JSX,
   type TextProps,
   type ViewProps,
@@ -12,9 +13,11 @@ import { cn } from "../cn";
 import {
   createModalState,
   DEFAULT_MODAL_CONTEXT_VALUE,
+  useCenteredModalScale,
   useModalTextRegistration,
   type ModalContextValue,
 } from "../internal/modal";
+import { mergeStyleProps } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 
 export type AlertDialogSize = "default" | "sm";
@@ -113,7 +116,7 @@ export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
 
 /**
  * Centered Neobrutalist confirmation modal over `nsh/base` `Dialog` exposing `role="alertdialog"`.
- * Blocks `Escape`, backdrop press, and swipe dismissal by default while still firing `onCancel`.
+ * Escape dismisses by default. Backdrop press and swipe require explicit opt-in.
  */
 export function AlertDialogContent(props: AlertDialogContentProps) {
   const [own, rest] = split(props, [
@@ -129,10 +132,13 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
     "accessibilityDescription",
     "onOpenChange",
     "class",
+    "style",
     "children",
   ]);
   const ctx = AlertDialogContext();
   const size = (): AlertDialogSize => own.size ?? "default";
+  const needsWidthLimit = () => windowSize().width < (size() === "sm" ? 416 : 544);
+  const scale = useCenteredModalScale(ctx.open, () => own.animation === undefined);
 
   return (
     <BaseDialog
@@ -140,7 +146,7 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
       open={ctx.open()}
       role={own.role ?? "alertdialog"}
       animation={own.animation ?? "fade"}
-      closeOnEscape={own.closeOnEscape ?? false}
+      closeOnEscape={own.closeOnEscape ?? true}
       closeOnBackdropPress={own.closeOnBackdropPress ?? false}
       closeOnSwipe={own.closeOnSwipe ?? false}
       autoFocus={own.autoFocus ?? true}
@@ -152,6 +158,13 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
         own.onOpenChange?.(event);
       }}
       class={alertDialogContentVariants({ size: size(), class: own.class })}
+      style={mergeStyleProps(
+        {
+          ...(needsWidthLimit() ? { maxWidth: Math.max(0, windowSize().width - 32) } : {}),
+          ...(own.animation === undefined ? { transform: [{ scale }] } : {}),
+        },
+        own.style,
+      )}
     >
       <AlertDialogSizeContext.Provider value={size}>
         {own.children}
@@ -183,7 +196,7 @@ export function AlertDialogMedia(props: AlertDialogMediaProps) {
     <View
       {...rest}
       class={cn(
-        "flex shrink-0 size-12 rounded-(--radius) border-2 border-border bg-primary text-primary-foreground items-center justify-center mb-1",
+        "flex shrink-0 size-10 rounded-(--radius) border-2 border-border bg-secondary text-foreground items-center justify-center mb-1",
         own.class,
       )}
     >
@@ -249,8 +262,10 @@ export function AlertDialogFooter(props: AlertDialogFooterProps) {
     <View
       {...rest}
       class={cn(
-        "flex flex-row flex-wrap items-center gap-3 pt-2",
-        size() === "sm" ? "justify-center" : "justify-end",
+        "flex gap-2",
+        size() === "sm" ? "flex-row items-stretch"
+          : windowSize().width < 640 ? "flex-col-reverse items-stretch"
+          : "flex-row flex-wrap items-center justify-end",
         own.class,
       )}
     >
@@ -261,13 +276,15 @@ export function AlertDialogFooter(props: AlertDialogFooterProps) {
 
 /** Primary confirmation button over Neobrutalism `Button` (`variant="default"`, closes on press by default). */
 export function AlertDialogAction(props: AlertDialogActionProps) {
-  const [own, rest] = split(props, ["variant", "closeOnPress", "disabled", "onPress"]);
+  const [own, rest] = split(props, ["variant", "closeOnPress", "disabled", "onPress", "class"]);
   const ctx = AlertDialogContext();
+  const size = AlertDialogSizeContext();
 
   return (
     <Button
       {...rest}
       variant={own.variant ?? "default"}
+      class={cn(size() === "sm" && "flex-1 min-w-0", own.class)}
       disabled={own.disabled}
       onPress={() => {
         if (own.disabled) {
@@ -284,13 +301,15 @@ export function AlertDialogAction(props: AlertDialogActionProps) {
 
 /** Secondary cancel button over Neobrutalism `Button` (`variant="neutral"`, closes dialog on press). */
 export function AlertDialogCancel(props: AlertDialogCancelProps) {
-  const [own, rest] = split(props, ["variant", "disabled", "onPress"]);
+  const [own, rest] = split(props, ["variant", "disabled", "onPress", "class"]);
   const ctx = AlertDialogContext();
+  const size = AlertDialogSizeContext();
 
   return (
     <Button
       {...rest}
       variant={own.variant ?? "neutral"}
+      class={cn(size() === "sm" && "flex-1 min-w-0", own.class)}
       disabled={own.disabled}
       onPress={() => {
         if (own.disabled) {

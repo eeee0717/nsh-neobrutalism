@@ -8,7 +8,7 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
     height: 640,
   });
 
-  expect(app.shows("id:popover-content")).toBe(false);
+  await app.waitFor("id:popover-content", { state: "gone" });
   expect(app.accessibility("id:popover-content")).toBeNull();
   expect(app.accessibility("id:popover-trigger")).toMatchObject({
     role: "button",
@@ -52,7 +52,7 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
 
   // Dismiss via Escape
   await app.keyboard.press("Escape");
-  expect(app.shows("id:popover-content")).toBe(false);
+  await app.waitFor("id:popover-content", { state: "gone" });
   expect(app.accessibility("id:popover-content")).toBeNull();
   expect(app.accessibility("id:popover-trigger")).toMatchObject({
     role: "button",
@@ -65,13 +65,13 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
   await app.press("id:popover-trigger");
   expect(app.shows("id:popover-content")).toBe(true);
   await app.press("id:popover-trigger");
-  expect(app.shows("id:popover-content")).toBe(false);
+  await app.waitFor("id:popover-content", { state: "gone" });
 
   // Re-open and dismiss via outside press
   await app.press("id:popover-trigger");
   expect(app.shows("id:popover-content")).toBe(true);
   await app.press("id:popover-outside-area");
-  expect(app.shows("id:popover-content")).toBe(false);
+  await app.waitFor("id:popover-content", { state: "gone" });
   expect(app.texts()).toContain("Cancels: 2");
 });
 
@@ -83,7 +83,7 @@ test("Popover supports controlled open state, placement/align/offset, explicit a
   });
 
   // Controlled open via external button
-  expect(app.shows("id:popover-controlled-content")).toBe(false);
+  await app.waitFor("id:popover-controlled-content", { state: "gone" });
   expect(app.accessibility("id:popover-controlled-trigger")).toMatchObject({
     role: "button",
     disabled: false,
@@ -114,7 +114,7 @@ test("Popover supports controlled open state, placement/align/offset, explicit a
 
   // Close from inside controlled popup
   await app.press("id:popover-controlled-close");
-  expect(app.shows("id:popover-controlled-content")).toBe(false);
+  await app.waitFor("id:popover-controlled-content", { state: "gone" });
   expect(app.texts()).toContain("Controlled: closed");
 
   // Explicit anchor override positions popup relative to external anchor rather than trigger
@@ -134,7 +134,7 @@ test("Popover supports controlled open state, placement/align/offset, explicit a
     Math.abs(contentCenterX - triggerCenterX),
   );
   await app.keyboard.press("Escape");
-  expect(app.shows("id:popover-anchored-content")).toBe(false);
+  await app.waitFor("id:popover-anchored-content", { state: "gone" });
 
   // Live palette switch updates open popover cleanly
   await app.press("id:popover-palette-emerald");

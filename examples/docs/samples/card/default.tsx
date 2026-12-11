@@ -1,4 +1,5 @@
-import { Text, View } from "nsh";
+import { Text, View, type InputRef } from "nsh";
+import { Link } from "nsh/base";
 import {
   Button,
   Card,
@@ -12,6 +13,9 @@ import {
 } from "nsh-neobrutalism";
 
 export default function Example() {
+  let email: InputRef | undefined;
+  let password: InputRef | undefined;
+
   return (
     <Card class="w-full max-w-sm">
       <CardHeader>
@@ -19,21 +23,24 @@ export default function Example() {
         <CardDescription>Enter your email below to login to your account</CardDescription>
       </CardHeader>
       <CardContent>
-        <View>
-          <View class="flex flex-col gap-6">
-            <View class="gap-2">
-              <Label>Email</Label>
-              <Input keyboardType="email-address" placeholder="m@example.com" />
+        <View class="gap-6">
+          <View class="gap-2">
+            <Label targetRef={() => email}>Email</Label>
+            <Input
+              ref={(node) => { email = node; }}
+              accessibilityLabel="Email"
+              keyboardType="email-address"
+              placeholder="m@example.com"
+            />
+          </View>
+          <View class="gap-2">
+            <View class="flex-row items-center justify-between gap-2">
+              <Label targetRef={() => password}>Password</Label>
+              <Link href="#" openWith="app" class="group min-w-0 shrink">
+                <Text class="text-right text-sm underline-offset-4 group-hover:underline">Forgot your password?</Text>
+              </Link>
             </View>
-            <View class="gap-2">
-              <View class="flex-row flex items-center">
-                <Label>Password</Label>
-                <Text class="ml-auto inline-block text-sm underline-offset-4 hover:underline">
-                  Forgot your password?
-                </Text>
-              </View>
-              <Input masked />
-            </View>
+            <Input ref={(node) => { password = node; }} accessibilityLabel="Password" masked />
           </View>
         </View>
       </CardContent>
@@ -42,10 +49,12 @@ export default function Example() {
         <Button variant="neutral" class="w-full">
           Login with Google
         </Button>
-        <View class="mt-4 text-center text-sm">
-          <Text>Don&apos;t have an account?</Text>
-          <Text class="underline underline-offset-4">Sign up</Text>
-        </View>
+        <Text class="mt-4 text-center text-sm">
+          Don&apos;t have an account?{" "}
+          <Link href="#" openWith="app">
+            <Text class="text-sm underline underline-offset-4">Sign up</Text>
+          </Link>
+        </Text>
       </CardFooter>
     </Card>
   );

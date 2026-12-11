@@ -1,7 +1,7 @@
 import { split, Text } from "nsh";
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from "nsh/base";
 import { cn } from "../cn";
-import { ButtonGroupContext } from "../internal/button-group";
+import { ButtonGroupContext, joinedButtonClasses } from "../internal/button-group";
 import { DISPLACEMENT_RESET_CLASSES, mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type ButtonVariant = "default" | "noShadow" | "neutral" | "reverse";
@@ -26,12 +26,12 @@ const BASE_CLASSES =
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   default:
-    "text-primary-foreground bg-primary border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+    "text-primary-foreground bg-primary border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none",
   noShadow: "text-primary-foreground bg-primary border-2 border-border",
   neutral:
-    "bg-secondary text-foreground border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+    "bg-secondary text-foreground border-2 border-border shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none",
   reverse:
-    "text-primary-foreground bg-primary border-2 border-border hover:-translate-x-[4px] hover:-translate-y-[4px] hover:shadow-[4px_4px_0_0_var(--border)] active:-translate-x-[4px] active:-translate-y-[4px] active:shadow-[4px_4px_0_0_var(--border)]",
+    "text-primary-foreground bg-primary border-2 border-border hover:-translate-x-[4px] hover:-translate-y-[4px] hover:shadow-[4px_4px_0_0_var(--border)]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -72,7 +72,7 @@ export function Button(props: ButtonProps) {
         }),
         groupCtx.inGroup() &&
           cn(
-            "border-0 rounded-none hover:opacity-90 active:opacity-80",
+            joinedButtonClasses(groupCtx.orientation()),
             DISPLACEMENT_RESET_CLASSES,
           ),
         own.class,

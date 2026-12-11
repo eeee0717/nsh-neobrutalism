@@ -1,4 +1,3 @@
-import { Text } from "nsh";
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -15,7 +14,7 @@ import {
 export default function Example() {
   return (
     <Breadcrumb>
-      <BreadcrumbList>
+      <BreadcrumbList class="min-[480px]:gap-2.5">
         <BreadcrumbItem>
           <BreadcrumbLink href="https://www.neobrutalism.dev">Home</BreadcrumbLink>
         </BreadcrumbItem>
@@ -23,9 +22,8 @@ export default function Example() {
         <BreadcrumbItem>
           <DropdownMenu
             trigger={
-              <Button variant="neutral">
+              <Button variant="noShadow" accessibilityLabel="Toggle menu" class="size-4 border-0 bg-transparent p-0 text-foreground">
                 <BreadcrumbEllipsis class="size-4" />
-                <Text>Toggle menu</Text>
               </Button>
             }
           >

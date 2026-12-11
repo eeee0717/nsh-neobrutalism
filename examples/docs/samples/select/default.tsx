@@ -8,5 +8,5 @@ const options = [
   { value: "pineapple", title: "Pineapple" },
 ];
 export default function Example() {
-  return <Select class="w-48" items={options} placeholder="Select a fruit" />;
+  return <Select class="w-[180px]" items={options.map(option => ({ ...option, group: "Fruits" }))} accessibilityLabel="Fruit" placeholder="Select a fruit" />;
 }

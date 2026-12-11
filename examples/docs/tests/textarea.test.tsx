@@ -55,6 +55,14 @@ test("Textarea supports multiline newlines, minHeight, onContentSizeChange, read
 
   await snap(app, "textarea", "focus-visible");
 
+  const editorHeight = app.layout("id:ta-controlled")!.height;
+  const overflowText = Array.from({ length: 12 }, (_, index) => `Line ${index + 1}`).join("\n");
+  await app.clear("id:ta-controlled");
+  await app.type("id:ta-controlled", overflowText);
+  expect(app.value("id:ta-controlled")).toBe(overflowText);
+  expect(editorHeight).toBe(80);
+  expect(app.layout("id:ta-controlled")!.height).toBe(editorHeight);
+
   await app.clear("id:ta-controlled");
   expect(app.value("id:ta-controlled")).toBe("");
 

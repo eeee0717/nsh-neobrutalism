@@ -1,5 +1,4 @@
 import {
-  Field,
   FieldDescription,
   FieldLabel,
   FieldLegend,
@@ -14,18 +13,15 @@ export default function Example() {
       <FieldLegend variant="label">Notification Preferences</FieldLegend>
       <FieldDescription>Choose how you want to receive notifications.</FieldDescription>
       <RadioGroup invalid defaultValue="email">
-        <Field orientation="horizontal" invalid>
-          <RadioGroupItem value="email" />
-          <FieldLabel class="font-medium">Email only</FieldLabel>
-        </Field>
-        <Field orientation="horizontal" invalid>
-          <RadioGroupItem value="sms" />
-          <FieldLabel class="font-medium">SMS only</FieldLabel>
-        </Field>
-        <Field orientation="horizontal" invalid>
-          <RadioGroupItem value="both" />
-          <FieldLabel class="font-medium">Both Email & SMS</FieldLabel>
-        </Field>
+        <RadioGroupItem value="email">
+          <FieldLabel invalid class="font-medium">Email only</FieldLabel>
+        </RadioGroupItem>
+        <RadioGroupItem value="sms">
+          <FieldLabel invalid class="font-medium">SMS only</FieldLabel>
+        </RadioGroupItem>
+        <RadioGroupItem value="both">
+          <FieldLabel invalid class="font-medium">Both Email & SMS</FieldLabel>
+        </RadioGroupItem>
       </RadioGroup>
     </FieldSet>
   );

@@ -10,7 +10,7 @@ test("DropdownMenu opens on trigger press, handles standard/destructive/disabled
 
   expect(app.texts()).toContain("Action: none");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-profile")).toBe(false);
+  await app.waitFor("id:item-profile", { state: "gone" });
 
   // Open via trigger press
   await app.press("id:trigger-basic");
@@ -48,7 +48,7 @@ test("DropdownMenu opens on trigger press, handles standard/destructive/disabled
   await app.press("id:item-profile");
   expect(app.texts()).toContain("Action: profile");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-profile")).toBe(false);
+  await app.waitFor("id:item-profile", { state: "gone" });
 
   // Re-open and select destructive item
   await app.press("id:trigger-basic");
@@ -61,14 +61,14 @@ test("DropdownMenu opens on trigger press, handles standard/destructive/disabled
   expect(app.texts()).toContain("Open: open");
   await app.keyboard.press("Escape");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-profile")).toBe(false);
+  await app.waitFor("id:item-profile", { state: "gone" });
 
   // Re-open and dismiss with outside press
   await app.press("id:trigger-basic");
   expect(app.texts()).toContain("Open: open");
   await app.press("id:outside-target");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-profile")).toBe(false);
+  await app.waitFor("id:item-profile", { state: "gone" });
 });
 
 test("DropdownMenuCheckboxItem and DropdownMenuRadioGroup/RadioItem manage controlled/uncontrolled selection and accessibility roles", async () => {
@@ -162,7 +162,7 @@ test("DropdownMenuCheckboxItem and DropdownMenuRadioGroup/RadioItem manage contr
   await snap(app, "dropdown-menu", "open-choices");
 
   await app.keyboard.press("Escape");
-  expect(app.shows("id:check-statusbar")).toBe(false);
+  await app.waitFor("id:check-statusbar", { state: "gone" });
 });
 
 test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowRight/Enter/Space/ArrowLeft/Escape)", async () => {
@@ -174,7 +174,7 @@ test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowR
 
   await app.press("id:trigger-basic");
   expect(app.texts()).toContain("SubOpen: closed");
-  expect(app.shows("id:sub-item-email")).toBe(false);
+  await app.waitFor("id:sub-item-email", { state: "gone" });
   expect(app.accessibility("id:sub-invite-trigger")).toMatchObject({
     role: "menuitem",
     expanded: false,
@@ -194,7 +194,7 @@ test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowR
   await app.press("id:sub-item-email");
   expect(app.texts()).toContain("Action: invite-email");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:sub-item-email")).toBe(false);
+  await app.waitFor("id:sub-item-email", { state: "gone" });
 
   // Keyboard cascade: Tab focuses trigger -> Enter opens menu -> ArrowDown skips disabled -> navigate to Invite Users -> ArrowRight opens submenu
   await app.keyboard.press("Tab");
@@ -210,7 +210,7 @@ test("DropdownMenuSub supports cascading submenus via hover and keyboard (ArrowR
   // ArrowLeft closes submenu back to sub-invite trigger (parent menu remains open)
   await app.keyboard.press("ArrowLeft");
   expect(app.texts()).toContain("SubOpen: closed");
-  expect(app.shows("id:sub-item-email")).toBe(false);
+  await app.waitFor("id:sub-item-email", { state: "gone" });
   expect(app.texts()).toContain("Open: open");
 
   // Space opens submenu again, Escape closes only submenu

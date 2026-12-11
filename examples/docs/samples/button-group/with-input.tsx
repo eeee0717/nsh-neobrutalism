@@ -4,7 +4,7 @@ import { Button, ButtonGroup, Input } from "nsh-neobrutalism";
 
 export default function Example() {
   return (
-    <ButtonGroup class="w-full max-w-sm">
+    <ButtonGroup class="w-full max-w-sm self-center">
       <Input placeholder="Search..." />
       <Button variant="neutral" size="icon" accessibilityLabel="Search">
         <Icon icon={Search} size={16} />

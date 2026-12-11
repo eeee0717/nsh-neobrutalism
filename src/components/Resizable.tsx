@@ -60,17 +60,16 @@ const ResizableGroupContext = context<ResizableGroupContextValue>({
   axis: () => "horizontal",
 });
 
-const GROUP_BASE_CLASSES =
-  "overflow-hidden rounded-(--radius) border-2 border-border bg-secondary shadow-[4px_4px_0_0_var(--border)]";
+const GROUP_BASE_CLASSES = "overflow-hidden";
 
 const HANDLE_HORIZONTAL_CLASSES =
-  "flex items-center justify-center overflow-visible w-0.5 bg-border group-hover:bg-primary group-active:bg-primary";
+  "flex items-center justify-center overflow-visible w-0.5 bg-border";
 
 const HANDLE_VERTICAL_CLASSES =
-  "flex items-center justify-center overflow-visible h-0.5 bg-border group-hover:bg-primary group-active:bg-primary";
+  "flex items-center justify-center overflow-visible h-0.5 bg-border";
 
 const GRIP_PILL_BASE_CLASSES =
-  "z-10 flex items-center justify-center rounded-(--radius) border-2 border-border bg-secondary text-foreground";
+  "z-10 flex items-center justify-center rounded-(--radius) border border-border bg-border text-secondary";
 
 /**
  * Neobrutalist grip indicator for `ResizablePanelGroup` handles (used by `withHandle`
@@ -93,8 +92,6 @@ export function ResizableHandle(props: ResizableHandleProps) {
   const groupCtx = ResizableGroupContext();
   const resolvedAxis: Axis = own.axis ?? own.orientation ?? groupCtx.axis();
   const showGrip = own.withHandle ?? true;
-  const isActive =
-    own.state === "hovered" || own.state === "pressed" || own.state === "dragging";
 
   if (!showGrip && own.children === undefined) {
     return <View {...rest} class={cn("pointer-events-none", own.class)} />;
@@ -105,8 +102,7 @@ export function ResizableHandle(props: ResizableHandleProps) {
       {...rest}
       class={cn(
         GRIP_PILL_BASE_CLASSES,
-        resolvedAxis === "vertical" ? "h-4 w-6" : "h-6 w-4",
-        isActive && "bg-primary text-primary-foreground",
+        resolvedAxis === "vertical" ? "h-3 w-4" : "h-4 w-3",
         own.class,
       )}
     >
@@ -117,7 +113,7 @@ export function ResizableHandle(props: ResizableHandleProps) {
           : (
               <Icon
                 icon={GripVertical}
-                size={12}
+                size={10}
                 class={resolvedAxis === "vertical" ? "rotate-90" : undefined}
               />
             )}
@@ -128,9 +124,8 @@ export function ResizableHandle(props: ResizableHandleProps) {
 /**
  * Neobrutalist resizable split-pane container wrapping `nsh/base` `ResizablePanelGroup`.
  *
- * Frames `ResizablePanel` direct children with a `2px` border, `4px` hard offset shadow,
- * crisp `2px` divider bands, optional `withHandle` `GripVertical` Chrome Icon grip,
- * `disabled` lock, and `onResize` reporting.
+ * Places a `2px` divider between direct panels, with optional grips,
+ * a `disabled` lock, and `onResize` reporting.
  */
 export function ResizablePanelGroup(props: ResizablePanelGroupProps) {
   const [own, rest] = split(props, [

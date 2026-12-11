@@ -1,5 +1,6 @@
 import {
   context,
+  signal,
   split,
   Text,
   View,
@@ -13,7 +14,7 @@ import {
 import { Button as BaseButton } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
-import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
+import { mergeStyleProps, useSelectionFill } from "../internal/style";
 
 export type ItemVariant = "default" | "outline" | "muted";
 export type ItemSize = "default" | "sm" | "xs";
@@ -77,16 +78,16 @@ export interface ItemSeparatorProps extends ViewProps {}
 const ItemSizeContext = context<() => ItemSize>(() => "default");
 
 const ITEM_BASE_CLASSES =
-  "flex flex-row flex-wrap items-center rounded-(--radius) border-2 text-foreground";
+  "flex flex-row flex-wrap items-center w-full rounded-(--radius) border-2 text-foreground";
 
 const ITEM_VARIANT_CLASSES: Record<ItemVariant, string> = {
-  default: "border-transparent bg-transparent",
-  outline: "border-border bg-secondary shadow-[4px_4px_0_0_var(--border)]",
+  default: "border-border bg-background",
+  outline: "border-border bg-secondary",
   muted: "border-border bg-background",
 };
 
 const ITEM_SIZE_CLASSES: Record<ItemSize, string> = {
-  default: "p-4 gap-4",
+  default: "p-4 gap-3.5",
   sm: "py-3 px-4 gap-2.5",
   xs: "py-2.5 px-3 gap-2",
 };
@@ -95,10 +96,9 @@ const ITEM_INTERACTIVE_BASE_CLASSES =
   "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const ITEM_INTERACTIVE_VARIANT_CLASSES: Record<ItemVariant, string> = {
-  default: "hover:border-border hover:bg-secondary active:bg-primary/20",
-  outline:
-    "hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
-  muted: "hover:bg-secondary active:bg-primary/20",
+  default: "hover:bg-primary active:bg-primary",
+  outline: "hover:bg-primary active:bg-primary",
+  muted: "hover:bg-primary active:bg-primary",
 };
 
 /** Compute Neobrutalism `Item` Tailwind classes for a given variant, size, and interactivity. */
@@ -120,24 +120,24 @@ const ITEM_MEDIA_BASE_CLASSES = "flex shrink-0 items-center justify-center";
 
 const ITEM_MEDIA_VARIANT_CLASSES: Record<ItemMediaVariant, string> = {
   default: "bg-transparent",
-  icon: "rounded-(--radius) border-2 border-border bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]",
+  icon: "text-foreground",
   image: "overflow-hidden rounded-(--radius) border-2 border-border bg-secondary",
 };
 
 const ITEM_MEDIA_SIZE_CLASSES: Record<ItemSize, Record<ItemMediaVariant, string>> = {
   default: {
     default: "",
-    icon: "size-9",
+    icon: "size-5",
     image: "size-10",
   },
   sm: {
     default: "",
-    icon: "size-8",
+    icon: "size-5",
     image: "size-9",
   },
   xs: {
     default: "",
-    icon: "size-7",
+    icon: "size-5",
     image: "size-8",
   },
 };
@@ -162,7 +162,7 @@ export function ItemGroup(props: ItemGroupProps) {
     <View
       {...rest}
       role={own.role ?? "list"}
-      class={cn("flex flex-col gap-3", own.class)}
+      class={cn("flex w-full min-w-0 flex-col gap-3", own.class)}
     >
       {own.children}
     </View>
@@ -189,6 +189,12 @@ export function Item(props: ItemProps) {
   ]);
   const size = (): ItemSize => own.size ?? "default";
   const interactive = own.onPress !== undefined;
+  const hovered = signal(false);
+  const fill = useSelectionFill(
+    () => hovered() && !own.disabled,
+    () => interactive && !own.class?.includes("bg-"),
+    (own.variant ?? "default") === "outline" ? "secondary" : "background",
+  );
 
   return (
     <ItemSizeContext.Provider value={size}>
@@ -201,7 +207,15 @@ export function Item(props: ItemProps) {
           role={own.role}
           hitSlop={own.hitSlop}
           onPress={own.onPress}
-          style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
+          style={mergeStyleProps(fill(), own.style)}
+          onMouseEnter={(event) => {
+            hovered.set(true);
+            rest.onMouseEnter?.(event);
+          }}
+          onMouseLeave={(event) => {
+            hovered.set(false);
+            rest.onMouseLeave?.(event);
+          }}
           class={itemVariants({
             variant: own.variant,
             size: size(),
@@ -280,7 +294,7 @@ export function ItemTitle(props: ItemTitleProps) {
     <Text
       {...rest}
       class={cn(
-        "font-bold leading-snug text-foreground",
+        "text-sm font-medium leading-snug text-foreground",
         size() === "xs" ? "text-xs" : "text-sm",
         own.class,
       )}
@@ -299,7 +313,7 @@ export function ItemDescription(props: ItemDescriptionProps) {
     <Text
       {...rest}
       class={cn(
-        "font-medium leading-normal text-foreground opacity-80",
+        "text-sm font-medium leading-normal text-foreground",
         size() === "xs" ? "text-xs" : "text-sm",
         own.class,
       )}

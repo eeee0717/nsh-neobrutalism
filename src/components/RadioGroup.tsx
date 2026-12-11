@@ -51,7 +51,7 @@ const RadioGroupContext = context<RadioGroupContextValue>({
 const ITEM_ROOT_CLASSES = "group flex flex-row items-center gap-2 disabled:opacity-50";
 
 const CIRCLE_CLASSES =
-  "size-4 shrink-0 rounded-full border-2 border-border bg-secondary flex items-center justify-center text-foreground group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
+  "size-4 shrink-0 rounded-full border-2 border-border flex items-center justify-center text-foreground group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
 
 /** Exclusive selection radio group wrapping `nsh/base` `RadioGroup` with value context and layout orientation. */
 export function RadioGroup(props: RadioGroupProps) {
@@ -88,7 +88,7 @@ export function RadioGroup(props: RadioGroupProps) {
   const layoutClass =
     orientation === "horizontal"
       ? "flex flex-row flex-wrap items-center gap-4"
-      : "flex flex-col gap-3";
+      : "flex flex-col gap-2";
 
   return (
     <RadioGroupContext.Provider
@@ -158,11 +158,11 @@ export function RadioGroupItem(props: RadioGroupItemProps) {
     >
       <View class={cn(CIRCLE_CLASSES, isInvalid() && "border-destructive")}>
         {() =>
-          isChecked() ? (own.indicator ?? <View class="size-2 rounded-full bg-current" />) : null
+          isChecked() ? (own.indicator ?? <View class={cn("size-2 rounded-full", isInvalid() ? "bg-destructive" : "bg-foreground")} />) : null
         }
       </View>
       {typeof own.children === "string" || typeof own.children === "number" ? (
-        <Text class="text-sm font-medium text-foreground">{own.children}</Text>
+        <Text class="text-sm font-bold text-foreground">{own.children}</Text>
       ) : (
         own.children
       )}

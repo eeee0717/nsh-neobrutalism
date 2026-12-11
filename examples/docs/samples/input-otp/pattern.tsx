@@ -7,7 +7,7 @@ export default function Example() {
       <Label>Digits Only</Label>
       <InputOTP
         length={6}
-        groups={2}
+        groups={1}
         validationType="numeric"
         accessibilityLabel="Verification code"
       />

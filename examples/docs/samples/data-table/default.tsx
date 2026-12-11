@@ -34,7 +34,7 @@ const headingText = { ...bodyText, fontWeight: 700 };
 const neutralButton = "bg-secondary text-foreground";
 const popupClass = "min-w-32 bg-[#deeffe] text-foreground p-1 gap-0 shadow-none";
 const itemClass = "px-2 hover:bg-[#009fff] focus:bg-[#009fff]";
-const checkboxClass = "size-5 rounded-none bg-transparent checked:bg-secondary indeterminate:bg-secondary";
+const checkboxClass = "size-5 rounded-none bg-transparent text-foreground checked:bg-secondary indeterminate:bg-secondary";
 const formatAmount = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 export default function Example() {
@@ -79,6 +79,7 @@ export default function Example() {
           {columns.map(column => (
             <DropdownMenuCheckboxItem
               class={itemClass}
+              closeOnSelect={false}
               checked={table.isColumnVisible(column.key)}
               onCheckedChange={visible => table.setColumnVisibility(column.key, visible)}
             >

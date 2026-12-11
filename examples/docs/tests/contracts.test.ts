@@ -700,22 +700,22 @@ test("alertVariants and badgeVariants use zero-warning built-in tokens, ring-off
   expect(alertDef).not.toContain("transition-all");
   expect(alertDef).not.toContain("bg-main");
   expect(alertDef).not.toContain("rounded-(--radius-base)");
-  expect(alertDef).toContain("bg-primary");
-  expect(alertDef).toContain("text-primary-foreground");
+  expect(alertDef).toContain("bg-background");
+  expect(alertDef).toContain("text-foreground");
   expect(alertDef).toContain("rounded-(--radius)");
   expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
 
   const alertDestructive = alertVariants({ variant: "destructive", class: "mt-2" });
-  expect(alertDestructive).toContain("bg-destructive");
-  expect(alertDestructive).toContain("text-foreground");
+  expect(alertDestructive).toContain("bg-black");
+  expect(alertDestructive).toContain("text-white");
   expect(alertDestructive).not.toContain("text-destructive-foreground");
   expect(alertDestructive.endsWith("mt-2")).toBe(true);
 
   const badgeStatic = badgeVariants();
   expect(badgeStatic).not.toContain("transition-all");
   expect(badgeStatic).not.toContain("bg-main");
-  expect(badgeStatic).toContain("bg-primary");
-  expect(badgeStatic).toContain("text-primary-foreground");
+  expect(badgeStatic).toContain("bg-background");
+  expect(badgeStatic).toContain("text-foreground");
   expect(badgeStatic).toContain("rounded-(--radius)");
 
   const badgeInteractive = badgeVariants({
@@ -740,10 +740,10 @@ test("emptyMediaVariants uses zero-warning built-in tokens, no transition-all, a
   expect(icon).not.toContain("transition-all");
   expect(icon).not.toContain("bg-main");
   expect(icon).not.toContain("#000000");
-  expect(icon).toContain("bg-primary");
-  expect(icon).toContain("text-primary-foreground");
+  expect(icon).toContain("bg-secondary");
+  expect(icon).toContain("text-foreground");
   expect(icon).toContain("rounded-(--radius)");
-  expect(icon).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(icon).not.toContain("shadow-");
   expect(icon.endsWith("size-12")).toBe(true);
 });
 
@@ -765,8 +765,8 @@ test("fieldVariants uses zero-warning built-in tokens, supports vertical/horizon
     class: "items-start",
   });
   expect(horiz).toContain("flex-row");
-  expect(horiz).toContain("justify-between");
-  expect(horiz).toContain("gap-4");
+  expect(horiz).toContain("items-center");
+  expect(horiz).toContain("gap-2");
   expect(horiz).toContain("text-destructive");
   expect(horiz.endsWith("items-start")).toBe(true);
 
@@ -937,8 +937,8 @@ test("spinnerVariants and avatarVariants use zero-warning built-in tokens, suppo
   expect(avDef).not.toContain("#000000");
   expect(avDef).toContain("size-10");
   expect(avDef).toContain("rounded-full");
-  expect(avDef).toContain("border-2");
-  expect(avDef).toContain("border-border");
+  expect(avDef).toContain("outline-2");
+  expect(avDef).toContain("outline-border");
   expect(avDef).toContain("bg-secondary");
 
   expect(avatarVariants({ size: "sm" })).toContain("size-8");
@@ -947,7 +947,7 @@ test("spinnerVariants and avatarVariants use zero-warning built-in tokens, suppo
   expect(avLg.endsWith("bg-primary")).toBe(true);
 });
 
-test("menuItemVariants uses zero-warning built-in tokens, ring-offset-2, no transition-all, supports destructive & inset, and appends class last", () => {
+test("menuItemVariants uses a single focused edge, supports destructive & inset, and appends class last", () => {
   const def = menuItemVariants();
   expect(def).not.toContain("transition-all");
   expect(def).not.toContain("bg-main");
@@ -958,11 +958,9 @@ test("menuItemVariants uses zero-warning built-in tokens, ring-offset-2, no tran
   expect(def).toContain("rounded-(--radius)");
   expect(def).toContain("text-primary-foreground");
   expect(def).toContain("focus:border-border");
-  expect(def).toContain("focus:bg-secondary");
-  expect(def).toContain("focus:text-foreground");
-  expect(def).toContain("focus-visible:ring-2");
-  expect(def).toContain("focus-visible:ring-ring");
-  expect(def).toContain("focus-visible:ring-offset-2");
+  expect(def).toContain("focus:bg-primary");
+  expect(def).toContain("focus:text-primary-foreground");
+  expect(def).not.toContain("focus-visible:ring-");
   expect(def).not.toContain("ps-8");
 
   const insetItem = menuItemVariants({ inset: true, class: "py-2" });
@@ -996,16 +994,10 @@ test("toastVariants uses zero-warning built-in tokens, no transition-all, and ap
     expect(classes).toContain("border-2");
     expect(classes).toContain("border-border");
     expect(classes).toContain("rounded-(--radius)");
-    expect(classes).toContain("shadow-[4px_4px_0_0_var(--border)]");
+    expect(classes).not.toContain("shadow-");
+    expect(classes).toContain("bg-background");
+    expect(classes).toContain("text-foreground");
     expect(classes.endsWith("max-w-md")).toBe(true);
-
-    if (variant === "error") {
-      expect(classes).toContain("bg-destructive");
-      expect(classes).toContain("text-foreground");
-    } else {
-      expect(classes).toContain("bg-primary");
-      expect(classes).toContain("text-primary-foreground");
-    }
   }
 });
 
@@ -1056,7 +1048,8 @@ test("itemVariants and itemMediaVariants use zero-warning built-in tokens, ring-
   });
   expect(outline).toContain("border-border");
   expect(outline).toContain("bg-secondary");
-  expect(outline).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(outline).toContain("hover:bg-primary");
+  expect(outline).not.toContain("shadow-");
   expect(outline).toContain("py-3");
   expect(outline).toContain("focus-visible:ring-2");
   expect(outline).toContain("focus-visible:ring-ring");
@@ -1071,23 +1064,19 @@ test("itemVariants and itemMediaVariants use zero-warning built-in tokens, ring-
   const mediaDef = itemMediaVariants();
   expect(mediaDef).toContain("bg-transparent");
   const mediaIcon = itemMediaVariants({ variant: "icon", size: "xs", class: "me-1" });
-  expect(mediaIcon).toContain("bg-primary");
-  expect(mediaIcon).toContain("text-primary-foreground");
-  expect(mediaIcon).toContain("border-2");
-  expect(mediaIcon).toContain("border-border");
-  expect(mediaIcon).toContain("rounded-(--radius)");
-  expect(mediaIcon).toContain("shadow-[4px_4px_0_0_var(--border)]");
-  expect(mediaIcon).toContain("size-7");
+  expect(mediaIcon).toContain("text-foreground");
+  expect(mediaIcon).not.toContain("border-");
+  expect(mediaIcon).not.toContain("shadow-");
+  expect(mediaIcon).toContain("size-5");
   expect(mediaIcon.endsWith("me-1")).toBe(true);
 });
 
 test("buttonGroupVariants, inputGroupAddonVariants, and inputGroupButtonVariants use zero-warning built-in tokens, no transition-all, and append class last", () => {
   const bgHoriz = buttonGroupVariants();
   expect(bgHoriz).toContain("flex-row");
-  expect(bgHoriz).toContain("border-2");
-  expect(bgHoriz).toContain("border-border");
-  expect(bgHoriz).toContain("rounded-(--radius)");
-  expect(bgHoriz).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(bgHoriz).not.toContain("border-");
+  expect(bgHoriz).not.toContain("shadow-");
+  expect(bgHoriz).not.toContain("overflow-hidden");
   for (const forbidden of FORBIDDEN_CLASS_TOKENS) {
     expect(bgHoriz).not.toContain(forbidden);
   }
@@ -1107,7 +1096,7 @@ test("buttonGroupVariants, inputGroupAddonVariants, and inputGroupButtonVariants
   expect(igBlockEnd).toContain("w-full");
 
   const igBtnXs = inputGroupButtonVariants();
-  expect(igBtnXs).toContain("h-7");
+  expect(igBtnXs).toContain("h-6");
   expect(igBtnXs).toContain("shadow-none");
   const igBtnIconSm = inputGroupButtonVariants({ size: "icon-sm", class: "ms-auto" });
   expect(igBtnIconSm).toContain("size-8");
@@ -1131,7 +1120,7 @@ test("toggleVariants uses zero-warning built-in tokens, border-2, rounded-(--rad
   const outlineSm = toggleVariants({ variant: "outline", size: "sm", class: "px-4" });
   expect(outlineSm).toContain("border-border");
   expect(outlineSm).toContain("bg-secondary");
-  expect(outlineSm).toContain("shadow-[4px_4px_0_0_var(--border)]");
+  expect(outlineSm).not.toContain("shadow-");
   expect(outlineSm).toContain("h-9");
   expect(outlineSm.endsWith("px-4")).toBe(true);
 

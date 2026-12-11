@@ -31,7 +31,7 @@ export interface AvatarGroupCountProps extends ViewProps {
 }
 
 const AVATAR_BASE_CLASSES =
-  "relative flex shrink-0 rounded-full border-2 border-border bg-secondary";
+  "relative flex shrink-0 rounded-full outline-2 outline-border bg-secondary";
 
 const AVATAR_SIZE_CLASSES: Record<AvatarSize, string> = {
   sm: "size-8",
@@ -41,22 +41,22 @@ const AVATAR_SIZE_CLASSES: Record<AvatarSize, string> = {
 
 const TEXT_SIZE_CLASSES: Record<AvatarSize, string> = {
   sm: "text-xs",
-  default: "text-sm",
-  lg: "text-base",
+  default: "text-base",
+  lg: "text-lg",
 };
 
 const DEFAULT_IMAGE_CLASSES = "rounded-full object-cover";
 
 const DEFAULT_FALLBACK_CLASSES =
-  "flex items-center justify-center overflow-hidden rounded-full bg-primary text-primary-foreground font-bold";
+  "flex items-center justify-center overflow-hidden rounded-full bg-secondary text-foreground font-medium";
 
 const BADGE_BASE_CLASSES =
-  "absolute bottom-0 end-0 flex items-center justify-center rounded-full border-2 border-border bg-primary text-primary-foreground";
+  "absolute bottom-0 right-0 flex items-center justify-center rounded-full border-2 border-border bg-primary text-primary-foreground";
 
 const BADGE_SIZE_CLASSES: Record<AvatarSize, string> = {
-  sm: "size-2.5",
-  default: "size-3",
-  lg: "size-3.5",
+  sm: "size-3",
+  default: "size-4",
+  lg: "size-5",
 };
 
 const GROUP_BASE_CLASSES = "flex flex-row items-center -space-x-2";

@@ -7,6 +7,8 @@ import {
   ToggleGroupItem,
 } from "nsh-neobrutalism";
 
+const optionClass = "flex size-16 flex-col items-center justify-center rounded-(--radius) px-0";
+
 export default function Example() {
   const fontWeight = signal("normal");
 
@@ -17,13 +19,13 @@ export default function Example() {
         value={fontWeight()}
         onValueChange={(value) => fontWeight.set(value)}
         variant="outline"
-        spacing={2}
+        spacing={8}
         size="lg"
       >
         <ToggleGroupItem
           value="light"
           accessibilityLabel="Light"
-          class="flex size-16 flex-col items-center justify-center rounded-(--radius)"
+          class={optionClass}
         >
           <Text class="text-2xl leading-none font-light">Aa</Text>
           <Text class="text-xs text-foreground">Light</Text>
@@ -31,7 +33,7 @@ export default function Example() {
         <ToggleGroupItem
           value="normal"
           accessibilityLabel="Normal"
-          class="flex size-16 flex-col items-center justify-center rounded-(--radius)"
+          class={optionClass}
         >
           <Text class="text-2xl leading-none font-normal">Aa</Text>
           <Text class="text-xs text-foreground">Normal</Text>
@@ -39,7 +41,7 @@ export default function Example() {
         <ToggleGroupItem
           value="medium"
           accessibilityLabel="Medium"
-          class="flex size-16 flex-col items-center justify-center rounded-(--radius)"
+          class={optionClass}
         >
           <Text class="text-2xl leading-none font-medium">Aa</Text>
           <Text class="text-xs text-foreground">Medium</Text>
@@ -47,7 +49,7 @@ export default function Example() {
         <ToggleGroupItem
           value="bold"
           accessibilityLabel="Bold"
-          class="flex size-16 flex-col items-center justify-center rounded-(--radius)"
+          class={optionClass}
         >
           <Text class="text-2xl leading-none font-bold">Aa</Text>
           <Text class="text-xs text-foreground">Bold</Text>

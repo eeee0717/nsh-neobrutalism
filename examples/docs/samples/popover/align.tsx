@@ -6,33 +6,36 @@ export default function Example() {
     <View class="flex-row flex gap-6">
       <Popover
         align="start"
+        popupClass="w-40"
         trigger={
           <Button variant="noShadow" size="sm">
             Start
           </Button>
         }
       >
-        <PopoverContent class="w-40">Aligned to start</PopoverContent>
+        <PopoverContent>Aligned to start</PopoverContent>
       </Popover>
       <Popover
         align="center"
+        popupClass="w-40"
         trigger={
           <Button variant="noShadow" size="sm">
             Center
           </Button>
         }
       >
-        <PopoverContent class="w-40">Aligned to center</PopoverContent>
+        <PopoverContent>Aligned to center</PopoverContent>
       </Popover>
       <Popover
         align="end"
+        popupClass="w-40"
         trigger={
           <Button variant="noShadow" size="sm">
             End
           </Button>
         }
       >
-        <PopoverContent class="w-40">Aligned to end</PopoverContent>
+        <PopoverContent>Aligned to end</PopoverContent>
       </Popover>
     </View>
   );

@@ -4,11 +4,16 @@ import { Button, ButtonGroup, DropdownMenu, DropdownMenuItem } from "nsh-neobrut
 
 export default function Example() {
   return (
-    <ButtonGroup>
+    <ButtonGroup class="self-center">
       <Button variant="neutral">Update</Button>
       <DropdownMenu
         trigger={
-          <Button variant="neutral" size="icon" accessibilityLabel="More options">
+          <Button
+            variant="neutral"
+            size="icon"
+            accessibilityLabel="More options"
+            class="first:rounded-s-none first:-ms-0.5"
+          >
             <Icon icon={ChevronDown} size={16} />
           </Button>
         }

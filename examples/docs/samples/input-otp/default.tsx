@@ -5,6 +5,7 @@ export default function Example() {
     <InputOTP
       length={6}
       groups={2}
+      showSeparators
       validationType="numeric"
       accessibilityLabel="Verification code"
     />

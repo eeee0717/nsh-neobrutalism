@@ -13,13 +13,14 @@ import {
 export default function Example() {
   return (
     <Card class="relative mx-auto w-full max-w-sm overflow-hidden pt-0">
-      <View class="absolute inset-0 z-30 aspect-video bg-black/35" />
-      <Image
-        style={{ width: "100%", height: 140 }}
-        src="https://avatar.vercel.sh/shadcn1"
-        accessibilityLabel="Event cover"
-        class="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
-      />
+      <View class="relative aspect-video w-full">
+        <Image
+          src="https://avatar.vercel.sh/shadcn1"
+          accessibilityLabel="Event cover"
+          class="h-full w-full object-cover brightness-60 grayscale"
+        />
+        <View class="absolute inset-0 bg-black/35" style={{ pointerEvents: "none" }} />
+      </View>
       <CardHeader>
         <CardAction>
           <Badge variant="neutral">Featured</Badge>

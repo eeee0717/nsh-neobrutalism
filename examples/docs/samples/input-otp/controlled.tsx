@@ -13,7 +13,7 @@ export default function Example() {
         value={code()}
         onChange={({ value }) => code.set(value)}
       />
-      <Text>{code() ? `You entered: ${code()}` : "Enter your one-time password."}</Text>
+      <Text class="text-center text-sm">{code() ? `You entered: ${code()}` : "Enter your one-time password."}</Text>
     </View>
   );
 }

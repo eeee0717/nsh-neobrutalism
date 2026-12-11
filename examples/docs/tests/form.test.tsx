@@ -2,6 +2,27 @@ import { expect, open, test } from "nsh/test";
 import { createForm, useFormField } from "nsh-neobrutalism/form";
 import { snap } from "./helpers/visual";
 
+test("Form Basic docs show a dismissible overlay after a valid submit", async () => {
+  const app = await open("../App.tsx", {
+    platform: "macos",
+    width: 720,
+    height: 820,
+    host: { params: { component: "form--basic" } },
+  });
+
+  await app.press("text:Submit");
+  expect(app.texts()).toContain("Use 5–32 characters.");
+  expect(app.shows("id:docs-toast-viewport")).toBe(false);
+
+  await app.type("text:Login button not working on mobile", "Login button broken");
+  await app.type("text:I'm having an issue with the login button on mobile.", "Login fails after entering a valid password.");
+  await app.press("text:Submit");
+  await app.waitFor("text:You submitted the following values:");
+  expect(app.layout("id:docs-toast-viewport")?.clipped).toBe(false);
+  await app.press("label:Close");
+  await app.waitFor("id:docs-toast-viewport", { state: "gone" });
+});
+
 test("useFormField throws outside FormField", () => {
   expect(() => useFormField()).toThrow("useFormField must be used within a FormField.");
 });

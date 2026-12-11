@@ -30,15 +30,15 @@ export interface MenuItemVariantsOptions {
   class?: string;
 }
 
-/** Shared Neobrutalism menu popup surface classes (`p-1.5` = 6px >= 4px ADR-0004 inner clearance). */
+/** Shared Neobrutalism menu popup surface classes. */
 export const MENU_POPUP_CLASSES =
-  "min-w-44 border-2 border-border rounded-(--radius) bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)] p-1.5 flex flex-col gap-0.5";
+  "min-w-44 border-2 border-border rounded-(--radius) bg-background text-foreground p-1 flex flex-col";
 
 /** Shared Neobrutalism scrim backdrop classes when a menu presents as a sheet. */
 export const MENU_BACKDROP_CLASSES = "bg-black/80";
 
 const ITEM_BASE_CLASSES =
-  "group flex flex-row items-center gap-2 rounded-(--radius) border-2 border-transparent px-2.5 py-1.5 text-sm font-medium text-primary-foreground focus:border-border focus:bg-secondary focus:text-foreground hover:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "group flex flex-row items-center gap-2 rounded-(--radius) border-2 border-transparent px-2 py-1 text-sm font-medium text-foreground focus:border-border focus:bg-primary focus:text-primary-foreground hover:border-border hover:bg-primary disabled:opacity-50";
 
 const ITEM_VARIANT_CLASSES: Record<MenuItemVariant, string> = {
   default: "",
@@ -47,7 +47,7 @@ const ITEM_VARIANT_CLASSES: Record<MenuItemVariant, string> = {
 };
 
 export const MENU_ITEM_TEXT_CLASSES =
-  "text-sm font-medium text-primary-foreground group-focus:text-foreground group-data-destructive:text-foreground";
+  "text-sm font-medium text-foreground group-focus:text-primary-foreground group-data-destructive:text-foreground";
 
 const MENU_INDICATOR_CLASSES =
   "size-4 shrink-0 flex items-center justify-center text-primary-foreground group-focus:text-foreground opacity-0 checked:opacity-100";

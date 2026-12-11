@@ -55,6 +55,11 @@ function TableFixture() {
           testID="table-basic"
           containerTestID="table-basic-scroll"
           accessibilityLabel="Recent invoices"
+          caption={
+            <TableCaption testID="table-basic-caption">
+              A list of your recent invoices.
+            </TableCaption>
+          }
         >
           <TableHeader testID="table-basic-header">
             <TableRow testID="table-head-row">
@@ -93,13 +98,10 @@ function TableFixture() {
               <TableCell class="w-28 flex-none justify-end">$750.00</TableCell>
             </TableRow>
           </TableFooter>
-          <TableCaption testID="table-basic-caption">
-            A list of your recent invoices.
-          </TableCaption>
         </Table>
 
         {/* 2. Narrow viewport container testing horizontal Scroll overflow & shadow clearance */}
-        <View testID="table-narrow-box" class="w-80">
+        <View testID="table-narrow-box" class="w-[386px]">
           <Table
             testID="table-wide"
             containerTestID="table-wide-scroll"

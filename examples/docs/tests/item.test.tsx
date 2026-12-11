@@ -20,16 +20,14 @@ test("Item renders variants, size context propagation, slots, separator, and liv
     label: "Project items",
   });
 
-  // Variants surface styling: default transparent, outline bg-secondary, muted bg-background
-  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBeUndefined();
+  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBe("#dcebfeff");
   expect(app.viewStyle("id:item-variant-outline")?.backgroundColor).toBe("#ffffffff");
   // Blue background is hsl(217, 100%, 94%) -> #e0ecffff
   const mutedBgBlue = app.viewStyle("id:item-variant-muted")?.backgroundColor;
   expect(mutedBgBlue).toBeDefined();
   expect(mutedBgBlue).not.toBe("#ffffffff");
 
-  // Media icon frame uses primary (#5294ffff in default blue) and scales down across default/sm/xs via context()
-  expect(app.viewStyle("id:item-media-icon")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:item-media-icon")?.backgroundColor).toBeUndefined();
   expect(app.viewStyle("id:item-media-default")?.backgroundColor).toBeUndefined();
 
   const mediaDefault = app.layout("id:item-media-size-default");
@@ -38,8 +36,9 @@ test("Item renders variants, size context propagation, slots, separator, and liv
   expect(mediaDefault).not.toBeNull();
   expect(mediaSm).not.toBeNull();
   expect(mediaXs).not.toBeNull();
-  expect(mediaDefault!.width).toBeGreaterThan(mediaSm!.width);
-  expect(mediaSm!.width).toBeGreaterThan(mediaXs!.width);
+  expect(mediaDefault!.width).toBe(20);
+  expect(mediaSm!.width).toBe(20);
+  expect(mediaXs!.width).toBe(20);
 
   // ItemSeparator renders visible horizontal 2px rule
   const sepLayout = app.layout("id:item-separator-line");
@@ -62,10 +61,10 @@ test("Item renders variants, size context propagation, slots, separator, and liv
 
   await snap(app, "item", "default");
 
-  // Live palette update switches primary & muted background immediately
+  // Palette updates affect surfaces and leave icon slots transparent.
   await app.press("id:item-palette-emerald");
   expect(app.texts()).toContain("Palette: emerald");
-  expect(app.viewStyle("id:item-media-icon")?.backgroundColor).not.toBe("#5294ffff");
+  expect(app.viewStyle("id:item-media-icon")?.backgroundColor).toBeUndefined();
   expect(app.viewStyle("id:item-variant-muted")?.backgroundColor).not.toBe(mutedBgBlue);
   await snap(app, "item", "palette-emerald");
 });

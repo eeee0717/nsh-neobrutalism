@@ -349,7 +349,7 @@ export function ChartContainer(props: ChartContainerProps) {
       <View
         {...rest}
         class={cn(
-          "flex flex-col gap-3 rounded-(--radius) border-2 border-border bg-secondary text-foreground p-4 shadow-[4px_4px_0_0_var(--border)]",
+          "flex flex-col text-foreground",
           own.class,
         )}
       >
@@ -442,9 +442,7 @@ export function ChartPlot<T = any>(props: ChartPlotProps<T>) {
  *
  * Reads `hoveredIndex`, `data`, and `ChartConfig` from context (with optional
  * `row`, `label`, `labelKey`, `nameKey`, `valueKey`, `formatter`, and
- * `labelFormatter` overrides). Wraps its bordered + `4px` hard-shadow card inside
- * an outer `p-1` clearance box so `2px` borders and `4px` shadows remain unclipped
- * across edge rows inside `Plot`'s tooltip host.
+ * `labelFormatter` overrides). Reserves clearance for the tooltip shadow.
  */
 export function ChartTooltipContent<T = any>(
   props: ChartTooltipContentProps<T>,
@@ -528,7 +526,7 @@ export function ChartTooltipContent<T = any>(
           {...rest}
           testID={own.testID}
           class={cn(
-            "min-w-32 gap-1.5 rounded-(--radius) border-2 border-border bg-background px-3 py-2 text-xs text-foreground shadow-[4px_4px_0_0_var(--border)]",
+            "min-w-32 gap-1.5 rounded-(--radius) border-2 border-border bg-secondary px-2.5 py-1.5 text-xs text-foreground shadow-xl",
             own.class,
           )}
         >
@@ -595,7 +593,7 @@ export function ChartTooltipContent<T = any>(
                       {item.label}
                     </Text>
                   </View>
-                  <Text class="text-xs font-bold text-foreground tabular-nums">
+                  <Text class="text-xs font-medium text-foreground tabular-nums">
                     {formatTooltipValue(item.value)}
                   </Text>
                 </View>

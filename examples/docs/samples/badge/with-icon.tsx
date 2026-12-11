@@ -4,8 +4,8 @@ import { Badge } from "nsh-neobrutalism";
 
 export default function Example() {
   return (
-    <Badge>
-      <Icon icon={Check} size={16} />
+    <Badge class="self-center">
+      <Icon icon={Check} size={12} />
       Badge
     </Badge>
   );

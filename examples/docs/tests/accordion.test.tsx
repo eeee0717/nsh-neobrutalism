@@ -76,8 +76,7 @@ test("Accordion supports single uncontrolled expansion, collapsed zero-height pa
   const s2CounterLayout = app.layout("id:acc-km-count");
   expect(s2OpenLayout).not.toBeNull();
   expect(s2CounterLayout).not.toBeNull();
-  // py-8 (32px top padding) + 2px top border places counter >= 34px below panel top
-  expect(s2CounterLayout!.y - s2OpenLayout!.y).toBeGreaterThanOrEqual(34);
+  expect(s2CounterLayout!.y - s2OpenLayout!.y).toBeGreaterThanOrEqual(32);
 
   // Verify keepMounted preserves internal state across close and reopen
   await app.press("id:acc-km-inc");

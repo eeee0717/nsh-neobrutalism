@@ -17,6 +17,7 @@ import {
   type ScrollbarTheme,
 } from "nsh/base";
 import { cn } from "../cn";
+import { wrapPrimitiveTextChildren } from "../internal/children";
 
 export type ScrollAreaOrientation = Axis;
 export type { ScrollbarMode, ScrollbarTheme };
@@ -73,20 +74,20 @@ export interface ScrollAreaProps extends Omit<ScrollProps, "horizontal" | "scrol
 }
 
 const CONTAINER_CLASSES =
-  "relative flex flex-col overflow-hidden rounded-(--radius) border-2 border-border bg-secondary shadow-[4px_4px_0_0_var(--border)]";
+  "relative flex flex-col overflow-hidden";
 
 const VERTICAL_TRACK_CLASSES =
-  "group absolute top-0 bottom-0 end-0 w-3.5 p-0.5 border-s-2 border-border bg-secondary";
+  "group absolute top-0 bottom-0 end-0 w-2.5 p-px bg-transparent";
 
 const HORIZONTAL_TRACK_CLASSES =
-  "group absolute start-0 end-0 bottom-0 h-3.5 p-0.5 border-t-2 border-border bg-secondary";
+  "group absolute start-0 end-0 bottom-0 h-2.5 p-px bg-transparent";
 
 const THUMB_BASE_CLASSES =
-  "rounded-(--radius) border border-border bg-primary hover:opacity-90 active:bg-foreground";
+  "rounded-full bg-border";
 
 /**
- * Neobrutalist scrollbar wrapping `nsh/base` `Scrollbar` with a crisp `2px` bordered
- * track and solid `bg-primary` thumb.
+ * Neobrutalist scrollbar wrapping `nsh/base` `Scrollbar` with a transparent
+ * track and a rounded thumb.
  */
 export function ScrollBar(props: ScrollBarProps) {
   const [own, rest] = split(props, [
@@ -205,14 +206,13 @@ export function ScrollArea(props: ScrollAreaProps) {
         style={own.viewportStyle}
         class={cn("flex-1 min-h-0 min-w-0", own.viewportClass)}
         contentClass={cn(
-          "p-2",
           isHorizontal
-            ? cn("flex flex-row", hasScrollbar && "pb-5")
-            : cn("flex flex-col", hasScrollbar && "pe-5"),
+            ? cn("flex flex-row", hasScrollbar && "pb-2.5")
+            : cn("flex flex-col", hasScrollbar && "pe-2.5"),
           contentClass,
         )}
       >
-        {own.children}
+        {wrapPrimitiveTextChildren(own.children, "text-foreground")}
       </Scroll>
       {hasScrollbar ? (
         <ScrollBar

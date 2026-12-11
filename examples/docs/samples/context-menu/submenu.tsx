@@ -13,9 +13,11 @@ import {
 export default function Example() {
   return (
     <ContextMenu
+      class="w-full max-w-xs"
       trigger={
-        <View class="w-64 h-28 items-center justify-center rounded-(--radius) border-2 border-dashed border-border">
-          <Text>Right click here Long press here</Text>
+        <View class="aspect-video w-full items-center justify-center rounded-(--radius) border-2 border-dashed border-border select-none">
+          <Text class="text-sm pointer-coarse:hidden">Right click here</Text>
+          <Text class="hidden text-sm pointer-coarse:flex">Long press here</Text>
         </View>
       }
     >
@@ -30,8 +32,7 @@ export default function Example() {
         </ContextMenuItem>
       </ContextMenuGroup>
 
-      <ContextMenuSub>
-        <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+      <ContextMenuSub trigger={<ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>}>
         <ContextMenuSubContent>
           <ContextMenuGroup>
             <ContextMenuItem>Save Page...</ContextMenuItem>

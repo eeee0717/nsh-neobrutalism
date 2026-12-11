@@ -11,7 +11,7 @@ import {
 export default function Example() {
   return (
     <Breadcrumb>
-      <BreadcrumbList>
+      <BreadcrumbList class="min-[480px]:gap-2.5">
         <BreadcrumbItem>
           <BreadcrumbLink href="https://www.neobrutalism.dev">Home</BreadcrumbLink>
         </BreadcrumbItem>

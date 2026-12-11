@@ -8,12 +8,18 @@ import {
 } from "nsh-neobrutalism";
 
 export default function Example() {
+  const checked = signal(true);
   return (
-    <FieldGroup class="mx-auto w-72">
-      <Field orientation="horizontal">
-        <Checkbox defaultChecked />
+    <FieldGroup class="w-full max-w-72">
+      <Field orientation="horizontal" class="items-start">
+        <Checkbox
+          accessibilityLabel="Accept terms and conditions"
+          checked={checked()}
+          onChange={({ checked: next }) => checked.set(next)}
+          class="mt-px"
+        />
         <FieldContent>
-          <FieldLabel>Accept terms and conditions</FieldLabel>
+          <FieldLabel onPress={() => checked.set(!checked())}>Accept terms and conditions</FieldLabel>
           <FieldDescription>
             By clicking this checkbox, you agree to the terms and conditions.
           </FieldDescription>
@@ -22,3 +28,4 @@ export default function Example() {
     </FieldGroup>
   );
 }
+import { signal } from "nsh";

@@ -1,6 +1,38 @@
 import { expect, open, test } from "nsh/test";
 import { snap } from "./helpers/visual";
 
+test("Context Menu Sides places the preview menu on each requested side of the pointer", async () => {
+  const app = await open("../App.tsx", {
+    platform: "macos",
+    width: 820,
+    height: 600,
+    host: { params: { component: "context-menu--sides" } },
+  });
+
+  for (const side of ["top", "right", "bottom", "left"] as const) {
+    const selector = `text:Right click (${side})`;
+    const trigger = app.layout(selector)!;
+    const pointerX = trigger.x + trigger.width / 2;
+    const pointerY = trigger.y + trigger.height / 2;
+    await app.rightClick(selector);
+    await app.waitFor("text:Reload");
+    const first = app.layout("text:Back")!;
+    const last = app.layout("text:Reload")!;
+    const distance = {
+      top: pointerY - last.y - last.height,
+      right: first.x - pointerX,
+      bottom: first.y - pointerY,
+      left: pointerX - first.x - first.width,
+    }[side];
+    expect(distance).toBeGreaterThan(0);
+    expect(first.clipped).toBe(false);
+    expect(last.clipped).toBe(false);
+    await snap(app, "context-menu", `sides-${side}`);
+    await app.keyboard.press("Escape");
+    await app.waitFor("text:Reload", { state: "gone" });
+  }
+});
+
 test("ContextMenu opens on rightClick at pointer, ignores rightClick when disabled, handles standard/destructive/disabled/closeOnSelect items, and dismisses on Escape and outside press", async () => {
   const app = await open("./fixtures/context-menu.tsx", {
     platform: "macos",
@@ -11,7 +43,7 @@ test("ContextMenu opens on rightClick at pointer, ignores rightClick when disabl
   expect(app.texts()).toContain("Action: none");
   expect(app.texts()).toContain("Open: closed");
   expect(app.texts()).toContain("DisabledOpenCount: 0");
-  expect(app.shows("id:item-back")).toBe(false);
+  await app.waitFor("id:item-back", { state: "gone" });
 
   // Disabled context menu does nothing on secondary click
   await app.rightClick("id:trigger-disabled");
@@ -54,7 +86,7 @@ test("ContextMenu opens on rightClick at pointer, ignores rightClick when disabl
   await app.press("id:item-back");
   expect(app.texts()).toContain("Action: back");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-back")).toBe(false);
+  await app.waitFor("id:item-back", { state: "gone" });
 
   // Re-open and select destructive item
   await app.wait(50);
@@ -71,7 +103,7 @@ test("ContextMenu opens on rightClick at pointer, ignores rightClick when disabl
   expect(app.texts()).toContain("Open: open");
   await app.keyboard.press("Escape");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-back")).toBe(false);
+  await app.waitFor("id:item-back", { state: "gone" });
 
   // Re-open and dismiss with outside press
   await app.wait(50);
@@ -80,7 +112,7 @@ test("ContextMenu opens on rightClick at pointer, ignores rightClick when disabl
   expect(app.texts()).toContain("Open: open");
   await app.press("id:outside-target");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:item-back")).toBe(false);
+  await app.waitFor("id:item-back", { state: "gone" });
 });
 
 test("ContextMenuCheckboxItem and ContextMenuRadioGroup/RadioItem manage controlled/uncontrolled selection and accessibility roles", async () => {
@@ -174,7 +206,7 @@ test("ContextMenuCheckboxItem and ContextMenuRadioGroup/RadioItem manage control
   await snap(app, "context-menu", "open-choices");
 
   await app.keyboard.press("Escape");
-  expect(app.shows("id:check-bookmarks")).toBe(false);
+  await app.waitFor("id:check-bookmarks", { state: "gone" });
 });
 
 test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRight/Space/Enter/ArrowLeft/Escape)", async () => {
@@ -186,7 +218,7 @@ test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRi
 
   await app.rightClick("id:trigger-basic");
   expect(app.texts()).toContain("SubOpen: closed");
-  expect(app.shows("id:sub-item-save")).toBe(false);
+  await app.waitFor("id:sub-item-save", { state: "gone" });
   expect(app.accessibility("id:sub-more-trigger")).toMatchObject({
     role: "menuitem",
     expanded: false,
@@ -206,7 +238,7 @@ test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRi
   await app.press("id:sub-item-save");
   expect(app.texts()).toContain("Action: save-page");
   expect(app.texts()).toContain("Open: closed");
-  expect(app.shows("id:sub-item-save")).toBe(false);
+  await app.waitFor("id:sub-item-save", { state: "gone" });
 
   // Keyboard cascade after pointer open:
   // Home deterministically focuses first enabled item (item-back(0)) across headless and macOS,
@@ -225,7 +257,7 @@ test("ContextMenuSub supports cascading submenus via hover and keyboard (ArrowRi
   // ArrowLeft closes submenu back to sub-more trigger (parent menu remains open)
   await app.keyboard.press("ArrowLeft");
   expect(app.texts()).toContain("SubOpen: closed");
-  expect(app.shows("id:sub-item-save")).toBe(false);
+  await app.waitFor("id:sub-item-save", { state: "gone" });
   expect(app.texts()).toContain("Open: open");
 
   // Space opens submenu again, Escape closes only submenu

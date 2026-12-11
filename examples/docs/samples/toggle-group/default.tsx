@@ -4,7 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from "nsh-neobrutalism";
 
 export default function Example() {
   return (
-    <ToggleGroup type="multiple" defaultValue={["bold"]}>
+    <ToggleGroup class="self-center" type="multiple" defaultValue={["bold"]}>
       <ToggleGroupItem value="bold" accessibilityLabel="Toggle bold">
         <Icon icon={Bold} size={16} />
       </ToggleGroupItem>

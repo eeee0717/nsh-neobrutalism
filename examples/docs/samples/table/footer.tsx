@@ -1,3 +1,4 @@
+import { Text } from "nsh";
 import {
   Table,
   TableBody,
@@ -54,32 +55,40 @@ const invoices = [
   },
 ];
 
+const invoiceColumn = "w-[19%] min-w-[84px] max-w-[100px] flex-none";
+const statusColumn = "min-w-[80px]";
+const methodColumn = "min-w-[88px] flex-[2]";
+const amountColumn = "w-[27%] min-w-[96px] flex-none justify-end";
+
 export default function Example() {
   return (
-    <Table>
-      <TableCaption>A list of your recent invoices.</TableCaption>
+    <Table
+      accessibilityLabel="Recent invoices with totals"
+      class="min-w-[358px]"
+      caption={<TableCaption>A list of your recent invoices.</TableCaption>}
+    >
       <TableHeader>
         <TableRow>
-          <TableHead class="w-[100px]">Invoice</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead class="text-right">Amount</TableHead>
+          <TableHead class={invoiceColumn}>Invoice</TableHead>
+          <TableHead class={statusColumn}>Status</TableHead>
+          <TableHead class={methodColumn}>Method</TableHead>
+          <TableHead class={amountColumn}>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {invoices.slice(0, 3).map((invoice) => (
           <TableRow>
-            <TableCell class="font-bold">{invoice.invoice}</TableCell>
-            <TableCell>{invoice.paymentStatus}</TableCell>
-            <TableCell>{invoice.paymentMethod}</TableCell>
-            <TableCell class="text-right">{invoice.totalAmount}</TableCell>
+            <TableCell class={invoiceColumn}><Text class="text-sm font-bold text-foreground">{invoice.invoice}</Text></TableCell>
+            <TableCell class={statusColumn}>{invoice.paymentStatus}</TableCell>
+            <TableCell class={methodColumn}>{invoice.paymentMethod}</TableCell>
+            <TableCell class={amountColumn}>{invoice.totalAmount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell>Total</TableCell>
-          <TableCell class="text-right">$2,500.00</TableCell>
+          <TableCell class={amountColumn}>$2,500.00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

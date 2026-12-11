@@ -1,15 +1,15 @@
-import { signal, View } from "nsh";
-import { Checkbox, Label } from "nsh-neobrutalism";
+import { signal } from "nsh";
+import { Checkbox, Field, FieldLabel } from "nsh-neobrutalism";
 export default function Example() {
   const checked = signal(false);
   return (
-    <View class="flex-row items-center gap-2">
+    <Field orientation="horizontal" class="max-w-56">
       <Checkbox
         accessibilityLabel="Accept terms and conditions"
         checked={checked()}
         onChange={({ checked: next }) => checked.set(next)}
       />
-      <Label onPress={() => checked.set(!checked())}>Accept terms and conditions</Label>
-    </View>
+      <FieldLabel onPress={() => checked.set(!checked())}>Accept terms and conditions</FieldLabel>
+    </Field>
   );
 }

@@ -213,7 +213,7 @@ const FormContext = context<FormController<FormValues> | undefined>(undefined);
 const FormFieldContext = context<InternalFormFieldContext | undefined>(undefined);
 const FormItemContext = context<FormItemContextValue | undefined>(undefined);
 
-const FORM_MESSAGE_TEXT_CLASSES = "text-xs font-bold leading-snug text-destructive";
+const FORM_MESSAGE_TEXT_CLASSES = "text-sm font-medium leading-snug text-destructive";
 
 function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
   return (
@@ -720,7 +720,7 @@ export function FormLabel(props: FormLabelProps) {
   return (
     <Label
       {...rest}
-      class={cn("leading-snug", isInvalid() && "text-destructive", own.class)}
+      class={cn(isInvalid() && "text-destructive", own.class)}
     >
       {own.children}
     </Label>
@@ -771,7 +771,7 @@ export function FormDescription(props: FormDescriptionProps) {
       {...rest}
       ref={handleRef}
       class={cn(
-        "text-sm font-medium leading-normal text-foreground opacity-80",
+        "text-sm font-medium leading-normal text-foreground",
         own.class,
       )}
     >

@@ -107,6 +107,7 @@ test("Combobox supports keyboard navigation (ArrowUp/Down, Home, End, PageUp, Pa
   await app.keyboard.press("ArrowDown"); // skips disabled Rust Core -> SolidJS
   await app.keyboard.press("Escape");
   expect(app.texts()).toContain("Uncontrolled: nsh");
+  await app.waitFor("text:Rust Core", { state: "gone" });
 
   // Multi-select: stays open on Enter, toggles items, confirms & closes on Cmd+Enter
   await app.press("id:combo-multiple-input");
@@ -130,7 +131,7 @@ test("Combobox supports keyboard navigation (ArrowUp/Down, Home, End, PageUp, Pa
   expect(app.shows("id:combo-multi-footer")).toBe(true);
   await app.keyboard.press("mod+Enter");
   expect(app.texts()).toContain("MultiConfirm: ui,theme");
-  expect(app.shows("id:combo-multi-footer")).toBe(false);
+  await app.waitFor("id:combo-multi-footer", { state: "gone" });
 });
 
 test("Combobox supports query filtering, empty fallback, triggerButton toggle, and custom icon/render slots", async () => {
@@ -158,13 +159,14 @@ test("Combobox supports query filtering, empty fallback, triggerButton toggle, a
   }
 
   // Custom slots (triggerButton toggle, renderGroup, renderItem, empty, clearButton)
+  await app.waitFor("text:Rust Core", { state: "gone" });
   expect(app.texts()).toContain("Override: solid");
   await app.press("id:combo-overrides-trigger");
   expect(app.texts()).toContain("SECTION: DESKTOP");
   expect(app.texts()).toContain("Item: SolidJS");
   // Pressing triggerButton again closes the list
   await app.press("id:combo-overrides-trigger");
-  expect(app.texts()).not.toContain("SECTION: DESKTOP");
+  await app.waitUntil(() => !app.texts().includes("SECTION: DESKTOP"), { timeout: 700 });
 
   // Re-open via triggerButton and select item
   await app.press("id:combo-overrides-trigger");

@@ -7,7 +7,8 @@ export default function Example() {
       defaultValue={25}
       max={100}
       step={1}
-      class="h-40"
+      class="h-[176px] p-0"
+      trackClass="w-5"
       accessibilityLabel="Value"
     />
   );

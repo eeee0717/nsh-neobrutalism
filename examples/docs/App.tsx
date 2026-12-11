@@ -6,7 +6,10 @@ import "./samples/data-table/fonts/dm-sans-latin.woff2";
 
 const entries = [...sources.guides].sort((first, second) => first.title.localeCompare(second.title));
 const codeById: Record<string, string> = sources.code;
-const centeredPreviews = new Set(["command", "drawer", "kbd", "progress", "sheet"]);
+const centeredPreviews = new Set([
+  "badge", "badge--neutral", "badge--with-icon", "command", "drawer", "kbd",
+  "progress", "sheet", "slider", "slider--two-thumbs",
+]);
 
 function SampleBlock(props: { sample: string; id: string; rtl: boolean }) {
   const tab = signal("preview");
@@ -39,7 +42,9 @@ function App() {
           const Sample = samples[key];
           return <Scroll class="flex-1">
             <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={key === "sidebar" ? undefined : {
-              paddingHorizontal: windowSize().width >= 480 ? (key === "calendar--range" ? 32 : 40) : 20,
+              paddingHorizontal: windowSize().width >= 480
+                ? (key === "calendar--range" ? 32 : 40)
+                : (key === "pagination--icons-only" ? 8 : 20),
               paddingVertical: windowSize().width >= 480 ? 80 : 40,
             }}>
               <View testID={`demo-${key}`} class="w-full items-center"><Sample /></View>

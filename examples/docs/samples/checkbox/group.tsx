@@ -9,28 +9,23 @@ import {
 } from "nsh-neobrutalism";
 
 export default function Example() {
+  const items = ["Hard disks", "External disks", "CDs, DVDs, and iPods", "Connected servers"];
+  const selected = signal(items.slice(0, 2));
+  const toggle = (item: string) => selected.update(values =>
+    values.includes(item) ? values.filter(value => value !== item) : [...values, item]);
   return (
-    <FieldSet>
+    <FieldSet class="w-full max-w-[333px]">
       <FieldLegend variant="label">Show these items on the desktop:</FieldLegend>
       <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
       <FieldGroup class="gap-3">
-        <Field orientation="horizontal">
-          <Checkbox defaultChecked />
-          <FieldLabel class="font-medium">Hard disks</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
-          <Checkbox defaultChecked />
-          <FieldLabel class="font-medium">External disks</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
-          <Checkbox />
-          <FieldLabel class="font-medium">CDs, DVDs, and iPods</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
-          <Checkbox />
-          <FieldLabel class="font-medium">Connected servers</FieldLabel>
-        </Field>
+        {items.map(item => (
+          <Field orientation="horizontal">
+            <Checkbox accessibilityLabel={item} checked={selected().includes(item)} onChange={() => toggle(item)} />
+            <FieldLabel class="font-medium" onPress={() => toggle(item)}>{item}</FieldLabel>
+          </Field>
+        ))}
       </FieldGroup>
     </FieldSet>
   );
 }
+import { signal } from "nsh";

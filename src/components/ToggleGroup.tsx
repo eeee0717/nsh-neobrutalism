@@ -8,7 +8,8 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
-import { DISPLACEMENT_RESET_CLASSES, mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
+import { mergeStyleProps, useSelectionFill } from "../internal/style";
+import { joinedButtonClasses } from "../internal/button-group";
 import { TOGGLE_TEXT_CLASSES } from "../internal/toggle";
 import { toggleVariants, type ToggleSize, type ToggleVariant } from "./Toggle";
 
@@ -22,9 +23,8 @@ interface ToggleGroupSharedProps extends Omit<BaseToggleGroupProps, "axis"> {
   /** Size preset propagated to `ToggleGroupItem`s unless overridden per item. @default "default" */
   size?: ToggleSize;
   /**
-   * Gap in points between items (`0` joins items inside a single bordered Neobrutalism bar;
-   * positive values space items out with individual borders and shadows).
-   * @default 0
+   * Gap in points between items. Pass `0` to join items along their borders.
+   * @default 8
    */
   spacing?: number;
   /**
@@ -72,6 +72,7 @@ export interface ToggleGroupItemProps extends Omit<BaseToggleProps, "pressed"> {
 }
 
 interface ToggleGroupContextValue {
+  axis: () => ToggleGroupOrientation;
   variant: () => ToggleVariant;
   size: () => ToggleSize;
   spacing: () => number;
@@ -82,6 +83,7 @@ interface ToggleGroupContextValue {
 }
 
 const ToggleGroupContext = context<ToggleGroupContextValue>({
+  axis: () => "horizontal",
   variant: () => "default",
   size: () => "default",
   spacing: () => 0,
@@ -91,13 +93,6 @@ const ToggleGroupContext = context<ToggleGroupContextValue>({
   toggleValue: () => {},
 });
 
-const JOINED_GROUP_CLASSES =
-  "flex self-start items-stretch border-2 border-border rounded-(--radius) bg-secondary overflow-hidden";
-
-const JOINED_ITEM_CLASSES = cn(
-  "border-0 rounded-none aria-pressed:translate-x-0 aria-pressed:translate-y-0 aria-pressed:shadow-none",
-  DISPLACEMENT_RESET_CLASSES,
-);
 
 /**
  * Neobrutalist toggle toolbar wrapping `nsh/base` `ToggleGroup` with `single` / `multiple`
@@ -131,7 +126,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   const isMultiple = () => own.type === "multiple";
   const variant = (): ToggleVariant => own.variant ?? "default";
   const size = (): ToggleSize => own.size ?? "default";
-  const spacing = (): number => Math.max(0, own.spacing ?? 0);
+  const spacing = (): number => Math.max(0, own.spacing ?? 8);
 
   const resolvedAxis: Axis | null =
     own.orientation !== undefined
@@ -190,6 +185,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   return (
     <ToggleGroupContext.Provider
       value={{
+        axis: () => isVertical ? "vertical" : "horizontal",
         variant,
         size,
         spacing,
@@ -205,13 +201,8 @@ export function ToggleGroup(props: ToggleGroupProps) {
         disabled={own.disabled}
         style={mergeStyleProps(gapStyle(), own.style)}
         class={cn(
-          spacing() === 0
-            ? [
-                JOINED_GROUP_CLASSES,
-                variant() === "outline" && "shadow-[4px_4px_0_0_var(--border)]",
-                isVertical ? "flex-col" : "flex-row",
-              ]
-            : ["flex self-start", isVertical ? "flex-col items-stretch" : "flex-row items-center"],
+          "flex self-start",
+          isVertical ? "flex-col items-stretch" : "flex-row items-center",
           own.class,
         )}
       >
@@ -237,6 +228,8 @@ export function ToggleGroupItem(props: ToggleGroupItemProps) {
   const ctx = ToggleGroupContext();
   const isDisabled = () => Boolean(own.disabled || ctx.disabled());
   const isJoined = () => ctx.inGroup() && ctx.spacing() === 0;
+  const pressed = () => ctx.isPressed(own.value);
+  const fill = useSelectionFill(pressed, () => !own.class?.includes("bg-") && rest.pressedStyle === undefined);
 
   const handleChange = (event: { pressed: boolean }) => {
     if (isDisabled()) {
@@ -249,16 +242,16 @@ export function ToggleGroupItem(props: ToggleGroupItemProps) {
   return (
     <BaseToggle
       {...rest}
-      pressed={ctx.isPressed(own.value)}
+      pressed={pressed()}
       disabled={isDisabled()}
       onChange={handleChange}
-      style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
+      style={mergeStyleProps(fill(), own.style)}
       class={cn(
         toggleVariants({
           variant: own.variant ?? ctx.variant(),
           size: own.size ?? ctx.size(),
         }),
-        isJoined() && JOINED_ITEM_CLASSES,
+        isJoined() && joinedButtonClasses(ctx.axis()),
         own.class,
       )}
     >

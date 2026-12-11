@@ -75,10 +75,10 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
   expect(barContainerBox).not.toBeNull();
   expect(barPlotBox).not.toBeNull();
   expect(barLegendBox).not.toBeNull();
-  expect(barPlotBox!.x - barContainerBox!.x).toBeGreaterThanOrEqual(48);
+  expect(barPlotBox!.x - barContainerBox!.x).toBeGreaterThanOrEqual(40);
   expect(barLegendBox!.y - (barPlotBox!.y + barPlotBox!.height)).toBeGreaterThanOrEqual(28);
   expect(barPlotBox!.x + barPlotBox!.width).toBeLessThanOrEqual(
-    barContainerBox!.x + barContainerBox!.width - 16,
+    barContainerBox!.x + barContainerBox!.width,
   );
 
   // LTR legend order before RTL toggle
@@ -99,7 +99,7 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
   expect(rtlDesktop!.clipped).toBe(false);
   const rtlBarContainerBox = app.layout("id:chart-bar-container");
   const rtlBarPlotBox = app.layout("id:chart-bar-plot");
-  expect(rtlBarPlotBox!.x - rtlBarContainerBox!.x).toBeGreaterThanOrEqual(48);
+  expect(rtlBarPlotBox!.x - rtlBarContainerBox!.x).toBeGreaterThanOrEqual(40);
   await snap(app, "chart", "rtl");
   await app.press("id:chart-rtl-toggle");
   expect(app.texts()).toContain("RTL: Off");

@@ -139,6 +139,28 @@ body,
   background-position: 0 0;
 }
 
+.nsh-preview textarea.nsh-field::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nsh-preview textarea.nsh-field::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.6);
+  border-radius: 3px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .nsh-preview textarea.nsh-field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.6) transparent;
+  }
+}
+
+.nsh-preview [data-testid="docs-toast-viewport"] {
+  position: fixed !important;
+  inset: auto 0 0 auto !important;
+  z-index: 100;
+}
+
 [data-testid="non-modal-drawer"].nsh-float {
   inset: 0 0 auto auto !important;
   margin: 0 !important;

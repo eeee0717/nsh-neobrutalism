@@ -5,11 +5,11 @@ import { InputGroup, InputGroupAddon, InputGroupInput, Kbd } from "nsh-neobrutal
 export default function Example() {
   return (
     <InputGroup class="max-w-sm">
-      <InputGroupInput placeholder="Search..." />
-      <InputGroupAddon>
+      <InputGroupAddon class="ps-2">
         <Icon icon={Search} size={16} />
       </InputGroupAddon>
-      <InputGroupAddon align="inline-end">
+      <InputGroupInput placeholder="Search..." class="ps-1.5 pe-1.5" />
+      <InputGroupAddon align="inline-end" class="pe-2">
         <Kbd>⌘K</Kbd>
       </InputGroupAddon>
     </InputGroup>

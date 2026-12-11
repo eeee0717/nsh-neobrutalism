@@ -263,7 +263,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 
 ### 29. Context menu placement cannot be requested per trigger
 
-`ContextMenuProps` in NSH 0.9.0 exposes `onPosition`, `margin` and `offset`. The pointer and available space determine the side. The upstream **Context Menu → Sides** example explicitly requests top, right, bottom and left. The NSH example provides four positions to try and describes the automatic placement. An optional preferred placement with collision fallback would support the original example directly.
+`ContextMenuProps` in NSH 0.9.0 (`24aaed6`) exposes `onPosition`, `margin` and `offset`. `ContextMenu` in `crates/nsh-base/src/menu.rs` sets `Surface.placement` to `Bottom` and flips when space is limited. The original **Context Menu → Sides** example explicitly requests top, right, bottom and left. The NSH example uses `View`'s context-menu and long-press events to open a controlled `Menu` from a one-point anchor at the pointer. `Menu` handles placement and collision fallback. An optional `placement` prop on `ContextMenu` defaulting to `Bottom` would let the example use the native context-menu trigger directly.
 
 ### 30. macOS Sheet does not dismiss on the first Escape after programmatically focusing an Input
 
@@ -284,3 +284,47 @@ On NSH Web, a player with `dialogs: "viewport"` can render a 1000px-tall modal l
 ### 34. Progress value changes need a layout animation
 
 `nsh/base` Progress applies determinate `value` as the fill's layout width. A `transition-all` indicator class does not animate that layout change in the Web player. The wrapper requests `ViewRef.animateLayout()` on the track or fill when the determinate value changes. This keeps the native progress semantics, and reduced-motion mode uses the updated width immediately.
+
+### 36. OTP caret and separator customization
+
+`nsh/base` OtpInput supplies the cells and its own blinking caret. The wrapper can style the caret at 1×16 points but has no option for its blink curve or for the contents between groups. The `showSeparators` layout overlays non-interactive dots while the same input handles paste and completion across all groups.
+
+### 37. Unanchored overlays are positioned within embedded Web players
+
+NSH 0.9.0 Web moves dialogs and anchored overlays into the browser's top layer in viewport mode. In Chrome, a bare unanchored overlay still used the bottom and right edges of a 320×200 player inside an 800×1000 browser viewport. The anchored control entered the top layer. The documentation fixes the toast examples to the page viewport with CSS and retains the NSH stack's sizing, motion and dismiss handling. [Upstream #2257 (anchored overlays)](https://github.com/longbridge/nsh/pull/2257)
+
+### 38. Web multiline Input has no user-resize option
+
+On NSH `0.9.0 (24aaed6)`, Chromium computes `resize: none` for the `<textarea>` rendered by a multiline Input. The original Textarea examples use `resize: vertical`. NSH's Web stylesheet sets the value and the public Input props provide no resize mode. An opt-in resize mode should feed the user's height back into NSH layout so content below the editor moves with it. The documentation uses the original initial height and keeps the editor's multiline input and inner scrolling.
+
+### 39. Context menu contents remount on each opening
+
+NSH 0.9.0 (`24aaed6`) creates `ContextMenu` children on each opening. On Chrome, selecting a `ContextMenuCheckboxItem defaultChecked` closes the popup and the next opening recreates the item with its initial value. The documentation samples keep checkbox and radio state outside the popup and pass it in as controlled values. This follows the primitive's documented lifecycle.
+
+### 40. Slider clips thumbs when the rail clips its fill
+
+On NSH 0.9.0 (`24aaed6`), a Slider with a 12px `indicatorClass` rail and `overflow-hidden` shows only a 12px slice of each 20px thumb. In `crates/nsh-base/src/slider.rs`, the range and the thumbs are children of the same indicator view. The library leaves this view unclipped and rounds the range itself. A separate clipped rail surface and an edge-alignment option would allow the filled range to follow the track shape while the thumbs and their focus rings remain visible.
+
+### 41. Layout styles do not support flex item `order`
+
+NSH 0.9.0 (`24aaed6`) does not expose CSS flex item `order` in `ViewStyle` or parse `order-first` and `order-last`. The original Input Group uses these utilities to put its addons before or after the input regardless of declaration order. The docs samples declare leading addons before the field and trailing addons after it.
+
+### 42. Grid row spans can replace an earlier row start
+
+In NSH 0.9.0 (`24aaed6`), `col-start-2 row-start-1 row-span-2` leaves `CardAction` horizontally aligned in column two but places it below the title row. The `row-span` utility writes `GridRow` as a shorthand and replaces the earlier `GridRowStart`. `CardAction` uses `row-[1_/_3]` to request the start and end in one declaration. The direct header composition is covered by the macOS Card fixture and the Web spacing preview.
+
+### 43. Tooltip keyboard dismissal and macOS focus
+
+On NSH 0.9.0 (`24aaed6`), pressing Escape while a bare Web tooltip is open leaves it visible. The documented macOS primitive opens on pointer hover. The NSH Neobrutalism wrapper listens for Escape while a tooltip is open and lets the key reach the rest of the app. Its interactive documentation examples use focusable views with the Button styles to request a tooltip on macOS focus, as `nsh/base` Button does not expose `onFocus` or `onBlur`. The documentation host forwards Escape to its mounted Tooltip previews so a hover-opened tooltip also closes when a different preview has keyboard focus.
+
+### 44. Fragment links resolve against the embedded player asset path
+
+The Web player uses its asset base URL to resolve `href="#link-component"`, producing `/native/#link-component` in the Breadcrumb docs. The preview lives inline on `/docs/breadcrumb/`. The Link Component example supplies a path relative to the player asset directory that resolves to the documentation section, and the docs host handles activation of the same-page fragment. Separate base URLs for assets and page navigation would remove the example's dependency on that directory layout.
+
+### 45. Resizable dividers lack desktop keyboard stops
+
+NSH 0.9.0 (`24aaed6`) exposes each automatic divider as an adjustable accessibility element, with pointer dragging and accessibility increment/decrement actions. In Chrome the divider has no Tab stop, and Arrow keys leave the panel position unchanged. The Resizable documentation sample adds focusable controls at the two boundaries and applies keyboard steps through panel `size` while the primitive continues to handle drags. The primitive can expose Tab focus and axis-specific Arrow keys through its existing resize calculation.
+
+### 46. Table captions and column sizing use ordinary flex layout
+
+NSH 0.9.0 (`24aaed6`) lays out Table children in declaration order and gives each row independent flex sizing. The base primitive does not support bottom-caption placement or column spans. NSH Neobrutalism exposes a `caption` slot below the frame in the shared scroll area. The docs use matching column classes and a growing Total cell to keep the amount aligned with the header and body.

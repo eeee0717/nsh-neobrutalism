@@ -9,20 +9,18 @@ export default function Example() {
       {HOVER_CARD_SIDES.map((side) => (
         <HoverCard
           placement={side}
+          openDelay={100}
+          closeDelay={100}
           trigger={
-            <Button variant="noShadow" class="bg-secondary text-foreground capitalize">
-              {side}
+            <Button variant="noShadow" class="bg-secondary text-foreground">
+              {side[0].toUpperCase() + side.slice(1)}
             </Button>
           }
         >
           <HoverCardContent>
             <View class="flex flex-col gap-1">
-              <Text class="font-bold">Hover Card</Text>
-              <Text>
-                This hover card appears on the
-                {side}
-                side of the trigger.
-              </Text>
+              <Text class="text-base font-bold">Hover Card</Text>
+              <Text class="text-base">{`This hover card appears on the ${side} side of the trigger.`}</Text>
             </View>
           </HoverCardContent>
         </HoverCard>

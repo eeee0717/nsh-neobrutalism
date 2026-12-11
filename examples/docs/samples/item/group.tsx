@@ -1,4 +1,3 @@
-import { View } from "nsh";
 import { Icon } from "nsh-icon";
 import { Archive, Inbox, Send } from "nsh-icon-lucide";
 import {
@@ -15,7 +14,7 @@ export default function Example() {
     <ItemGroup class="max-w-md">
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={Inbox} size={16} />
+          <Icon icon={Inbox} size={20} />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Inbox</ItemTitle>
@@ -24,7 +23,7 @@ export default function Example() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={Send} size={16} />
+          <Icon icon={Send} size={20} />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Sent</ItemTitle>
@@ -33,7 +32,7 @@ export default function Example() {
       </Item>
       <Item>
         <ItemMedia variant="icon">
-          <Icon icon={Archive} size={16} />
+          <Icon icon={Archive} size={20} />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Archive</ItemTitle>

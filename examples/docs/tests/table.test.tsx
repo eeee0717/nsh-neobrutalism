@@ -30,22 +30,21 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   });
   expect(app.shows("id:table-empty-header")).toBe(true);
   expect(app.layout("id:table-empty")?.clipped).toBe(false);
-  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#dcebfeff");
 
-  // Header & Footer use primary (#5294ffff in default blue); unselected body row uses secondary (#ffffffff)
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#5294ffff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#5294ffff");
-  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#dcebfeff");
   expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#5294ffff");
 
-  // Unclipped bordered/shadowed framing inside horizontal Scroll (>= 4px clearance)
+  // The frame starts at the edge of the scroll area and ends above the caption.
   const basicLayout = app.layout("id:table-basic");
   const scrollLayout = app.layout("id:table-basic-scroll");
   expect(basicLayout).not.toBeNull();
   expect(scrollLayout).not.toBeNull();
   expect(basicLayout!.clipped).toBe(false);
-  expect(basicLayout!.x - scrollLayout!.x).toBeGreaterThanOrEqual(4);
-  expect(basicLayout!.y - scrollLayout!.y).toBeGreaterThanOrEqual(4);
+  expect(Math.round(basicLayout!.x - scrollLayout!.x)).toBe(0);
+  expect(Math.round(basicLayout!.y - scrollLayout!.y)).toBe(0);
 
   // Column alignment: head and cells share matching x-offsets
   const headInvoice = app.layout("id:table-head-invoice");
@@ -60,7 +59,7 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   expect(captionLayout).not.toBeNull();
   expect(headInvoice!.x).toBeLessThan(headAmount!.x);
   expect(headerLayout!.y).toBeLessThan(footerLayout!.y);
-  expect(footerLayout!.y).toBeLessThan(captionLayout!.y);
+  expect(captionLayout!.y - (basicLayout!.y + basicLayout!.height)).toBeGreaterThanOrEqual(15);
 
   await snap(app, "table", "default");
 
@@ -68,13 +67,13 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   await app.press("id:table-select-inv1");
   expect(app.texts()).toContain("Selected: INV-001");
   expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#5294ffff");
-  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#dcebfeff");
 
   // Live palette switch updates header, footer, and selected row immediately
   await app.press("id:table-palette-emerald");
   expect(app.texts()).toContain("Palette: emerald");
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#5294ffff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#5294ffff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#dcebfeff");
   await snap(app, "table", "palette-emerald");
 });
 
@@ -90,6 +89,9 @@ test("Table supports horizontal Scroll overflow for wide columns inside narrow c
   expect(narrowBox).not.toBeNull();
   expect(wideTable).not.toBeNull();
   expect(wideTable!.width).toBeGreaterThan(narrowBox!.width);
+  if (process.env.NSH_TEST_TARGET === "macos") {
+    expect(app.shows("label:Scroll table horizontally")).toBe(true);
+  }
 
   const beforeUptime = app.layout("id:table-wide-col-uptime");
   expect(beforeUptime).not.toBeNull();

@@ -23,11 +23,9 @@ function CardFixture() {
         </Text>
 
         <Card testID="card-default" accessibilityLabel="Default card">
-          <CardHeader class="flex-row items-start justify-between">
-            <View class="gap-1.5 flex-1">
-              <CardTitle>Default Card</CardTitle>
-              <CardDescription>Standard 2px border and 4px shadow.</CardDescription>
-            </View>
+          <CardHeader>
+            <CardTitle>Default Card</CardTitle>
+            <CardDescription>Standard 2px border and 4px shadow.</CardDescription>
             <CardAction>
               <Button
                 testID="card-action-btn"

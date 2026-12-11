@@ -24,15 +24,15 @@ export default function Example() {
         <View class="gap-2 py-2 text-sm">
           <View class="flex-row flex gap-2">
             <Icon icon={ChevronRight} size={16} />
-            <Text>Choose a schedule (daily, or weekly).</Text>
+            <Text class="min-w-0 flex-1 text-sm">Choose a schedule (daily, or weekly).</Text>
           </View>
           <View class="flex-row flex gap-2">
             <Icon icon={ChevronRight} size={16} />
-            <Text>Send to channels or specific teammates.</Text>
+            <Text class="min-w-0 flex-1 text-sm">Send to channels or specific teammates.</Text>
           </View>
           <View class="flex-row flex gap-2">
             <Icon icon={ChevronRight} size={16} />
-            <Text>Include charts, tables, and key metrics.</Text>
+            <Text class="min-w-0 flex-1 text-sm">Include charts, tables, and key metrics.</Text>
           </View>
         </View>
       </CardContent>

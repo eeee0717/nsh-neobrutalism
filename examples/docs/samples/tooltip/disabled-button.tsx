@@ -1,11 +1,18 @@
-import { View } from "nsh";
+import { host, signal, View } from "nsh";
 import { Button, TooltipTrigger } from "nsh-neobrutalism";
 
 export default function Example() {
+  const open = signal(false);
+  host.on("dismiss-tooltip", () => open.set(false));
   return (
-    <TooltipTrigger content="This action is unavailable">
+    <TooltipTrigger
+      class="self-center"
+      content="This feature is currently unavailable"
+      open={open()}
+      onOpenChange={({ open: next }) => open.set(next)}
+    >
       <View accessibilityLabel="Action unavailable">
-        <Button disabled label="Disabled" />
+        <Button disabled variant="noShadow" label="Disabled" />
       </View>
     </TooltipTrigger>
   );

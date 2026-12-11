@@ -1,7 +1,10 @@
 import {
+  Animated,
   context,
+  createAnimatedValue,
   effect,
   keyboardFrame,
+  reduceMotion,
   safeArea,
   Scroll,
   signal,
@@ -87,6 +90,25 @@ export function createModalState(options: ModalStateOptions): ModalContextValue 
   };
 }
 
+export function useCenteredModalScale(open: () => boolean, enabled: () => boolean) {
+  const scale = createAnimatedValue(open() ? 1 : 0.95);
+  effect(() => {
+    const expanded = open();
+    if (!enabled() || reduceMotion()) {
+      scale.set(1);
+      return;
+    }
+    const animation = Animated.timing(scale, {
+      toValue: expanded ? 1 : 0.95,
+      duration: 200,
+      easing: [0.4, 0, 0.2, 1],
+    });
+    animation.start();
+    return () => { animation.stop(); };
+  });
+  return scale;
+}
+
 /** Synchronize plain-text children (e.g. a modal title or description) with an enclosing modal context. */
 export function useModalTextRegistration(
   getChildren: () => JSX.Element,
@@ -114,6 +136,7 @@ export interface ModalCloseButtonProps {
   icon?: JSX.Element;
   class?: string;
   style?: StyleProp<ViewStyle>;
+  plain?: boolean;
   onPress: () => void;
 }
 
@@ -124,7 +147,12 @@ export function ModalCloseButton(props: ModalCloseButtonProps) {
       testID={props.testID}
       accessibilityLabel={props.accessibilityLabel ?? "Close"}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, props.style)}
-      class={cn(MODAL_CLOSE_BUTTON_CLASSES, props.class)}
+      class={cn(
+        props.plain
+          ? "absolute top-4 end-4 flex size-4 items-center justify-center rounded-(--radius) text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          : MODAL_CLOSE_BUTTON_CLASSES,
+        props.class,
+      )}
       onPress={props.onPress}
     >
       {props.icon !== undefined ? props.icon : <Icon icon={X} size={16} />}

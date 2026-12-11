@@ -1,4 +1,4 @@
-import { split, View, type JSX, type ViewProps } from "nsh";
+import { split, View, windowSize, type JSX, type ViewProps } from "nsh";
 import { Link as BaseLink, type LinkProps as BaseLinkProps } from "nsh/base";
 import { Icon } from "nsh-icon";
 import { ChevronRight, Ellipsis } from "nsh-icon-lucide";
@@ -28,9 +28,9 @@ export interface BreadcrumbEllipsisProps extends ViewProps {
 const LINK_TEXT_CLASSES =
   "text-sm font-medium text-foreground group-hover:underline";
 
-const PAGE_TEXT_CLASSES = "text-sm font-bold text-foreground";
+const PAGE_TEXT_CLASSES = "text-sm font-medium text-foreground";
 
-const SEPARATOR_TEXT_CLASSES = "text-xs font-medium text-foreground opacity-70";
+const SEPARATOR_TEXT_CLASSES = "text-xs font-medium text-foreground";
 
 /**
  * Navigation landmark root for a breadcrumb trail (`role="navigation"`,
@@ -73,6 +73,7 @@ export function BreadcrumbList(props: BreadcrumbListProps) {
       web={own.web ?? { element: "ol" }}
       class={cn(
         "flex flex-row flex-wrap items-center gap-1.5 text-sm font-medium text-foreground",
+        windowSize().width >= 640 && "gap-2.5",
         own.class,
       )}
     >
@@ -107,7 +108,7 @@ export function BreadcrumbLink(props: BreadcrumbLinkProps) {
     <BaseLink
       {...rest}
       class={cn(
-        "group flex flex-row items-center rounded-(--radius) px-1 py-0.5 text-sm font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        "group flex flex-row items-center rounded-(--radius) text-sm font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
         own.class,
       )}
     >
@@ -137,7 +138,7 @@ export function BreadcrumbPage(props: BreadcrumbPageProps) {
         current: "page",
         ...own.accessibilityState,
       }}
-      class={cn("flex flex-row items-center px-1 py-0.5", own.class)}
+      class={cn("flex flex-row items-center", own.class)}
     >
       {wrapPrimitiveTextChildren(own.children, PAGE_TEXT_CLASSES)}
     </View>
@@ -163,7 +164,7 @@ export function BreadcrumbSeparator(props: BreadcrumbSeparatorProps) {
       role={own.role ?? "none"}
       accessibilityElementsHidden={own.accessibilityElementsHidden ?? true}
       class={cn(
-        "flex items-center justify-center text-foreground opacity-70",
+        "flex items-center justify-center text-foreground",
         own.class,
       )}
     >
@@ -197,7 +198,7 @@ export function BreadcrumbEllipsis(props: BreadcrumbEllipsisProps) {
           : "More"
       }
       class={cn(
-        "flex size-7 items-center justify-center rounded-(--radius) text-foreground",
+        "flex size-9 items-center justify-center rounded-(--radius) text-foreground",
         own.class,
       )}
     >

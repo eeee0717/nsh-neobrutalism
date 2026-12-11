@@ -19,7 +19,7 @@ import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
 
 export interface MarqueeProps extends ViewProps {
-  /** Text items rendered as bold Neobrutalist entries when `children` are omitted. */
+  /** Text items rendered as Neobrutalist entries when `children` are omitted. */
   items?: readonly string[];
   /** Scroll speed in points per second (`pt/s`). Defaults to `60`. Values `<= 0` disable scrolling. */
   speed?: number;
@@ -27,7 +27,7 @@ export interface MarqueeProps extends ViewProps {
   duration?: number;
   /** Reverse scroll direction (`-W -> 0` instead of `0 -> -W` in LTR). Defaults to `false`. */
   reverse?: boolean;
-  /** Spacing in points between items and at the inter-track seam. Defaults to `24`. */
+  /** Spacing in points between items and at the inter-track seam. Defaults to `32`. */
   gap?: number;
   /** Pause animation in place on pointer hover and resume linearly on leave. Defaults to `false`. */
   pauseOnHover?: boolean;
@@ -38,8 +38,8 @@ export interface MarqueeProps extends ViewProps {
 }
 
 const DEFAULT_SPEED = 60;
-const DEFAULT_GAP = 24;
-const ITEM_TEXT_CLASSES = "text-sm font-bold text-foreground";
+const DEFAULT_GAP = 32;
+const ITEM_TEXT_CLASSES = "text-4xl font-medium text-foreground";
 
 /**
  * Pure-TSX dual-track horizontal infinite ticker built on `nsh` `Animated`,
@@ -264,7 +264,7 @@ export function Marquee(props: MarqueeProps) {
 
   const trackStyle = () => {
     const gap = resolvedGap();
-    return { gap, paddingEnd: gap };
+    return { gap, paddingHorizontal: gap / 2 };
   };
 
   const track1TestID = () =>
@@ -279,7 +279,7 @@ export function Marquee(props: MarqueeProps) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       class={cn(
-        "overflow-hidden border-y-2 border-border bg-secondary text-foreground py-3",
+        "overflow-hidden border-y-2 border-border bg-secondary text-foreground py-12",
         own.class,
       )}
     >
@@ -288,7 +288,7 @@ export function Marquee(props: MarqueeProps) {
           horizontal
           testID={own.testID ? `${own.testID}-scroll` : undefined}
           class="w-full"
-          contentClass="px-2 py-1.5"
+          contentStyle={{ paddingHorizontal: resolvedGap() / 2 }}
         >
           <View
             testID={track1TestID()}

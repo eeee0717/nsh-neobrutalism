@@ -9,7 +9,9 @@ export default function Example() {
         checked={checked()}
         onChange={({ checked: next }) => checked.set(next)}
       />
-      <Label onPress={() => checked.set(!checked())}>Accept terms and conditions</Label>
+      <Label onPress={() => checked.set(!checked())} accessibilityElementsHidden>
+        Accept terms and conditions
+      </Label>
     </View>
   );
 }

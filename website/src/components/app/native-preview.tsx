@@ -1,9 +1,24 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react"
 import { acquirePreview, releasePreview } from "@/lib/native-preview"
 
 type Player = Awaited<ReturnType<typeof acquirePreview>>
+
+function followPreviewFragment(event: ReactMouseEvent<HTMLDivElement> | ReactKeyboardEvent<HTMLDivElement>) {
+  if ("key" in event && event.key !== "Enter" && event.key !== " ") return
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null
+  if (!(link instanceof HTMLAnchorElement) || link.getAttribute("aria-disabled") === "true") return
+  const { origin, pathname, search, hash } = link
+  if (origin !== location.origin || pathname !== location.pathname || search !== location.search || !hash) return
+  event.preventDefault()
+  if (location.hash === hash) {
+    document.getElementById(hash.slice(1))?.scrollIntoView()
+  } else {
+    location.hash = hash
+  }
+}
 
 function fitPreview(canvas: HTMLElement) {
   let content: HTMLElement | null = null
@@ -47,6 +62,15 @@ export function NativePreview({ slug, name = "default", title, lazy = false }: {
     desired.current = sample
     running.current?.select(sample)
   }, [sample])
+
+  useEffect(() => {
+    if (slug !== "tooltip") return
+    const dismissTooltip = (event: KeyboardEvent) => {
+      if (event.key === "Escape") running.current?.dismissTooltip()
+    }
+    window.addEventListener("keydown", dismissTooltip, true)
+    return () => window.removeEventListener("keydown", dismissTooltip, true)
+  }, [slug])
 
   useEffect(() => {
     if (ready || !canvas.current) return
@@ -99,7 +123,9 @@ export function NativePreview({ slug, name = "default", title, lazy = false }: {
     role="group"
     aria-label={title}
     data-component={sample}
-    className="nsh-preview relative h-[220px] min-h-[200px] max-h-[75vh] w-full border-2 border-border bg-secondary-background"
+    onClickCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
+    onKeyDownCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
+    className={`nsh-preview relative h-[220px] min-h-[200px] w-full border-2 border-border bg-secondary-background ${slug === "form" ? "" : "max-h-[75vh]"}`}
   >
     {error && <p role="status" className="p-4">The preview could not load.</p>}
   </div>

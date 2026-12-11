@@ -1,7 +1,9 @@
-import { View, signal } from "nsh";
+import { signal, Text, View, type InputRef } from "nsh";
+import { Link } from "nsh/base";
 import {
   Button,
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -15,10 +17,15 @@ import {
 
 export default function Example() {
   const spacing = signal("16");
+  const padding = () => Number(spacing());
+  let email: InputRef | undefined;
+  let password: InputRef | undefined;
+
   return (
     <View class="w-full max-w-sm gap-4">
       <ToggleGroup
         type="single"
+        size="sm"
         value={spacing()}
         onValueChange={(next) => {
           if (next) spacing.set(next);
@@ -28,19 +35,39 @@ export default function Example() {
           <ToggleGroupItem value={value}>{`${value}px`}</ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <Card>
-        <CardHeader style={{ padding: Number(spacing()) }}>
+      <Card style={{ gap: padding(), paddingVertical: padding() }}>
+        <CardHeader style={{ paddingHorizontal: padding() }}>
           <CardTitle>Login to your account</CardTitle>
           <CardDescription>Enter your email below to login to your account</CardDescription>
+          <CardAction>
+            <Link href="#" openWith="app" class="group">
+              <Text class="text-sm underline-offset-4 group-hover:underline">Sign Up</Text>
+            </Link>
+          </CardAction>
         </CardHeader>
-        <CardContent style={{ padding: Number(spacing()) }} class="gap-2">
-          <Label>Email</Label>
-          <Input keyboardType="email-address" placeholder="name@example.com" />
-          <Label>Password</Label>
-          <Input masked />
+        <CardContent style={{ paddingHorizontal: padding() }} class="gap-6">
+          <View class="gap-2">
+            <Label targetRef={() => email}>Email</Label>
+            <Input
+              ref={(node) => { email = node; }}
+              accessibilityLabel="Email"
+              keyboardType="email-address"
+              placeholder="m@example.com"
+            />
+          </View>
+          <View class="gap-2">
+            <View class="flex-row items-center justify-between gap-2">
+              <Label targetRef={() => password}>Password</Label>
+              <Link href="#" openWith="app" class="group min-w-0 shrink">
+                <Text class="text-right text-sm underline-offset-4 group-hover:underline">Forgot your password?</Text>
+              </Link>
+            </View>
+            <Input ref={(node) => { password = node; }} accessibilityLabel="Password" masked />
+          </View>
         </CardContent>
-        <CardFooter style={{ padding: Number(spacing()) }}>
-          <Button label="Login" />
+        <CardFooter class="flex-col gap-2" style={{ paddingHorizontal: padding() }}>
+          <Button class="w-full">Login</Button>
+          <Button variant="neutral" class="w-full">Login with Google</Button>
         </CardFooter>
       </Card>
     </View>

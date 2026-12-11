@@ -1,3 +1,4 @@
+import { windowSize } from "nsh";
 import { Icon } from "nsh-icon";
 import { Folder, Plus } from "nsh-icon-lucide";
 import {
@@ -12,10 +13,10 @@ import {
 
 export default function Example() {
   return (
-    <Empty class="max-w-md">
+    <Empty class={windowSize().width >= 480 ? "max-w-md p-12" : "max-w-md"}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Icon icon={Folder} size={16} />
+          <Icon icon={Folder} size={20} />
         </EmptyMedia>
         <EmptyTitle>No projects yet</EmptyTitle>
         <EmptyDescription>

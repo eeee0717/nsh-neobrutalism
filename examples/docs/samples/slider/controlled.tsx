@@ -3,10 +3,10 @@ import { Label, Slider } from "nsh-neobrutalism";
 export default function Example() {
   const range = signal<[number, number]>([0.3, 0.7]);
   return (
-    <View class="w-full max-w-sm gap-3">
+    <View class="w-full gap-3">
       <View class="flex-row items-center justify-between">
         <Label>Temperature</Label>
-        <Text>{range().join(", ")}</Text>
+        <Text class="text-sm">{range().join(", ")}</Text>
       </View>
       <Slider
         value={range()}
@@ -14,6 +14,8 @@ export default function Example() {
         max={1}
         step={0.1}
         accessibilityLabel="Temperature"
+        class="px-0 py-0"
+        trackClass="h-5"
         onChange={({ value }) => {
           if (Array.isArray(value)) range.set(value);
         }}

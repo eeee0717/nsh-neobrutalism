@@ -65,7 +65,7 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   await app.hover("id:hover-card-outside");
   await app.clock!.runFor(150);
   expect(app.shows("id:hover-card-content")).toBe(true);
-  await app.clock!.runFor(200);
+  await app.clock!.runFor(350);
   expect(app.shows("id:hover-card-content")).toBe(false);
   expect(app.accessibility("id:hover-card-content")).toBeNull();
   expect(app.accessibility("id:hover-card-trigger")).toMatchObject({
@@ -79,6 +79,8 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   await app.clock!.runFor(650);
   expect(app.shows("id:hover-card-content")).toBe(true);
   await app.keyboard.press("Escape");
+  expect(app.texts()).toContain("Uncontrolled: closed");
+  await app.clock!.runFor(180);
   expect(app.shows("id:hover-card-content")).toBe(false);
   expect(app.texts()).toContain("Reason: cancel");
 
@@ -88,6 +90,8 @@ test("HoverCard opens on desktop hover after openDelay, stays interactive while 
   await app.clock!.runFor(650);
   expect(app.shows("id:hover-card-content")).toBe(true);
   await app.press("id:hover-card-outside");
+  expect(app.texts()).toContain("Uncontrolled: closed");
+  await app.clock!.runFor(180);
   expect(app.shows("id:hover-card-content")).toBe(false);
   expect(app.texts()).toContain("Reason: pressOutside");
 });
@@ -137,7 +141,7 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
 
   // Escape dismisses controlled card via onOpenChange
   await app.keyboard.press("Escape");
-  expect(app.shows("id:hover-card-controlled-content")).toBe(false);
+  await app.waitFor("id:hover-card-controlled-content", { state: "gone" });
   expect(app.accessibility("id:hover-card-controlled-content")).toBeNull();
   expect(app.texts()).toContain("Controlled: closed");
 
@@ -145,7 +149,7 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
   await app.press("id:hover-card-controlled-toggle");
   expect(app.shows("id:hover-card-controlled-content")).toBe(true);
   await app.press("id:hover-card-outside");
-  expect(app.shows("id:hover-card-controlled-content")).toBe(false);
+  await app.waitFor("id:hover-card-controlled-content", { state: "gone" });
 
   // Live palette switch updates open card cleanly
   await app.press("id:hover-card-palette-emerald");

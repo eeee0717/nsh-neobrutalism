@@ -24,9 +24,9 @@ const HORIZONTAL_TRACK_CLASSES = "h-7 w-full justify-center";
 const VERTICAL_TRACK_CLASSES = "w-7 h-full items-center";
 
 const HORIZONTAL_INDICATOR_CLASSES =
-  "h-3 w-full rounded-full border-2 border-border bg-secondary";
+  "h-3 w-full rounded-(--radius) border-2 border-border bg-secondary";
 const VERTICAL_INDICATOR_CLASSES =
-  "w-3 h-full rounded-full border-2 border-border bg-secondary";
+  "w-3 h-full rounded-(--radius) border-2 border-border bg-secondary";
 
 const RANGE_CLASSES = "rounded-full bg-primary";
 const THUMB_CLASSES =

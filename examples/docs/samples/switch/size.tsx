@@ -1,16 +1,14 @@
-import { Field, FieldGroup, FieldLabel, Switch } from "nsh-neobrutalism";
+import { FieldGroup, FieldLabel, Switch } from "nsh-neobrutalism";
 
 export default function Example() {
   return (
     <FieldGroup class="w-full max-w-[10rem]">
-      <Field orientation="horizontal">
-        <Switch size="sm" />
+      <Switch size="sm" accessibilityLabel="Small">
         <FieldLabel>Small</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
-        <Switch size="default" />
+      </Switch>
+      <Switch accessibilityLabel="Default">
         <FieldLabel>Default</FieldLabel>
-      </Field>
+      </Switch>
     </FieldGroup>
   );
 }

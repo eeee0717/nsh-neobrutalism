@@ -35,6 +35,7 @@ interface PreviewPlayer {
   start(sample: string): Promise<void>
   select(sample: string): void
   resize(): void
+  dismissTooltip(): void
   stop(): void
 }
 
@@ -141,6 +142,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
       }),
       select: sample => player.hostEvent("select-component", sample),
       resize: () => player.hostEvent("preview-viewport", viewportSize()),
+      dismissTooltip: () => player.hostEvent("dismiss-tooltip", ""),
       stop: () => player.reset(),
     }
   }

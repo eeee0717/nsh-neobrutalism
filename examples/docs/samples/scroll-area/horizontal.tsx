@@ -11,7 +11,7 @@ const photos = [
 ];
 export default function Example() {
   return (
-    <ScrollArea orientation="horizontal" class="h-56 w-full max-w-sm border-2 border-border">
+    <ScrollArea orientation="horizontal" class="h-56 w-full max-w-sm rounded-(--radius) border-2 border-border bg-background shadow-[4px_4px_0_0_var(--border)]">
       <View class="flex-row gap-3 p-3">
         {photos.map((photo) => (
           <View class="gap-2">

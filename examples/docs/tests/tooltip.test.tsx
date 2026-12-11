@@ -1,6 +1,24 @@
 import { expect, open, test } from "nsh/test";
 import { isRealTarget, snap } from "./helpers/visual";
 
+test("Tooltip docs open from the keyboard and dismiss on Escape", async () => {
+  const app = await open("../App.tsx", {
+    platform: "macos",
+    width: 720,
+    height: 600,
+    host: { params: { component: "tooltip" } },
+  });
+
+  await app.keyboard.press("Tab");
+  await app.waitFor("text:Add to library");
+  await app.keyboard.press("Escape");
+  await app.waitFor("text:Add to library", { state: "gone" });
+  await app.hover("text:Hover");
+  await app.waitFor("text:Add to library");
+  await app.keyboard.press("Escape");
+  await app.waitFor("text:Add to library", { state: "gone" });
+});
+
 test("Tooltip opens after delay on native host and TooltipTrigger, honors TooltipProvider defaults & grace period, respects disabled, and never blocks trigger clicks", async () => {
   let app: Awaited<ReturnType<typeof open>>;
   try {
@@ -35,11 +53,9 @@ test("Tooltip opens after delay on native host and TooltipTrigger, honors Toolti
   expect(app.texts()).toContain("NativeClicks: 0");
   expect(app.texts()).toContain("TriggerClicks: 0");
 
-  // Native HostProps.tooltip waits default delay (500ms)
+  // The default opens promptly. Explicit delay and grace period are checked below.
   await app.hover("id:tooltip-native-btn");
-  await app.clock!.runFor(350);
-  expect(app.shows("id:tooltip-native-bubble")).toBe(false);
-  await app.clock!.runFor(200);
+  await app.clock!.runFor(180);
   expect(app.shows("id:tooltip-native-bubble")).toBe(true);
   expect(app.accessibility("id:tooltip-native-bubble")).toMatchObject({
     name: "Copy shortcut",
@@ -203,7 +219,7 @@ test("Tooltip supports controlled open, defaultOpen, unclipped positioning, trig
   expect(mergedCtrlBubble).not.toBeNull();
   expect(mergedCtrlBubble!.y).toBeGreaterThan(mergedCtrlBtn!.y + mergedCtrlBtn!.height - 1);
   await app.press("id:tooltip-merged-controlled-btn");
-  expect(app.shows("id:tooltip-merged-controlled-bubble")).toBe(false);
+  await app.waitFor("id:tooltip-merged-controlled-bubble", { state: "gone" });
 
   // Live palette switch updates rendered tooltips cleanly
   await app.press("id:tooltip-palette-emerald");

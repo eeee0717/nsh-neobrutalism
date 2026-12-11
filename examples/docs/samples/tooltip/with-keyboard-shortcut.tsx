@@ -1,17 +1,30 @@
-import { Text, View } from "nsh";
-import { Button, Kbd, TooltipTrigger } from "nsh-neobrutalism";
+import { host, platform, signal, Text, View } from "nsh";
+import { Icon } from "nsh-icon";
+import { Save } from "nsh-icon-lucide";
+import { buttonVariants, Kbd, Tooltip } from "nsh-neobrutalism";
 
 export default function Example() {
+  const open = signal(false);
+  host.on("dismiss-tooltip", () => open.set(false));
   return (
-    <TooltipTrigger
-      content={
-        <View class="flex-row gap-2">
-          <Text>Save changes</Text>
-          <Kbd>⌘S</Kbd>
-        </View>
+    <View
+      role="button"
+      focusable
+      class={buttonVariants({ variant: "noShadow", size: "icon" })}
+      accessibilityLabel="Save Changes"
+      onPress={() => open.set(false)}
+      onFocus={platform.os === "macos" ? () => open.set(true) : undefined}
+      onBlur={platform.os === "macos" ? () => open.set(false) : undefined}
+      tooltip={
+        <Tooltip open={open()} onOpenChange={({ open: next }) => open.set(next)}>
+          <View class="flex-row items-center gap-2">
+            <Text class="text-sm">Save Changes</Text>
+            <Kbd class="bg-primary border-primary-foreground/30">S</Kbd>
+          </View>
+        </Tooltip>
       }
     >
-      <Button variant="noShadow" label="Hover" />
-    </TooltipTrigger>
+      <Icon icon={Save} size={16} />
+    </View>
   );
 }

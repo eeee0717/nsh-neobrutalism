@@ -5,14 +5,15 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 
 export interface HoverCardProps extends BaseHoverCardProps {}
 export interface HoverCardContentProps extends ViewProps {}
 
 const DEFAULT_POPUP_CLASS =
-  "w-64 border-2 border-border rounded-(--radius) bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)] p-4";
+  "w-64 max-w-full border-2 border-border rounded-(--radius) bg-background text-foreground p-4";
 
-const DEFAULT_HOVER_CARD_TEXT_CLASS = "text-sm font-medium text-primary-foreground";
+const DEFAULT_HOVER_CARD_TEXT_CLASS = "text-base font-medium text-foreground";
 
 /**
  * Neobrutalist hover preview card wrapping `nsh/base` `HoverCard` with pointer
@@ -36,12 +37,15 @@ export function HoverCard(props: HoverCardProps) {
 
   return (
     <BaseHoverCard
+      popupStartingStyle={popupStartStyle(own.placement ?? "bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
       {...rest}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
       openDelay={own.openDelay ?? 600}
       closeDelay={own.closeDelay ?? 300}
       placement={own.placement ?? "bottom"}
       align={own.align ?? "center"}
-      offset={own.offset ?? 6}
+      offset={own.offset ?? 4}
       margin={own.margin ?? 8}
       class={own.class}
       popupClass={cn(DEFAULT_POPUP_CLASS, own.popupClass)}
@@ -57,7 +61,7 @@ export function HoverCardContent(props: HoverCardContentProps) {
 
   return (
     <View {...rest} class={cn("flex flex-col gap-2", own.class)}>
-      {own.children}
+      {wrapPrimitiveTextChildren(own.children, DEFAULT_HOVER_CARD_TEXT_CLASS)}
     </View>
   );
 }

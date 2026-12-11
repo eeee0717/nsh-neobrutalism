@@ -7,10 +7,13 @@ description: "Display rows and columns with explicit header and body sections."
 
 Build the header with `TableHead` cells and the body with `TableCell`. Give the table an accessible label. For searching and selection, use the separate Data Table component.
 
+Use matching column classes across the header, body, and footer. Use `justify-end` in numeric cells and the `caption` prop to place a `TableCaption` below the table border.
+
 ```tsx
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -19,7 +22,7 @@ import {
 
 export function Example() {
   return (
-    <Table accessibilityLabel="Invoices">
+    <Table accessibilityLabel="Invoices" caption={<TableCaption>Recent invoices</TableCaption>}>
       <TableHeader><TableRow><TableHead>Invoice</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
       <TableBody><TableRow><TableCell>INV-01</TableCell><TableCell>Paid</TableCell></TableRow></TableBody>
     </Table>

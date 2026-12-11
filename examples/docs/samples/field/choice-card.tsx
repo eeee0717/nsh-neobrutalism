@@ -1,4 +1,4 @@
-import { View } from "nsh";
+import { signal, View } from "nsh";
 import {
   Field,
   FieldContent,
@@ -29,18 +29,29 @@ const plans = [
 ];
 
 export default function Example() {
+  const selected = signal("pro");
   return (
-    <FieldSet class="w-full max-w-sm">
+    <FieldSet class="w-full max-w-sm gap-1.5">
       <FieldLegend variant="label">Subscription plan</FieldLegend>
-      <RadioGroup defaultValue="pro">
+      <RadioGroup value={selected()} onValueChange={selected.set} class="gap-2" accessibilityLabel="Subscription plan">
         {plans.map((plan) => (
-          <View>
-            <Field orientation="horizontal">
+          <View
+            focusable={false}
+            onPress={() => selected.set(plan.id)}
+            class={`rounded-(--radius) border-2 border-border p-2.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${
+              selected() === plan.id ? "bg-primary" : "bg-secondary"
+            }`}
+          >
+            <Field orientation="horizontal" class="items-start">
               <FieldContent>
                 <FieldTitle>{plan.title}</FieldTitle>
                 <FieldDescription>{plan.description}</FieldDescription>
               </FieldContent>
-              <RadioGroupItem value={plan.id} />
+              <RadioGroupItem
+                value={plan.id}
+                accessibilityLabel={plan.title}
+                class="mt-px"
+              />
             </Field>
           </View>
         ))}

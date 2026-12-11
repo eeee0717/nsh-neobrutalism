@@ -41,7 +41,8 @@ export function Label(props: LabelProps) {
       disabled={own.disabled}
       onPress={own.onPress !== undefined || own.targetRef !== undefined ? handlePress : undefined}
       class={cn(
-        "text-sm font-bold leading-none text-foreground disabled:opacity-70",
+        "text-sm font-bold leading-none text-foreground disabled:opacity-70 disabled:cursor-not-allowed",
+        (own.onPress !== undefined || own.targetRef !== undefined) && "cursor-pointer",
         own.class,
       )}
     >

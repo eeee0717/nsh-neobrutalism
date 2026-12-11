@@ -22,6 +22,10 @@ test("Card renders slots, propagates size context, forwards host props, and upda
   expect(defaultLayout).not.toBeNull();
   expect(compactLayout).not.toBeNull();
   expect(compactLayout!.height).toBeLessThan(defaultLayout!.height);
+  const title = app.layout("text:Default Card")!;
+  const action = app.layout("id:card-action-btn")!;
+  expect(action.x).toBeGreaterThan(title.x);
+  expect(Math.abs(action.y - title.y)).toBeLessThanOrEqual(2);
 
   // Consumer class override (`bg-secondary` -> #ffffffff) wins over `bg-background`
   expect(app.viewStyle("id:card-custom")?.backgroundColor).toBe("#ffffffff");

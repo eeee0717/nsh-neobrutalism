@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 import { snap } from "./helpers/visual";
 
-test("AlertDialog renders as centered Neobrutalism modal (not OS AlertDialog.show), exposes alertdialog role, blocks Escape/backdrop while firing onCancel, and closes via Cancel/Action", async () => {
+test("AlertDialog renders centered, exposes alertdialog semantics, blocks backdrop dismissal, and closes via Escape, Cancel or Action", async () => {
   const app = await open("./fixtures/alert-dialog.tsx", {
     platform: "macos",
     width: 800,
@@ -47,11 +47,13 @@ test("AlertDialog renders as centered Neobrutalism modal (not OS AlertDialog.sho
   await app.wait(200);
   await snap(app, "alert-dialog", "open-default");
 
-  // Escape is blocked by default and fires onCancel
+  // Escape dismisses by default and fires onCancel.
   await app.keyboard.press("Escape");
-  expect(app.shows("id:alert-content-default")).toBe(true);
-  expect(app.texts()).toContain("Uncontrolled: open");
+  await app.waitFor("id:alert-content-default", { state: "gone" });
+  expect(app.texts()).toContain("Uncontrolled: closed");
   expect(app.texts()).toContain("BlockedCancel: 1");
+  await app.press("id:alert-trigger-default");
+  await app.waitFor("id:alert-content-default");
 
   // Backdrop press is blocked by default and fires onCancel
   await app.press("id:alert-backdrop-default", { position: { x: 16, y: 16 } });

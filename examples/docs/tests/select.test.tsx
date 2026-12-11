@@ -55,6 +55,7 @@ test("Select renders placeholder/defaultValue, selects items in uncontrolled and
     expanded: false,
     value: "Mango",
   });
+  await app.waitFor("text:Orchard", { state: "gone" });
 
   // Controlled open + controlled value (snap selected state to verify default Check Chrome Icon)
   expect(app.texts()).toContain("ControlledOpen: closed");
@@ -152,6 +153,7 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   }
   await app.press("text:Banana >> nth=1");
   expect(app.accessibility("label:Searchable fruit")?.value).toBe("Banana");
+  await app.waitFor("text:GROUP: TROPICAL", { state: "gone" });
 
   // Default cleanable clear button (X icon) clears selection and leaves popup closed
   expect(app.texts()).toContain("Cleanable: apple");
@@ -170,6 +172,7 @@ test("Select supports grouped items, searchable filtering, empty state, cleanabl
   await app.press("label:Clear override choice");
   expect(app.texts()).toContain("Overrides: none");
   expect(app.texts()).toContain("Custom icons");
+  await app.waitFor("text:Orchard", { state: "gone" });
 
   // Custom trigger override
   expect(app.texts()).toContain("CustomBtn: empty");

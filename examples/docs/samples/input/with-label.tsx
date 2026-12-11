@@ -3,7 +3,7 @@ import { Input, Label } from "nsh-neobrutalism";
 export default function Example() {
   let input: InputRef | undefined;
   return (
-    <View class="w-full max-w-sm gap-2">
+    <View class="w-full max-w-[181px] gap-1.5">
       <Label targetRef={() => input}>Email</Label>
       <Input
         ref={(element) => {

@@ -18,7 +18,7 @@ export default function Example() {
     <Dialog>
       <View>
         <DialogTrigger>Edit Profile</DialogTrigger>
-        <DialogContent class="sm:max-w-[425px]">
+        <DialogContent class="w-[425px]">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>

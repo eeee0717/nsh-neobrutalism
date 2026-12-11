@@ -9,7 +9,7 @@ export default function Example() {
       <View class="flex-row flex items-center gap-2">
         <Button size="xs">Extra Small</Button>
         <Button size="icon-xs" accessibilityLabel="Submit">
-          <Icon icon={ArrowUpRight} size={16} />
+          <Icon icon={ArrowUpRight} size={14} />
         </Button>
       </View>
       <View class="flex-row flex items-center gap-2">

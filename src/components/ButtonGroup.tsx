@@ -2,6 +2,7 @@ import { split, View, type ViewProps } from "nsh";
 import { cn } from "../cn";
 import {
   ButtonGroupContext,
+  joinedButtonClasses,
   type ButtonGroupOrientation,
 } from "../internal/button-group";
 import { wrapPrimitiveTextChildren } from "../internal/children";
@@ -27,7 +28,7 @@ export interface ButtonGroupSeparatorProps extends ViewProps {
 export interface ButtonGroupTextProps extends ViewProps {}
 
 const GROUP_BASE_CLASSES =
-  "flex self-start items-stretch border-2 border-border rounded-(--radius) bg-secondary shadow-[4px_4px_0_0_var(--border)] overflow-hidden";
+  "flex self-start max-w-full items-stretch";
 
 /** Compute Neobrutalism `ButtonGroup` Tailwind classes for a given orientation. */
 export function buttonGroupVariants(options?: {
@@ -43,8 +44,7 @@ export function buttonGroupVariants(options?: {
 }
 
 /**
- * Neobrutalist button group container framing related actions and labels with
- * `2px` border, `4px` hard shadow, and `context()` propagation to sub-components.
+ * Group of joined buttons with a shared orientation.
  */
 export function ButtonGroup(props: ButtonGroupProps) {
   const [own, rest] = split(props, ["orientation", "role", "class", "children"]);
@@ -58,7 +58,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
         {...rest}
         class={cn(
           buttonGroupVariants({ orientation: orientation() }),
-          parentCtx.inGroup() && "border-0 rounded-none shadow-none",
+          parentCtx.inGroup() && joinedButtonClasses(parentCtx.orientation()),
           own.class,
         )}
       >
@@ -98,7 +98,7 @@ export function ButtonGroupSeparator(props: ButtonGroupSeparatorProps) {
   );
 }
 
-const GROUP_TEXT_CHILD_CLASSES = "text-sm font-medium text-foreground leading-none";
+const GROUP_TEXT_CHILD_CLASSES = "text-sm font-bold text-foreground leading-none";
 
 /** Static label or addon segment inside a `ButtonGroup` (or standalone when outside a group). */
 export function ButtonGroupText(props: ButtonGroupTextProps) {
@@ -109,9 +109,8 @@ export function ButtonGroupText(props: ButtonGroupTextProps) {
     <View
       {...rest}
       class={cn(
-        "flex flex-row items-center justify-center gap-2 bg-secondary px-3 py-2 text-sm font-medium text-foreground",
-        !ctx.inGroup() &&
-          "rounded-(--radius) border-2 border-border shadow-[4px_4px_0_0_var(--border)]",
+        "flex flex-row items-center justify-center gap-2 rounded-(--radius) border-2 border-border bg-secondary px-2.5 py-2 text-sm font-bold text-foreground",
+        ctx.inGroup() && joinedButtonClasses(ctx.orientation()),
         own.class,
       )}
     >

@@ -7,20 +7,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "nsh-neobrutalism";
+import { usePreviewViewport } from "../preview-viewport";
 
 export default function Example() {
+  const viewport = usePreviewViewport();
   return (
     <Dialog>
       <DialogTrigger>Scrollable Content</DialogTrigger>
-      <DialogContent class="sm:max-w-[425px]">
+      <DialogContent class="w-[425px]">
         <DialogHeader>
           <DialogTitle>Scrollable Content</DialogTitle>
           <DialogDescription>This is a dialog with scrollable content.</DialogDescription>
         </DialogHeader>
-        <Scroll class="h-52" contentClass="gap-3">
-          <Text class="mb-4 text-lg leading-none font-bold">Lorem Ipsum</Text>
-          {Array.from({ length: 10 }).map((_, index) => (
-            <Text class="mb-4 leading-normal">
+        <Scroll style={{ height: Math.min(500, Math.max(80, viewport().height - 176)) }} contentClass="gap-4">
+          <Text class="text-lg leading-none font-bold">Lorem Ipsum</Text>
+          {Array.from({ length: 10 }).map(() => (
+            <Text class="text-sm leading-[21px]">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
               incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
               exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure

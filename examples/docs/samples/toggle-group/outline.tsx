@@ -2,7 +2,7 @@ import { ToggleGroup, ToggleGroupItem } from "nsh-neobrutalism";
 
 export default function Example() {
   return (
-    <ToggleGroup variant="outline" defaultValue="all">
+    <ToggleGroup class="self-center" variant="outline" defaultValue="all">
       <ToggleGroupItem value="all" accessibilityLabel="Toggle all">
         All
       </ToggleGroupItem>
