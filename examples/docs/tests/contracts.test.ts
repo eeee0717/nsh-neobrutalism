@@ -409,8 +409,8 @@ const FORBIDDEN_CLASS_TOKENS = [
   "#000000",
 ] as const;
 
-test("nsh.json declares version 1.0.0, official icon-only dependencies, and exact 56 exports for all 53 registered components", () => {
-  expect(pkgManifest.version).toBe("1.0.0");
+test("nsh.json declares version 1.1.0, official icon-only dependencies, and exact 56 exports for all 53 registered components", () => {
+  expect(pkgManifest.version).toBe("1.1.0");
   expect(Object.keys(pkgManifest.dependencies).sort()).toEqual([
     "nsh-icon",
     "nsh-icon-lucide",
