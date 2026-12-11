@@ -206,6 +206,10 @@ On NSH 0.9.0 (`24aaed6`), the Web preview shows rounded filled bars even when `B
 
 NSH 0.9.0 (`24aaed6`) exposes `natural`, `linear` and `stepAfter` in `nsh/base/plot`. The reference Step charts change levels halfway between samples. The gallery adds two points at each midpoint for Step and samples monotone cubic segments for the Multiple and Interactive lines, while keeping the original rows for axes and tooltips. Exposing midpoint steps and monotone interpolation would avoid the gallery-specific sampling.
 
+#### 50. Plot keyboard bindings can be lost after reusing an embedded Web player
+
+With NSH `0.9.0 (24aaed6)` in Chrome, switching chart groups in place releases preview players to the docs pool and restarts them for the new group. After switching from Area to Bar, the Interactive Bar preview accepted the Mobile button press and pointer hover, but Home and End were handled as scroll keys instead of moving the Plot tooltip. Loading the same Bar preview in a fresh document restored both keys. The chart categories use separate document navigations so their previews start in a fresh player pool. The reset lifecycle still needs an isolated upstream repro.
+
 ## Independent Review of Entries 38–46
 
 Verified on December 11, 2026 at official `main` [`402dad1d24faf2592ea98ef8056a392b3016ba2e`](https://github.com/longbridge/nsh/commit/402dad1d24faf2592ea98ef8056a392b3016ba2e), using the headless runner, Chromium 158, and AppKit on macOS 27.0.1 for entries 42, 43 and 45. The fixtures import NSH and `nsh/base` directly. The Web probe reads computed styles and link URLs from the rendered browser DOM.

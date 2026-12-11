@@ -11,7 +11,8 @@ args = parser.parse_args()
 if args.screenshots:
     args.screenshots.mkdir(parents=True, exist_ok=True)
 
-groups = {"examples": 3, "area-chart": 8, "bar-chart": 10, "line-chart": 10, "pie-chart": 9, "tooltip": 9}
+base = args.base.rstrip("/")
+groups = {"Area": 9, "Bar": 10, "Line": 10, "Pie": 9, "Tooltip": 9}
 
 with sync_playwright() as api:
     browser = api.chromium.launch(channel="chrome")
@@ -25,24 +26,25 @@ with sync_playwright() as api:
         page.set_default_timeout(8000)
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(f"{args.base}/docs/chart/")
+        page.goto(f"{base}/docs/chart/")
         page.get_by_role("navigation", name="Main").get_by_role("link", name="Charts", exact=True).click()
-        expect(page).to_have_url(f"{args.base}/charts/")
+        expect(page).to_have_url(f"{base}/charts/")
         expect(page.get_by_role("heading", name="Charts", exact=True)).to_be_visible()
-        expect(page.get_by_role("link", name="Chart docs", exact=True)).to_have_attribute("href", "/docs/chart/")
+        docs_link = page.get_by_role("link", name="Chart docs", exact=True)
+        assert docs_link.evaluate("link => link.href") == f"{base}/docs/chart/"
         assert page.evaluate("document.documentElement.scrollWidth") == width
-        for group, count in groups.items():
-            expect(page.locator(f"#{group} [data-component]")).to_have_count(count)
-
-        featured = page.locator("#examples")
-        expect(featured.get_by_role("img", name="Area Chart - Stacked")).to_be_visible()
-        expect(featured.get_by_role("img", name="Bar Chart - Multiple")).to_be_visible()
-        if width == 1500:
-            expect(featured.get_by_text("1,125", exact=True)).to_be_visible()
+        categories = page.get_by_role("navigation", name="Chart types")
+        expect(categories.get_by_role("link")).to_have_text(list(groups))
+        area_link = categories.get_by_role("link", name="Area", exact=True)
+        bar_link = categories.get_by_role("link", name="Bar", exact=True)
+        expect(area_link).to_have_attribute("aria-current", "page")
+        area_panel = page.get_by_role("region", name="Area chart examples")
+        expect(area_panel.get_by_role("img", name="Area Chart - Stacked", exact=True)).to_be_visible()
+        expect(page.locator("[data-component]")).to_have_count(groups["Area"])
         if args.screenshots:
             page.screenshot(path=args.screenshots / f"local-{width}.png")
 
-        copy = featured.get_by_role("button", name="Copy Area Chart - Stacked")
+        copy = area_panel.get_by_role("button", name="Copy Area Chart - Stacked", exact=True)
         copy.press("Enter")
         dialog = page.get_by_role("dialog", name="Area Chart - Stacked")
         expect(dialog).to_be_visible()
@@ -56,18 +58,41 @@ with sync_playwright() as api:
         expect(dialog).to_have_count(0)
         expect(copy).to_be_focused()
 
-        if width == 1500:
-            for group in groups:
-                previews = page.locator(f"#{group} [data-component]")
+        area_link.press("Tab")
+        expect(bar_link).to_be_focused()
+        bar_link.press("Enter")
+        expect(page).to_have_url(f"{base}/charts/bar/#charts")
+        expect(bar_link).to_have_attribute("aria-current", "page")
+        page.go_back()
+        expect(area_link).to_have_attribute("aria-current", "page")
+        page.go_forward()
+        expect(bar_link).to_have_attribute("aria-current", "page")
+        for group, count in groups.items():
+            categories.get_by_role("link", name=group, exact=True).click()
+            expect(page).to_have_url(f"{base}/charts/{group.lower()}/#charts")
+            panel = page.get_by_role("region", name=f"{group} chart examples")
+            previews = panel.locator("[data-component]")
+            expect(previews).to_have_count(count)
+            expect(page.locator("[data-component]")).to_have_count(count)
+            if width == 1500:
                 for preview in previews.all():
                     preview.scroll_into_view_if_needed()
                     plot = preview.get_by_role("img", name=preview.get_attribute("aria-label"), exact=True)
                     expect(plot).to_be_visible()
                     assert plot.bounding_box()["width"] > 100
-                print(f"PASS {group}: all {groups[group]} charts rendered", flush=True)
+                print(f"PASS {group}: all {count} charts rendered", flush=True)
 
-        page.goto(f"{args.base}/charts/#bar-chart")
-        expect(page).to_have_url(f"{args.base}/charts/#bar-chart")
+        page.goto(f"{base}/charts/#featured-pie-donut-text")
+        expect(page).to_have_url(f"{base}/charts/pie/#pie-donut-text")
+        expect(categories.get_by_role("link", name="Pie", exact=True)).to_have_attribute("aria-current", "page")
+        donut = page.locator("#pie-donut-text")
+        expect(donut).to_be_in_viewport()
+        if width == 1500:
+            expect(donut.get_by_text("1,125", exact=True)).to_be_visible()
+
+        page.goto(f"{base}/charts/#bar-chart")
+        expect(page).to_have_url(f"{base}/charts/bar/#charts")
+        expect(bar_link).to_have_attribute("aria-current", "page")
         active = page.locator("#bar-active [data-component]")
         active.scroll_into_view_if_needed()
         paint = active.get_by_test_id("chart-bar-paint").locator("canvas")
@@ -100,6 +125,7 @@ with sync_playwright() as api:
         expect(interactive.get_by_text("Apr 1", exact=True).last).to_be_visible()
         expect(interactive.get_by_text("150", exact=True)).to_be_visible()
 
+        area_link.click()
         area = page.locator('[data-component="chart-gallery--area-interactive"]')
         area.scroll_into_view_if_needed()
         area.get_by_role("combobox", name="Date range").click()
@@ -107,8 +133,9 @@ with sync_playwright() as api:
         area.get_by_role("img", name="Area Chart - Interactive", exact=True).press("Home")
         expect(area.get_by_text("Jun 23", exact=True).last).to_be_visible()
 
-        page.goto(f"{args.base}/charts/#tooltip")
-        expect(page).to_have_url(f"{args.base}/charts/#tooltip")
+        page.goto(f"{base}/charts/#tooltip")
+        expect(page).to_have_url(f"{base}/charts/tooltip/#charts")
+        expect(categories.get_by_role("link", name="Tooltip", exact=True)).to_have_attribute("aria-current", "page")
         tooltip_cases = {
             "default": ("Default tooltip with ChartTooltipContent.", "2024-07-16"),
             "indicator-line": ("Tooltip with line indicator.", "2024-07-16"),
@@ -148,5 +175,5 @@ with sync_playwright() as api:
         plot.press("End")
         expect(tooltip.get_by_text("400", exact=True)).to_be_visible()
         assert not errors, errors
-        print(f"PASS {width}px: navigation, copy, device switch, and keyboard tooltip", flush=True)
+        print(f"PASS {width}px: category tabs, deep links, copy, device switch, and keyboard tooltip", flush=True)
         context.close()
