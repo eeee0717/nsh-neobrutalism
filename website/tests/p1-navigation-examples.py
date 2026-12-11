@@ -109,9 +109,17 @@ with sync_playwright() as api:
             trigger = region.get_by_role("button", name=label)
             trigger.press("ArrowDown")
             menu = page.get_by_role("menu")
-            expect(menu.get_by_role("menuitem", name="Documentation")).to_be_focused()
+            first_item = menu.get_by_role("menuitem", name="Documentation")
+            expect(first_item).to_be_focused()
             expect(menu.get_by_role("menuitem", name="GitHub")).to_be_visible()
             capture(page, f"breadcrumb-{name}-menu", width)
+            region.evaluate("""async preview => {
+                const height = preview.style.height;
+                preview.style.height = `${preview.offsetHeight + 60}px`;
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                preview.style.height = height;
+            }""")
+            expect(first_item).to_be_focused()
             page.keyboard.press("Escape")
             expect(menu).to_have_count(0)
             expect(trigger).to_be_focused()

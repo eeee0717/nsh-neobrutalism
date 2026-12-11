@@ -58,21 +58,22 @@ function App() {
     host.on("select-component", (slug) => {
       if (typeof slug === "string" && Object.hasOwn(previews, slug)) current.set(slug);
     });
+    const widePreview = computed(() => windowSize().width >= 480);
     return (
       <View class={platform.os === "web" ? "flex-1" : "flex-1 bg-secondary"}>
         {() => {
           const key = current();
           const Sample = previews[key];
-          const demoPadding = Object.hasOwn(stylingSamples, key) ? { padding: 4 }
+          const demoPadding = () => Object.hasOwn(stylingSamples, key) ? { padding: 4 }
             : Object.hasOwn(gallerySamples, key) ? { paddingRight: 4, paddingBottom: 4 }
               : key === "sidebar" ? undefined : {
-                paddingHorizontal: windowSize().width >= 480
+                paddingHorizontal: widePreview()
                   ? (key === "calendar--range" ? 32 : 40)
                   : (key === "pagination--icons-only" ? 8 : 20),
-                paddingVertical: windowSize().width >= 480 ? 80 : 40,
+                paddingVertical: widePreview() ? 80 : 40,
               };
           return <Scroll class="flex-1">
-            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={demoPadding}>
+            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={demoPadding()}>
               <View testID={`demo-${key}`} class="w-full items-center"><Sample /></View>
             </View>
           </Scroll>;
