@@ -48,8 +48,8 @@ function fitPreview(canvas: HTMLElement) {
   }
 }
 
-export function NativePreview({ slug, name = "default", title, lazy = false }: {
-  slug: string; name?: string; title: string; lazy?: boolean
+export function NativePreview({ slug, name = "default", title, lazy = false, galleryHeight }: {
+  slug: string; name?: string; title: string; lazy?: boolean; galleryHeight?: number | string
 }) {
   const sample = name === "default" ? slug : `${slug}--${name}`
   const canvas = useRef<HTMLDivElement>(null)
@@ -73,21 +73,26 @@ export function NativePreview({ slug, name = "default", title, lazy = false }: {
   }, [slug])
 
   useEffect(() => {
-    if (ready || !canvas.current) return
+    if (!canvas.current || (!lazy && galleryHeight === undefined)) return
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setReady(true)
-    }, { rootMargin: "350px 0px" })
+      if (galleryHeight === undefined) {
+        if (entry.isIntersecting) setReady(true)
+      } else {
+        setReady(entry.isIntersecting)
+      }
+    }, { rootMargin: galleryHeight === undefined ? "350px 0px" : "150px 0px" })
     observer.observe(canvas.current)
     return () => observer.disconnect()
-  }, [ready])
+  }, [lazy, galleryHeight])
 
   useEffect(() => {
     const target = canvas.current
     if (!ready || !target) return
     let mounted = true
-    const stopMeasuring = fitPreview(target)
+    const stopMeasuring = galleryHeight === undefined ? fitPreview(target) : undefined
     const resize = () => running.current?.resize()
     window.addEventListener("resize", resize)
+    setError(false)
     void (async () => {
       let player: Player | undefined
       try {
@@ -110,13 +115,13 @@ export function NativePreview({ slug, name = "default", title, lazy = false }: {
     return () => {
       mounted = false
       window.removeEventListener("resize", resize)
-      stopMeasuring()
+      stopMeasuring?.()
       if (running.current) {
         releasePreview(running.current)
         running.current = null
       }
     }
-  }, [ready])
+  }, [ready, galleryHeight])
 
   return <div
     ref={canvas}
@@ -125,7 +130,10 @@ export function NativePreview({ slug, name = "default", title, lazy = false }: {
     data-component={sample}
     onClickCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
     onKeyDownCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
-    className={`nsh-preview relative h-[220px] min-h-[200px] w-full border-2 border-border bg-secondary-background ${slug === "form" ? "" : "max-h-[75vh]"}`}
+    style={galleryHeight === undefined ? undefined : { height: galleryHeight }}
+    className={galleryHeight === undefined
+      ? `nsh-preview relative h-[220px] min-h-[200px] w-full border-2 border-border bg-secondary-background ${slug === "form" ? "" : "max-h-[75vh]"}`
+      : "relative min-w-0 w-[calc(100%+4px)]"}
   >
     {error && <p role="status" className="p-4">The preview could not load.</p>}
   </div>

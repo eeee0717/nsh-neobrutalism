@@ -328,3 +328,15 @@ NSH 0.9.0 (`24aaed6`) exposes each automatic divider as an adjustable accessibil
 ### 46. Table captions and column sizing use ordinary flex layout
 
 NSH 0.9.0 (`24aaed6`) lays out Table children in declaration order and gives each row independent flex sizing. The base primitive does not support bottom-caption placement or column spans. NSH Neobrutalism exposes a `caption` slot below the frame in the shared scroll area. The docs use matching column classes and a growing Total cell to keep the amount aligned with the header and body.
+
+### 47. Plot has no initial tooltip index
+
+On NSH 0.9.0 (`24aaed6`), a Plot with `tooltipContent` starts without a hovered row. Its public props report pointer and keyboard changes with `onHoverChange` but expose no initial or controlled index. The Charts tooltip examples render a shared callout initialized to the second row and then update it from the Plot's pointer and keyboard events. An optional initial index would let the demo use the primitive's tooltip renderer from the first render.
+
+### 48. Bar paints its fill without a per-bar outline
+
+On NSH 0.9.0 (`24aaed6`), the Web preview shows rounded filled bars even when `Bar` receives `stroke-border stroke-2`. The bar painter in `crates/nsh-base/src/plot/bar.rs` fills the bar path without stroking it. The gallery keeps Plot's scales and input handling and paints the bars with NSH Canvas so the outlines and square stack joins match the reference. A stroke pass over the native bar path would remove the gallery-specific paint step.
+
+### 49. Area and Line expose step-after but lack midpoint steps and monotone curves
+
+NSH 0.9.0 (`24aaed6`) exposes `natural`, `linear` and `stepAfter` in `nsh/base/plot`. The reference Step charts change levels halfway between samples. The gallery adds two points at each midpoint for Step and samples monotone cubic segments for the Multiple and Interactive lines, while keeping the original rows for axes and tooltips. Exposing midpoint steps and monotone interpolation would avoid the gallery-specific sampling.

@@ -13,12 +13,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <body>
         <header className="fixed inset-x-0 top-0 z-20 flex h-[70px] items-center justify-between border-b-4 border-border bg-secondary-background px-5">
-          <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8 font-base">
+          <nav aria-label="Main" className="flex items-center gap-4 sm:gap-8 font-base">
             <Link aria-label="NSH Neobrutalism home" href="/" className="flex size-8 items-center justify-center rounded-base border-2 border-border bg-main text-xl font-heading">N</Link>
             <Link href="/docs">Docs</Link>
             <Link href="/docs/data-table">Components</Link>
             <Link className="hidden lg:inline" href="/docs/installation#theme">Styling</Link>
-            <Link className="hidden lg:inline" href="/docs/chart">Charts</Link>
+            <Link className="hidden min-[380px]:inline" href="/charts">Charts</Link>
             <a className="hidden lg:inline" href="https://neobrutalism.dev/templates">Templates</a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-4">

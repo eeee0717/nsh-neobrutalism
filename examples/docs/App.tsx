@@ -2,10 +2,17 @@ import { computed, host, mount, platform, Scroll, signal, Text, View, windowSize
 import { applyPalette, Button, Input, Tabs, TabsList, TabsTrigger } from "nsh-neobrutalism";
 import sources from "./sources.json";
 import { samples } from "./sample-registry";
+import chartExamples from "./charts/catalog.json";
+import { ChartExampleCard } from "./charts/example";
 import "./samples/data-table/fonts/dm-sans-latin.woff2";
 
 const entries = [...sources.guides].sort((first, second) => first.title.localeCompare(second.title));
 const codeById: Record<string, string> = sources.code;
+const gallerySamples = Object.fromEntries(chartExamples.map(example => [
+  `chart-gallery--${example.id}`,
+  () => <ChartExampleCard example={example} height={Math.max(0, windowSize().height - 4)} />,
+]));
+const previews = { ...samples, ...gallerySamples };
 const centeredPreviews = new Set([
   "badge", "badge--neutral", "badge--with-icon", "command", "drawer", "kbd",
   "progress", "sheet", "slider", "slider--two-thumbs",
@@ -30,18 +37,19 @@ function SampleBlock(props: { sample: string; id: string; rtl: boolean }) {
 
 function App() {
   const embedded = host.params.component;
-  if (typeof embedded === "string" && Object.hasOwn(samples, embedded)) {
+  if (typeof embedded === "string" && Object.hasOwn(previews, embedded)) {
     const current = signal(embedded);
     host.on("select-component", (slug) => {
-      if (typeof slug === "string" && Object.hasOwn(samples, slug)) current.set(slug);
+      if (typeof slug === "string" && Object.hasOwn(previews, slug)) current.set(slug);
     });
     return (
       <View class={platform.os === "web" ? "flex-1" : "flex-1 bg-secondary"}>
         {() => {
           const key = current();
-          const Sample = samples[key];
+          const Sample = previews[key];
+          const gallery = Object.hasOwn(gallerySamples, key);
           return <Scroll class="flex-1">
-            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={key === "sidebar" ? undefined : {
+            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={gallery ? { paddingRight: 4, paddingBottom: 4 } : key === "sidebar" ? undefined : {
               paddingHorizontal: windowSize().width >= 480
                 ? (key === "calendar--range" ? 32 : 40)
                 : (key === "pagination--icons-only" ? 8 : 20),
