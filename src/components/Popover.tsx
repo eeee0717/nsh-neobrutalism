@@ -5,6 +5,7 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 
 export interface PopoverProps extends BasePopoverProps {}
 export interface PopoverContentProps extends ViewProps {}
@@ -13,13 +14,13 @@ export interface PopoverTitleProps extends TextProps {}
 export interface PopoverDescriptionProps extends TextProps {}
 
 const DEFAULT_POPUP_CLASS =
-  "border-2 border-border rounded-(--radius) bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)] p-4";
+  "w-72 max-w-full border-2 border-border rounded-(--radius) bg-background text-foreground p-4";
 
-const DEFAULT_POPOVER_TEXT_CLASS = "text-sm font-medium text-primary-foreground";
+const DEFAULT_POPOVER_TEXT_CLASS = "text-sm font-medium text-foreground";
 
 /**
  * Neobrutalist anchored popover wrapping `nsh/base` `Popover` with a 2px border,
- * 4px hard offset shadow, idiomatic `trigger` prop, and Escape/outside-press dismissal.
+ * idiomatic `trigger` prop and Escape/outside-press dismissal.
  */
 export function Popover(props: PopoverProps) {
   const [own, rest] = split(props, [
@@ -34,10 +35,13 @@ export function Popover(props: PopoverProps) {
 
   return (
     <BasePopover
+      popupStartingStyle={popupStartStyle(own.placement ?? "bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
       {...rest}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
       placement={own.placement ?? "bottom"}
       align={own.align ?? "center"}
-      offset={own.offset ?? 6}
+      offset={own.offset ?? 4}
       margin={own.margin ?? 8}
       class={own.class}
       popupClass={cn(DEFAULT_POPUP_CLASS, own.popupClass)}
@@ -52,8 +56,8 @@ export function PopoverContent(props: PopoverContentProps) {
   const [own, rest] = split(props, ["class", "children"]);
 
   return (
-    <View {...rest} class={cn("flex flex-col gap-3", own.class)}>
-      {own.children}
+    <View {...rest} class={cn("flex flex-col gap-4", own.class)}>
+      {wrapPrimitiveTextChildren(own.children, "text-base font-medium text-foreground")}
     </View>
   );
 }
@@ -76,7 +80,7 @@ export function PopoverTitle(props: PopoverTitleProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-bold leading-none text-primary-foreground", own.class)}
+      class={cn("text-base font-bold leading-none text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -90,7 +94,7 @@ export function PopoverDescription(props: PopoverDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-medium leading-snug text-primary-foreground", own.class)}
+      class={cn("text-sm font-medium leading-snug text-foreground", own.class)}
     >
       {own.children}
     </Text>

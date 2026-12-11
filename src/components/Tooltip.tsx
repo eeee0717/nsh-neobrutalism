@@ -1,5 +1,9 @@
 import {
+  cleanup,
   context,
+  effect,
+  keymap,
+  signal,
   split,
   View,
   type JSX,
@@ -16,7 +20,7 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
-import { mergeStyleProps } from "../internal/style";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 
 export interface TooltipSharedOptions {
   /** Pointer hover delay in milliseconds before showing. */
@@ -89,9 +93,9 @@ const TooltipContext = context<TooltipContextValue>({
 const TOOLTIP_PROPS = new WeakMap<object, TooltipProps>();
 
 const DEFAULT_TOOLTIP_CLASS =
-  "border-2 border-border rounded-(--radius) bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium shadow-[4px_4px_0_0_var(--border)]";
+  "border-2 border-border rounded-(--radius) bg-secondary text-foreground px-3 py-1.5 text-sm font-medium";
 
-const DEFAULT_TOOLTIP_TEXT_CLASS = "text-sm font-medium text-primary-foreground";
+const DEFAULT_TOOLTIP_TEXT_CLASS = "text-sm font-medium text-foreground";
 
 function mergeHandlers<Args extends unknown[]>(
   first?: (...args: Args) => void,
@@ -140,6 +144,9 @@ export function TooltipProvider(props: TooltipProviderProps) {
  */
 export function Tooltip(props: TooltipProps) {
   const [own, rest] = split(props, [
+    "open",
+    "defaultOpen",
+    "onOpenChange",
     "placement",
     "align",
     "offset",
@@ -150,16 +157,36 @@ export function Tooltip(props: TooltipProps) {
     "children",
   ]);
   const ctx = TooltipContext();
+  const internalOpen = signal(own.defaultOpen ?? false);
+  const isOpen = () => own.open ?? internalOpen();
+  const isDisabled = () => own.disabled ?? ctx.disabled();
+
+  function changeOpen(event: { open: boolean; reason: OpenChangeReason }) {
+    if (own.open == null) internalOpen.set(event.open);
+    own.onOpenChange?.(event);
+  }
+
+  effect(() => {
+    if (!isOpen() || isDisabled()) return;
+    cleanup(keymap.bind("escape", () => changeOpen({ open: false, reason: "cancel" }), {
+      passThrough: true,
+    }));
+  });
 
   const element = (
     <BaseTooltip
       {...rest}
+      open={isOpen()}
+      onOpenChange={changeOpen}
+      style={mergeStyleProps(popupTransitionStyle(), rest.style)}
+      startingStyle={rest.startingStyle === undefined ? popupStartStyle(own.placement ?? ctx.placement() ?? "top") : rest.startingStyle}
+      endingStyle={rest.endingStyle === undefined ? POPUP_END_STYLE : rest.endingStyle}
       placement={own.placement ?? ctx.placement() ?? "top"}
       align={own.align ?? ctx.align() ?? "center"}
-      offset={own.offset ?? ctx.offset() ?? 6}
+      offset={own.offset ?? ctx.offset() ?? 4}
       margin={own.margin ?? ctx.margin() ?? 8}
-      delay={own.delay ?? ctx.delay()}
-      disabled={own.disabled ?? ctx.disabled()}
+      delay={own.delay ?? ctx.delay() ?? 0}
+      disabled={isDisabled()}
       class={cn(DEFAULT_TOOLTIP_CLASS, own.class)}
     >
       {wrapPrimitiveTextChildren(own.children, DEFAULT_TOOLTIP_TEXT_CLASS)}

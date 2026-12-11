@@ -1,0 +1,30 @@
+---
+title: Label
+description: "Associate a visible label with a focusable native input."
+---
+
+## Usage
+
+Store the input ref and return it from `targetRef`. Pressing the label then focuses the associated input.
+
+```tsx
+import { View, type InputRef } from "nsh"
+import { Input, Label } from "nsh-neobrutalism"
+
+export function Example() {
+  let input: InputRef | undefined
+
+  return (
+    <View>
+      <Label targetRef={() => input}>Project name</Label>
+      <Input ref={element => { input = element }} accessibilityLabel="Project name" />
+    </View>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="label" name="default" title="Default" />

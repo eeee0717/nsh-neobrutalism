@@ -1,27 +1,43 @@
 export PATH := $(HOME)/.local/share/mise/shims:/opt/homebrew/bin:$(PATH)
 
-.PHONY: dev-macos dev-web preview-web check test test-macos test-web
+PORT ?= 3000
+PNPM ?= corepack pnpm
 
-dev-macos:
-	cd examples/showcase && nsh dev
+.PHONY: docs-sources docs-previews docs-deps docs-build dev-macos dev-web preview-web check test test-macos test-web
 
-dev-web:
-	. ./scripts/web-env.sh && cd examples/showcase && nsh dev --target web
+docs-sources:
+	python3 scripts/docs-sources.py
 
-preview-web:
-	. ./scripts/web-env.sh && cd examples/showcase && nsh package --target web --run
+docs-previews: docs-sources
+	. ./scripts/web-env.sh && python3 scripts/package-docs-previews.py
 
-check:
-	nsh check examples/showcase -- -p tsconfig.json
-	nsh check examples/showcase
+docs-deps:
+	cd website && $(PNPM) install --frozen-lockfile
 
-test:
-	cd examples/showcase && nsh test
+docs-build: docs-deps docs-previews
+	cd website && $(PNPM) build
 
-test-macos:
-	@mkdir -p examples/showcase/.test-shots/macos/showcase
-	@for f in examples/showcase/tests/fixtures/*.tsx; do mkdir -p examples/showcase/.test-shots/macos/$$(basename $$f .tsx); done
-	cd examples/showcase && NSH_TEST_TARGET=macos nsh test --target macos
+dev-macos: docs-sources
+	cd examples/docs && nsh dev
 
-test-web:
-	. ./scripts/web-env.sh && mkdir -p examples/showcase/.test-shots/web/showcase && for f in examples/showcase/tests/fixtures/*.tsx; do mkdir -p examples/showcase/.test-shots/web/$$(basename $$f .tsx); done && cd examples/showcase && NSH_TEST_TARGET=web nsh test --target web
+dev-web: docs-deps docs-previews
+	cd website && $(PNPM) dev --port $(PORT)
+
+preview-web: docs-build
+	python3 -m http.server $(PORT) --bind 127.0.0.1 --directory website/out
+
+check: docs-sources
+	nsh check examples/docs -- -p tsconfig.json
+	nsh check examples/docs
+	python3 scripts/check-docs-snippets.py
+
+test: docs-sources
+	cd examples/docs && nsh test
+
+test-macos: docs-sources
+	@for f in examples/docs/tests/fixtures/*.tsx; do mkdir -p examples/docs/.test-shots/macos/$$(basename $$f .tsx); done
+	cd examples/docs && NSH_TEST_TARGET=macos nsh test --target macos
+
+test-web: docs-sources
+	@for f in examples/docs/tests/fixtures/*.tsx; do mkdir -p examples/docs/.test-shots/web/$$(basename $$f .tsx); done
+	. ./scripts/web-env.sh && cd examples/docs && NSH_TEST_TARGET=web nsh test --target web

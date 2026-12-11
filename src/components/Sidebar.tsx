@@ -3,6 +3,7 @@ import {
   context,
   effect,
   keymap,
+  reduceMotion,
   Scroll,
   signal,
   split,
@@ -12,6 +13,7 @@ import {
   type ScrollProps,
   type StyleProp,
   type ViewProps,
+  type ViewRef,
   type ViewStyle,
 } from "nsh";
 import {
@@ -21,7 +23,7 @@ import {
 import { Icon } from "nsh-icon";
 import { PanelLeft } from "nsh-icon-lucide";
 import { cn } from "../cn";
-import { wrapPrimitiveTextChildren } from "../internal/children";
+import { resolveRenderableChildren, wrapPrimitiveTextChildren } from "../internal/children";
 import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 import { Input, type InputProps } from "./Input";
@@ -93,8 +95,11 @@ export interface SidebarTriggerProps extends ButtonProps {
 export interface SidebarRailProps extends BaseButtonProps {}
 export interface SidebarInsetProps extends ViewProps {}
 export interface SidebarInputProps extends InputProps {}
-export interface SidebarHeaderProps extends ViewProps {}
-export interface SidebarFooterProps extends ViewProps {}
+export interface SidebarHeaderProps extends ViewProps {
+  /** Content to keep in the icon rail, such as a workspace icon. */
+  collapsedContent?: JSX.Element;
+}
+export interface SidebarFooterProps extends SidebarHeaderProps {}
 export interface SidebarSeparatorProps extends ViewProps {}
 export interface SidebarContentProps extends ScrollProps {}
 export interface SidebarGroupProps extends ViewProps {}
@@ -105,6 +110,8 @@ export interface SidebarMenuProps extends ViewProps {}
 export interface SidebarMenuItemProps extends ViewProps {}
 
 export interface SidebarMenuButtonProps extends Omit<BaseButtonProps, "selected"> {
+  /** Leading icon that stays centered when the menu collapses. */
+  icon?: JSX.Element;
   /** Marks this menu item as the active route or selection. */
   isActive?: boolean;
   /** Visual style variant (default `"default"`). */
@@ -163,23 +170,23 @@ const SidebarInstanceContext = context<SidebarInstanceContextValue>({
 });
 
 const MENU_BUTTON_BASE_CLASSES =
-  "flex flex-row items-center justify-start gap-2.5 w-full overflow-hidden rounded-(--radius) border-2 text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "flex flex-row items-center gap-2 w-full rounded-(--radius) outline-2 outline-transparent text-left text-sm font-medium text-foreground hover:bg-primary hover:text-primary-foreground hover:outline-border focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:outline-border disabled:opacity-50";
 
 const MENU_BUTTON_SIZE_CLASSES: Record<SidebarMenuButtonSize, string> = {
-  default: "h-9 px-2.5 text-sm",
-  sm: "h-8 px-2 text-xs",
-  lg: "h-11 px-3 text-sm",
+  default: "h-8 px-2 text-sm",
+  sm: "h-7 px-2 text-xs",
+  lg: "h-12 px-2 text-sm",
 };
 
 const MENU_BUTTON_INACTIVE_CLASSES: Record<SidebarMenuButtonVariant, string> = {
-  default:
-    "border-transparent bg-transparent text-foreground hover:border-border hover:bg-secondary",
-  outline:
-    "border-border bg-secondary text-foreground shadow-[4px_4px_0_0_var(--border)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--border)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
+  default: "bg-transparent",
+  outline: "outline-border bg-secondary",
 };
 
 const MENU_BUTTON_ACTIVE_CLASSES =
-  "border-border bg-primary text-primary-foreground font-bold shadow-[4px_4px_0_0_var(--border)]";
+  "outline-border bg-primary text-primary-foreground";
+
+const SIDEBAR_MOTION = { type: "linear", duration: 200 } as const;
 
 const RAIL_Z_STYLE: ViewStyle = {
   zIndex: 20,
@@ -289,7 +296,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
     <SidebarContext.Provider value={value}>
       <View
         {...rest}
-        class={cn("flex flex-row w-full flex-1 bg-background", own.class)}
+        class={cn("flex flex-row w-full flex-1 overflow-hidden bg-background", own.class)}
       >
         {own.children}
       </View>
@@ -344,29 +351,40 @@ export function Sidebar(props: SidebarProps) {
     hasMobileCloseButton,
   };
 
+  let frame: ViewRef | undefined;
+  let previousOpen = ctx.open();
+  const frameWidth = signal(256);
+  const concealed = signal(isOffcanvasCollapsed());
+  effect(() => {
+    const open = ctx.open();
+    const offscreen = isOffcanvasCollapsed();
+    const animate =
+      !ctx.isMobile() && collapsible() !== "none" && !reduceMotion() && open !== previousOpen;
+    previousOpen = open;
+    if (animate) frame?.animateLayout(SIDEBAR_MOTION);
+    if (offscreen && animate) {
+      const timer = setTimeout(() => concealed.set(true), SIDEBAR_MOTION.duration);
+      cleanup(() => clearTimeout(timer));
+    } else {
+      concealed.set(offscreen);
+    }
+  });
+
+  const offcanvasStyle = (): ViewStyle | undefined => {
+    if (!isOffcanvasCollapsed()) return undefined;
+    return side() === "left" ? { marginStart: -frameWidth() } : { marginEnd: -frameWidth() };
+  };
+
   const desktopClasses = (): string => {
-    const v = variant();
-    const s = side();
-    const c = collapsible();
-    const collapsed = isOffcanvasCollapsed();
-
-    const variantClasses =
-      v === "floating"
-        ? "m-2 rounded-(--radius) border-2 border-border bg-background text-foreground shadow-[4px_4px_0_0_var(--border)]"
-        : v === "inset"
-          ? "bg-background text-foreground"
-          : cn(
-              "bg-background text-foreground border-border",
-              s === "left" ? "border-r-2" : "border-l-2",
-            );
-
-    const widthClasses =
-      c === "none" ? "w-64" : collapsed ? "hidden" : isIconCollapsed() ? "w-16" : "w-64";
-
+    const framed = collapsible() !== "none" && variant() !== "sidebar";
     return cn(
-      "relative flex flex-col shrink-0",
-      variantClasses,
-      widthClasses,
+      "relative flex flex-col shrink-0 bg-secondary text-foreground border-border",
+      framed ? "m-2 w-60" : "w-64",
+      framed && variant() === "floating" && "rounded-(--radius) border-2",
+      !framed && collapsible() !== "none" && (side() === "left" ? "border-e-2" : "border-s-2"),
+      isIconCollapsed() && (framed ? "w-[50px]" : "w-12"),
+      framed && isIconCollapsed() && (side() === "left" ? "me-1.5" : "ms-1.5"),
+      concealed() && "invisible",
       own.class,
     );
   };
@@ -382,7 +400,7 @@ export function Sidebar(props: SidebarProps) {
                 showCloseButton={own.showMobileCloseButton ?? true}
                 accessibilityLabel={own.accessibilityLabel ?? own.mobileTitle ?? "Sidebar"}
                 style={own.style}
-                class={cn("w-72 bg-background p-0 text-foreground gap-0", own.class)}
+                class={cn("w-72 bg-secondary p-0 text-foreground gap-0", own.class)}
               >
                 <View testID={own.testID} role={own.role} {...rest} class="flex-1 flex flex-col">
                   {own.children}
@@ -394,19 +412,27 @@ export function Sidebar(props: SidebarProps) {
 
         return (
           <View
-            role={own.role ?? "region"}
-            accessibilityLabel={own.accessibilityLabel ?? "Sidebar"}
-            testID={own.testID}
-            {...rest}
-            style={own.style}
-            accessibilityState={
-              collapsible() === "none"
-                ? own.accessibilityState
-                : { expanded: ctx.state() === "expanded", ...own.accessibilityState }
-            }
-            class={desktopClasses()}
+            ref={(node) => { frame = node; }}
+            class={cn("shrink-0 flex-row", isOffcanvasCollapsed() && "pointer-events-none")}
+            onLayout={({ bounds }) => frameWidth.set(bounds.size.width)}
+            style={offcanvasStyle()}
+            accessibilityElementsHidden={isOffcanvasCollapsed()}
           >
-            {own.children}
+            <View
+              role={own.role ?? "region"}
+              accessibilityLabel={own.accessibilityLabel ?? "Sidebar"}
+              testID={own.testID}
+              {...rest}
+              style={own.style}
+              accessibilityState={
+                collapsible() === "none"
+                  ? own.accessibilityState
+                  : { expanded: ctx.state() === "expanded", ...own.accessibilityState }
+              }
+              class={desktopClasses()}
+            >
+              {own.children}
+            </View>
           </View>
         );
       }}
@@ -420,6 +446,7 @@ export function SidebarTrigger(props: SidebarTriggerProps) {
     "icon",
     "variant",
     "size",
+    "class",
     "accessibilityLabel",
     "expanded",
     "onPress",
@@ -430,8 +457,9 @@ export function SidebarTrigger(props: SidebarTriggerProps) {
   return (
     <Button
       {...rest}
-      variant={own.variant ?? "neutral"}
-      size={own.size ?? "icon-sm"}
+      variant={own.variant ?? "noShadow"}
+      size={own.size ?? "icon"}
+      class={cn(own.size === undefined && "size-7", own.class)}
       accessibilityLabel={own.accessibilityLabel ?? "Toggle Sidebar"}
       expanded={
         own.expanded !== undefined
@@ -501,9 +529,9 @@ export function SidebarInset(props: SidebarInsetProps) {
     <View
       {...rest}
       class={cn(
-        "flex-1 flex flex-col min-w-0 bg-background text-foreground",
+        "flex-1 flex flex-col min-w-0 bg-secondary text-foreground",
         isInset() &&
-          "m-2 rounded-(--radius) border-2 border-border shadow-[4px_4px_0_0_var(--border)]",
+          "m-2 rounded-(--radius) shadow-sm",
         own.class,
       )}
     >
@@ -529,43 +557,44 @@ export function SidebarInput(props: SidebarInputProps) {
   );
 }
 
-/** Top header slot inside `Sidebar` with a crisp `2px` bottom divider. */
-export function SidebarHeader(props: SidebarHeaderProps) {
-  const [own, rest] = split(props, ["class", "children"]);
+function SidebarEdge(props: SidebarHeaderProps & { footer?: boolean }) {
+  const [own, rest] = split(props, ["footer", "collapsedContent", "class", "children"]);
   const sidebarCtx = SidebarInstanceContext();
 
   return (
-    <View
-      {...rest}
-      class={cn(
-        "flex flex-col gap-2 p-3 border-b-2 border-border",
-        sidebarCtx.hasMobileCloseButton() && "pe-14",
-        sidebarCtx.isIconCollapsed() && "items-center p-2",
-        own.class,
-      )}
-    >
-      {own.children}
-    </View>
+    <>
+      <View
+        {...rest}
+        class={cn(
+          "flex flex-col gap-2 p-2",
+          own.footer && "mt-auto",
+          !own.footer && sidebarCtx.hasMobileCloseButton() && "pe-14",
+          own.class,
+          sidebarCtx.isIconCollapsed() && "hidden",
+        )}
+      >
+        {own.children}
+      </View>
+      <If when={sidebarCtx.isIconCollapsed()}>
+        {() => {
+          const compact = own.collapsedContent;
+          return compact == null ? null : (
+            <View class={cn("h-12 w-full items-center justify-center", own.footer && "mt-auto")}>
+              {compact}
+            </View>
+          );
+        }}
+      </If>
+    </>
   );
 }
 
-/** Bottom footer slot inside `Sidebar` pinned with `mt-auto` and a `2px` top divider. */
-export function SidebarFooter(props: SidebarFooterProps) {
-  const [own, rest] = split(props, ["class", "children"]);
-  const sidebarCtx = SidebarInstanceContext();
+export function SidebarHeader(props: SidebarHeaderProps) {
+  return <SidebarEdge {...props} />;
+}
 
-  return (
-    <View
-      {...rest}
-      class={cn(
-        "flex flex-col gap-2 p-3 border-t-2 border-border mt-auto",
-        sidebarCtx.isIconCollapsed() && "items-center p-2",
-        own.class,
-      )}
-    >
-      {own.children}
-    </View>
-  );
+export function SidebarFooter(props: SidebarFooterProps) {
+  return <SidebarEdge {...props} footer />;
 }
 
 /** Crisp `2px` horizontal rule separating `Sidebar` groups. */
@@ -586,10 +615,6 @@ export function SidebarSeparator(props: SidebarSeparatorProps) {
   );
 }
 
-/**
- * Scrollable middle body inside `Sidebar` reserving `>= 4px` inner clearance
- * (`p-2` expanded / `p-1.5` icon-collapsed) so shadowed menu buttons are never clipped.
- */
 export function SidebarContent(props: SidebarContentProps) {
   const [own, rest] = split(props, ["class", "contentClass", "children"]);
   const sidebarCtx = SidebarInstanceContext();
@@ -600,7 +625,7 @@ export function SidebarContent(props: SidebarContentProps) {
       class={cn("flex-1 min-h-0", own.class)}
       contentClass={cn(
         "flex flex-col gap-2 p-2",
-        sidebarCtx.isIconCollapsed() && "items-center p-1.5",
+        sidebarCtx.isIconCollapsed() && "items-center px-0",
         own.contentClass,
       )}
     >
@@ -628,7 +653,7 @@ export function SidebarGroup(props: SidebarGroupProps) {
   );
 }
 
-/** Uppercase section heading inside `SidebarGroup` (hidden when collapsed in `icon` mode). */
+/** Section heading inside `SidebarGroup` (hidden when collapsed in `icon` mode). */
 export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
   const [own, rest] = split(props, ["class", "children"]);
   const sidebarCtx = SidebarInstanceContext();
@@ -637,14 +662,14 @@ export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
     <View
       {...rest}
       class={cn(
-        "flex flex-row items-center h-8 px-2 text-xs font-bold tracking-wider uppercase text-foreground",
+        "flex flex-row items-center h-8 px-2 text-sm font-bold text-foreground",
         sidebarCtx.isIconCollapsed() && "hidden",
         own.class,
       )}
     >
       {wrapPrimitiveTextChildren(
         own.children,
-        "text-xs font-bold tracking-wider uppercase text-foreground",
+        "text-sm font-bold text-foreground",
       )}
     </View>
   );
@@ -730,11 +755,12 @@ export function SidebarMenuItem(props: SidebarMenuItemProps) {
 
 /**
  * Interactive navigation row button inside `SidebarMenuItem`.
- * Compacts to a square `36x36` icon trigger and attaches `Tooltip` automatically when collapsed in `icon` mode.
+ * Compacts to a square `32x32` icon trigger and attaches `Tooltip` automatically when collapsed in `icon` mode.
  */
 export function SidebarMenuButton(props: SidebarMenuButtonProps) {
   const [own, rest] = split(props, [
     "isActive",
+    "icon",
     "variant",
     "size",
     "tooltip",
@@ -779,25 +805,27 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
       selected={own.isActive}
       accessibilityLabel={resolvedAccessibilityLabel()}
       tooltip={resolvedTooltip()}
-      style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
+      style={own.style}
       class={sidebarMenuButtonVariants({
         variant: own.variant,
         size: own.size,
         isActive: own.isActive,
         class: cn(
-          sidebarCtx.isIconCollapsed() && "w-9 h-9 px-2 gap-3 justify-start overflow-hidden",
           own.class,
+          sidebarCtx.isIconCollapsed() && "size-8 p-0 gap-0 justify-center",
         ),
       })}
     >
-      {wrapPrimitiveTextChildren(
-        own.children,
-        cn(
-          "font-medium",
-          own.size === "sm" ? "text-xs" : "text-sm",
-          own.isActive ? "text-primary-foreground font-bold" : "text-foreground",
-        ),
-      )}
+      {() => {
+        const icon = own.icon;
+        if (sidebarCtx.isIconCollapsed()) {
+          if (icon !== undefined) return icon;
+          const children = resolveRenderableChildren(own.children);
+          const leading = Array.isArray(children) ? children[0] : children;
+          return typeof leading === "object" ? leading : null;
+        }
+        return [icon, wrapPrimitiveTextChildren(own.children, "font-medium")];
+      }}
     </BaseButton>
   );
 }
@@ -877,7 +905,7 @@ export function SidebarMenuSub(props: SidebarMenuSubProps) {
       role={own.role ?? "list"}
       {...rest}
       class={cn(
-        "ms-3.5 ps-2.5 py-0.5 flex flex-col gap-1 border-s-2 border-border",
+        "mx-3.5 ps-2.5 py-0.5 flex flex-col gap-1 border-s-2 border-foreground/50",
         sidebarCtx.isIconCollapsed() && "hidden",
         own.class,
       )}
@@ -915,11 +943,11 @@ export function SidebarMenuSubButton(props: SidebarMenuSubButtonProps) {
       selected={own.isActive}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={cn(
-        "flex flex-row items-center justify-start gap-2 w-full overflow-hidden rounded-(--radius) border-2 px-2.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
-        size() === "sm" ? "h-7 text-xs" : "h-8 text-sm",
+        "flex flex-row items-center justify-start gap-2 w-full overflow-hidden h-7 rounded-(--radius) outline-2 px-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        size() === "sm" ? "text-xs" : "text-sm",
         own.isActive
-          ? "border-border bg-primary text-primary-foreground font-bold shadow-[2px_2px_0_0_var(--border)]"
-          : "border-transparent bg-transparent text-foreground font-medium hover:border-border hover:bg-secondary",
+          ? "outline-border bg-primary text-primary-foreground"
+          : "outline-transparent bg-transparent text-foreground font-medium hover:bg-primary hover:text-primary-foreground hover:outline-border",
         own.class,
       )}
     >

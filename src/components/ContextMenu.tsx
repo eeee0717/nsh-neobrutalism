@@ -4,6 +4,8 @@ import {
   type ContextMenuProps as BaseContextMenuProps,
 } from "nsh/base";
 import { cn } from "../cn";
+import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 import {
   MENU_BACKDROP_CLASSES,
   MENU_POPUP_CLASSES,
@@ -56,10 +58,13 @@ export function ContextMenu(props: ContextMenuProps) {
 
   return (
     <BaseContextMenu
+      popupStartingStyle={popupStartStyle("bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
       {...rest}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
       offset={own.offset ?? 4}
       margin={own.margin ?? 8}
-      popupClass={cn(MENU_POPUP_CLASSES, own.popupClass)}
+      popupClass={cn(MENU_POPUP_CLASSES, "min-w-32", own.popupClass)}
       backdropClass={cn(MENU_BACKDROP_CLASSES, own.backdropClass)}
     >
       {own.children}
@@ -68,31 +73,54 @@ export function ContextMenu(props: ContextMenuProps) {
 }
 
 /** Logical group of `ContextMenu` items (`role="group"`). */
-export const ContextMenuGroup: (props: ContextMenuGroupProps) => JSX.Element =
-  MenuGroup;
+export function ContextMenuGroup(props: ContextMenuGroupProps) {
+  return <MenuGroup {...props} class={cn("gap-0", props.class)} />;
+}
 
 /** Non-interactive section label inside `ContextMenu`. */
-export const ContextMenuLabel: (props: ContextMenuLabelProps) => JSX.Element =
-  MenuLabel;
+export function ContextMenuLabel(props: ContextMenuLabelProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+  return (
+    <MenuLabel {...rest} class={cn("px-2 border-2 border-transparent", rest.inset && "ps-8", own.class)}>
+      {wrapPrimitiveTextChildren(own.children, "text-sm font-medium text-foreground")}
+    </MenuLabel>
+  );
+}
 
 /** Interactive action row inside `ContextMenu`. */
-export const ContextMenuItem: (props: ContextMenuItemProps) => JSX.Element =
-  MenuItem;
+export function ContextMenuItem(props: ContextMenuItemProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+  const destructive = () => rest.variant === "destructive" || rest.destructive;
+  return (
+    <MenuItem
+      {...rest}
+      class={cn(
+        "py-1.5",
+        destructive() && "data-destructive:bg-transparent data-destructive:text-red-500 data-destructive:hover:bg-red-500 data-destructive:hover:text-white data-destructive:focus:bg-red-500 data-destructive:focus:text-white",
+        own.class,
+      )}
+    >
+      {destructive()
+        ? wrapPrimitiveTextChildren(own.children, "text-sm font-medium text-red-500 group-hover:text-white group-focus:text-white")
+        : own.children}
+    </MenuItem>
+  );
+}
 
 /** Checkable item inside `ContextMenu` with `role="menuitemcheckbox"` and `Check` Chrome Icon. */
-export const ContextMenuCheckboxItem: (
-  props: ContextMenuCheckboxItemProps,
-) => JSX.Element = MenuCheckboxItem;
+export function ContextMenuCheckboxItem(props: ContextMenuCheckboxItemProps) {
+  return <MenuCheckboxItem {...props} class={cn("py-1.5", props.class)} />;
+}
 
 /** Exclusive single-choice radio group inside `ContextMenu`. */
-export const ContextMenuRadioGroup: (
-  props: ContextMenuRadioGroupProps,
-) => JSX.Element = MenuRadioGroup;
+export function ContextMenuRadioGroup(props: ContextMenuRadioGroupProps) {
+  return <MenuRadioGroup {...props} class={cn("gap-0", props.class)} />;
+}
 
 /** Exclusive radio item inside `ContextMenuRadioGroup` with `role="menuitemradio"` and filled circular dot. */
-export const ContextMenuRadioItem: (
-  props: ContextMenuRadioItemProps,
-) => JSX.Element = MenuRadioItem;
+export function ContextMenuRadioItem(props: ContextMenuRadioItemProps) {
+  return <MenuRadioItem {...props} class={cn("py-1.5", props.class)} />;
+}
 
 /** Crisp horizontal divider between `ContextMenu` sections. */
 export const ContextMenuSeparator: (
@@ -100,20 +128,20 @@ export const ContextMenuSeparator: (
 ) => JSX.Element = MenuSeparator;
 
 /** Right-aligned keyboard shortcut hint inside a `ContextMenuItem`. */
-export const ContextMenuShortcut: (
-  props: ContextMenuShortcutProps,
-) => JSX.Element = MenuShortcut;
+export function ContextMenuShortcut(props: ContextMenuShortcutProps) {
+  return <MenuShortcut {...props} class={cn("font-sans tracking-widest opacity-100", props.class)} />;
+}
 
 /** Cascading submenu container inside `ContextMenu`. */
 export const ContextMenuSub: (props: ContextMenuSubProps) => JSX.Element =
   MenuSub;
 
 /** Styled trigger row rendered in `ContextMenuSub`'s `trigger` prop with a trailing `ChevronRight` icon. */
-export const ContextMenuSubTrigger: (
-  props: ContextMenuSubTriggerProps,
-) => JSX.Element = MenuSubTrigger;
+export function ContextMenuSubTrigger(props: ContextMenuSubTriggerProps) {
+  return <MenuSubTrigger {...props} class={cn("py-1.5 aria-expanded:bg-primary", props.class)} />;
+}
 
 /** Optional structured content container inside `ContextMenuSub`. */
-export const ContextMenuSubContent: (
-  props: ContextMenuSubContentProps,
-) => JSX.Element = MenuSubContent;
+export function ContextMenuSubContent(props: ContextMenuSubContentProps) {
+  return <MenuSubContent {...props} class={cn("gap-0", props.class)} />;
+}

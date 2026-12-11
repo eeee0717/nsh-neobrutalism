@@ -1,0 +1,53 @@
+---
+title: Checkbox
+description: "Toggle an independent choice or represent a partly selected group."
+---
+
+## Usage
+
+Use `defaultChecked` for an uncontrolled checkbox. For a controlled checkbox, bind `checked` to a signal and read `checked` from the change event. Set `indeterminate` when only some children are selected.
+
+```tsx
+import { signal } from "nsh"
+import { Checkbox } from "nsh-neobrutalism"
+
+export function Example() {
+  const enabled = signal(false)
+
+  return (
+    <Checkbox checked={enabled()} onChange={({ checked }) => enabled.set(checked)}>
+      Include archived items
+    </Checkbox>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="checkbox" name="default" title="Default" />
+
+### Invalid State
+
+<NativeSample component="checkbox" name="invalid-state" title="Invalid State" />
+
+### Basic
+
+<NativeSample component="checkbox" name="basic" title="Basic" />
+
+### Description
+
+<NativeSample component="checkbox" name="description" title="Description" />
+
+### Disabled
+
+<NativeSample component="checkbox" name="disabled" title="Disabled" />
+
+### Group
+
+<NativeSample component="checkbox" name="group" title="Group" />
+
+### Table
+
+<NativeSample component="checkbox" name="table" title="Table" />

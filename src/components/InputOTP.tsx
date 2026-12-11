@@ -1,4 +1,4 @@
-import { split, View, type JSX, type ViewProps } from "nsh";
+import { split, View, windowSize, type JSX, type ViewProps } from "nsh";
 import {
   OtpInput as BaseOtpInput,
   type OtpInputCompleteEvent,
@@ -16,6 +16,8 @@ export type { OtpInputCompleteEvent, OtpInputRef, OtpInputValidationType };
 export interface InputOTPProps extends BaseOtpInputProps {
   /** Applies destructive border styling and marks the field invalid for assistive technologies. */
   invalid?: boolean;
+  /** Show dots between groups using the default cell and group layout. */
+  showSeparators?: boolean;
 }
 
 export interface InputOTPSeparatorProps extends ViewProps {
@@ -24,10 +26,10 @@ export interface InputOTPSeparatorProps extends ViewProps {
 }
 
 const INPUT_OTP_OUTER_CLASSES = "flex flex-row items-center gap-4";
-const INPUT_OTP_GROUP_CLASSES = "flex flex-row gap-2 disabled:opacity-50";
+const INPUT_OTP_GROUP_CLASSES = "flex flex-row gap-0 disabled:opacity-50";
 const INPUT_OTP_CELL_CLASSES =
-  "size-10 flex items-center justify-center border-2 rounded-(--radius) bg-secondary text-sm font-bold text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-filled:bg-primary data-filled:text-primary-foreground disabled:opacity-50";
-const INPUT_OTP_CARET_CLASSES = "h-5 w-0.5 bg-foreground";
+  "size-10 flex items-center justify-center border-y-2 border-e-2 first:border-s-2 first:rounded-s-(--radius) last:rounded-e-(--radius) bg-secondary text-sm font-medium text-foreground focus:z-10 focus:ring-1 focus:ring-ring";
+const INPUT_OTP_CARET_CLASSES = "h-4 w-px bg-foreground";
 
 /**
  * Neobrutalist one-time-code input wrapping `nsh/base` `OtpInput`.
@@ -38,6 +40,7 @@ const INPUT_OTP_CARET_CLASSES = "h-5 w-0.5 bg-foreground";
 export function InputOTP(props: InputOTPProps) {
   const [own, rest] = split(props, [
     "invalid",
+    "showSeparators",
     "disabled",
     "class",
     "groupClass",
@@ -46,7 +49,10 @@ export function InputOTP(props: InputOTPProps) {
     "accessibilityState",
   ]);
 
-  return (
+  const cellSize = () => !own.showSeparators || windowSize().width >= 340 ? 40
+    : windowSize().width >= 310 ? 32 : 28;
+  const groupCount = () => Math.max(1, Math.min(rest.length, Math.trunc(rest.groups ?? 1)));
+  const input = (
     <BaseOtpInput
       {...rest}
       disabled={own.disabled}
@@ -55,15 +61,38 @@ export function InputOTP(props: InputOTPProps) {
           ? { invalid: own.invalid, ...own.accessibilityState }
           : own.accessibilityState
       }
-      class={cn(INPUT_OTP_OUTER_CLASSES, own.class)}
+      class={cn(INPUT_OTP_OUTER_CLASSES, own.showSeparators && "gap-8", own.class)}
       groupClass={cn(INPUT_OTP_GROUP_CLASSES, own.groupClass)}
       cellClass={cn(
         INPUT_OTP_CELL_CLASSES,
-        own.invalid ? "border-destructive" : "border-border",
+        cellSize() === 32 && "size-8",
+        cellSize() === 28 && "size-7",
+        own.invalid ? "border-destructive focus:ring-destructive" : "border-border",
         own.cellClass,
       )}
       caretClass={cn(INPUT_OTP_CARET_CLASSES, own.caretClass)}
     />
+  );
+
+  if (!own.showSeparators) return input;
+
+  return (
+    <View class="relative">
+      {input}
+      <View class="absolute inset-0 flex-row items-center pointer-events-none" accessibilityElementsHidden>
+        {() => {
+          const count = groupCount();
+          const cells = Math.floor(rest.length / count);
+          const remainder = rest.length % count;
+          return Array.from({ length: count - 1 }, (_, index) => (
+            <>
+              <View style={{ width: (cells + (index < remainder ? 1 : 0)) * cellSize() }} class="shrink-0" />
+              <InputOTPSeparator class="w-8 shrink-0" style={{ opacity: own.disabled ? 0.5 : 1 }} />
+            </>
+          ));
+        }}
+      </View>
+    </View>
   );
 }
 
@@ -86,7 +115,7 @@ export function InputOTPSeparator(props: InputOTPSeparatorProps) {
         ? wrapPrimitiveTextChildren(own.children, "text-sm font-bold text-foreground")
         : own.icon !== undefined
           ? own.icon
-          : <Icon icon={Dot} size={20} />}
+          : <Icon icon={Dot} size={16} />}
     </View>
   );
 }

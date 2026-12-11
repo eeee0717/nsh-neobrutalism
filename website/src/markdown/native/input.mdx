@@ -1,0 +1,41 @@
+---
+title: Input
+description: "Accept and edit a single line of text."
+---
+
+## Usage
+
+Read `value` from `onChange` to keep external state in sync. Give the native control an accessible name even when a placeholder is present.
+
+```tsx
+import { signal } from "nsh"
+import { Input } from "nsh-neobrutalism"
+
+export function Example() {
+  const name = signal("")
+
+  return <Input accessibilityLabel="Project name" placeholder="New project" value={name()} onChange={({ value }) => name.set(value)} />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="input" name="default" title="Default" />
+
+### File
+
+<NativeSample component="input" name="file" title="File" />
+
+### Disabled
+
+<NativeSample component="input" name="disabled" title="Disabled" />
+
+### With Label
+
+<NativeSample component="input" name="with-label" title="With Label" />
+
+### With Button
+
+<NativeSample component="input" name="with-button" title="With Button" />

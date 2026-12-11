@@ -1,4 +1,4 @@
-import { signal, split, View, type JSX, type ViewStyle } from "nsh";
+import { reduceMotion, signal, split, View, type JSX } from "nsh";
 import {
   Accordion as BaseAccordion,
   AccordionHeader as BaseAccordionHeader,
@@ -36,11 +36,6 @@ export interface AccordionTriggerProps extends BaseAccordionTriggerProps {
 }
 
 export interface AccordionContentProps extends BaseAccordionPanelProps {}
-
-const CHEVRON_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform",
-  transitionDuration: 150,
-};
 
 /**
  * Stacked disclosure sections over `nsh/base` `Accordion` supporting single and `multiple`
@@ -122,16 +117,16 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
       <BaseAccordionTrigger
         {...rest}
         class={cn(
-          "group flex flex-row items-center justify-between gap-3 w-full bg-primary text-primary-foreground px-4 py-3 text-sm font-bold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+          "group flex flex-row items-center justify-between gap-3 w-full bg-primary text-primary-foreground p-4 text-base font-bold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
           own.class,
         )}
       >
         <View class="flex-1">{wrapPrimitiveTextChildren(own.children, "")}</View>
         <View
-          style={CHEVRON_TRANSITION_STYLE}
+          style={{ transitionProperty: "transform", transitionDuration: reduceMotion() ? 0 : 200 }}
           class="shrink-0 group-aria-expanded:rotate-180"
         >
-          {own.icon ?? <Icon icon={ChevronDown} size={16} />}
+          {own.icon ?? <Icon icon={ChevronDown} size={20} />}
         </View>
       </BaseAccordionTrigger>
     </BaseAccordionHeader>
@@ -148,12 +143,12 @@ export function AccordionContent(props: AccordionContentProps) {
   const [own, rest] = split(props, ["class", "classList", "style", "children"]);
 
   return (
-    <BaseAccordionPanel {...rest}>
+    <BaseAccordionPanel reveal {...rest}>
       <View
         style={own.style}
         classList={own.classList}
         class={cn(
-          "border-t-2 border-border bg-secondary text-foreground px-4 py-3 text-sm",
+          "border-t-2 border-border bg-secondary text-foreground p-4 text-sm",
           own.class,
         )}
       >

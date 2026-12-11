@@ -1,0 +1,38 @@
+---
+title: Toggle
+description: "Represent a pressed or unpressed action."
+---
+
+## Usage
+
+Use `defaultPressed` for an initial selection. For controlled toggles, bind `pressed` and read `pressed` from the `onChange` event. Give icon-only toggles an accessible label.
+
+```tsx
+import { Toggle } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Toggle defaultPressed accessibilityLabel="Bold formatting">Bold</Toggle>
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="toggle" name="default" title="Default" />
+
+### Outline
+
+<NativeSample component="toggle" name="outline" title="Outline" />
+
+### With Text
+
+<NativeSample component="toggle" name="with-text" title="With Text" />
+
+### Size
+
+<NativeSample component="toggle" name="size" title="Size" />
+
+### Disabled
+
+<NativeSample component="toggle" name="disabled" title="Disabled" />

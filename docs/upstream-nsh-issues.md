@@ -6,9 +6,9 @@ Tracks bugs, platform discrepancies, and primitive gaps in `longbridge/nsh` (and
 
 Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test` defect that requires a local workaround:
 
-1. Append a new entry under the matching section below (or update an existing entry if new evidence arrives).
+1. Update the existing entry when there is new evidence and preserve its number. Remove symptoms once an equivalent upstream PR covers them. For partial coverage, keep the remaining symptoms under the same number.
 2. Include:
-   - **Status**: `Ready for PR` | `Candidate` | `Submitted` | `Fixed Upstream`
+   - **Status**: confirmed defect, capability candidate, pending verification, or fork draft
    - **Affected `nsh` version**: exact version (e.g. `0.9.0`)
    - **Symptom / Repro**: minimal command or TSX snippet
    - **Upstream location & root cause**: crate/file/line if directly observed
@@ -18,70 +18,70 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 
 ---
 
-## Ready for PR
+The December 11, 2026 source and PR review checked official `main` at [`a80eba60784a85e97890a91f7728c1a99082c690`](https://github.com/longbridge/nsh/commit/a80eba60784a85e97890a91f7728c1a99082c690). Independent reproductions used `b579d2e4155dd02fdd3c79fd900d4df1a0fba675` with QuickJS headless, macOS AppKit on Apple Silicon, and Chrome 158 where applicable. Combined fork compatibility verification used `d2ef42c959c80cc36f6373ed61d3dd9a8970cd68`.
 
-### 1. `nsh-testing v0.9.0` fails to compile on `wasm32-unknown-unknown` (`nsh dev --target web` / `nsh test --target web`)
+## Fork Draft PRs
 
-- **Status**: Ready for PR
-- **Affected `nsh` version**: `0.9.0`
-- **Symptom / Repro**:
-  - In any app depending on a Rust `nshm` (e.g., `nsh-icon`), running `nsh dev --target web` or `nsh test --target web` enables `nsh-platform-web/dev`, which pulls in `nsh-testing 0.9.0` (`features = ["agent"]`) on `wasm32-unknown-unknown`.
-  - Fails with `error[E0599]: &screen::Screen is not an iterator` in `nsh-testing-0.9.0/src/screen.rs:2789:14` inside `hit_pointer_for`.
-- **Upstream location & root cause**:
-  - `nsh-testing/src/screen.rs` lines `3128-3129`: `Screen::chain(&self, id: NodeId) -> Vec<NodeId>` is gated with `#[cfg(not(target_arch = "wasm32"))]`, while `Screen::hit_pointer_for` (lines `2787-2793`) is compiled on `wasm32` and calls `self.chain(target)`.
-- **Proposed upstream fix**:
-  - Remove `#[cfg(not(target_arch = "wasm32"))]` from `Screen::chain` in `nsh-testing/src/screen.rs` (it is pure `self.nodes` tree traversal with no non-wasm dependencies).
-- **Local workaround**:
-  - Use `make preview-web` (`nsh package --target web --run`, which uses `nsh-platform-web/browser` without `nsh-testing`) and CI `pages.yml` (`nsh package --target web`). `make test-web` is temporarily waived on `nsh 0.9.0` in Spec `#22`.
+All nine drafts are open in `eeee0717/nsh` for approval before upstream submission. The combined verification passed all 40 `cargo xtask compat` tests. The Slider draft also passed 25 targeted Rust tests.
 
----
-
-## Submitted Upstream
-
-### 2. Scoped `transition` behavior on palette / property updates
-
-- **Status**: Submitted (PR opened upstream by maintainer)
-- **Affected `nsh` version**: `0.8.1` / `0.9.0`
-- **Symptom**: `transition-all` caused noticeable color lag during runtime palette switches (`setTheme`) and interacted poorly with Neobrutalist hard shadows.
-- **Local workaround**: Components scope transitions to `150ms` `transform, box-shadow` (or `transform`) via `ViewStyle` and avoid `transition-all` (`docs/adr/0004-visual-interaction-contract.md`).
+| Entry | Change | Fork draft | Files changed | Lines added / deleted |
+| --- | --- | --- | ---: | ---: |
+| 6 (shadows) | Exposes resolved `boxShadow` layers and colors through `app.viewStyle()` and tests that clearing the style clears the reported shadows. | [#12](https://github.com/eeee0717/nsh/pull/12) | 11 | +177 / −43 |
+| 10 | Documents the JSON payload contract of `ToastManager.push` in generated declarations and bilingual guidance. Rich JS payloads can stay in the caller's map keyed by toast ID. | [#5](https://github.com/eeee0717/nsh/pull/5) | 3 | +6 / −2 |
+| 12 | Preserves logical focus as an AppKit overlay moves into its panel. A Menu opened with Up restores its trigger on Escape or Return and can be reopened. | [#7](https://github.com/eeee0717/nsh/pull/7) | 4 | +30 / −5 |
+| 14 | Keeps the selected slide visible when runtime direction changes in controlled and uncontrolled Carousel modes. Left and Right follow the track's direction. | [#9](https://github.com/eeee0717/nsh/pull/9) | 5 | +113 / −45 |
+| 15 (callback order) | Emits focus exits before entries for the same move between controls, including adjacent Carousels. | [#11](https://github.com/eeee0717/nsh/pull/11) | 4 | +36 / −3 |
+| 21 | Keeps left and right PlotAxis labels on their physical edges and respects inside/outside placement under RTL. | [#8](https://github.com/eeee0717/nsh/pull/8) | 5 | +63 / −8 |
+| 23 | Uses the horizontal Slider track's local direction for single-value and range geometry, pointer hit testing and arrow keys. | [#13](https://github.com/eeee0717/nsh/pull/13) | 10 | +166 / −16 |
+| 25 | Suspends CSS snapping during programmatic Web scrolling so Carousel navigation paints intermediate offsets, then restores snapping. | [#6](https://github.com/eeee0717/nsh/pull/6) | 6 | +70 / −5 |
+| 33 | Resolves Web Sheet detents against the presented modal viewport in viewport mode and updates them on viewport resize. | [#10](https://github.com/eeee0717/nsh/pull/10) | 8 | +92 / −4 |
 
 ---
 
-## Candidates (Evaluate for Upstream Issue / PR)
+## Verification Findings
 
-### 3. Unanchored `<Overlay>` with `self-center` left-aligns on macOS
+These entries record existing behavior or discrepancies the bare repro did not reproduce.
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.8.1` / `0.9.0`
-- **Symptom / Repro**: Placing `class="self-center"` on a horizontally centered unanchored `<Overlay>` (e.g. `Toaster` at `topCenter` / `bottomCenter`) docks to the left edge on macOS.
-- **Proposed upstream fix**: Align macOS `Overlay` root cross-axis layout with Web/CSS fixed positioning so `self-center` centers horizontally.
-- **Local workaround**: Use `left-0 right-0 items-center` (`docs/adr/0004-visual-interaction-contract.md`).
+| Entry | Result |
+| --- | --- |
+| 3 | Unanchored Overlay `self-center` aligns the cross axis of its default row. Headless, AppKit and Chrome agreed. A full-width row centers its 100-point child at x=250 in a 600-point viewport. |
+| 4 | A bare Dialog starts at `(0, 0)` on headless, AppKit and Chrome. The component leaves panel placement to the caller. The local wrapper composes a viewport-filling centering container. |
+| 11 | Pointer-opened ContextMenu has no active item before keyboard navigation in the headless and AppKit repros. The reported AppKit auto-focus difference did not reproduce. |
+| 19 | A Sheet with a grabber focuses it on open in headless, AppKit and Chrome. Return changes the detent, and the first Tab advances to the body. The no-grabber case remains open in #8. |
+| 22 | DataTable kept physical column order in RTL in headless, AppKit and Chrome. The bare headers had eight points of padding per side and no divider overlap. Full column mirroring would be a capability request. |
 
-### 4. `nsh/base` `Dialog` panel docks to `(0, 0)` instead of centering in viewport
+## Remaining Issues
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.8.1` / `0.9.0`
-- **Symptom / Repro**: A bare `<Dialog>` panel renders at top-left `(0, 0)` unless wrapped in an explicit viewport-filling centering container.
-- **Proposed upstream fix**: Document or provide a default centered backdrop/container convention in `nsh/base` `Dialog`.
-- **Local workaround**: `Dialog` and `AlertDialog` wrap panel content in an explicit centering overlay container (`docs/adr/0004-visual-interaction-contract.md`, Spec `#22`).
+### 8. Sheet without a grabber misses initial autofocus
 
-### 5. `AccessibilityRole` omits `"status"`
+- **Status**: Confirmed defect on headless, AppKit and Chrome.
+- **Repro**: Tab to the trigger, press Enter to open a bare Sheet with `autoFocus={true}`, no grabber and two focusable TSX children. Focus should enter the first child on open. It remains on the trigger, and the next Tab enters the first child.
+- **Observed cause**: The modal root attempts autofocus before the TSX child controls mount. The grabber case in #19 has a focusable stop at that point.
+- **Local workaround**: The Sheet showcase test accounts for the extra Tab on real targets.
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0`
-- **Symptom / Repro**: NSH's `AccessibilityRole` union does not include `"status"` (ARIA live status region), preventing `Spinner` or live status banners from declaring `role="status"`.
-- **Proposed upstream fix**: Add `"status"` to `AccessibilityRole` and map it to platform accessibility traits (`NSAccessibilityGroupRole` / ARIA `role="status"`).
-- **Local workaround**: `Spinner` uses `role="progressbar"` with `accessibilityState={{ busy: true }}` and default `accessibilityLabel="Loading"` (Spec `#22`).
+### 27. Medium-detent Sheet cannot scroll its last row above the pinned footer
 
-### 6. Headless `nsh/test` `viewStyle()` omits border, shadow, and radius fields
+- **Status**: Confirmed defect on Chrome and AppKit.
+- **Repro**: Open a bare bottom Sheet at `"medium"` with `["medium", "large"]`, a body Scroll and a native footer in an 850×450 viewport. The last row should be reachable above the footer. Chrome reaches its maximum scroll offset of 348 points with the last row at y=597 and the footer at y=402. The AppKit screenshot also shows that the last row cannot be reached.
+- **Observed cause**: The panel lays out at the largest detent and translates down at smaller detents. The footer lifts separately, leaving the body Scroll measured against a taller viewport than it presents.
+- **Local workaround**: `src/internal/modal.tsx` reserves the offscreen portion at the resting detent below a flexing body Scroll. [Sheet](v1.0-p0-evidence/after/web/sheet.json) · [Drawer](v1.0-p0-evidence/after/web/drawer.json)
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.8.1` / `0.9.0`
-- **Symptom / Repro**: `viewStyle()` in `nsh/test` does not expose `borderWidth`, `borderColor`, `boxShadow`, or `borderRadius`, preventing headless visual-contract assertions.
-- **Proposed upstream fix**: Expose resolved border/shadow/radius properties on `nsh/test` `viewStyle()`.
-- **Local workaround**: Test `*Variants()` class outputs in pure contract tests (`tests/contracts.test.ts`) and verify rendered borders/shadows via real-target `snap()` screenshots (`docs/adr/0005-showcase-and-verification-bar.md`).
+### 15. Carousel pointer presses change focus differently across hosts
 
-### 7. `nshm` cannot auto-register default theme tokens or augment `tokens.d.ts` on `nsh add`
+- **Status**: Reproduced difference. The intended pointer-focus policy and Web behavior still need verification.
+- **Repro**: Tab into a Carousel and press its Next control with `app.press()`. Headless emits `onBlur` and the next Left key leaves the index at 1. AppKit keeps focus inside and the next Left moves the index back to 0.
+- **Local workaround**: Assert slide index and control bounds without requiring the same focus retention on both hosts.
+
+### 17. Link owns its computed accessibility state
+
+- **Status**: Reproduced on headless, AppKit and Chrome. A merge policy needs a design decision.
+- **Repro**: On a `Link` with `href` and `current={true}`, pass `accessibilityState={{ selected: true, current: "page" }}`. Inspection reports `selected: false` because `Link` builds its state from `current` and defaults.
+- **Design**: The base component guidance assigns roles and state to component roots. Any caller-state merge needs precedence rules for fields the component derives. [Component design](https://github.com/longbridge/nsh/blob/a80eba60784a85e97890a91f7728c1a99082c690/docs/dev/components.md) · [Link source](https://github.com/longbridge/nsh/blob/a80eba60784a85e97890a91f7728c1a99082c690/crates/nsh-base/src/link.rs)
+- **Local workaround**: `PaginationLink` applies the active visual classes explicitly.
+
+### Capability Candidates
+
+#### 7. `nshm` cannot auto-register default theme tokens or augment `tokens.d.ts` on `nsh add`
 
 - **Status**: Candidate (RFC / enhancement)
 - **Affected `nsh` version**: `0.8.1` / `0.9.0`
@@ -89,15 +89,7 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Proposed upstream fix**: Allow `nshm` manifests to declare default theme tokens / token schema or merge package `theme.json` defaults into `.nsh/types`.
 - **Local workaround**: Library components target built-in NSH theme slots (`bg-primary`, `bg-secondary`, `rounded-(--radius)`, `shadow-[4px_4px_0_0_var(--border)]`) while `applyPalette()`/`applyTheme()` dual-write both NSH and Neobrutalism tokens at runtime (`docs/adr/0002-package-theme-customization-contract.md`).
 
-### 8. `nsh/base` `Sheet`: `autoFocus={true}` discrepancy between headless and real macOS
-
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: When opening `<Sheet open={open()} autoFocus={true}>` from keyboard (`Tab` -> `Enter`), headless `nsh test` focuses the panel's first stop immediately on open, whereas real macOS (`nsh-platform-macos 0.9.0`) keeps `NSWindow` focus on the background trigger behind the dimmed backdrop until the user presses `Tab`. Once `Tab` is pressed on macOS, focus enters the sheet panel, traps strictly inside the modal stops, and restores cleanly to the trigger on `Escape`.
-- **Proposed upstream fix**: Move `NSWindow` first-responder focus into the `Sheet` panel's first focusable node immediately on open when `autoFocus={true}`, matching headless `nsh test` and `Dialog`.
-- **Local workaround**: Forward `autoFocus={own.autoFocus ?? true}` cleanly to `nsh/base` `Sheet`, render the top-right close button first in JSX (with `zIndex: 10`) so tree Tab order matches macOS AppKit's top-to-bottom spatial key-view loop, and guard the initial modal-entry `Tab` on real targets via `isRealTarget(app)` in `examples/showcase/tests/sheet.test.tsx`.
-
-### 9. `nsh/base` `Sheet`: `SheetProps` omits `backdropTestID`
+#### 9. `nsh/base` `Sheet`: `SheetProps` omits `backdropTestID`
 
 - **Status**: Candidate
 - **Affected `nsh` version**: `0.9.0` (`nsh/base` `SheetProps`)
@@ -105,74 +97,126 @@ Whenever a session encounters an NSH runtime, compiler, `nsh/base`, or `nsh/test
 - **Proposed upstream fix**: Add `backdropTestID?: string` to `nsh/base` `SheetProps` and forward it to the backdrop view, matching `DialogProps`.
 - **Local workaround**: In `examples/showcase/tests/sheet.test.tsx`, `pressSheetBackdrop()` attempts to press a covered background control; on real macOS the synthesized pointer click hits the backdrop directly, while in headless mode `ERR_NSH_TEST_COVERED` reports the covering `view:<id>` backdrop node, which is then pressed at an uncovered corner.
 
-### 10. `nsh/base` `ToastManager` serializes `value` across the JS/Rust boundary
+#### 20. Headless `nsh/test` `app.layout()` and `app.viewStyle()` do not reflect live `Animated` `transform` values under manual clock (`{ clock: {} }`)
 
 - **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `ToastManager`)
-- **Symptom / Repro**: `ToastManager.push(id, value, opts)` serializes `value` across the JS/Rust boundary, dropping `Infinity` to `null` and stripping closures (`action.onPress`, `onDismiss`) and JSX elements (`title`, `description`, `icon`).
-- **Proposed upstream fix**: Store JS toast payloads in a JS-side map keyed by `id` inside `nsh/base` `ToastManager` (or document `value` as JSON-serializable data only).
-- **Local workaround**: `createToastManager()` in `src/internal/toast-manager.ts` (re-exported from `src/components/Toast.tsx`) keeps rich `ToastData` payloads in a JS-side `Map<string, ToastData>`, passes only `data.id` to Rust, and prunes entries in sync with `advance().removed` and `dispose()`.
+- **Affected `nsh` version**: `0.9.0` (`nsh test` headless with `{ clock: {} }`)
+- **Symptom / Repro**: When driving a view's `style={{ transform: [{ translateX: offset }] }}` via `Animated.loop(Animated.timing(offset, ...))` under `open(..., { clock: {} })`, advancing the manual clock with `app.clock!.runFor(ms)` updates `offset.getValue()` / `offset.stop()` accurately on the UI-thread animation state, but `app.layout(selector)` returns only the pre-transform layout box (as documented for `ViewRef.measure` in `types.d.ts`) and `app.viewStyle(selector)` exposes neither `transform` nor mid-animation values. As a result, pure external headless tests cannot observe `Animated` `translateX` progress or `AnimatedValue.stop()` freeze/resume offsets via `app.layout()` or `app.viewStyle()` alone.
+- **Proposed upstream fix**: Expose resolved animated/transform properties (or an opt-in `animatedLayout` / `transform` inspection field) in `nsh/test` `ViewLayout` or `ViewStyle` during manual-clock runs.
+- **Local workaround**: `MarqueeProps` in `src/components/Marquee.tsx` accepts an optional `offsetValue?: AnimatedValue` prop (paralleling `nsh` `ScrollProps.scrollValue`), which `examples/showcase/tests/fixtures/marquee.tsx` inspects via `getValue()` during manual-clock `pauseOnHover` tests.
+- **Audit result**: At 500 ms, `getValue()` returned approximately 47.13 while `app.layout()` continued to report x=20. Presented Sheet content clipping is tracked separately in #27.
 
-### 11. `nsh/base` `ContextMenu` `rightClick` auto-focus discrepancy between headless and real macOS
+#### 24. Sheet exposes native detents and gestures but keeps its opening and closing timing internal
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: Opening `<ContextMenu>` via pointer `rightClick` leaves keyboard focus unset in headless `nsh test` until `Home` or `ArrowDown` is pressed, whereas real macOS (`nsh-platform-macos 0.9.0`) immediately focuses the first enabled item.
-- **Proposed upstream fix**: Align initial menu-item focus after pointer-triggered `ContextMenu` open across headless `nsh test` and `nsh-platform-macos`.
-- **Local workaround**: In `examples/showcase/tests/context-menu.test.tsx`, press `Home` after `rightClick` before `ArrowDown` so keyboard navigation starts deterministically on the first enabled item on both targets.
+- **Status**: Candidate (enhancement).
+- **Affected `nsh` version**: `0.9.0 (24aaed6)`.
+- **Symptom / repro**: Open and close a bottom or side Sheet with normal motion. The public `SheetProps` has panel and backdrop style slots plus detent configuration. The timings of the containing sheet motion cannot be configured through them. The reference Sheet uses 500 ms on open and 300 ms on close. The reference Drawer uses a 450 ms entrance and a release-sensitive exit.
+- **Upstream location**: `nsh-base/src/sheet.rs:38–132,238` constructs the native Sheet motion. `nsh-base/src/popup.rs:547–548,691–693,758–759` sets 280 ms/ease-out for entry and 200 ms/ease-in for exit. These timing controls differ from the detent spring.
+- **Proposed fix**: Expose optional enter/exit timing and easing on `SheetProps`. Preserve the current defaults, reduce-motion behavior and interruption semantics. Document how the options apply when a gesture or detent operation starts during an entry or exit.
+- **Local impact**: `Sheet` and `Drawer` retain native modal focus handling, gestures and detents per ADR-0003. Their wrappers currently inherit these timings. Their short-window content/footer bugs are tracked separately in the component audit. [Sheet motion evidence](v1.0-fidelity-evidence/b3/sheet) · [Drawer motion evidence](v1.0-fidelity-evidence/b3/drawer)
 
-### 12. `nsh/base` `Menu` opened via `ArrowUp` loses trigger focus restoration on close on real macOS
+#### 26. Multi-month Calendar puts every month caption in a shared header
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: When a focused `<Menu>` trigger is opened via `ArrowUp` (focusing the last enabled item) and then closed via `Escape` or `Enter` item selection, headless `nsh test` restores keyboard focus to the trigger button, whereas real macOS (`nsh-platform-macos 0.9.0`) leaves `NSWindow` focus unset so subsequent trigger keys (`ArrowDown` / `ArrowUp`) no longer re-open the menu. Menus opened via `Enter`, `Space`, or `ArrowDown` restore trigger focus properly on macOS.
-- **Proposed upstream fix**: Ensure the `ArrowUp` trigger-open path in `nsh/base` `Menu` captures and restores the trigger's focus target identically to the `Enter`, `Space`, and `ArrowDown` open paths on `nsh-platform-macos`.
-- **Local workaround**: In `examples/showcase/tests/dropdown-menu.test.tsx`, verify `Enter`, `Space`, and `ArrowDown` trigger-open + focus restoration first, then run the `ArrowUp` trigger-open + last-item selection assertion as the final keyboard sequence on that trigger.
+- **Status**: Candidate (composition enhancement).
+- **Affected `nsh` version**: `0.9.0`.
+- **Symptom / repro**: Use two months, a wrapping `bodyClass` and a container that fits one seven-day grid. Both months remain selectable. Their titles stay together in the navigation header across the top.
+- **Upstream location**: `nsh-base/src/calendar.rs` constructs the titles and arrows together in `calendar_view`; `month` constructs the weekday and date rows. `CalendarProps` exposes item, header and month styles.
+- **Proposed fix**: Offer a caption inside each month group, preserving the shared paging/selection model, keyboard navigation and custom item renderers.
+- **Local handling**: The docs give two 252px grids, the 8px gutter and the calendar frame 540px in the desktop Range preview. The wrapper keeps the grids compact when stacked. Captions still occupy the native shared header. [Month bounds and selection](v1.0-p0-evidence/after/web/calendar.json)
 
-### 13. `nsh/base` `Combobox` `Home` and `End` keys do not move list highlight while input has focus
+#### 28. Native non-modal Sheet
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Combobox`)
-- **Symptom / Repro**: `nsh/base` `Combobox` JSDoc documents `"The keys move the highlight (Up, Down, Home, End, Page Up and Down)"`, but when the popup list is open with focus inside the `Combobox` `<Input>`, pressing `Home` or `End` is consumed by the input's line-cursor editing keymap and leaves the highlighted list item unchanged (whereas `PageUp` and `PageDown` move the highlight to the first/last enabled item).
-- **Proposed upstream fix**: Allow `Home` and `End` to jump the highlighted list item in `nsh/base` `Combobox` while the popup is open (at least when the query is empty or before falling through to text cursor movement), or update JSDoc if `PageUp`/`PageDown` are the intended bound jumps while editing.
-- **Local workaround**: In `examples/showcase/tests/combobox.test.tsx`, assert `PageDown` (jumps to last item) and `PageUp` (jumps to first item) alongside `ArrowUp`, `ArrowDown`, `Enter`, `Cmd+Enter`, and `Escape`.
+A bare `Sheet modal={false}` remains modal on AppKit and Chrome, blocking background presses, scrolling and focus. The local **Drawer → Non Modal** preview uses an `Overlay`. Review split out the non-modal Sheet proposal, and the final merge contained only `List onPrefetch`. The PR review found no separate equivalent Sheet PR. [Upstream #5276](https://github.com/longbridge/nsh/pull/5276)
 
-### 14. `nsh/base` `Carousel` RTL `ArrowLeft`/`ArrowRight` key mapping does not reverse to match JSDoc
+#### 29. Context menu placement cannot be requested per trigger
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Carousel`, headless `nsh test` & `nsh test --target macos`)
-- **Symptom / Repro**: Under `style={{ direction: "rtl" }}`, `Carousel` reverses slide layout (`rtl1.x < rtl0.x`) and control order (`CarouselPrevious` to the right of `CarouselNext`), and `base.d.ts` JSDoc documents `"in a right-to-left layout, where the slides run from the right, Right and Left"` move to previous and next slide. However, on both headless `nsh test` and `nsh test --target macos`, `ArrowRight` still advances `0 -> 1` (next) and `ArrowLeft` still decrements `1 -> 0` (previous).
-- **Proposed upstream fix**: Flip `ArrowLeft`/`ArrowRight` slide stepping in `nsh/base` `Carousel` when the carousel layout direction is RTL (matching its JSDoc and native horizontal RTL scroll semantics), or update the JSDoc if logical-order keys were intended.
-- **Local workaround**: `src/components/Carousel.tsx` forwards native RTL styles unchanged; `examples/showcase/tests/carousel.test.tsx` verifies reversed RTL slide/control geometry alongside `ArrowRight`/`ArrowLeft` stepping.
+`ContextMenuProps` in NSH 0.9.0 (`24aaed6`) exposes `onPosition`, `margin` and `offset`. `ContextMenu` in `crates/nsh-base/src/menu.rs` sets `Surface.placement` to `Bottom` and flips when space is limited. The original **Context Menu → Sides** example explicitly requests top, right, bottom and left. The NSH example uses `View`'s context-menu and long-press events to open a controlled `Menu` from a one-point anchor at the pointer. `Menu` handles placement and collision fallback. An optional `placement` prop on `ContextMenu` defaulting to `Bottom` would let the example use the native context-menu trigger directly.
 
-### 15. `nsh/base` `Carousel` `onBlur` fires after adjacent `Carousel` `onFocus` and `app.press` focus differs between headless and macOS
+#### 31. The Web player lifecycle is tied to the page
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Carousel`, `nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: When tabbing directly from one `Carousel` into another, the previous `Carousel`'s `onBlur` callback can fire after the next `Carousel`'s `onFocus` callback. Additionally, pressing a `CarouselNext` control via `app.press()` blurs the `Carousel` in headless `nsh test` (`onBlur` fires), whereas on `nsh test --target macos` focus remains inside the `Carousel` (`onBlur` does not fire).
-- **Proposed upstream fix**: Dispatch `onBlur` before `onFocus` on focus transitions between `Carousel` instances, and align pointer-press focus retention across headless `nsh test` and `nsh-platform-macos`.
-- **Local workaround**: Track per-carousel focus signals in `examples/showcase/tests/fixtures/carousel.tsx` and assert slide index / disabled bounds after `app.press("id:car-rtl-next")` without assuming focus-blur vs focus-retain parity across targets.
+The NSH Web player registers window input, environment and viewport listeners when it loads. `stop()` and `reset()` stop the app but leave those listeners installed for the next run in the same player. The documentation site reuses idle players across previews so client-side route changes can reuse these listeners and the WASM instance. A disposal method for the player would let the site release those resources when a preview unmounts permanently.
 
-### 16. `nsh/base` `Pagination` unused item pool slots become visible if `itemClass` includes `flex`
+#### 32. Nested Sheets have no parent stack geometry
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Pagination`)
-- **Symptom / Repro**: Passing a Tailwind display utility such as `flex` or `flex-row` inside `Pagination`'s `itemClass` (for example `"flex items-center justify-center border-2 ..."`) overrides `display: none` on unused slots in `nsh/base` `Pagination`'s internal 15-slot item pool, rendering empty bordered boxes for truncated pages and `compact` mode.
-- **Proposed upstream fix**: Apply `display: none` / visibility hiding after `itemClass` (or omit rendering unused pool slots) in `nsh/base` `Pagination`.
-- **Local workaround**: `DATA_ITEM_CLASSES` in `src/components/Pagination.tsx` omits `flex` / `flex-row` (relying on `nsh/base`'s default flex layout on visible slots while keeping `items-center justify-center`).
+Each nested `nsh/base` Sheet has a separate modal layer but they share the same edge and dimensions. Each also draws a backdrop. The **Drawer → Nested** preview keeps the native focus and dismissal of each sheet, dims the page once, and uses the stack depth to offset and scale the parent panels.
 
-### 17. `nsh/base` `Link` overwrites `accessibilityState` and `nsh/test` `AccessibilityNode` omits `current`
+#### 34. Progress value changes need a layout animation
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh/base` `Link`, `nsh/test` `AccessibilityNode`)
-- **Symptom / Repro**: Passing `accessibilityState={{ selected: true, current: "page" }}` alongside `href` and `current={true}` on `nsh/base` `Link` results in `app.accessibility(...)` reporting `selected: false` because `Link` overwrites `accessibilityState` instead of merging caller `accessibilityState`. Additionally, `nsh/test` `AccessibilityNode` does not expose `AccessibilityState.current` (`aria-current="page"`), so `current="page"` on `Link` or `View` cannot be inspected directly in `nsh/test`.
-- **Proposed upstream fix**: Merge caller `accessibilityState` into `nsh/base` `Link`'s computed accessibility state, and expose `current?: boolean | string | null` on `nsh/test` `AccessibilityNode`.
-- **Local workaround**: `PaginationLink` in `src/components/Pagination.tsx` explicitly applies active Neobrutalism classes when `isActive` is true (in addition to `selected:` and `current={isActive()}`), and `tests/pagination.test.tsx` / `tests/breadcrumb.test.tsx` assert `role: "link"`, `disabled`, and `selected` (on button items) alongside visual `snap()` checks.
+`nsh/base` Progress applies determinate `value` as the fill's layout width. A `transition-all` indicator class does not animate that layout change in the Web player. The wrapper requests `ViewRef.animateLayout()` on the track or fill when the determinate value changes. This keeps the native progress semantics, and reduced-motion mode uses the updated width immediately.
 
-### 18. `nsh/test` `app.layout()` reflects `translate-x`/`translate-y` transforms on real macOS but not in headless mode
+#### 36. OTP caret and separator customization
 
-- **Status**: Candidate
-- **Affected `nsh` version**: `0.9.0` (`nsh test` headless vs `nsh test --target macos`)
-- **Symptom / Repro**: When a sibling inside a `flex-row` container with `gap: 8` has `aria-pressed:translate-x-[4px]` active (e.g. a pressed `outline` `ToggleGroupItem` next to an unpressed item), `app.layout()` reports the pre-transform box in headless `nsh test` (`nextItem.x - (pressedItem.x + pressedItem.width) === 8`), whereas `nsh test --target macos` reports the post-transform frame (`nextItem.x - (pressedItem.x + pressedItem.width) === 4`).
-- **Proposed upstream fix**: Document whether `app.layout()` returns pre-transform layout frames or transformed visual bounds, and align headless `nsh test` with `nsh-platform-macos`.
-- **Local workaround**: In `examples/showcase/tests/toggle-group.test.tsx`, assert `>= 4` visual gap while the left item is pressed (`translate-x-[4px]`) and `>= 7` after clearing pressed state.
+`nsh/base` OtpInput supplies the cells and its own blinking caret. The wrapper can style the caret at 1×16 points but has no option for its blink curve or for the contents between groups. The `showSeparators` layout overlays non-interactive dots while the same input handles paste and completion across all groups.
+
+#### 37. Unanchored overlays are positioned within embedded Web players
+
+NSH 0.9.0 Web moves dialogs and anchored overlays into the browser's top layer in viewport mode. In Chrome, a bare unanchored overlay still used the bottom and right edges of a 320×200 player inside an 800×1000 browser viewport. The anchored control entered the top layer. The documentation fixes the toast examples to the page viewport with CSS and retains the NSH stack's sizing, motion and dismiss handling. [Upstream #2257 (anchored overlays)](https://github.com/longbridge/nsh/pull/2257)
+
+#### 38. Web multiline Input has no user-resize option
+
+On NSH `0.9.0 (24aaed6)`, Chromium computes `resize: none` for the `<textarea>` rendered by a multiline Input. The original Textarea examples use `resize: vertical`. NSH's Web stylesheet sets the value and the public Input props provide no resize mode. An opt-in resize mode should feed the user's height back into NSH layout so content below the editor moves with it. The documentation uses the original initial height and keeps the editor's multiline input and inner scrolling.
+
+#### 40. Slider clips thumbs when the rail clips its fill
+
+**Status** — Submitted upstream as an opt-in range clipping improvement. [PR #5625](https://github.com/longbridge/nsh/pull/5625) is open for review as of December 11, 2026.
+
+On NSH 0.9.0 (`24aaed6`), a Slider with a 12px `indicatorClass` rail and `overflow-hidden` shows only a 12px slice of each 20px thumb. In `crates/nsh-base/src/slider.rs`, the range and the thumbs are children of the same indicator view. The library leaves this view unclipped and rounds the range itself. A separate clipped rail surface and an edge-alignment option would allow the filled range to follow the track shape while the thumbs and their focus rings remain visible.
+
+#### 41. Layout styles do not support flex item `order`
+
+NSH 0.9.0 (`24aaed6`) does not expose CSS flex item `order` in `ViewStyle` or parse `order-first` and `order-last`. The original Input Group uses these utilities to put its addons before or after the input regardless of declaration order. The docs samples declare leading addons before the field and trailing addons after it.
+
+#### 42. Grid row spans can replace an earlier row start
+
+**Status** — Submitted upstream as a documentation fix. [PR #5615](https://github.com/longbridge/nsh/pull/5615) is open for review as of December 11, 2026.
+
+In NSH 0.9.0 (`24aaed6`), `col-start-2 row-start-1 row-span-2` leaves `CardAction` horizontally aligned in column two but places it below the title row. The `row-span` utility writes `GridRow` as a shorthand and replaces the earlier `GridRowStart`. `CardAction` uses `row-[1_/_3]` to request the start and end in one declaration. The direct header composition is covered by the macOS Card fixture and the Web spacing preview.
+
+#### 43. Tooltip keyboard dismissal and macOS focus
+
+**Status** — Submitted upstream as a documentation fix. [PR #5611](https://github.com/longbridge/nsh/pull/5611) is open for review as of December 11, 2026.
+
+On NSH 0.9.0 (`24aaed6`), pressing Escape while a bare Web tooltip is open leaves it visible. The documented macOS primitive opens on pointer hover. The NSH Neobrutalism wrapper listens for Escape while a tooltip is open and lets the key reach the rest of the app. Its interactive documentation examples use focusable views with the Button styles to request a tooltip on macOS focus, as `nsh/base` Button does not expose `onFocus` or `onBlur`. The documentation host forwards Escape to its mounted Tooltip previews so a hover-opened tooltip also closes when a different preview has keyboard focus.
+
+#### 44. Fragment links resolve against the embedded player asset path
+
+**Status** — Fixed locally in the documentation preview.
+
+The preview used to pass `/native/` as the site's `baseURL`, which resolved `href="#link-component"` to `/native/#link-component`. The host now passes `/native/` as `assetBase`, and the example uses a plain `#link-component` link. Chromium checks confirmed mouse and Enter activation on `/docs/breadcrumb/`, preservation of the page's query string, and successful loading of packaged preview resources.
+
+#### 45. Resizable dividers lack desktop keyboard stops
+
+**Status** — Submitted upstream as a keyboard accessibility improvement. [PR #5612](https://github.com/longbridge/nsh/pull/5612) is open for review as of December 11, 2026.
+
+NSH 0.9.0 (`24aaed6`) exposes each automatic divider as an adjustable accessibility element, with pointer dragging and accessibility increment/decrement actions. In Chrome the divider has no Tab stop, and Arrow keys leave the panel position unchanged. The Resizable documentation sample adds focusable controls at the two boundaries and applies keyboard steps through panel `size` while the primitive continues to handle drags. The primitive can expose Tab focus and axis-specific Arrow keys through its existing resize calculation.
+
+#### 46. Table captions and column sizing use ordinary flex layout
+
+NSH 0.9.0 (`24aaed6`) lays out Table children in declaration order and gives each row independent flex sizing. The base primitive does not support bottom-caption placement or column spans. NSH Neobrutalism exposes a `caption` slot below the frame in the shared scroll area. The docs use matching column classes and a growing Total cell to keep the amount aligned with the header and body.
+
+#### 47. Plot has no initial tooltip index
+
+On NSH 0.9.0 (`24aaed6`), a Plot with `tooltipContent` starts without a hovered row. Its public props report pointer and keyboard changes with `onHoverChange` but expose no initial or controlled index. The Charts tooltip examples render a shared callout initialized to the second row and then update it from the Plot's pointer and keyboard events. An optional initial index would let the demo use the primitive's tooltip renderer from the first render.
+
+#### 48. Bar paints its fill without a per-bar outline
+
+On NSH 0.9.0 (`24aaed6`), the Web preview shows rounded filled bars even when `Bar` receives `stroke-border stroke-2`. The bar painter in `crates/nsh-base/src/plot/bar.rs` fills the bar path without stroking it. The gallery keeps Plot's scales and input handling and paints the bars with NSH Canvas so the outlines and square stack joins match the reference. A stroke pass over the native bar path would remove the gallery-specific paint step.
+
+#### 49. Area and Line expose step-after but lack midpoint steps and monotone curves
+
+NSH 0.9.0 (`24aaed6`) exposes `natural`, `linear` and `stepAfter` in `nsh/base/plot`. The reference Step charts change levels halfway between samples. The gallery adds two points at each midpoint for Step and samples monotone cubic segments for the Multiple and Interactive lines, while keeping the original rows for axes and tooltips. Exposing midpoint steps and monotone interpolation would avoid the gallery-specific sampling.
+
+## Independent Review of Entries 38–46
+
+Verified on December 11, 2026 at official `main` [`402dad1d24faf2592ea98ef8056a392b3016ba2e`](https://github.com/longbridge/nsh/commit/402dad1d24faf2592ea98ef8056a392b3016ba2e), using the headless runner, Chromium 158, and AppKit on macOS 27.0.1 for entries 42, 43 and 45. The fixtures import NSH and `nsh/base` directly. The Web probe reads computed styles and link URLs from the rendered browser DOM.
+
+| Entry | Result on the reviewed revision |
+| --- | --- |
+| 38 | **Capability gap.** A bare multiline `nsh/base` Input renders a `<textarea>` with computed `resize: none` in Chromium. The Web stylesheet sets it and the public Input props have no resize mode. |
+| 40 | **Composition limitation.** Chromium measures a 20 pt thumb with 12 pt visible under a 12 pt `overflow-hidden` indicator. The same thumb has all 20 pt visible with the indicator unclipped. Keeping fill clipping separate from the thumb is a capability proposal. |
+| 41 | **Capability gap.** `order-first` and `order-last` emit unknown-class warnings. The two bare flex children stay in declaration order at `x=16` and `x=46` in headless and Chromium, including when the first child is passed `style.order`. |
+| 42 | **Documented cascade with a Tailwind portability difference.** Once the first cell in column two is occupied, `row-start-1 row-span-2` moves the span down 40 pt (`y=47` → `87`). Moving `row-start-1` to the end or using `row-[1_/_3]` restores `y=47` and the 80 pt span. NSH applies later classes last, and `row-span` sets both row boundaries. |
+| 43 | **Documentation discrepancy.** Tab applies `focus-visible:` to the bare `Button` and `View` in both hosts. It shows their tooltips in Chromium. AppKit leaves them closed, following the intentional macOS/iOS policy in [upstream #3823](https://github.com/longbridge/nsh/pull/3823). Hover opens the tooltip in both hosts. Escape leaves it open under [upstream #4163](https://github.com/longbridge/nsh/pull/4163), and pointer exit dismisses it. Both the [Tooltip guide](https://github.com/longbridge/nsh/blob/402dad1d24faf2592ea98ef8056a392b3016ba2e/website/elements/tooltip.md) and the [common props guide](https://github.com/longbridge/nsh/blob/402dad1d24faf2592ea98ef8056a392b3016ba2e/website/elements/index.md#tooltips) still describe focus-triggered tooltips on every device. |
+| 44 | **Embedding configuration.** With only an asset base of `/audit-assets/`, Chromium resolves the bare fragment to the current page (`/#heading`). Setting the site base to `/native/` resolves it to `/native/#heading`; the asset base still reads `/audit-assets/`. The preview passes its asset directory as `baseURL`, the option NSH treats as the site's navigation base. NSH already accepts a separate `assetBase`. [Web options](https://github.com/longbridge/nsh/blob/402dad1d24faf2592ea98ef8056a392b3016ba2e/website/docs/web.md) |
+| 45 | **Keyboard accessibility gap.** The bare divider is `adjustable`, but Tab moves directly from the preceding button to the following button in headless, Chromium and AppKit. Right leaves the panel at 100 pt. In Chromium and AppKit, dragging the same handle by 35 pt expands the panel to 135 pt. |
+| 46 | **Documented composition.** A caption declared first stays above the rows. With 70 pt and 110 pt leading cells, the second header and body cells start at `x=86` and `126` in both headless and Chromium. The static `Table` applies row-level flex layout and has no shared column-sizing or spanning API. |

@@ -56,6 +56,7 @@ interface InputGroupContextValue {
   invalid: () => boolean;
   registerInput: (ref: InputRef | undefined) => void;
   focusInput: () => void;
+  setInputFocused: (focused: boolean) => void;
   registerChildInvalid: () => () => void;
 }
 
@@ -64,6 +65,7 @@ const InputGroupContext = context<InputGroupContextValue>({
   invalid: () => false,
   registerInput: () => {},
   focusInput: () => {},
+  setInputFocused: () => {},
   registerChildInvalid: () => () => {},
 });
 
@@ -87,14 +89,14 @@ export function inputGroupAddonVariants(options?: {
 }
 
 const BUTTON_BASE_CLASSES = cn(
-  "flex flex-row items-center justify-center rounded-(--radius) hover:opacity-90 active:opacity-80",
+  "flex flex-row items-center justify-center rounded-(--radius)",
   DISPLACEMENT_RESET_CLASSES,
 );
 
 const BUTTON_SIZE_CLASSES: Record<InputGroupButtonSize, string> = {
-  xs: "h-7 gap-1 px-2 text-xs",
+  xs: "h-6 gap-1 px-2 text-xs",
   sm: "h-8 gap-1.5 px-2.5 text-sm",
-  "icon-xs": "size-7 p-0",
+  "icon-xs": "size-6 p-0",
   "icon-sm": "size-8 p-0",
 };
 
@@ -108,10 +110,10 @@ export function inputGroupButtonVariants(options?: {
 }
 
 const GROUP_BASE_CLASSES =
-  "flex flex-row flex-wrap items-center w-full min-h-10 border-2 rounded-(--radius) bg-secondary text-foreground shadow-[4px_4px_0_0_var(--border)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:opacity-50";
+  "flex flex-row flex-wrap items-center w-full min-h-10 border-2 rounded-(--radius) bg-secondary text-foreground disabled:opacity-50";
 
 /**
- * Unified Neobrutalist input group container with `2px` border, `4px` hard shadow,
+ * Unified Neobrutalist input group container with `2px` border,
  * `context()` propagation for `disabled`/`invalid`, and `InputRef` focus registration.
  */
 export function InputGroup(props: InputGroupProps) {
@@ -125,12 +127,14 @@ export function InputGroup(props: InputGroupProps) {
 
   let inputRef: InputRef | undefined;
   const childInvalidCount = signal(0);
+  const inputFocused = signal(false);
 
   const isDisabled = () => Boolean(own.disabled);
   const isInvalid = () => Boolean(own.invalid) || childInvalidCount() > 0;
 
   const registerInput = (ref: InputRef | undefined) => {
     inputRef = ref;
+    if (!ref) inputFocused.set(false);
   };
 
   const focusInput = () => {
@@ -157,6 +161,7 @@ export function InputGroup(props: InputGroupProps) {
         invalid: isInvalid,
         registerInput,
         focusInput,
+        setInputFocused: (focused) => inputFocused.set(focused),
         registerChildInvalid,
       }}
     >
@@ -167,6 +172,7 @@ export function InputGroup(props: InputGroupProps) {
         class={cn(
           GROUP_BASE_CLASSES,
           isInvalid() ? "border-destructive" : "border-border",
+          inputFocused() && "ring-2 ring-ring ring-offset-2",
           own.class,
         )}
       >
@@ -195,6 +201,7 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
 
   return (
     <View
+      role="group"
       focusable={own.focusable ?? false}
       disabled={isDisabled()}
       {...rest}
@@ -236,6 +243,7 @@ export function InputGroupButton(props: InputGroupButtonProps) {
       disabled={isDisabled()}
       class={cn(
         inputGroupButtonVariants({ size: size() }),
+        own.variant === undefined && "border-0 bg-transparent text-foreground hover:bg-primary",
         ctx.disabled() && "disabled:opacity-100",
         own.class,
       )}
@@ -298,6 +306,7 @@ function useInputGroupControl<T extends InputGroupControlProps>(props: T) {
   return {
     rest,
     handleRef,
+    setInputFocused: ctx.setInputFocused,
     isDisabled,
     isInvalid,
     resolvedClass: (controlClasses: string) =>
@@ -320,6 +329,14 @@ export function InputGroupInput(props: InputGroupInputProps) {
       ref={control.handleRef}
       disabled={control.isDisabled()}
       invalid={control.isInvalid()}
+      onFocus={() => {
+        control.setInputFocused(true);
+        props.onFocus?.();
+      }}
+      onBlur={() => {
+        control.setInputFocused(false);
+        props.onBlur?.();
+      }}
       class={control.resolvedClass("h-9")}
     />
   );
@@ -335,6 +352,14 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
       ref={control.handleRef}
       disabled={control.isDisabled()}
       invalid={control.isInvalid()}
+      onFocus={() => {
+        control.setInputFocused(true);
+        props.onFocus?.();
+      }}
+      onBlur={() => {
+        control.setInputFocused(false);
+        props.onBlur?.();
+      }}
       class={control.resolvedClass("min-h-20 py-2.5")}
     />
   );

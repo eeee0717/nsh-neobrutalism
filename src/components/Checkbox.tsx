@@ -17,7 +17,7 @@ export interface CheckboxProps extends BaseCheckboxProps {
 const ROOT_CLASSES = "group flex flex-row items-center gap-2 disabled:opacity-50";
 
 const BOX_CLASSES =
-  "size-4 shrink-0 flex items-center justify-center border-2 border-border rounded-(--radius) bg-secondary text-primary-foreground checked:bg-primary indeterminate:bg-primary group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
+  "size-4 shrink-0 flex items-center justify-center outline-2 outline-border bg-transparent text-white checked:bg-primary indeterminate:bg-primary group-focus-visible:outline-transparent group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
 
 /** Neobrutalist checkbox wrapping `nsh/base` `Checkbox` with controlled/uncontrolled support and Lucide Chrome Icons. */
 export function Checkbox(props: CheckboxProps) {
@@ -56,10 +56,10 @@ export function Checkbox(props: CheckboxProps) {
     }
     return () => {
       if (own.indeterminate) {
-        return own.indeterminateIcon ?? <Icon icon={Minus} size={12} />;
+        return own.indeterminateIcon ?? <Icon icon={Minus} size={16} />;
       }
       if (isChecked()) {
-        return own.checkIcon ?? <Icon icon={Check} size={12} />;
+        return own.checkIcon ?? <Icon icon={Check} size={16} />;
       }
       return null;
     };
@@ -74,7 +74,7 @@ export function Checkbox(props: CheckboxProps) {
       accessibilityDescribedBy={field.describedBy()}
       onChange={handleChange}
       class={cn(ROOT_CLASSES, own.class)}
-      indicatorClass={cn(BOX_CLASSES, field.invalid() && "border-destructive", own.indicatorClass)}
+      indicatorClass={cn(BOX_CLASSES, field.invalid() && "outline-destructive", own.indicatorClass)}
       indicator={renderIndicator()}
     >
       {typeof own.children === "string" || typeof own.children === "number" ? (

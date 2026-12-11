@@ -57,7 +57,7 @@ const TabsContext = context<TabsContextValue>({
 });
 
 const LIST_VARIANT_CLASSES: Record<TabsListVariant, string> = {
-  default: "self-start border-2 border-border rounded-(--radius) bg-secondary p-1",
+  default: "self-start justify-center border-2 border-border rounded-(--radius) bg-background p-1",
   line: "border-b-2 border-border bg-transparent pb-1",
 };
 
@@ -71,8 +71,9 @@ export function tabsListVariants(options?: {
   const orientation = options?.orientation ?? "horizontal";
   return cn(
     "flex gap-1",
-    orientation === "vertical" ? "flex-col items-stretch" : "flex-row items-center",
+    orientation === "vertical" ? "flex-col items-stretch" : "max-w-full flex-row flex-wrap items-center",
     LIST_VARIANT_CLASSES[variant],
+    variant === "default" && orientation === "horizontal" && "h-12",
     options?.class,
   );
 }
@@ -153,7 +154,7 @@ export function TabsList(props: TabsListProps) {
 }
 
 const TRIGGER_TEXT_CLASSES =
-  "text-sm font-semibold leading-none text-foreground group-selected:text-primary-foreground";
+  "text-sm font-bold text-foreground group-selected:text-primary-foreground";
 
 /** Interactive tab button over `nsh/base` `Tab` synchronized with `TabsContext`. */
 export function TabsTrigger(props: TabsTriggerProps) {
@@ -174,7 +175,8 @@ export function TabsTrigger(props: TabsTriggerProps) {
         own.onPress?.();
       }}
       class={cn(
-        "group flex flex-row items-center justify-center gap-1.5 rounded-(--radius) border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-foreground selected:bg-primary selected:text-primary-foreground selected:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        "group flex flex-row items-center justify-center gap-1.5 rounded-(--radius) border-2 border-transparent px-2 py-1 text-sm font-bold text-foreground selected:bg-primary selected:text-primary-foreground selected:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        ctx.orientation() === "vertical" && "w-full justify-start",
         own.class,
       )}
     >

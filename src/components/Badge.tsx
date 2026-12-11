@@ -43,7 +43,7 @@ const INTERACTIVE_CLASSES =
   "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  default: "bg-primary text-primary-foreground",
+  default: "bg-background text-foreground",
   neutral: "bg-secondary text-foreground",
 };
 

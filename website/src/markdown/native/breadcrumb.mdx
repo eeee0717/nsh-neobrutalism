@@ -1,0 +1,57 @@
+---
+title: Breadcrumb
+description: "Show the current page within a navigation hierarchy."
+---
+
+## Usage
+
+Wrap each segment in `BreadcrumbItem` and separate the items with `BreadcrumbSeparator`. Use `BreadcrumbLink` for a destination and `BreadcrumbPage` for the current location.
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="https://nsh.dev">Native Shell</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="breadcrumb" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="breadcrumb" name="basic" title="Basic" />
+
+### Custom separator
+
+<NativeSample component="breadcrumb" name="custom-separator" title="Custom separator" />
+
+### Dropdown
+
+<NativeSample component="breadcrumb" name="dropdown" title="Dropdown" />
+
+### Collapsed
+
+<NativeSample component="breadcrumb" name="collapsed" title="Collapsed" />
+
+### Link component
+
+<NativeSample component="breadcrumb" name="link-component" title="Link component" />

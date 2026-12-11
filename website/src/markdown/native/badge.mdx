@@ -1,0 +1,30 @@
+---
+title: Badge
+description: "Show a short status label beside related content."
+---
+
+## Usage
+
+Put the label inside `Badge`. The default variant uses the active palette. Use `neutral` when several badges share a row and only one status needs emphasis.
+
+```tsx
+import { Badge } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Badge variant="neutral">Draft</Badge>
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="badge" name="default" title="Default" />
+
+### Neutral
+
+<NativeSample component="badge" name="neutral" title="Neutral" />
+
+### With Icon
+
+<NativeSample component="badge" name="with-icon" title="With Icon" />

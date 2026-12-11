@@ -1,14 +1,34 @@
 import {
+  Animated,
+  context,
+  createAnimatedValue,
   effect,
+  keyboardFrame,
+  reduceMotion,
+  safeArea,
+  Scroll,
   signal,
+  split,
+  Text,
+  View,
+  windowSize,
   type JSX,
   type StyleProp,
+  type TextProps,
+  type ViewProps,
   type ViewStyle,
 } from "nsh";
-import { Button as BaseButton } from "nsh/base";
+import {
+  Button as BaseButton,
+  Sheet as BaseSheet,
+  type OpenChangeReason,
+  type SheetDetent,
+  type SheetProps as BaseSheetProps,
+} from "nsh/base";
 import { Icon } from "nsh-icon";
 import { X } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { Button, type ButtonProps } from "../components/Button";
 import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "./style";
 import { extractPlainText } from "./text";
 
@@ -70,6 +90,25 @@ export function createModalState(options: ModalStateOptions): ModalContextValue 
   };
 }
 
+export function useCenteredModalScale(open: () => boolean, enabled: () => boolean) {
+  const scale = createAnimatedValue(open() ? 1 : 0.95);
+  effect(() => {
+    const expanded = open();
+    if (!enabled() || reduceMotion()) {
+      scale.set(1);
+      return;
+    }
+    const animation = Animated.timing(scale, {
+      toValue: expanded ? 1 : 0.95,
+      duration: 200,
+      easing: [0.4, 0, 0.2, 1],
+    });
+    animation.start();
+    return () => { animation.stop(); };
+  });
+  return scale;
+}
+
 /** Synchronize plain-text children (e.g. a modal title or description) with an enclosing modal context. */
 export function useModalTextRegistration(
   getChildren: () => JSX.Element,
@@ -97,6 +136,7 @@ export interface ModalCloseButtonProps {
   icon?: JSX.Element;
   class?: string;
   style?: StyleProp<ViewStyle>;
+  plain?: boolean;
   onPress: () => void;
 }
 
@@ -107,10 +147,475 @@ export function ModalCloseButton(props: ModalCloseButtonProps) {
       testID={props.testID}
       accessibilityLabel={props.accessibilityLabel ?? "Close"}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, props.style)}
-      class={cn(MODAL_CLOSE_BUTTON_CLASSES, props.class)}
+      class={cn(
+        props.plain
+          ? "absolute top-4 end-4 flex size-4 items-center justify-center rounded-(--radius) text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          : MODAL_CLOSE_BUTTON_CLASSES,
+        props.class,
+      )}
       onPress={props.onPress}
     >
       {props.icon !== undefined ? props.icon : <Icon icon={X} size={16} />}
     </BaseButton>
+  );
+}
+
+export type PanelSide = "top" | "bottom" | "left" | "right";
+
+export interface PanelContentContextValue {
+  showCloseButton: () => boolean;
+  hasDetents: () => boolean;
+}
+
+/** Shared internal open-state context for edge-docked `Sheet` and `Drawer` (ADR-0003). */
+export const SheetModalContext = context<ModalContextValue>(
+  DEFAULT_MODAL_CONTEXT_VALUE,
+);
+
+/** Shared panel layout context inside `SheetContent` / `DrawerContent`. */
+export const PanelContentContext = context<PanelContentContextValue>({
+  showCloseButton: () => false,
+  hasDetents: () => false,
+});
+
+const PANEL_CONTENT_BASE_CLASSES =
+  "relative flex flex-col bg-background text-foreground border-border";
+
+const PANEL_SIDE_CLASSES: Record<PanelSide, string> = {
+  right: "border-l-2",
+  left: "border-r-2",
+  top: "border-b-2",
+  bottom: "border-t-2",
+};
+
+const DRAWER_CORNERS: Record<PanelSide, string> = {
+  right: "rounded-l-(--radius)",
+  left: "rounded-r-(--radius)",
+  top: "rounded-b-(--radius)",
+  bottom: "rounded-t-(--radius)",
+};
+
+// Keep the top-right close button above panel content while matching top-to-bottom Tab order.
+const PANEL_CLOSE_BUTTON_Z_STYLE: ViewStyle = {
+  zIndex: 10,
+};
+
+/** Compute Neobrutalism edge-docked panel Tailwind classes for `SheetContent` / `DrawerContent`. */
+export function panelContentVariants(options: {
+  variant: "sheet" | "drawer";
+  side?: PanelSide;
+  narrow?: boolean;
+  class?: string;
+}): string {
+  const drawer = options.variant === "drawer";
+  const side = options.side ?? (drawer ? "bottom" : "right");
+  const width = side === "top" || side === "bottom"
+    ? "w-full"
+    : cn("max-w-full", options.narrow ? "w-3/4" : "w-96");
+  return cn(
+    PANEL_CONTENT_BASE_CLASSES,
+    width,
+    drawer ? cn("gap-0", PANEL_SIDE_CLASSES[side], DRAWER_CORNERS[side]) : "gap-4 border-2",
+    options.class,
+  );
+}
+
+export interface ModalContentControllerOptions {
+  ctx: ModalContextValue;
+  open: () => boolean | null | undefined;
+  defaultOpen?: boolean;
+  accessibilityLabel: () => string | null | undefined;
+  onOpenChange?: (event: { open: boolean; reason: OpenChangeReason }) => void;
+}
+
+export interface ModalContentController {
+  resolvedOpen: () => boolean;
+  resolvedAccessibilityLabel: () => string | null | undefined;
+  requestClose: () => void;
+  handleOpenChange: (event: { open: boolean; reason: OpenChangeReason }) => void;
+  contentContext: ModalContextValue;
+}
+
+/**
+ * Shared controlled/uncontrolled + standalone `defaultOpen` state controller
+ * used by edge-docked `SheetContent` and `DrawerContent`.
+ */
+export function createModalContentController(
+  options: ModalContentControllerOptions,
+): ModalContentController {
+  const localOpen = signal<boolean>(options.defaultOpen ?? false);
+  const localTitle = signal<string | undefined>(undefined);
+
+  const isControlledOnContent = () => {
+    const val = options.open();
+    return val !== undefined && val !== null;
+  };
+
+  const resolvedOpen = (): boolean => {
+    if (isControlledOnContent()) {
+      return Boolean(options.open());
+    }
+    if (options.ctx.managed) {
+      return options.ctx.open();
+    }
+    return localOpen();
+  };
+
+  const resolvedAccessibilityLabel = () => {
+    const explicit = options.accessibilityLabel();
+    if (explicit !== undefined) {
+      return explicit;
+    }
+    return options.ctx.managed ? options.ctx.titleText() : localTitle();
+  };
+
+  const requestClose = () => {
+    if (isControlledOnContent()) {
+      options.onOpenChange?.({ open: false, reason: "cancel" });
+      return;
+    }
+    if (options.ctx.managed) {
+      options.ctx.setOpen(false);
+      return;
+    }
+    if (localOpen()) {
+      localOpen.set(false);
+      options.onOpenChange?.({ open: false, reason: "cancel" });
+    }
+  };
+
+  const handleOpenChange = (event: { open: boolean; reason: OpenChangeReason }) => {
+    if (isControlledOnContent()) {
+      options.onOpenChange?.(event);
+      return;
+    }
+    if (options.ctx.managed) {
+      options.ctx.setOpen(event.open);
+    } else {
+      localOpen.set(event.open);
+    }
+    options.onOpenChange?.(event);
+  };
+
+  const contentContext: ModalContextValue = {
+    managed: true,
+    open: resolvedOpen,
+    setOpen: (next) => {
+      if (!next) {
+        requestClose();
+        return;
+      }
+      if (isControlledOnContent()) {
+        options.onOpenChange?.({ open: true, reason: "triggerPress" });
+        return;
+      }
+      if (options.ctx.managed) {
+        options.ctx.setOpen(true);
+        return;
+      }
+      if (!localOpen()) {
+        localOpen.set(true);
+        options.onOpenChange?.({ open: true, reason: "triggerPress" });
+      }
+    },
+    titleText: () => (options.ctx.managed ? options.ctx.titleText() : localTitle()),
+    setTitleText: (next) => {
+      if (options.ctx.managed) {
+        options.ctx.setTitleText(next);
+      } else {
+        localTitle.set(next);
+      }
+    },
+    descriptionText: options.ctx.descriptionText,
+    setDescriptionText: options.ctx.setDescriptionText,
+  };
+
+  return {
+    resolvedOpen,
+    resolvedAccessibilityLabel,
+    requestClose,
+    handleOpenChange,
+    contentContext,
+  };
+}
+
+export interface PanelRootProps extends ViewProps {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+/** Shared root container providing `SheetModalContext` for `Sheet` and `Drawer`. */
+export function PanelRoot(props: PanelRootProps) {
+  const [own, rest] = split(props, [
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "class",
+    "children",
+  ]);
+  const state = createModalState({
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    onOpenChange: (next) => own.onOpenChange?.(next),
+  });
+
+  return (
+    <SheetModalContext.Provider value={state}>
+      <View {...rest} class={cn(own.class)}>
+        {own.children}
+      </View>
+    </SheetModalContext.Provider>
+  );
+}
+
+/** Shared trigger button opening `SheetModalContext`. */
+export function PanelTrigger(props: ButtonProps) {
+  const [own, rest] = split(props, [
+    "variant",
+    "hasPopup",
+    "expanded",
+    "disabled",
+    "onPress",
+  ]);
+  const ctx = SheetModalContext();
+
+  return (
+    <Button
+      {...rest}
+      variant={own.variant ?? "default"}
+      hasPopup={own.hasPopup ?? true}
+      expanded={own.expanded !== undefined ? own.expanded : ctx.open()}
+      disabled={own.disabled}
+      onPress={() => {
+        if (own.disabled) {
+          return;
+        }
+        ctx.setOpen(true);
+        own.onPress?.();
+      }}
+    />
+  );
+}
+
+/** Shared close button closing `SheetModalContext`. */
+export function PanelClose(props: ButtonProps) {
+  const [own, rest] = split(props, ["variant", "disabled", "onPress"]);
+  const ctx = SheetModalContext();
+
+  return (
+    <Button
+      {...rest}
+      variant={own.variant ?? "neutral"}
+      disabled={own.disabled}
+      onPress={() => {
+        if (own.disabled) {
+          return;
+        }
+        ctx.setOpen(false);
+        own.onPress?.();
+      }}
+    />
+  );
+}
+
+export interface PanelContentProps extends Omit<BaseSheetProps, "side"> {
+  variant: "sheet" | "drawer";
+  defaultShowCloseButton: boolean;
+  side?: PanelSide;
+  showCloseButton?: boolean;
+  closeIcon?: JSX.Element;
+  closeButtonAccessibilityLabel?: string;
+  closeButtonTestID?: string;
+  closeButtonClass?: string;
+}
+
+function detentHeight(detent: SheetDetent, screen: number, room: number): number {
+  if (detent === "large") return room;
+  if (detent === "medium") return Math.min(room, screen / 2);
+  const requested = "height" in detent ? detent.height : room * detent.fraction;
+  return Math.min(room, Math.max(0, requested));
+}
+
+function sameDetent(left: SheetDetent, right: SheetDetent | null | undefined): boolean {
+  if (left === right) return true;
+  if (typeof left !== "object" || !right || typeof right !== "object") return false;
+  return "height" in left
+    ? "height" in right && left.height === right.height
+    : "fraction" in right && left.fraction === right.fraction;
+}
+
+/** Shared edge-docked panel over `nsh/base` `Sheet` used by `SheetContent` and `DrawerContent`. */
+export function PanelContent(props: PanelContentProps) {
+  const [own, rest] = split(props, [
+    "variant",
+    "defaultShowCloseButton",
+    "side",
+    "detents",
+    "showCloseButton",
+    "closeIcon",
+    "closeButtonAccessibilityLabel",
+    "closeButtonTestID",
+    "closeButtonClass",
+    "open",
+    "defaultOpen",
+    "autoFocus",
+    "onOpenChange",
+    "onDetentChange",
+    "accessibilityLabel",
+    "popupClass",
+    "popupStyle",
+    "backdropClass",
+    "class",
+    "style",
+    "children",
+  ]);
+  const ctx = SheetModalContext();
+  const side = (): PanelSide => own.side ?? (own.variant === "drawer" ? "bottom" : "right");
+  const showCloseButton = () => own.showCloseButton ?? own.defaultShowCloseButton;
+  const hasDetents = () => Boolean(own.detents && own.detents.length > 0);
+  const restingDetent = signal(props.defaultDetent);
+  const panelHeight = signal<number | undefined>(undefined);
+  const hiddenHeight = () => {
+    const detents = own.detents;
+    if (!detents?.length || keyboardFrame().height > 0) return 0;
+    const measured = panelHeight();
+    const inset = safeArea().top;
+    const screen = measured !== undefined && detents.includes("large") ? measured + inset : windowSize().height;
+    const room = Math.max(0, screen - inset);
+    const heights = detents.map((detent) => detentHeight(detent, screen, room));
+    const selected = props.detent ?? restingDetent();
+    const index = detents.findIndex(detent => sameDetent(detent, selected));
+    const visible = index < 0 ? Math.min(...heights) : heights[index];
+    return Math.max(0, (measured ?? Math.max(...heights)) - visible);
+  };
+
+  const controller = createModalContentController({
+    ctx,
+    open: () => own.open,
+    defaultOpen: own.defaultOpen,
+    accessibilityLabel: () => own.accessibilityLabel,
+    onOpenChange: (event) => own.onOpenChange?.(event),
+  });
+
+  return (
+    <SheetModalContext.Provider value={controller.contentContext}>
+      <PanelContentContext.Provider value={{ showCloseButton, hasDetents }}>
+        <BaseSheet
+          {...rest}
+          open={controller.resolvedOpen()}
+          defaultOpen={undefined}
+          side={side()}
+          detents={own.detents}
+          autoFocus={own.autoFocus ?? true}
+          accessibilityLabel={controller.resolvedAccessibilityLabel()}
+          backdropClass={
+            own.backdropClass === null ? null : cn("bg-black/80", own.backdropClass)
+          }
+          popupClass={panelContentVariants({
+            variant: own.variant,
+            side: side(),
+            narrow: windowSize().width < 512,
+            class: cn(own.class, own.popupClass),
+          })}
+          popupStyle={mergeStyleProps(own.style, own.popupStyle)}
+          onOpenChange={controller.handleOpenChange}
+          onDetentChange={(event) => {
+            restingDetent.set(event.detent);
+            own.onDetentChange?.(event);
+          }}
+        >
+          <If when={showCloseButton()}>
+            <ModalCloseButton
+              testID={own.closeButtonTestID}
+              accessibilityLabel={own.closeButtonAccessibilityLabel}
+              icon={own.closeIcon}
+              style={PANEL_CLOSE_BUTTON_Z_STYLE}
+              class={own.closeButtonClass}
+              onPress={controller.requestClose}
+            />
+          </If>
+          {() => side() === "bottom" && hasDetents() ? (
+            <>
+              <View
+                accessibilityElementsHidden
+                class="absolute top-0 bottom-0 w-px pointer-events-none"
+                onLayout={({ bounds }) => panelHeight.set(bounds.size.height)}
+              />
+              <Scroll class="min-h-0 flex-1" contentClass="gap-4" style={{ marginBottom: hiddenHeight() }}>
+                {own.children}
+              </Scroll>
+            </>
+          ) : own.children}
+        </BaseSheet>
+      </PanelContentContext.Provider>
+    </SheetModalContext.Provider>
+  );
+}
+
+/** Shared header section inside `SheetContent` / `DrawerContent`. */
+export function PanelHeader(props: ViewProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+  const contentCtx = PanelContentContext();
+
+  return (
+    <View
+      {...rest}
+      class={cn("flex flex-col gap-1.5", contentCtx.showCloseButton() && "pe-10", own.class)}
+    >
+      {own.children}
+    </View>
+  );
+}
+
+/** Shared footer action bar inside `SheetContent` / `DrawerContent`. */
+export function PanelFooter(props: ViewProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+  const contentCtx = PanelContentContext();
+
+  return (
+    <View
+      {...rest}
+      class={cn(
+        // Detented `nsh/base` bottom sheets size to the largest detent and translate downward for
+        // smaller detents, so `mt-auto` would push the footer off-screen below smaller detents.
+        !contentCtx.hasDetents() && "mt-auto",
+        "flex flex-row flex-wrap items-center justify-end gap-3 pt-2",
+        own.class,
+      )}
+    >
+      {own.children}
+    </View>
+  );
+}
+
+/** Shared title heading inside `SheetHeader` / `DrawerHeader`. */
+export function PanelTitle(props: TextProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+  const ctx = SheetModalContext();
+
+  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
+
+  return (
+    <Text
+      {...rest}
+      class={cn("text-lg font-bold leading-snug tracking-tight text-foreground", own.class)}
+    >
+      {own.children}
+    </Text>
+  );
+}
+
+/** Shared description copy inside `SheetHeader` / `DrawerHeader`. */
+export function PanelDescription(props: TextProps) {
+  const [own, rest] = split(props, ["class", "children"]);
+
+  return (
+    <Text
+      {...rest}
+      class={cn("text-sm font-medium leading-relaxed text-foreground", own.class)}
+    >
+      {own.children}
+    </Text>
   );
 }

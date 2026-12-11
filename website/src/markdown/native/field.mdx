@@ -1,0 +1,40 @@
+---
+title: Field
+description: "Group a form control with its label, help text and errors."
+---
+
+## Usage
+
+Use `FieldLabel` for the name and `FieldDescription` for persistent help. Set `invalid` on the field and use `FieldError` when validation fails.
+
+```tsx
+import { Field, FieldDescription, FieldLabel, Input } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Field>
+      <FieldLabel>Display name</FieldLabel>
+      <Input accessibilityLabel="Display name" placeholder="Team name" />
+      <FieldDescription>Shown to everyone in the workspace.</FieldDescription>
+    </Field>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="field" name="default" title="Default" />
+
+### Horizontal
+
+<NativeSample component="field" name="horizontal" title="Horizontal" />
+
+### Choice Card
+
+<NativeSample component="field" name="choice-card" title="Choice Card" />
+
+### With Error
+
+<NativeSample component="field" name="with-error" title="With Error" />

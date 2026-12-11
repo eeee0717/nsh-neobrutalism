@@ -1,0 +1,22 @@
+---
+title: Skeleton
+description: "Reserve space for content while it loads."
+---
+
+## Usage
+
+Set the placeholder's width, height and shape with `class`. Match them to the content that will replace it and constrain long lines to the available width.
+
+```tsx
+import { Skeleton } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Skeleton class="h-4 w-full max-w-[240px]" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="skeleton" name="default" title="Default" />

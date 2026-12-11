@@ -12,7 +12,7 @@ export interface TextareaProps extends Omit<BaseInputProps, "multiline"> {
 }
 
 const TEXTAREA_BASE_CLASSES =
-  "min-h-20 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "h-20 min-h-20 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-2 text-sm text-foreground placeholder:text-foreground/50 selection:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 /** Neobrutalist multi-line text area wrapping multiline `nsh/base` `Input`. */
 export function Textarea(props: TextareaProps) {

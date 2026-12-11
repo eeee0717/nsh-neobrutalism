@@ -11,6 +11,7 @@ import { Icon } from "nsh-icon";
 import { Check, Search } from "nsh-icon-lucide";
 import { cn } from "../cn";
 import { createModalState } from "../internal/modal";
+import { DISPLACEMENT_RESET_CLASSES } from "../internal/style";
 import { Dialog, DialogContent } from "./Dialog";
 import { Spinner } from "./Spinner";
 
@@ -46,6 +47,7 @@ export interface CommandDialogProps extends CommandProps {
   closeButtonAccessibilityLabel?: string;
   /** Optional testID for the close button when `showCloseButton` is `true`. */
   closeButtonTestID?: string;
+  closeButtonClass?: string;
   /** Accessible modal title linked to `DialogContent` `accessibilityLabel` (defaults to `"Command Palette"`). */
   title?: string;
   /** Accessible modal description linked to `DialogContent` `accessibilityDescription` (defaults to `"Search for a command to run..."`). */
@@ -63,24 +65,23 @@ export interface CommandDialogProps extends CommandProps {
 }
 
 const DEFAULT_COMMAND_CLASSES =
-  "flex flex-col overflow-hidden rounded-(--radius) border-2 border-border bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]";
+  "flex flex-col overflow-hidden border-2 border-border bg-background text-foreground";
 
 const DEFAULT_SEARCH_BAR_CLASSES =
-  "flex flex-row items-center gap-2 border-b-2 border-border bg-secondary px-3 py-2 text-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2";
+  "flex flex-row h-9 items-center gap-2 border-b-2 border-border px-3 text-foreground";
 
 const DEFAULT_SEARCH_CLASSES =
   "flex-1 h-8 bg-transparent text-sm font-medium text-foreground";
 
-// Reserve >= 4px inner clearance (p-1.5 = 6px) so focused item borders/rings never clip inside the scroll viewport.
-const DEFAULT_LIST_CLASSES = "max-h-72 p-1.5 gap-0.5";
+const DEFAULT_LIST_CLASSES = "max-h-[300px] px-2 py-1";
 
 const DEFAULT_ITEM_CLASSES =
-  "group flex flex-row items-center justify-between gap-2 rounded-(--radius) border-2 border-transparent px-2.5 py-2 text-sm font-medium text-primary-foreground focus:border-border focus:bg-secondary focus:text-foreground hover:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 checked:font-bold disabled:opacity-50";
+  "group flex flex-row items-center justify-between gap-2 rounded-(--radius) border-2 border-transparent px-2 py-1.5 text-sm font-medium text-foreground focus:border-border focus:bg-primary focus:text-primary-foreground disabled:opacity-50";
 
 const DEFAULT_GROUP_CLASSES =
-  "px-2.5 py-1.5 text-xs font-bold text-primary-foreground opacity-75";
+  "px-2 py-1 text-base font-bold text-foreground";
 
-const DEFAULT_SEPARATOR_CLASSES = "my-1 h-0.5 bg-border";
+const DEFAULT_SEPARATOR_CLASSES = "my-0.5 h-0.5 bg-border";
 
 /** Right-aligned monospace shortcut hint rendered inside a `Command` item or footer. */
 export function CommandShortcut(props: CommandShortcutProps) {
@@ -90,7 +91,7 @@ export function CommandShortcut(props: CommandShortcutProps) {
     <Text
       {...rest}
       class={cn(
-        "ms-auto text-xs font-mono tracking-widest text-primary-foreground opacity-80 group-focus:text-foreground",
+        "ms-auto text-xs tracking-widest text-foreground group-focus:text-primary-foreground",
         own.class,
       )}
     >
@@ -122,12 +123,12 @@ export function Command(props: CommandProps) {
 
   const defaultRenderItem = (entry: CommandEntry) => (
     <View class="flex flex-row items-center justify-between gap-2 flex-1">
-      <Text class="flex-1 text-sm font-medium text-primary-foreground group-focus:text-foreground">
+      <Text class="flex-1 text-sm font-medium text-foreground group-focus:text-primary-foreground">
         {entry.label}
       </Text>
       <View class="flex flex-row items-center gap-2 shrink-0">
         {entry.checked ? (
-          <View class="text-primary-foreground group-focus:text-foreground">
+          <View class="text-foreground group-focus:text-primary-foreground">
             {own.checkIcon !== undefined ? own.checkIcon : <Icon icon={Check} size={14} />}
           </View>
         ) : null}
@@ -140,7 +141,7 @@ export function Command(props: CommandProps) {
 
   const defaultEmpty = () => (
     <View class="px-3 py-6 items-center justify-center">
-      <Text class="text-sm font-medium text-primary-foreground opacity-75">
+      <Text class="text-sm font-medium text-foreground">
         No results found.
       </Text>
     </View>
@@ -161,7 +162,7 @@ export function Command(props: CommandProps) {
         own.searchPrefix !== undefined ? (
           own.searchPrefix
         ) : (
-          <Icon icon={Search} size={16} class="shrink-0 text-foreground opacity-75" />
+          <Icon icon={Search} size={16} class="shrink-0 text-foreground" />
         )
       }
       searchSuffix={
@@ -194,6 +195,7 @@ export function CommandDialog(props: CommandDialogProps) {
     "closeIcon",
     "closeButtonAccessibilityLabel",
     "closeButtonTestID",
+    "closeButtonClass",
     "title",
     "description",
     "dialogTestID",
@@ -204,6 +206,10 @@ export function CommandDialog(props: CommandDialogProps) {
     "autoFocus",
     "accessibilityLabel",
     "searchBarClass",
+    "itemClass",
+    "groupClass",
+    "separatorClass",
+    "searchPrefix",
     "class",
     "onSelect",
     "onCancel",
@@ -235,21 +241,31 @@ export function CommandDialog(props: CommandDialogProps) {
         closeIcon={own.closeIcon}
         closeButtonAccessibilityLabel={own.closeButtonAccessibilityLabel}
         closeButtonTestID={own.closeButtonTestID}
+        closeButtonClass={cn(
+          "top-4 end-4 size-4 border-0 bg-transparent",
+          DISPLACEMENT_RESET_CLASSES,
+          own.closeButtonClass,
+        )}
         closeOnEscape={own.closeOnEscape ?? true}
         closeOnBackdropPress={own.closeOnBackdropPress ?? true}
         accessibilityLabel={own.title ?? "Command Palette"}
         accessibilityDescription={own.description ?? "Search for a command to run..."}
         onCancel={own.onDialogCancel}
-        class={cn("p-0 overflow-hidden", own.dialogClass)}
+        class={cn("p-0 rounded-none border-0 overflow-hidden", own.dialogClass)}
       >
         <Command
           {...rest}
           autoFocus={own.autoFocus ?? true}
           accessibilityLabel={own.accessibilityLabel ?? own.title ?? "Command Palette"}
           searchBarClass={cn(
+            "h-12",
             own.showCloseButton ? "pe-12" : undefined,
             own.searchBarClass,
           )}
+          searchPrefix={own.searchPrefix ?? <Icon icon={Search} size={20} class="shrink-0 text-foreground" />}
+          itemClass={cn("py-3", own.itemClass)}
+          groupClass={cn("py-2", own.groupClass)}
+          separatorClass={cn("my-1", own.separatorClass)}
           class={cn("border-0 rounded-none shadow-none", own.class)}
           onSelect={(event) => {
             own.onSelect?.(event);

@@ -4,10 +4,12 @@ import {
   context,
   effect,
   Overlay,
+  reduceMotion,
   signal,
   split,
   Text,
   View,
+  windowSize,
   type JSX,
   type StyleProp,
   type TextProps,
@@ -125,17 +127,7 @@ export interface ToastCloseProps extends BaseButtonProps {
 const ADVANCE_INTERVAL_MS = 50;
 
 const BASE_TOAST_CLASSES =
-  "w-full border-2 border-border rounded-(--radius) shadow-[4px_4px_0_0_var(--border)] p-4 flex flex-row items-start gap-3";
-
-const VARIANT_CLASSES: Record<ToastVariant, string> = {
-  default: "bg-primary text-primary-foreground",
-  success: "bg-primary text-primary-foreground",
-  info: "bg-primary text-primary-foreground",
-  warning: "bg-primary text-primary-foreground",
-  // NSH default-theme.json defines `destructive` and `foreground` (not `destructive-foreground`).
-  error: "bg-destructive text-foreground",
-  loading: "bg-primary text-primary-foreground",
-};
+  "w-full border-2 border-border rounded-(--radius) bg-background text-foreground p-4 flex flex-row items-start gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 // Centered positions use `left-0 right-0 items-center` instead of `self-center` per ADR-0004.
 const POSITION_OVERLAY_CLASSES: Record<ToastPosition, string> = {
@@ -154,7 +146,8 @@ const OVERLAY_BASE_STYLE: ViewStyle = {
 // Scope toast opacity/transform transitions away from `background-color` so palette switches snap immediately.
 const TOAST_TRANSITION_STYLE: ViewStyle = {
   transitionProperty: "opacity, transform",
-  transitionDuration: 150,
+  transitionDuration: 500,
+  transitionTimingFunction: "ease",
 };
 
 /** Compute Neobrutalism `Toast` Tailwind classes for a given variant. */
@@ -162,22 +155,21 @@ export function toastVariants(options?: {
   variant?: ToastVariant;
   class?: string;
 }): string {
-  const variant = options?.variant ?? "default";
-  return cn(BASE_TOAST_CLASSES, VARIANT_CLASSES[variant], options?.class);
+  return cn(BASE_TOAST_CLASSES, options?.class);
 }
 
 function renderDefaultVariantIcon(variant: ToastVariant): JSX.Element | null {
   switch (variant) {
     case "success":
-      return <Icon icon={CircleCheck} size={18} />;
+      return <Icon icon={CircleCheck} size={16} />;
     case "info":
-      return <Icon icon={Info} size={18} />;
+      return <Icon icon={Info} size={16} />;
     case "warning":
-      return <Icon icon={TriangleAlert} size={18} />;
+      return <Icon icon={TriangleAlert} size={16} />;
     case "error":
-      return <Icon icon={OctagonX} size={18} />;
+      return <Icon icon={OctagonX} size={16} />;
     case "loading":
-      return <Icon icon={LoaderCircle} size={18} class="animate-spin" />;
+      return <Icon icon={LoaderCircle} size={16} class="animate-spin" />;
     case "default":
     default:
       return null;
@@ -295,7 +287,8 @@ export function Toaster(props: ToasterProps) {
             placement={position()}
             motion={own.motion}
             closeOnEscape={own.closeOnEscape ?? true}
-            class={cn("w-80 max-w-full", own.class)}
+            style={mergeStyleProps({ maxWidth: Math.max(0, windowSize().width - 32) }, rest.style)}
+            class={cn("w-96 max-w-full", own.class)}
             onExpandedChange={(event) => {
               expanded.set(event.expanded);
               own.onExpandedChange?.(event);
@@ -322,6 +315,9 @@ export function Toaster(props: ToasterProps) {
                     variant={data().variant}
                     icon={resolvedIcon()}
                     transitionStatus={entry().status}
+                    startingClass={position().startsWith("top") ? "-translate-y-[150%] opacity-0" : "translate-y-[150%] opacity-0"}
+                    endingClass={position().startsWith("top") ? "-translate-y-[150%] opacity-0" : "translate-y-[150%] opacity-0"}
+                    style={own.motion?.exitDuration != null ? { transitionDuration: own.motion.exitDuration } : undefined}
                     swipeDirection={
                       own.swipeDirection === undefined ? "right" : own.swipeDirection
                     }
@@ -408,6 +404,7 @@ export function Toast(props: ToastProps) {
     "icon",
     "action",
     "close",
+    "startingClass",
     "endingClass",
     "swipingClass",
     "class",
@@ -428,7 +425,8 @@ export function Toast(props: ToastProps) {
   return (
     <BaseToast
       {...rest}
-      endingClass={own.endingClass !== undefined ? own.endingClass : "opacity-0"}
+      startingClass={reduceMotion() ? null : own.startingClass === undefined ? "translate-y-[150%] opacity-0" : own.startingClass}
+      endingClass={reduceMotion() ? null : own.endingClass === undefined ? "translate-y-[150%] opacity-0" : own.endingClass}
       swipingClass={own.swipingClass !== undefined ? own.swipingClass : "transition-none"}
       style={mergeStyleProps(TOAST_TRANSITION_STYLE, own.style)}
       class={toastVariants({ variant: own.variant, class: own.class })}
@@ -468,7 +466,7 @@ export function ToastDescription(props: ToastDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-medium leading-relaxed opacity-90", own.class)}
+      class={cn("text-sm font-medium leading-snug", own.class)}
     >
       {own.children}
     </Text>
@@ -505,11 +503,11 @@ export function ToastClose(props: ToastCloseProps) {
       accessibilityLabel={own.accessibilityLabel ?? "Close"}
       style={mergeStyleProps(PRESS_TRANSITION_STYLE, own.style)}
       class={cn(
-        "shrink-0 size-6 flex items-center justify-center rounded-(--radius) border-2 border-transparent hover:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
+        "shrink-0 size-7 flex items-center justify-center rounded-(--radius) hover:opacity-70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50",
         own.class,
       )}
     >
-      {own.children !== undefined ? own.children : (own.icon ?? <Icon icon={X} size={14} />)}
+      {own.children !== undefined ? own.children : (own.icon ?? <Icon icon={X} size={16} />)}
     </BaseButton>
   );
 }

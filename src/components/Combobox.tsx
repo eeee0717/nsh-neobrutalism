@@ -10,6 +10,7 @@ import {
 import { Icon } from "nsh-icon";
 import { Check, ChevronsUpDown, X } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 
 export type { OpenChangeReason, SelectEntry, SelectGroup, SelectItem };
 
@@ -33,18 +34,18 @@ const DEFAULT_TRIGGER_BUTTON_CLASS =
   "shrink-0 flex items-center justify-center p-1 rounded-(--radius) text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:opacity-75 disabled:opacity-50";
 
 const DEFAULT_POPUP_CLASS =
-  "border-2 border-border rounded-(--radius) bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]";
+  "border-2 border-border rounded-(--radius) bg-background text-foreground";
 
-const DEFAULT_LIST_CLASS = "p-1.5 gap-0.5";
+const DEFAULT_LIST_CLASS = "p-1";
 
 const DEFAULT_ITEM_CLASS =
-  "group flex flex-row items-center justify-between gap-2 px-2.5 py-1.5 rounded-(--radius) text-sm font-medium text-primary-foreground focus:bg-secondary focus:text-foreground selected:font-bold disabled:opacity-50";
+  "group flex flex-row items-center justify-between gap-2 border-2 border-transparent px-2 py-1 rounded-(--radius) text-sm font-medium text-foreground focus:bg-primary focus:border-border focus:text-primary-foreground disabled:opacity-50";
 
 const DEFAULT_GROUP_CLASS =
-  "px-2.5 py-1 text-xs font-bold text-primary-foreground opacity-75";
+  "px-2 py-1 text-xs font-bold text-foreground";
 
 const DEFAULT_FOOTER_CLASS =
-  "border-t-2 border-border px-2.5 py-2 text-xs text-primary-foreground";
+  "border-t-2 border-border px-2.5 py-2 text-xs text-foreground";
 
 /** Neobrutalist data-driven Combobox wrapping `nsh/base` `Combobox`. */
 export function Combobox(props: ComboboxProps) {
@@ -76,11 +77,11 @@ export function Combobox(props: ComboboxProps) {
 
   const defaultRenderItem = (entry: SelectEntry) => (
     <View class="flex flex-row items-center justify-between gap-2 flex-1">
-      <Text class="text-sm text-primary-foreground group-focus:text-foreground">
+      <Text class="text-sm text-foreground group-focus:text-primary-foreground">
         {entry.title}
       </Text>
-      <View class="opacity-0 group-selected:opacity-100 text-primary-foreground group-focus:text-foreground">
-        {own.checkIcon !== undefined ? own.checkIcon : <Icon icon={Check} size={14} />}
+      <View class="opacity-0 group-selected:opacity-100 text-foreground group-focus:text-primary-foreground">
+        {own.checkIcon !== undefined ? own.checkIcon : <Icon icon={Check} size={16} />}
       </View>
     </View>
   );
@@ -95,8 +96,11 @@ export function Combobox(props: ComboboxProps) {
 
   return (
     <BaseCombobox
+      popupStartingStyle={popupStartStyle(rest.placement ?? "bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
       {...rest}
-      offset={own.offset ?? 6}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
+      offset={own.offset ?? 4}
       accessibilityState={
         own.invalid
           ? { ...own.accessibilityState, invalid: true }

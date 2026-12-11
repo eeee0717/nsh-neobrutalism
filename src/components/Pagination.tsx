@@ -113,21 +113,22 @@ const PaginationContext = context<PaginationContextValue>({
 });
 
 const ITEM_SHARED_CLASSES =
-  "group items-center justify-center gap-1 rounded-(--radius) border-2 border-border bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground selected:bg-primary selected:text-primary-foreground selected:shadow-[4px_4px_0_0_var(--border)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "group items-center justify-center gap-1 rounded-(--radius) border-2 border-border bg-background text-foreground font-medium selected:bg-primary selected:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const ITEM_BASE_CLASSES = cn("flex flex-row", ITEM_SHARED_CLASSES);
 
-const DATA_ITEM_CLASSES = cn(ITEM_SHARED_CLASSES, "min-w-9 h-9 px-2.5 text-sm");
+const DATA_ITEM_CLASSES =
+  "group min-w-10 h-10 items-center justify-center rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 const ITEM_TEXT_CLASSES =
-  "text-sm font-bold leading-none text-foreground group-hover:text-primary-foreground group-selected:text-primary-foreground";
+  "text-sm font-medium leading-none text-foreground group-selected:text-primary-foreground";
 
 const LINK_SIZE_CLASSES: Record<PaginationLinkSize, string> = {
-  default: "h-9 px-3 text-sm",
+  default: "h-10 px-3 text-sm",
   xs: "h-8 px-2 text-xs",
   sm: "h-8 px-2.5 text-xs",
   lg: "h-10 px-4 text-sm",
-  icon: "size-9",
+  icon: "size-10",
   "icon-xs": "size-8",
   "icon-sm": "size-8",
   "icon-lg": "size-10",
@@ -177,16 +178,21 @@ export function Pagination(props: PaginationProps) {
 
   if (own.totalPages !== undefined) {
     const defaultRenderItem = (item: PaginationItemState): JSX.Element => {
+      const face = (children: JSX.Element) => (
+        <View class="h-10 min-w-10 items-center justify-center rounded-(--radius) border-2 border-border bg-background px-2.5 group-selected:bg-primary">
+          {children}
+        </View>
+      );
       switch (item.kind) {
         case "previous":
-          return (
+          return face(
             <PaginationIconSlot
               icon={own.previousIcon}
               fallback={<Icon icon={ChevronLeft} size={16} />}
             />
           );
         case "next":
-          return (
+          return face(
             <PaginationIconSlot
               icon={own.nextIcon}
               fallback={<Icon icon={ChevronRight} size={16} />}
@@ -200,7 +206,7 @@ export function Pagination(props: PaginationProps) {
             />
           );
         case "page":
-          return <Text class={ITEM_TEXT_CLASSES}>{String(item.page)}</Text>;
+          return face(<Text class={ITEM_TEXT_CLASSES}>{String(item.page)}</Text>);
       }
     };
 
@@ -219,7 +225,10 @@ export function Pagination(props: PaginationProps) {
         }
         previousAccessibilityLabel={own.previousAccessibilityLabel}
         nextAccessibilityLabel={own.nextAccessibilityLabel}
-        itemClass={cn(DATA_ITEM_CLASSES, own.itemClass)}
+        itemClass={cn(
+          own.renderItem === undefined ? DATA_ITEM_CLASSES : cn(ITEM_SHARED_CLASSES, "min-w-10 h-10 px-2.5 text-sm"),
+          own.itemClass,
+        )}
         itemStyle={mergeStyleProps(PRESS_TRANSITION_STYLE, own.itemStyle)}
         renderItem={own.renderItem !== undefined ? own.renderItem : defaultRenderItem}
         onChange={(event) => {
@@ -228,7 +237,7 @@ export function Pagination(props: PaginationProps) {
           }
           own.onChange?.(event);
         }}
-        class={cn("flex flex-row flex-wrap items-center gap-1.5", own.class)}
+        class={cn("flex flex-row flex-wrap items-center justify-center gap-1", own.class)}
       >
         {own.children}
       </BasePagination>
@@ -263,7 +272,7 @@ export function PaginationContent(props: PaginationContentProps) {
       {...rest}
       role={own.role ?? "list"}
       web={own.web ?? { element: "ul" }}
-      class={cn("flex flex-row flex-wrap items-center gap-1.5", own.class)}
+      class={cn("flex flex-row flex-wrap items-center justify-center gap-1", own.class)}
     >
       {own.children}
     </View>
@@ -316,7 +325,7 @@ export function PaginationLink(props: PaginationLinkProps) {
       ITEM_BASE_CLASSES,
       LINK_SIZE_CLASSES[own.size ?? "icon"],
       isActive() &&
-        "bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]",
+        "bg-primary text-primary-foreground",
       own.class,
     );
   const resolvedTextClass = () =>
@@ -406,7 +415,7 @@ function PaginationDirectionalLink(
             ? "Go to previous page"
             : "Go to next page"
       }
-      class={cn(isPrevious ? "ps-2.5 pe-3" : "ps-3 pe-2.5", own.class)}
+      class={cn(isPrevious ? "ps-2.5 pe-4" : "ps-4 pe-2.5", own.class)}
     >
       {own.children !== undefined ? (
         wrapPrimitiveTextChildren(own.children, ITEM_TEXT_CLASSES)

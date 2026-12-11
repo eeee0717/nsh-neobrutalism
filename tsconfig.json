@@ -1,10 +1,10 @@
 {
-  "extends": "./examples/showcase/.nsh/tsconfig.json",
+  "extends": "./examples/docs/.nsh/tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "nsh": ["./examples/showcase/.nsh/types/nsh/index.d.ts"],
-      "nsh/*": ["./examples/showcase/.nsh/types/nsh/*.d.ts"],
-      "*": ["./examples/showcase/.nsh/types/*.d.ts"]
+      "nsh": ["./examples/docs/.nsh/types/nsh/index.d.ts"],
+      "nsh/*": ["./examples/docs/.nsh/types/nsh/*.d.ts"],
+      "*": ["./examples/docs/.nsh/types/*.d.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

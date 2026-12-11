@@ -1,0 +1,25 @@
+---
+title: Chart
+description: "Draw native plots with palette-aware series colors and labels."
+---
+
+<Link href="/charts">Browse the chart gallery</Link> for interactive examples and copyable NSH code.
+
+## Usage
+
+Declare a series key in `ChartContainer` and use the same key for the plotted field. Give `ChartPlot` a height. Plot marks such as `Bar` come from `nsh/base/plot`.
+
+```tsx
+import { Bar } from "nsh/base/plot"
+import { ChartContainer, ChartPlot } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <ChartContainer config={{ visits: { label: "Visits" } }}>
+      <ChartPlot class="h-48" data={[{ visits: 12 }, { visits: 20 }]} xScale={{ type: "band" }} accessibilityLabel="Daily visits">
+        <Bar value="visits" color={() => "visits"} />
+      </ChartPlot>
+    </ChartContainer>
+  )
+}
+```

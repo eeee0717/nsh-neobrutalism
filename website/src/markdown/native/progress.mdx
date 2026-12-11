@@ -1,0 +1,30 @@
+---
+title: Progress
+description: "Display completion as a filled progress track."
+---
+
+## Usage
+
+Set `value` to a percentage for determinate progress. The root supplies a track by default. Compose `ProgressTrack` and `ProgressIndicator` when you need a custom layout with labels.
+
+```tsx
+import { Progress } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Progress value={65} accessibilityLabel="Upload progress" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="progress" name="default" title="Default" />
+
+### Label
+
+<NativeSample component="progress" name="label" title="Label" />
+
+### Controlled
+
+<NativeSample component="progress" name="controlled" title="Controlled" />

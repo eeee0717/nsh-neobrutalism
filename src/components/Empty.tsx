@@ -16,7 +16,7 @@ const MEDIA_BASE_CLASSES = "flex shrink-0 items-center justify-center mb-2";
 
 const MEDIA_VARIANT_CLASSES: Record<EmptyMediaVariant, string> = {
   default: "bg-transparent",
-  icon: "size-10 rounded-(--radius) border-2 border-border bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]",
+  icon: "size-10 rounded-(--radius) border-2 border-border bg-secondary text-foreground",
 };
 
 /** Compute Neobrutalism `EmptyMedia` Tailwind classes for a given variant. */
@@ -36,7 +36,7 @@ export function Empty(props: EmptyProps) {
     <View
       {...rest}
       class={cn(
-        "flex w-full min-w-0 flex-col items-center justify-center gap-6 rounded-(--radius) border-2 border-dashed border-border bg-secondary p-8 text-foreground",
+        "flex w-full min-w-0 flex-col items-center justify-center gap-4 rounded-(--radius) border-2 border-dashed border-border bg-background p-6 md:p-12 text-foreground",
         own.class,
       )}
     >
@@ -83,7 +83,7 @@ export function EmptyTitle(props: EmptyTitleProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-lg font-bold tracking-tight text-center text-foreground", own.class)}
+      class={cn("text-sm font-bold tracking-tight text-center text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -97,7 +97,7 @@ export function EmptyDescription(props: EmptyDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-medium text-center text-foreground", own.class)}
+      class={cn("text-sm font-medium leading-relaxed text-center text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -111,7 +111,7 @@ export function EmptyContent(props: EmptyContentProps) {
   return (
     <View
       {...rest}
-      class={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-4", own.class)}
+      class={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5", own.class)}
     >
       {own.children}
     </View>

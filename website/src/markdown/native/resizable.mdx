@@ -1,0 +1,26 @@
+---
+title: Resizable
+description: "Divide a view into panels with a draggable boundary."
+---
+
+## Usage
+
+Give the group a bounded size and set its `axis`. `minSize` limits how far each panel can shrink. Enable `withHandle` to show the grip.
+
+In the preview, drag either divider or focus it with Tab and press the arrow keys along its axis.
+
+```tsx
+import { Text, View } from "nsh"
+import { ResizablePanel, ResizablePanelGroup } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <View class="h-48">
+      <ResizablePanelGroup axis="horizontal" withHandle>
+        <ResizablePanel minSize={80}><Text>Files</Text></ResizablePanel>
+        <ResizablePanel minSize={120}><Text>Editor</Text></ResizablePanel>
+      </ResizablePanelGroup>
+    </View>
+  )
+}
+```

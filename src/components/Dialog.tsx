@@ -3,6 +3,7 @@ import {
   split,
   Text,
   View,
+  windowSize,
   type JSX,
   type TextProps,
   type ViewProps,
@@ -16,9 +17,11 @@ import {
   createModalState,
   DEFAULT_MODAL_CONTEXT_VALUE,
   ModalCloseButton,
+  useCenteredModalScale,
   useModalTextRegistration,
   type ModalContextValue,
 } from "../internal/modal";
+import { mergeStyleProps } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 
 export interface DialogProps {
@@ -148,10 +151,12 @@ export function DialogContent(props: DialogContentProps) {
     "accessibilityDescription",
     "onOpenChange",
     "class",
+    "style",
     "children",
   ]);
   const ctx = DialogContext();
   const showClose = () => own.showCloseButton !== false;
+  const scale = useCenteredModalScale(ctx.open, () => own.animation === undefined);
 
   return (
     <BaseDialog
@@ -170,11 +175,19 @@ export function DialogContent(props: DialogContentProps) {
         own.onOpenChange?.(event);
       }}
       class={dialogContentVariants({ class: own.class })}
+      style={mergeStyleProps(
+        {
+          ...(windowSize().width < 544 ? { maxWidth: Math.max(0, windowSize().width - 32) } : {}),
+          ...(own.animation === undefined ? { transform: [{ scale }] } : {}),
+        },
+        own.style,
+      )}
     >
       <DialogShowCloseContext.Provider value={showClose}>
         {own.children}
         {showClose() ? (
           <ModalCloseButton
+            plain
             testID={own.closeButtonTestID}
             accessibilityLabel={own.closeButtonAccessibilityLabel}
             icon={own.closeIcon}
@@ -195,7 +208,7 @@ export function DialogHeader(props: DialogHeaderProps) {
   return (
     <View
       {...rest}
-      class={cn("flex flex-col gap-1.5", showClose() && "pe-10", own.class)}
+      class={cn("flex flex-col gap-2", showClose() && "pe-4", own.class)}
     >
       {own.children}
     </View>
@@ -209,7 +222,11 @@ export function DialogFooter(props: DialogFooterProps) {
   return (
     <View
       {...rest}
-      class={cn("flex flex-row flex-wrap items-center justify-end gap-3 pt-2", own.class)}
+      class={cn(
+        "flex gap-2",
+        windowSize().width < 640 ? "flex-col-reverse items-stretch" : "flex-row flex-wrap items-center justify-end",
+        own.class,
+      )}
     >
       {own.children}
     </View>

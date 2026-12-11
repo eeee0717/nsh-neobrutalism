@@ -1,0 +1,40 @@
+---
+title: Spinner
+description: "Indicate that an operation is in progress."
+---
+
+## Usage
+
+The spinner is 16px by default. Use `size="md"` for 24px or `size="lg"` for 32px. Use `size="xs"` for a 12px spinner in a badge. Pair it with text that names the pending operation.
+
+```tsx
+import { Text, View } from "nsh"
+import { Spinner } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <View class="flex-row items-center gap-2">
+      <Spinner />
+      <Text>Saving changes</Text>
+    </View>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="spinner" name="default" title="Default" />
+
+### Size
+
+<NativeSample component="spinner" name="size" title="Size" />
+
+### In Button
+
+<NativeSample component="spinner" name="in-button" title="In Button" />
+
+### With Badge
+
+<NativeSample component="spinner" name="with-badge" title="With Badge" />

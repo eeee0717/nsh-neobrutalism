@@ -1,0 +1,34 @@
+---
+title: Slider
+description: "Adjust a numeric value or a range with a sliding control."
+---
+
+## Usage
+
+Set `min`, `max` and `step` to define the scale. Pass a number for one thumb or a pair for a range. Read `value` from `onChange` for controlled sliders.
+
+```tsx
+import { Slider } from "nsh-neobrutalism"
+
+export function Example() {
+  return <Slider defaultValue={50} min={0} max={100} step={5} accessibilityLabel="Volume" />
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="slider" name="default" title="Default" />
+
+### Two Thumbs
+
+<NativeSample component="slider" name="two-thumbs" title="Two Thumbs" />
+
+### Vertical
+
+<NativeSample component="slider" name="vertical" title="Vertical" />
+
+### Controlled
+
+<NativeSample component="slider" name="controlled" title="Controlled" />

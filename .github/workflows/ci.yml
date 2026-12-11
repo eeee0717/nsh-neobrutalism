@@ -30,7 +30,7 @@ jobs:
             ~/.cargo/git
             ~/.nsh/builds
             ~/.nsh/nshms
-          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/showcase/nsh.lock') }}
+          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/docs/nsh.lock') }}
           restore-keys: |
             ${{ runner.os }}-ci-
 
@@ -42,10 +42,7 @@ jobs:
       - name: Type-check
         run: |
           nsh --version
-          nsh check examples/showcase -- -p tsconfig.json
-          nsh check examples/showcase
+          make check
 
       - name: Run headless tests
-        run: |
-          cd examples/showcase
-          nsh test
+        run: make test

@@ -34,7 +34,7 @@ jobs:
             ~/.cargo/git
             ~/.nsh/builds
             ~/.nsh/nshms
-          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/showcase/nsh.lock') }}
+          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/docs/nsh.lock') }}
           restore-keys: |
             ${{ runner.os }}-ci-
 
@@ -44,11 +44,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Type-check & Test
-        run: |
-          nsh check examples/showcase -- -p tsconfig.json
-          nsh check examples/showcase
-          cd examples/showcase
-          nsh test
+        run: make check test
 
       - name: Create GitHub Release if missing
         env:

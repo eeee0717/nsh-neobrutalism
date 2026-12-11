@@ -1,6 +1,7 @@
 import { split, type JSX } from "nsh";
 import { Menu as BaseMenu, type MenuProps as BaseMenuProps } from "nsh/base";
 import { cn } from "../cn";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 import {
   MENU_BACKDROP_CLASSES,
   MENU_POPUP_CLASSES,
@@ -60,10 +61,13 @@ export function DropdownMenu(props: DropdownMenuProps) {
 
   return (
     <BaseMenu
+      popupStartingStyle={popupStartStyle(own.placement ?? "bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
       {...rest}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
       placement={own.placement ?? "bottom"}
       align={own.align ?? "start"}
-      offset={own.offset ?? 6}
+      offset={own.offset ?? 4}
       margin={own.margin ?? 8}
       popupClass={cn(MENU_POPUP_CLASSES, own.popupClass)}
       backdropClass={cn(MENU_BACKDROP_CLASSES, own.backdropClass)}

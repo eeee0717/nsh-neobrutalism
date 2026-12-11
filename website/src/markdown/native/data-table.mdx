@@ -1,0 +1,35 @@
+---
+title: Data Table
+description: "Search, sort and select rows in a virtualized native data grid."
+---
+
+## Usage
+
+Create the controller once with `createDataTable`. Column keys correspond to fields in each row. The preview renders `table.rows()` with NSH's table primitives. To use the virtualized `DataTable`, pass `table.tableProps` to it and give the grid a height. Use the same controller for search and pagination.
+
+```tsx
+import { View } from "nsh"
+import {
+  DataTable,
+  DataTablePagination,
+  DataTableSearch,
+  createDataTable,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  const table = createDataTable({
+    data: [{ id: "INV-01", status: "Paid" }, { id: "INV-02", status: "Pending" }],
+    columns: [{ key: "status", title: "Status", sortable: true }],
+    selectableRows: true,
+    pageSize: 10,
+  })
+
+  return (
+    <View class="gap-3">
+      <DataTableSearch table={table} placeholder="Search invoices" />
+      <DataTable {...table.tableProps} class="h-48" accessibilityLabel="Invoices" />
+      <DataTablePagination table={table} />
+    </View>
+  )
+}
+```

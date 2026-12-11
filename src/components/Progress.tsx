@@ -2,6 +2,8 @@ import {
   cleanup,
   computed,
   context,
+  effect,
+  reduceMotion,
   signal,
   split,
   Text,
@@ -10,6 +12,7 @@ import {
   type StyleProp,
   type TextProps,
   type ViewProps,
+  type ViewRef,
   type ViewStyle,
 } from "nsh";
 import { Progress as BaseProgress, type ProgressProps as BaseProgressProps } from "nsh/base";
@@ -45,6 +48,36 @@ const TRACK_BASE_CLASSES =
   "h-4 w-full overflow-hidden rounded-(--radius) border-2 border-border bg-secondary";
 const INDICATOR_BASE_CLASSES = "h-full bg-primary";
 const INDETERMINATE_CLASSES = "w-2/5 animate-pulse";
+
+function useProgressMotion(
+  percentage: () => number,
+  indeterminate: () => boolean,
+  forwardedRef?: () => ViewProps["ref"],
+) {
+  let view: ViewRef | undefined;
+  let previous = percentage();
+  let wasIndeterminate = indeterminate();
+  effect(() => {
+    const value = percentage();
+    const unknown = indeterminate();
+    if (value !== previous && !unknown && !wasIndeterminate && !reduceMotion()) {
+      view?.animateLayout({ duration: 150, type: "bezier", bezier: [0.4, 0, 0.2, 1] });
+    }
+    previous = value;
+    wasIndeterminate = unknown;
+  });
+  return (next: ViewRef) => {
+    view = next;
+    const ref = forwardedRef?.();
+    if (typeof ref === "function") ref(next);
+  };
+}
+
+function AnimatedProgress(props: BaseProgressProps) {
+  const [own, rest] = split(props, ["ref"]);
+  const ref = useProgressMotion(() => props.value ?? 0, () => Boolean(props.indeterminate), () => own.ref);
+  return <BaseProgress {...rest} ref={ref} />;
+}
 
 function normalizeProgressPercentage(
   value: number | undefined,
@@ -122,9 +155,9 @@ export function Progress(props: ProgressProps): JSX.Element {
     };
   });
 
-  if (own.children === undefined || own.children === null || own.children === false) {
+  if (!("children" in props)) {
     return (
-      <BaseProgress
+      <AnimatedProgress
         {...rest}
         value={percentage()}
         indeterminate={isIndeterminate()}
@@ -179,8 +212,8 @@ export function Progress(props: ProgressProps): JSX.Element {
         )}
       >
         {own.children}
-        <If when={() => customTrackCount() === 0}>
-          <BaseProgress
+        <If when={customTrackCount() === 0}>
+          <AnimatedProgress
             value={percentage()}
             indeterminate={isIndeterminate()}
             accessibilityElementsHidden={true}
@@ -222,8 +255,9 @@ export function ProgressTrack(props: ProgressTrackProps): JSX.Element {
 
 /** Filled progress bar indicator inside `ProgressTrack`. */
 export function ProgressIndicator(props: ProgressIndicatorProps): JSX.Element {
-  const [own, rest] = split(props, ["class", "style"]);
+  const [own, rest] = split(props, ["class", "style", "ref"]);
   const ctx = ProgressContext();
+  const indicatorRef = useProgressMotion(ctx.percentage, ctx.indeterminate, () => own.ref);
 
   const widthStyle = computed<ViewStyle>(() => ({
     width: ctx.indeterminate() ? "40%" : `${ctx.percentage()}%`,
@@ -232,6 +266,7 @@ export function ProgressIndicator(props: ProgressIndicatorProps): JSX.Element {
   return (
     <View
       {...rest}
+      ref={indicatorRef}
       class={cn(
         INDICATOR_BASE_CLASSES,
         indicatorBorderClass(ctx.percentage(), ctx.indeterminate()),

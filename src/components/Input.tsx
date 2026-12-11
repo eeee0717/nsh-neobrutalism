@@ -1,6 +1,7 @@
 import { split } from "nsh";
 import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
 import { cn } from "../cn";
+import { ButtonGroupContext, joinedButtonClasses } from "../internal/button-group";
 import { resolveFieldControl } from "../internal/field";
 
 export interface InputProps extends Omit<BaseInputProps, "multiline"> {
@@ -9,7 +10,7 @@ export interface InputProps extends Omit<BaseInputProps, "multiline"> {
 }
 
 const INPUT_BASE_CLASSES =
-  "h-10 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
+  "h-10 w-full rounded-(--radius) border-2 border-border bg-secondary px-3 py-2 text-sm text-foreground placeholder:text-foreground/50 selection:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50";
 
 /** Neobrutalist single-line text input wrapping `nsh/base` `Input`. */
 export function Input(props: InputProps) {
@@ -25,6 +26,7 @@ export function Input(props: InputProps) {
     () => own.invalid,
     () => own.accessibilityDescribedBy,
   );
+  const group = ButtonGroupContext();
 
   return (
     <BaseInput
@@ -40,6 +42,10 @@ export function Input(props: InputProps) {
       accessibilityDescribedBy={field.describedBy()}
       class={cn(
         INPUT_BASE_CLASSES,
+        group.inGroup() && cn(
+          joinedButtonClasses(group.orientation()),
+          group.orientation() === "horizontal" && "w-auto flex-1 min-w-0",
+        ),
         field.invalid() && "border-destructive",
         own.class,
       )}

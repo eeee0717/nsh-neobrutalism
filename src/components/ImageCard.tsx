@@ -38,7 +38,7 @@ export function ImageCard(props: ImageCardProps) {
       {...rest}
       accessibilityLabel={containerLabel}
       class={cn(
-        "overflow-hidden rounded-(--radius) border-2 border-border bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]",
+        "w-[250px] max-w-full overflow-hidden rounded-(--radius) border-2 border-border bg-background text-foreground shadow-[4px_4px_0_0_var(--border)]",
         own.class,
       )}
     >
@@ -50,7 +50,7 @@ export function ImageCard(props: ImageCardProps) {
       />
       <View class={cn("border-t-2 border-border p-4", own.captionClass)}>
         {typeof own.caption === "string" ? (
-          <Text class="text-sm font-medium text-primary-foreground">{own.caption}</Text>
+          <Text class="text-base font-medium text-foreground">{own.caption}</Text>
         ) : (
           own.caption
         )}

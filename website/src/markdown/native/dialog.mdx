@@ -1,0 +1,46 @@
+---
+title: Dialog
+description: "Open an accessible modal for a focused task."
+---
+
+## Usage
+
+Use a `DialogTrigger` to open `DialogContent`. Supply a title and description, and put dismissal controls inside the content.
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger>Project details</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Project details</DialogTitle>
+        <DialogDescription>Last saved a moment ago.</DialogDescription>
+        <DialogClose>Done</DialogClose>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="dialog" name="default" title="Default" />
+
+### With Scrollable Content
+
+<NativeSample component="dialog" name="scrollable-content" title="With Scrollable Content" />
+
+### With Sticky Footer
+
+<NativeSample component="dialog" name="sticky-footer" title="With Sticky Footer" />

@@ -1,0 +1,81 @@
+---
+title: Form
+description: "Bind native inputs to a typed form controller."
+---
+
+## Usage
+
+Create a controller with `defaultValues`. In a `FormField` render function, bind the input to `field.value()` and call `field.onChange` with the new value. `FormMessage` can show the field's validation error.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  createForm,
+} from "nsh-neobrutalism"
+
+export function Example() {
+  const form = createForm({ defaultValues: { name: "" } })
+
+  return (
+    <Form form={form}>
+      <FormField form={form} name="name" render={field => (
+        <FormItem>
+          <FormLabel>Name</FormLabel>
+          <FormControl>
+            <Input value={field.value()} onChange={({ value }) => field.onChange(value)} onBlur={field.onBlur} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )} />
+    </Form>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="form" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="form" name="basic" title="Basic" />
+
+### Input
+
+<NativeSample component="form" name="input" title="Input" />
+
+### Textarea
+
+<NativeSample component="form" name="textarea" title="Textarea" />
+
+### Select
+
+<NativeSample component="form" name="select" title="Select" />
+
+### Checkbox
+
+<NativeSample component="form" name="checkbox" title="Checkbox" />
+
+### Radio Group
+
+<NativeSample component="form" name="radio-group" title="Radio Group" />
+
+### Switch
+
+<NativeSample component="form" name="switch" title="Switch" />
+
+### Complex Forms
+
+<NativeSample component="form" name="complex" title="Complex Forms" />
+
+### Array Fields
+
+<NativeSample component="form" name="array" title="Array Fields" />

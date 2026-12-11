@@ -1,0 +1,35 @@
+---
+title: Hover Card
+description: "Display a contextual preview when a trigger is hovered."
+---
+
+## Usage
+
+Pass a focusable trigger and place the preview in `HoverCardContent`. The full example demonstrates controlled visibility and open and close delays.
+
+```tsx
+import { Text } from "nsh"
+import { Button, HoverCard, HoverCardContent } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <HoverCard trigger={<Button label="Workspace owner" />}>
+      <HoverCardContent><Text>Owner of this project</Text></HoverCardContent>
+    </HoverCard>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="hover-card" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="hover-card" name="basic" title="Basic" />
+
+### Sides
+
+<NativeSample component="hover-card" name="sides" title="Sides" />

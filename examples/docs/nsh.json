@@ -1,0 +1,11 @@
+{
+  "name": "NSH Neobrutalism Docs",
+  "id": "com.example.nshneobrutalismdocs",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "nsh-neobrutalism": {
+      "path": "../.."
+    }
+  }
+}

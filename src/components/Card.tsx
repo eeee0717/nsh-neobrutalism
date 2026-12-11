@@ -43,7 +43,7 @@ export function CardHeader(props: CardHeaderProps) {
   return (
     <View
       {...rest}
-      class={cn("gap-1.5", size() === "sm" ? "px-4" : "px-6", own.class)}
+      class={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-1.5", size() === "sm" ? "px-4" : "px-6", own.class)}
     >
       {own.children}
     </View>
@@ -57,7 +57,7 @@ export function CardTitle(props: CardTitleProps) {
   return (
     <Text
       {...rest}
-      class={cn("font-bold leading-none text-foreground", own.class)}
+      class={cn("col-start-1 text-base font-bold leading-none text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -71,7 +71,7 @@ export function CardDescription(props: CardDescriptionProps) {
   return (
     <Text
       {...rest}
-      class={cn("text-sm font-medium text-foreground", own.class)}
+      class={cn("col-start-1 text-sm font-medium text-foreground", own.class)}
     >
       {own.children}
     </Text>
@@ -83,7 +83,7 @@ export function CardAction(props: CardActionProps) {
   const [own, rest] = split(props, ["class", "children"]);
 
   return (
-    <View {...rest} class={cn("self-start ml-auto", own.class)}>
+    <View {...rest} class={cn("col-start-2 row-[1_/_3] self-start justify-self-end", own.class)}>
       {own.children}
     </View>
   );
@@ -97,7 +97,7 @@ export function CardContent(props: CardContentProps) {
   return (
     <View
       {...rest}
-      class={cn("gap-3", size() === "sm" ? "px-4" : "px-6", own.class)}
+      class={cn(size() === "sm" ? "px-4" : "px-6", own.class)}
     >
       {own.children}
     </View>

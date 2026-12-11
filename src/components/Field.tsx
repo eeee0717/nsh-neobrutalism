@@ -1,7 +1,5 @@
 import {
-  cleanup,
   context,
-  effect,
   signal,
   split,
   Text,
@@ -13,11 +11,17 @@ import {
   type ViewRef,
 } from "nsh";
 import { cn } from "../cn";
-import { wrapPrimitiveTextChildren } from "../internal/children";
-import { FieldControlContext } from "../internal/field";
+import { resolveRenderableChildren, wrapPrimitiveTextChildren } from "../internal/children";
+import {
+  createDescribedByRegistry,
+  FieldControlContext,
+  registerDescribedByRef,
+  type DescribedByRegistry,
+} from "../internal/field";
 import { Label, type LabelProps } from "./Label";
 
 const DEFAULT_RESPONSIVE_BREAKPOINT = 640;
+const FieldGroupWidth = context<() => number | undefined>(() => undefined);
 
 export type FieldOrientation = "vertical" | "horizontal" | "responsive";
 export type FieldLegendVariant = "legend" | "label";
@@ -42,7 +46,7 @@ export interface FieldLegendProps extends TextProps {
 export interface FieldGroupProps extends ViewProps {}
 
 export interface FieldProps extends ViewProps {
-  /** Layout direction (`"vertical"`, `"horizontal"`, or `windowSize()`-driven `"responsive"`). */
+  /** Layout direction. Responsive fields use the width of their nearest field group or their own width. */
   orientation?: FieldOrientation;
   /** Marks the field invalid and propagates invalid styling via context. */
   invalid?: boolean;
@@ -71,12 +75,9 @@ export interface FieldErrorProps extends ViewProps {
 
 export interface FieldSeparatorProps extends ViewProps {}
 
-interface FieldContextValue {
+interface FieldContextValue extends DescribedByRegistry {
   orientation: () => "vertical" | "horizontal";
   invalid: () => boolean;
-  describedBy: () => ViewRef | null;
-  setDescriptionRef: (node: ViewRef | undefined) => void;
-  setErrorRef: (node: ViewRef | undefined) => void;
 }
 
 const FieldContext = context<FieldContextValue>({
@@ -91,7 +92,7 @@ const FIELD_BASE_CLASSES = "group flex w-full";
 
 const FIELD_ORIENTATION_CLASSES: Record<FieldOrientation, string> = {
   vertical: "flex-col gap-2",
-  horizontal: "flex-row items-center justify-between gap-4",
+  horizontal: "flex-row items-center gap-2",
   responsive: "flex-col gap-2",
 };
 
@@ -100,7 +101,7 @@ const FIELD_LEGEND_VARIANT_CLASSES: Record<FieldLegendVariant, string> = {
   label: "text-sm font-bold leading-snug text-foreground",
 };
 
-const FIELD_ERROR_TEXT_CLASSES = "text-xs font-bold leading-snug text-destructive";
+const FIELD_ERROR_TEXT_CLASSES = "text-sm font-medium leading-snug text-destructive";
 
 /** Compute Neobrutalism `Field` Tailwind classes for orientation and invalid state. */
 export function fieldVariants(options?: FieldVariantsOptions): string {
@@ -111,27 +112,6 @@ export function fieldVariants(options?: FieldVariantsOptions): string {
     options?.invalid && "text-destructive",
     options?.class,
   );
-}
-
-function resolveRenderableChildren(children: JSX.Element): JSX.Element | null {
-  if (typeof children === "function") {
-    return resolveRenderableChildren((children as () => JSX.Element)());
-  }
-  if (
-    children === undefined ||
-    children === null ||
-    children === false ||
-    children === ""
-  ) {
-    return null;
-  }
-  if (Array.isArray(children)) {
-    const filtered = children
-      .map((item) => resolveRenderableChildren(item))
-      .filter((item): item is Exclude<JSX.Element, null | undefined | false> => item !== null);
-    return filtered.length > 0 ? filtered : null;
-  }
-  return children;
 }
 
 function collectErrorMessages(
@@ -161,7 +141,7 @@ export function FieldSet(props: FieldSetProps) {
     <View
       role={own.role ?? "group"}
       {...rest}
-      class={cn("flex w-full flex-col gap-6", own.class)}
+      class={cn("flex w-full flex-col gap-4", own.class)}
     >
       {own.children}
     </View>
@@ -185,20 +165,27 @@ export function FieldLegend(props: FieldLegendProps) {
 
 /** Vertical stack container providing consistent spacing across multiple `Field` rows. */
 export function FieldGroup(props: FieldGroupProps) {
-  const [own, rest] = split(props, ["class", "children"]);
+  const [own, rest] = split(props, ["onLayout", "class", "children"]);
+  const width = signal<number | undefined>(undefined);
 
   return (
-    <View
-      {...rest}
-      class={cn("flex w-full flex-col gap-6", own.class)}
-    >
-      {own.children}
-    </View>
+    <FieldGroupWidth.Provider value={width}>
+      <View
+        {...rest}
+        class={cn("flex w-full flex-col gap-5", own.class)}
+        onLayout={(event) => {
+          width.set(event.bounds.size.width);
+          own.onLayout?.(event);
+        }}
+      >
+        {own.children}
+      </View>
+    </FieldGroupWidth.Provider>
   );
 }
 
 /**
- * Form field container managing `vertical`, `horizontal`, and `windowSize()`-driven `responsive`
+ * Form field container managing `vertical`, `horizontal`, and container-driven `responsive`
  * orientation, `invalid` context propagation, and `accessibilityDescribedBy` wiring.
  */
 export function Field(props: FieldProps) {
@@ -209,38 +196,36 @@ export function Field(props: FieldProps) {
     "role",
     "accessibilityState",
     "accessibilityDescribedBy",
+    "onLayout",
     "class",
     "children",
   ]);
 
-  const descriptionRef = signal<ViewRef | undefined>(undefined);
-  const errorRef = signal<ViewRef | undefined>(undefined);
+  const registry = createDescribedByRegistry();
+  const groupWidth = FieldGroupWidth();
+  const width = signal<number | undefined>(undefined);
 
   const resolvedOrientation = (): "vertical" | "horizontal" => {
     const mode = own.orientation ?? "vertical";
     if (mode === "responsive") {
       const breakpoint = own.responsiveBreakpoint ?? DEFAULT_RESPONSIVE_BREAKPOINT;
-      return windowSize().width >= breakpoint ? "horizontal" : "vertical";
+      return (groupWidth() ?? width() ?? windowSize().width) >= breakpoint ? "horizontal" : "vertical";
     }
     return mode;
   };
 
   const isInvalid = (): boolean => Boolean(own.invalid);
-  const describedBy = (): ViewRef | null =>
-    errorRef() ?? descriptionRef() ?? null;
   const controlDescribedBy = (): ViewRef | null =>
     own.accessibilityDescribedBy !== undefined
       ? own.accessibilityDescribedBy
-      : describedBy();
+      : registry.describedBy();
 
   return (
     <FieldContext.Provider
       value={{
         orientation: resolvedOrientation,
         invalid: isInvalid,
-        describedBy,
-        setDescriptionRef: (node) => descriptionRef.set(node),
-        setErrorRef: (node) => errorRef.set(node),
+        ...registry,
       }}
     >
       <FieldControlContext.Provider
@@ -252,6 +237,10 @@ export function Field(props: FieldProps) {
         <View
           role={own.role ?? "group"}
           {...rest}
+          onLayout={(event) => {
+            if (own.orientation === "responsive") width.set(event.bounds.size.width);
+            own.onLayout?.(event);
+          }}
           accessibilityState={
             own.invalid !== undefined
               ? { invalid: own.invalid, ...own.accessibilityState }
@@ -278,7 +267,7 @@ export function FieldContent(props: FieldContentProps) {
   return (
     <View
       {...rest}
-      class={cn("flex flex-1 flex-col gap-1.5 leading-snug", own.class)}
+      class={cn("flex min-w-0 flex-1 flex-col gap-0.5 leading-snug", own.class)}
     >
       {own.children}
     </View>
@@ -330,22 +319,14 @@ export function FieldTitle(props: FieldTitleProps) {
 export function FieldDescription(props: FieldDescriptionProps) {
   const [own, rest] = split(props, ["ref", "class", "children"]);
   const ctx = FieldContext();
-
-  cleanup(() => {
-    ctx.setDescriptionRef(undefined);
-  });
+  const handleRef = registerDescribedByRef(ctx.setDescriptionRef, () => own.ref);
 
   return (
     <Text
       {...rest}
-      ref={(node: ViewRef) => {
-        ctx.setDescriptionRef(node);
-        if (typeof own.ref === "function") {
-          own.ref(node);
-        }
-      }}
+      ref={handleRef}
       class={cn(
-        "text-sm font-medium leading-normal text-foreground opacity-80",
+        "text-sm font-medium leading-normal text-foreground",
         own.class,
       )}
     >
@@ -366,16 +347,11 @@ export function FieldError(props: FieldErrorProps): JSX.Element {
   const messages = () => collectErrorMessages(own.errors);
   const hasContent = () =>
     resolvedChildren() !== null || messages().length > 0;
-
-  cleanup(() => {
-    ctx.setErrorRef(undefined);
-  });
-
-  effect(() => {
-    if (!hasContent()) {
-      ctx.setErrorRef(undefined);
-    }
-  });
+  const handleRef = registerDescribedByRef(
+    ctx.setErrorRef,
+    () => own.ref,
+    hasContent,
+  );
 
   return () => {
     const customChildren = resolvedChildren();
@@ -390,12 +366,7 @@ export function FieldError(props: FieldErrorProps): JSX.Element {
         role="alert"
         accessibilityLiveRegion="polite"
         {...rest}
-        ref={(node: ViewRef) => {
-          ctx.setErrorRef(node);
-          if (typeof own.ref === "function") {
-            own.ref(node);
-          }
-        }}
+        ref={handleRef}
         class={cn("flex flex-col gap-1", own.class)}
       >
         {customChildren !== null ? (

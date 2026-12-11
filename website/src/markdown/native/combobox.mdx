@@ -1,0 +1,41 @@
+---
+title: Combobox
+description: "Filter a list by typing and select a matching value."
+---
+
+## Usage
+
+Supply each item with a stable `value` and a display `title`. The `onChange` event contains the selected values. `cleanable` adds a way to clear the selection.
+
+```tsx
+import { Combobox } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Combobox
+      accessibilityLabel="Framework"
+      placeholder="Search frameworks"
+      items={[{ value: "nsh", title: "Native Shell" }, { value: "react", title: "React" }]}
+      cleanable
+    />
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="combobox" name="default" title="Default" />
+
+### Users
+
+<NativeSample component="combobox" name="users" title="Users" />
+
+### Timezones
+
+<NativeSample component="combobox" name="timezones" title="Timezones" />
+
+### Multiselect
+
+<NativeSample component="combobox" name="multiselect" title="Multiselect" />

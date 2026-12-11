@@ -9,6 +9,7 @@ import {
 import { Icon } from "nsh-icon";
 import { Check, ChevronDown, X } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 import { resolveFieldControl } from "../internal/field";
 
 export type SelectSize = "default" | "sm";
@@ -32,15 +33,15 @@ const TRIGGER_SIZE_CLASSES: Record<SelectSize, string> = {
 };
 
 const DEFAULT_POPUP_CLASS =
-  "border-2 border-border rounded-(--radius) bg-primary text-primary-foreground shadow-[4px_4px_0_0_var(--border)]";
+  "max-h-96 border-2 border-border rounded-(--radius) bg-background text-foreground";
 
-const DEFAULT_LIST_CLASS = "p-1.5 gap-0.5";
+const DEFAULT_LIST_CLASS = "p-1";
 
 const DEFAULT_ITEM_CLASS =
-  "group flex flex-row items-center justify-between gap-2 px-2.5 py-1.5 rounded-(--radius) text-sm font-medium text-primary-foreground focus:bg-secondary focus:text-foreground selected:font-bold disabled:opacity-50";
+  "group flex flex-row items-center justify-between gap-2 border-2 border-transparent px-2 py-1.5 rounded-(--radius) text-sm font-medium text-foreground focus:bg-primary focus:border-border focus:text-primary-foreground disabled:opacity-50";
 
 const DEFAULT_GROUP_CLASS =
-  "px-2.5 py-1 text-xs font-bold text-primary-foreground opacity-75";
+  "border-2 border-transparent px-2 py-1.5 text-sm font-medium text-foreground";
 
 const DEFAULT_SEARCH_CLASS =
   "mx-2 mt-2 mb-1 h-9 rounded-(--radius) border-2 border-border bg-secondary px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -105,7 +106,6 @@ export function Select(props: SelectProps) {
       <Text
         class={cn(
           "flex-1 text-sm font-medium text-primary-foreground",
-          selectedItem() === undefined ? "opacity-75" : undefined,
           own.cleanable && selectedItem() !== undefined ? "pe-8" : undefined,
         )}
       >
@@ -119,11 +119,11 @@ export function Select(props: SelectProps) {
 
   const defaultRenderItem = (entry: SelectEntry) => (
     <View class="flex flex-row items-center justify-between gap-2 flex-1">
-      <Text class="text-sm text-primary-foreground group-focus:text-foreground">
+      <Text class="text-sm font-medium text-foreground group-focus:text-primary-foreground">
         {entry.title}
       </Text>
-      <View class="opacity-0 group-selected:opacity-100 text-primary-foreground group-focus:text-foreground">
-        {own.checkIcon ?? <Icon icon={Check} size={14} />}
+      <View class="opacity-0 group-selected:opacity-100 text-foreground group-focus:text-primary-foreground">
+        {own.checkIcon ?? <Icon icon={Check} size={16} />}
       </View>
     </View>
   );
@@ -138,13 +138,17 @@ export function Select(props: SelectProps) {
 
   return (
     <BaseSelect
+      popupStartingStyle={popupStartStyle(rest.placement ?? "bottom")}
+      popupEndingStyle={POPUP_END_STYLE}
+      cover={false}
       {...rest}
+      popupStyle={mergeStyleProps(popupTransitionStyle(), rest.popupStyle)}
       items={own.items}
       value={own.value}
       defaultValue={own.defaultValue}
       placeholder={own.placeholder}
       cleanable={own.cleanable}
-      offset={own.offset ?? 6}
+      offset={own.offset ?? 4}
       accessibilityState={
         field.invalid() !== undefined
           ? { invalid: field.invalid(), ...own.accessibilityState }

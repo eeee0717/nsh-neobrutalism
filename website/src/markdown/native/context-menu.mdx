@@ -1,0 +1,67 @@
+---
+title: Context Menu
+description: "Open actions at the pointer on a secondary click."
+---
+
+## Usage
+
+Pass the clickable region as `trigger`. Handle each action on its `ContextMenuItem`. Checkbox items and radio groups can share the menu with actions.
+
+```tsx
+import { Text, View, signal } from "nsh"
+import { ContextMenu, ContextMenuItem } from "nsh-neobrutalism"
+
+export function Example() {
+  const pinned = signal(false)
+
+  return (
+    <ContextMenu trigger={<View class="p-6"><Text>Right-click this file</Text></View>}>
+      <ContextMenuItem onSelect={() => pinned.set(!pinned())}>{pinned() ? "Unpin" : "Pin"}</ContextMenuItem>
+    </ContextMenu>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="context-menu" name="default" title="Default" />
+
+### Basic
+
+<NativeSample component="context-menu" name="basic" title="Basic" />
+
+### Submenu
+
+<NativeSample component="context-menu" name="submenu" title="Submenu" />
+
+### Shortcuts
+
+<NativeSample component="context-menu" name="shortcuts" title="Shortcuts" />
+
+### Groups
+
+<NativeSample component="context-menu" name="groups" title="Groups" />
+
+### Icons
+
+<NativeSample component="context-menu" name="icons" title="Icons" />
+
+### Checkboxes
+
+<NativeSample component="context-menu" name="checkboxes" title="Checkboxes" />
+
+### Radio
+
+<NativeSample component="context-menu" name="radio" title="Radio" />
+
+### Destructive
+
+<NativeSample component="context-menu" name="destructive" title="Destructive" />
+
+### Sides
+
+Right-click or long-press a target to open the menu above, to the right, below, or to the left of the pointer. The menu flips when there is insufficient space on the requested side.
+
+<NativeSample component="context-menu" name="sides" title="Sides" />

@@ -150,6 +150,23 @@ export {
   type CarouselProps,
 } from "./components/Carousel";
 
+export {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartPlot,
+  ChartTooltipContent,
+  type ChartConfig,
+  type ChartConfigItem,
+  type ChartContainerProps,
+  type ChartFieldKeys,
+  type ChartLegendContentProps,
+  type ChartLegendProps,
+  type ChartPlotProps,
+  type ChartTooltipContentProps,
+  type ChartTooltipIndicator,
+} from "./components/Chart";
+
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 
 export {
@@ -209,6 +226,43 @@ export {
 } from "./components/ContextMenu";
 
 export {
+  createDataTable,
+  DataTable,
+  DataTableColumnToggle,
+  DataTablePagination,
+  DataTableSearch,
+  DataTableToolbar,
+  type CreateDataTableOptions,
+  type DataTableAlign,
+  type DataTableCell,
+  type DataTableCellClass,
+  type DataTableCellPosition,
+  type DataTableCellRange,
+  type DataTableClasses,
+  type DataTableColumn,
+  type DataTableColumnGroup,
+  type DataTableColumnMove,
+  type DataTableColumnPress,
+  type DataTableColumnToggleProps,
+  type DataTableContextMenu,
+  type DataTableController,
+  type DataTableDump,
+  type DataTableHeaderCell,
+  type DataTablePaginationProps,
+  type DataTablePress,
+  type DataTableProps,
+  type DataTableRange,
+  type DataTableRef,
+  type DataTableSearchProps,
+  type DataTableSelection,
+  type DataTableSort,
+  type DataTableSortDirection,
+  type DataTableStyles,
+  type DataTableTarget,
+  type DataTableToolbarProps,
+} from "./components/DataTable";
+
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -227,6 +281,30 @@ export {
   type DialogTitleProps,
   type DialogTriggerProps,
 } from "./components/Dialog";
+
+export {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  drawerContentVariants,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerSwipeHandle,
+  DrawerTitle,
+  DrawerTrigger,
+  type DrawerCloseProps,
+  type DrawerContentProps,
+  type DrawerContentVariantsOptions,
+  type DrawerDescriptionProps,
+  type DrawerFooterProps,
+  type DrawerHeaderProps,
+  type DrawerProps,
+  type DrawerSide,
+  type DrawerSwipeHandleProps,
+  type DrawerTitleProps,
+  type DrawerTriggerProps,
+} from "./components/Drawer";
 
 export {
   DropdownMenu,
@@ -302,6 +380,37 @@ export {
   type FieldTitleProps,
   type FieldVariantsOptions,
 } from "./components/Field";
+
+export {
+  createForm,
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  useFormField,
+  type CreateFormOptions,
+  type FormControlProps,
+  type FormController,
+  type FormDescriptionProps,
+  type FormErrors,
+  type FormFieldContextValue,
+  type FormFieldProps,
+  type FormFieldRenderState,
+  type FormFieldValidator,
+  type FormItemProps,
+  type FormLabelProps,
+  type FormMessageProps,
+  type FormProps,
+  type FormValidationMode,
+  type FormValidator,
+  type FormValues,
+  type StandardSchemaV1,
+  type StandardSchemaV1Issue,
+  type StandardSchemaV1Result,
+} from "./components/Form";
 
 export {
   HoverCard,
@@ -389,6 +498,11 @@ export {
   type LabelProps,
   type LabelTarget,
 } from "./components/Label";
+
+export {
+  Marquee,
+  type MarqueeProps,
+} from "./components/Marquee";
 
 export {
   Pagination,

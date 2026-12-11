@@ -1,0 +1,44 @@
+---
+title: Tabs
+description: "Switch between related panels within one view."
+---
+
+## Usage
+
+Match each `TabsTrigger` value with its `TabsContent` value. Set the initially active tab on `Tabs`, or control it with `value` and `onValueChange`.
+
+```tsx
+import { Text } from "nsh"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "nsh-neobrutalism"
+
+export function Example() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview"><Text>Project overview</Text></TabsContent>
+      <TabsContent value="activity"><Text>Recent updates</Text></TabsContent>
+    </Tabs>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<NativeSample component="tabs" name="default" title="Default" />
+
+### Vertical
+
+<NativeSample component="tabs" name="vertical" title="Vertical" />
+
+### Disabled
+
+<NativeSample component="tabs" name="disabled" title="Disabled" />
+
+### Icons
+
+<NativeSample component="tabs" name="icons" title="Icons" />
