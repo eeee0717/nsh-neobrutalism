@@ -21,7 +21,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/docs/data-table">Components</Link>
             <Link className="hidden lg:inline" href="/styling">Styling</Link>
             <Link className="hidden min-[380px]:inline" href="/charts">Charts</Link>
-            <a className="hidden lg:inline" href="https://neobrutalism.dev/templates">Templates</a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-4">
             <Search groups={[...navigation, { heading: "Site", links: [
