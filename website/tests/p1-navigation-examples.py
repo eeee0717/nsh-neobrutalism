@@ -121,8 +121,13 @@ with sync_playwright() as api:
         region = sample(page, "breadcrumb", "link-component")
         link = region.get_by_role("link", name="Components")
         section_url = f"{base}/docs/breadcrumb/#link-component"
-        expect(link).to_have_attribute("href", section_url)
+        expect(link).to_have_attribute("href", "#link-component")
+        assert link.evaluate("anchor => anchor.href") == section_url
         link.press("Enter")
+        expect(page).to_have_url(section_url)
+        page.goto(f"{base}/docs/breadcrumb/")
+        region = sample(page, "breadcrumb", "link-component")
+        region.get_by_role("link", name="Home").click()
         expect(page).to_have_url(section_url)
         print(f"Breadcrumb: both menus, static ellipsis and section links at {width}px", flush=True)
 

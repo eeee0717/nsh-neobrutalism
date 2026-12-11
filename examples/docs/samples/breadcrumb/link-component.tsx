@@ -12,11 +12,11 @@ export default function Example() {
     <Breadcrumb>
       <BreadcrumbList class="min-[480px]:gap-2.5">
         <BreadcrumbItem>
-          <BreadcrumbLink href="../docs/breadcrumb/#link-component">Home</BreadcrumbLink>
+          <BreadcrumbLink href="#link-component">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="../docs/breadcrumb/#link-component">Components</BreadcrumbLink>
+          <BreadcrumbLink href="#link-component">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
