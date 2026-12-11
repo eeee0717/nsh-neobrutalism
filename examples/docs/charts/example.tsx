@@ -1,4 +1,4 @@
-import { Canvas, cleanup, createAnimatedValue, reduceMotion, signal, Text, token, View, windowSize } from "nsh";
+import { Canvas, cleanup, createAnimatedValue, reduceMotion, signal, Text, token, View, windowSize, type TextStyle, type ViewStyle } from "nsh";
 import { Arc, Area, Bar, Dot, Grid, Line, Pie, PlotAxis, PlotLabel, Rule } from "nsh/base/plot";
 import { Icon } from "nsh-icon";
 import { Footprints, Monitor, Smartphone, TrendingUp, Waves } from "nsh-icon-lucide";
@@ -498,7 +498,11 @@ function CartesianPreview(props: { example: ChartExample; series: "desktop" | "m
   );
 }
 
-export function ChartExampleCard(props: { example: ChartExample; height?: number }) {
+export function ChartExampleCard(props: {
+  example: ChartExample;
+  height?: number;
+  appearance?: { shadow?: ViewStyle; heading?: TextStyle; base?: TextStyle };
+}) {
   const { title, family, variant, wide } = props.example;
   const pie = family === "pie";
   const tooltip = family === "tooltip";
@@ -514,14 +518,14 @@ export function ChartExampleCard(props: { example: ChartExample; height?: number
   ];
   const header = () => (
     <View class="min-w-0 shrink gap-1.5">
-      <CardTitle>{title}</CardTitle>
-      <CardDescription>{tooltip ? tooltipDescriptions[variant] : wide
+      <CardTitle style={props.appearance?.heading}>{title}</CardTitle>
+      <CardDescription style={props.appearance?.base}>{tooltip ? tooltipDescriptions[variant] : wide
         ? "Showing total visitors for the last 3 months" : area ? description : dates}</CardDescription>
     </View>
   );
   return (
     <Card class={deviceTabs ? "w-full bg-secondary gap-0 py-0" : tooltip ? "w-full bg-secondary" : "w-full bg-secondary gap-4"}
-      style={{ height: props.height ?? (wide ? area ? 390 : 426 : pie ? variant === "legend" ? 418 : 430 : tooltip ? 318 : 380) }}>
+      style={{ ...props.appearance?.shadow, height: props.height ?? (wide ? area ? 390 : 426 : pie ? variant === "legend" ? 418 : 430 : tooltip ? 318 : 380) }}>
       <CardHeader class={deviceTabs
         ? compact() ? "flex flex-col border-b-2 border-border px-0 gap-0" : "flex h-[100px] flex-row items-stretch justify-between border-b-2 border-border px-0 gap-0"
         : wide ? "flex flex-row flex-wrap items-center justify-between gap-3" : "grid-cols-1"}>
@@ -552,10 +556,10 @@ export function ChartExampleCard(props: { example: ChartExample; height?: number
       {!tooltip && !wide && !(pie && variant === "legend") && (
         <CardFooter class={pie ? "flex-col items-center gap-2" : "flex-col items-start gap-2"}>
           <View class="flex-row items-center gap-2">
-            <Text class="shrink text-sm leading-none">Trending up by 5.2% this month</Text>
+            <Text class="shrink text-sm leading-none" style={props.appearance?.base}>Trending up by 5.2% this month</Text>
             <Icon icon={TrendingUp} size={16} class="shrink-0" />
           </View>
-          <Text class="text-sm leading-none">{area ? dates : description}</Text>
+          <Text class="text-sm leading-none" style={props.appearance?.base}>{area ? dates : description}</Text>
         </CardFooter>
       )}
     </Card>

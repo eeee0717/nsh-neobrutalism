@@ -48,8 +48,8 @@ function fitPreview(canvas: HTMLElement) {
   }
 }
 
-export function NativePreview({ slug, name = "default", title, lazy = false, galleryHeight }: {
-  slug: string; name?: string; title: string; lazy?: boolean; galleryHeight?: number | string
+export function NativePreview({ slug, name = "default", title, lazy = false, galleryHeight, bare = false }: {
+  slug: string; name?: string; title: string; lazy?: boolean; galleryHeight?: number | string; bare?: boolean
 }) {
   const sample = name === "default" ? slug : `${slug}--${name}`
   const canvas = useRef<HTMLDivElement>(null)
@@ -131,9 +131,9 @@ export function NativePreview({ slug, name = "default", title, lazy = false, gal
     onClickCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
     onKeyDownCapture={sample === "breadcrumb--link-component" ? followPreviewFragment : undefined}
     style={galleryHeight === undefined ? undefined : { height: galleryHeight }}
-    className={galleryHeight === undefined
+    className={galleryHeight === undefined && !bare
       ? `nsh-preview relative h-[220px] min-h-[200px] w-full border-2 border-border bg-secondary-background ${slug === "form" ? "" : "max-h-[75vh]"}`
-      : "relative min-w-0 w-[calc(100%+4px)]"}
+      : bare ? "relative -my-1 -ml-1 min-w-0 w-[calc(100%+8px)]" : "relative min-w-0 w-[calc(100%+4px)]"}
   >
     {error && <p role="status" className="p-4">The preview could not load.</p>}
   </div>

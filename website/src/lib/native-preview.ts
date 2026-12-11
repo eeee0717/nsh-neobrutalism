@@ -1,3 +1,5 @@
+import { getStyling, subscribeStyling } from "./styling-preferences"
+
 type AssetMap = Record<string, string>
 type Sides = Record<string, { url: string }>
 
@@ -24,7 +26,7 @@ interface Manifest {
 interface Player {
   runModule(url: string, options: object): Promise<void>
   loadSides(names: string[] | undefined, sides: Sides): Promise<unknown>
-  hostEvent(name: string, data: string | { width: number; height: number }): void
+  hostEvent(name: string, data: unknown): void
   reset(): void
   animateScroll?: (element: HTMLElement, x: number, y: number) => void
   endScrollAnimation?: (element: HTMLElement, reached: boolean) => void
@@ -113,7 +115,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
     const player: Player = await runtime.createPlayer(mount, {
       wasm: wasm.clone(),
       glue: app.glue && url(app.glue),
-      baseURL: url("./"),
+      assetBase: url("./"),
       assets,
       data,
       sides,
@@ -130,20 +132,31 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
     })
     preserveAnimatedSnapping(player)
     await player.loadSides(app.entrySides, sides)
+    let stopStyling: (() => void) | undefined
+    const refreshStyling = () => player.hostEvent("preview-styling", getStyling())
     return {
       mount,
-      start: sample => player.runModule(url(app.code), {
-        appId: app.id,
-        capabilities: app.capabilities ?? "",
-        chunks,
-        nativeExports: app.nativeExports,
-        linked: app.linked,
-        params: { component: sample, previewViewport: viewportSize() },
-      }),
+      start: async sample => {
+        const styling = getStyling()
+        await player.runModule(url(app.code), {
+          appId: app.id,
+          capabilities: app.capabilities ?? "",
+          chunks,
+          nativeExports: app.nativeExports,
+          linked: app.linked,
+          params: { component: sample, previewViewport: viewportSize(), styling },
+        })
+        stopStyling = subscribeStyling(refreshStyling)
+        if (styling !== getStyling()) refreshStyling()
+      },
       select: sample => player.hostEvent("select-component", sample),
       resize: () => player.hostEvent("preview-viewport", viewportSize()),
       dismissTooltip: () => player.hostEvent("dismiss-tooltip", ""),
-      stop: () => player.reset(),
+      stop: () => {
+        stopStyling?.()
+        stopStyling = undefined
+        player.reset()
+      },
     }
   }
 }

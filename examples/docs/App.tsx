@@ -1,9 +1,11 @@
-import { computed, host, mount, platform, Scroll, signal, Text, View, windowSize } from "nsh";
+import { computed, host, mount, platform, Scroll, signal, Text, View, windowSize, type JSX } from "nsh";
 import { applyPalette, Button, Input, Tabs, TabsList, TabsTrigger } from "nsh-neobrutalism";
 import sources from "./sources.json";
 import { samples } from "./sample-registry";
 import chartExamples from "./charts/catalog.json";
 import { ChartExampleCard } from "./charts/example";
+import { normalizeStyling, stylingOverrides } from "./styling/settings";
+import { StylingChartPreview, StylingControlsPreview, StylingMessagesPreview, StylingScrollPreview } from "./styling/previews";
 import "./samples/data-table/fonts/dm-sans-latin.woff2";
 
 const entries = [...sources.guides].sort((first, second) => first.title.localeCompare(second.title));
@@ -12,7 +14,20 @@ const gallerySamples = Object.fromEntries(chartExamples.map(example => [
   `chart-gallery--${example.id}`,
   () => <ChartExampleCard example={example} height={Math.max(0, windowSize().height - 4)} />,
 ]));
-const previews = { ...samples, ...gallerySamples };
+const styling = signal(normalizeStyling(host.params.styling));
+const stylingSamples = {
+  "styling--controls": () => <StylingControlsPreview styling={styling()} />,
+  "styling--messages": () => <StylingMessagesPreview styling={styling()} />,
+  "styling--chart": () => <StylingChartPreview styling={styling()} />,
+  "styling--scroll": () => <StylingScrollPreview styling={styling()} />,
+};
+const previews: Record<string, () => JSX.Element> = { ...samples, ...gallerySamples, ...stylingSamples };
+
+function applyPreviewStyling(settings: unknown) {
+  const next = normalizeStyling(settings);
+  applyPalette(next.color, next.mode, stylingOverrides(next));
+  styling.set(next);
+}
 const centeredPreviews = new Set([
   "badge", "badge--neutral", "badge--with-icon", "command", "drawer", "kbd",
   "progress", "sheet", "slider", "slider--two-thumbs",
@@ -39,6 +54,7 @@ function App() {
   const embedded = host.params.component;
   if (typeof embedded === "string" && Object.hasOwn(previews, embedded)) {
     const current = signal(embedded);
+    host.on("preview-styling", applyPreviewStyling);
     host.on("select-component", (slug) => {
       if (typeof slug === "string" && Object.hasOwn(previews, slug)) current.set(slug);
     });
@@ -47,14 +63,16 @@ function App() {
         {() => {
           const key = current();
           const Sample = previews[key];
-          const gallery = Object.hasOwn(gallerySamples, key);
+          const demoPadding = Object.hasOwn(stylingSamples, key) ? { padding: 4 }
+            : Object.hasOwn(gallerySamples, key) ? { paddingRight: 4, paddingBottom: 4 }
+              : key === "sidebar" ? undefined : {
+                paddingHorizontal: windowSize().width >= 480
+                  ? (key === "calendar--range" ? 32 : 40)
+                  : (key === "pagination--icons-only" ? 8 : 20),
+                paddingVertical: windowSize().width >= 480 ? 80 : 40,
+              };
           return <Scroll class="flex-1">
-            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={gallery ? { paddingRight: 4, paddingBottom: 4 } : key === "sidebar" ? undefined : {
-              paddingHorizontal: windowSize().width >= 480
-                ? (key === "calendar--range" ? 32 : 40)
-                : (key === "pagination--icons-only" ? 8 : 20),
-              paddingVertical: windowSize().width >= 480 ? 80 : 40,
-            }}>
+            <View testID="sample-content" class={centeredPreviews.has(key) ? "w-full items-center justify-center min-h-[196px]" : "w-full items-center"} style={demoPadding}>
               <View testID={`demo-${key}`} class="w-full items-center"><Sample /></View>
             </View>
           </Scroll>;
@@ -119,5 +137,5 @@ function App() {
   );
 }
 
-applyPalette(undefined, undefined, { fontSans: "DM Sans 9pt, DM Sans, sans-serif" });
+applyPreviewStyling(host.params.styling);
 mount(App);
