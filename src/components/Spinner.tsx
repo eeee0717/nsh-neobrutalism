@@ -3,10 +3,10 @@ import { Icon } from "nsh-icon";
 import { LoaderCircle } from "nsh-icon-lucide";
 import { cn } from "../cn";
 
-export type SpinnerSize = "sm" | "default" | "lg";
+export type SpinnerSize = "xs" | "sm" | "default" | "md" | "lg";
 
 export interface SpinnerProps extends Omit<ViewProps, "children"> {
-  /** Spinner size preset (`"sm"` = 16px, `"default"` = 20px, `"lg"` = 32px). */
+  /** Spinner size preset (`"xs"` = 12px, `"sm"` and `"default"` = 16px, `"md"` = 24px, `"lg"` = 32px). */
   size?: SpinnerSize;
   /** Optional Chrome Icon override rendered inside the spinner host (defaults to spinning Lucide `LoaderCircle`). */
   icon?: JSX.Element;
@@ -15,14 +15,18 @@ export interface SpinnerProps extends Omit<ViewProps, "children"> {
 const BASE_CLASSES = "flex shrink-0 items-center justify-center";
 
 const SIZE_CLASSES: Record<SpinnerSize, string> = {
+  xs: "size-3",
   sm: "size-4",
-  default: "size-5",
+  default: "size-4",
+  md: "size-6",
   lg: "size-8",
 };
 
 const ICON_SIZES: Record<SpinnerSize, number> = {
+  xs: 12,
   sm: 16,
-  default: 20,
+  default: 16,
+  md: 24,
   lg: 32,
 };
 

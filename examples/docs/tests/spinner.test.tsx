@@ -1,33 +1,26 @@
 import { expect, open, test } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { isRealTarget, snap } from "./helpers/visual";
 
-test("Spinner renders sm/default/lg sizes, supports icon override, reports progressbar/busy semantics, and updates on applyPalette", async () => {
+test("Spinner renders its size presets, aligns with labels, supports icon override, and reports progressbar/busy semantics", async () => {
   const app = await open("./fixtures/spinner.tsx", {
     platform: "macos",
     width: 640,
     height: 480,
   });
 
-  // All three size presets mount with expected dimensions (16 / 20 / 32)
-  expect(app.shows("id:spinner-sm")).toBe(true);
-  expect(app.shows("id:spinner-default")).toBe(true);
-  expect(app.shows("id:spinner-lg")).toBe(true);
+  for (const [preset, size] of [["sm", 16], ["default", 16], ["md", 24], ["lg", 32]] as const) {
+    expect(app.layout(`id:spinner-${preset}`)).toMatchObject({ width: size, height: size, clipped: false });
+  }
 
-  const smLayout = app.layout("id:spinner-sm");
-  const defaultLayout = app.layout("id:spinner-default");
-  const lgLayout = app.layout("id:spinner-lg");
-  expect(smLayout).not.toBeNull();
-  expect(defaultLayout).not.toBeNull();
-  expect(lgLayout).not.toBeNull();
-  expect(smLayout!.width).toBe(16);
-  expect(smLayout!.height).toBe(16);
-  expect(defaultLayout!.width).toBe(20);
-  expect(defaultLayout!.height).toBe(20);
-  expect(lgLayout!.width).toBe(32);
-  expect(lgLayout!.height).toBe(32);
-  expect(smLayout!.clipped).toBe(false);
-  expect(defaultLayout!.clipped).toBe(false);
-  expect(lgLayout!.clipped).toBe(false);
+  for (const [sample, label, size] of [["in-button", "Please wait", 16], ["with-badge", "Syncing", 12]] as const) {
+    for (const index of [0, 1]) {
+      const graphic = app.layout(`id:spinner-${sample} >> role:progressbar >> nth=${index}`);
+      const text = app.layout(`id:spinner-${sample} >> text:${label} >> nth=${index}`);
+      expect(graphic).toMatchObject({ width: size, height: size, clipped: false });
+      expect(text).not.toBeNull();
+      expect(Math.abs(graphic!.y + graphic!.height / 2 - text!.y - text!.height / 2)).toBeLessThanOrEqual(1);
+    }
+  }
 
   // Default accessibility: role="progressbar", busy=true, label="Loading"
   expect(app.accessibility("id:spinner-default")).toMatchObject({
@@ -60,6 +53,10 @@ test("Spinner renders sm/default/lg sizes, supports icon override, reports progr
   });
 
   await snap(app, "spinner", "default");
+  if (await isRealTarget(app)) {
+    await app.wait(137);
+    await snap(app, "spinner", "next-phase");
+  }
 
   // Live applyPalette() updates cleanly
   await app.press("id:spinner-palette-emerald");

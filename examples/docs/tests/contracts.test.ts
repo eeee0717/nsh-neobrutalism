@@ -640,7 +640,7 @@ test("every *Variants() helper emits zero transition-all and zero unbuilt upstre
         ),
       ),
     ),
-    ...(["sm", "default", "lg"] as const).map((size) =>
+    ...(["xs", "sm", "default", "md", "lg"] as const).map((size) =>
       spinnerVariants({ size }),
     ),
     ...(["default", "line"] as const).flatMap((variant) =>
@@ -915,16 +915,18 @@ test("dialogContentVariants and alertDialogContentVariants use zero-warning buil
   expect(alertSm.endsWith("p-8")).toBe(true);
 });
 
-test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support sm/default/lg sizes, and append class last", () => {
+test("spinnerVariants and avatarVariants use zero-warning built-in tokens, support size presets, and append class last", () => {
   const spinDef = spinnerVariants();
   expect(spinDef).not.toContain("transition-all");
   expect(spinDef).not.toContain("bg-main");
   expect(spinDef).not.toContain("bg-secondary-background");
   expect(spinDef).not.toContain("rounded-(--radius-base)");
   expect(spinDef).not.toContain("#000000");
-  expect(spinDef).toContain("size-5");
+  expect(spinDef).toContain("size-4");
 
+  expect(spinnerVariants({ size: "xs" })).toContain("size-3");
   expect(spinnerVariants({ size: "sm" })).toContain("size-4");
+  expect(spinnerVariants({ size: "md" })).toContain("size-6");
   const spinLg = spinnerVariants({ size: "lg", class: "text-primary" });
   expect(spinLg).toContain("size-8");
   expect(spinLg.endsWith("text-primary")).toBe(true);

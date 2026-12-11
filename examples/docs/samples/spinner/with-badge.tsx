@@ -5,11 +5,11 @@ export default function Example() {
   return (
     <View class="flex-row flex flex-wrap items-center gap-4">
       <Badge>
-        <Spinner />
+        <Spinner size="xs" />
         Syncing
       </Badge>
       <Badge variant="neutral">
-        <Spinner />
+        <Spinner size="xs" />
         Syncing
       </Badge>
     </View>

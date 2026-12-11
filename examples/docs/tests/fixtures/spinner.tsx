@@ -4,6 +4,8 @@ import { RefreshCw } from "nsh-icon-lucide";
 import { Button } from "nsh-neobrutalism/button";
 import { Spinner } from "nsh-neobrutalism/spinner";
 import { applyPalette } from "nsh-neobrutalism/theme";
+import InButton from "../../samples/spinner/in-button";
+import WithBadge from "../../samples/spinner/with-badge";
 
 function SpinnerFixture() {
   const paletteLabel = signal("blue");
@@ -14,6 +16,7 @@ function SpinnerFixture() {
         <View class="flex flex-row items-center gap-6">
           <Spinner testID="spinner-sm" size="sm" />
           <Spinner testID="spinner-default" />
+          <Spinner testID="spinner-md" size="md" />
           <Spinner testID="spinner-lg" size="lg" />
         </View>
 
@@ -70,6 +73,13 @@ function SpinnerFixture() {
             accessibilityLabel="Idle indicator"
             accessibilityState={{ busy: false }}
           />
+        </View>
+
+        <View testID="spinner-in-button">
+          <InButton />
+        </View>
+        <View testID="spinner-with-badge">
+          <WithBadge />
         </View>
 
         <View class="flex flex-row items-center gap-3">
