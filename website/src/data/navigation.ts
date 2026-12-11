@@ -16,6 +16,19 @@ export const navigation: NavigationGroup[] = [
     links: [
       { text: "Introduction", href: "/docs" },
       { text: "Installation", href: "/docs/installation" },
+      { text: "For Agents", href: "/docs/for-agents" },
+    ],
+  },
+  {
+    heading: "Foundations",
+    links: [
+      { text: "Color", href: "/docs/foundations/color" },
+      { text: "Borders & Shadows", href: "/docs/foundations/borders-and-shadows" },
+      { text: "Typography & Radius", href: "/docs/foundations/typography-and-radius" },
+      { text: "Spacing & Layout", href: "/docs/foundations/spacing-and-layout" },
+      { text: "Interaction & Motion", href: "/docs/foundations/interaction-and-motion" },
+      { text: "Icons", href: "/docs/foundations/icons" },
+      { text: "Accessibility", href: "/docs/foundations/accessibility" },
     ],
   },
   {

@@ -1,0 +1,53 @@
+---
+title: Spacing & Layout
+description: "4px spacing scale, layout-only component classes, parent gaps, and NSH 0.9 layout rules."
+---
+
+<SpacingLayoutPlayground />
+
+## Layout-only `class` rule
+
+Components own their internal padding, surface fills, borders, and typography. Callers pass only outer geometry and placement in a component's `class` prop.
+
+<DoDont
+  doTitle="Keep component class layout-only"
+  doCode={'<Card class="w-full max-w-md mt-4">\n  <Button class="w-full" label="Continue" />\n</Card>'}
+  doNote="Width, height, margins, positioning, and flex/grid placement compose safely."
+  dontTitle="Pass appearance or padding on component class"
+  dontCode={'<Card class="bg-secondary p-6 rounded-lg shadow-md" />'}
+  dontNote="Appearance overrides fail no-restyle. Wrap with your own View if needed."
+/>
+
+## Shared control heights and parent gaps
+
+| Class | Height | Shared across |
+| --- | --- | --- |
+| `h-8` | `32px` | `xs` buttons and compact toolbar controls |
+| `h-9` | `36px` | `sm` buttons, tab triggers, and menu rows |
+| `h-10` | `40px` | Default buttons, text inputs, selects, and comboboxes |
+| `h-11` | `44px` | `lg` buttons |
+
+Place `gap-*` on list, menu, radio, and button-group parents rather than margins (`mt-*`, `ms-*`) on direct children:
+
+```tsx
+import { Text, View } from "nsh"
+
+export function StackExample() {
+  return (
+    <View class="flex flex-col gap-2">
+      <Text>First item</Text>
+      <Text>Second item</Text>
+    </View>
+  )
+}
+```
+
+## RTL and NSH 0.9 layout guardrails
+
+`nsh-neobrutalism` omits `DirectionProvider` because NSH supports RTL natively via `style={{ direction: "rtl" }}` on `<View>`, `style={{ writingDirection: "rtl" }}` on `<Text>`, and logical utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`).
+
+| Guardrail | Rule |
+| --- | --- |
+| Visual ordering | Declare children in visual order; NSH `0.9` does not support `order-first` / `order-last` |
+| Grid spanning | Write `row-[1_/_3]` instead of `row-start-1 row-span-2` (shorthand overwrite) |
+| Floating centering | Use `left-0 right-0 items-center` on unanchored `<Overlay>`, not `self-center` |

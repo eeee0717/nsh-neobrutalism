@@ -1,0 +1,33 @@
+---
+title: Typography & Radius
+description: "Two font weights, single --radius theme variable, and role-based corners across macOS and Web."
+---
+
+<TypographyRadiusPlayground />
+
+## Two-tier font weights
+
+Hierarchy comes from size and two deliberate font weights—avoid stacking extra `font-semibold` or `font-light` overrides onto components.
+
+| Token | Default | Role |
+| --- | --- | --- |
+| `--heading-font-weight` | `700` | Headings, card titles, dialog titles, badge/tab labels |
+| `--base-font-weight` | `500` | Body copy, menu rows, descriptions, buttons, and inputs |
+| `--font-sans` | `"DM Sans"` | Default application typeface |
+| `--font-mono` | `monospace` | Keyboard shortcuts (`Kbd`), commands, and code snippets |
+
+## Single radius source
+
+All rectangular corners derive from `--radius` (default `5px`), while circular indicators remain `rounded-full`. Off-system Tailwind radii (`rounded-sm` through `rounded-3xl`) bypass theme scaling and fail lint.
+
+| Class | Role |
+| --- | --- |
+| `rounded-(--radius)` | Cards, buttons, inputs, alerts, popovers, dialogs, and menus |
+| `rounded-full` | Avatars, switch tracks/thumbs, radio dots, and circular chips |
+| `rounded-none` | Flush full-bleed header/footer strips inside clipped cards |
+
+```tsx
+import { applyPalette } from "nsh-neobrutalism"
+
+applyPalette("blue", "monochromatic", { radius: 8 })
+```

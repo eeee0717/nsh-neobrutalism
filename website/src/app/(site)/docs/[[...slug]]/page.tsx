@@ -1,3 +1,5 @@
+import fs from "fs"
+import path from "path"
 import { docs } from "@docs"
 
 import { notFound } from "next/navigation"
@@ -15,6 +17,32 @@ interface DocPageProps {
   params: Promise<{
     slug: string[]
   }>
+}
+
+function renderDoDontMarkdown(block: string): string {
+  const prop = (name: string) => {
+    const match = block.match(new RegExp(`${name}=(?:"([^"]*)"|\\{'([\\s\\S]*?)'\\}|\\{\`([\\s\\S]*?)\`\\})`))
+    const raw = match?.[1] ?? match?.[2] ?? match?.[3] ?? ""
+    return raw.replace(/\\n/g, " ").replace(/\s+/g, " ").trim()
+  }
+  return [
+    `- **Do — ${prop("doTitle")}**: \`${prop("doCode")}\` — ${prop("doNote")}`,
+    `- **Don't — ${prop("dontTitle")}**: \`${prop("dontCode")}\` — ${prop("dontNote")}`,
+  ].join("\n")
+}
+
+function readPlainDocMarkdown(docSlug: string, title: string, description: string): string | undefined {
+  const mdxPath = path.join(process.cwd(), "src", "markdown", `${docSlug}.mdx`)
+  if (!fs.existsSync(mdxPath)) return undefined
+  const raw = fs.readFileSync(mdxPath, "utf-8")
+  const body = raw.replace(/^---\n[\s\S]*?\n---\n*/, "")
+  const cleaned = body
+    .replace(/<[A-Z][A-Za-z]+Playground[^>]*\/>/g, "")
+    .replace(/<DoDont[\s\S]*?\/>/g, renderDoDontMarkdown)
+    .replace(/<Link\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/Link>/g, "[$2]($1)")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+  return `# ${title}\n\n${description}\n\n${cleaned}\n`
 }
 
 export async function generateMetadata(props: DocPageProps) {
@@ -71,10 +99,14 @@ export default async function DocPage(props: DocPageProps) {
   const doc = await getDocFromParams(props)
   if (doc == null) notFound()
 
-  const { description, title, body, slugAsParams } = doc
-  const native = doc.slug.startsWith("native/")
+  const { description, title, body, slug, slugAsParams } = doc
+  const native = slug.startsWith("native/")
+  const currentHref = slugAsParams ? `/docs/${slugAsParams}` : "/docs"
+  const eyebrow = navigation.find(group => group.links.some(link => link.href === currentHref))?.heading
+  const copyMarkdown = !native ? readPlainDocMarkdown(slug, title, description) : undefined
+
   const links = navigation.flatMap(group => group.links)
-  const currentIndex = links.findIndex(item => item.href === (slugAsParams ? `/docs/${slugAsParams}` : "/docs"))
+  const currentIndex = links.findIndex(item => item.href === currentHref)
   const prevItem = links[currentIndex - 1]
   const nextItem = links[currentIndex + 1]
 
@@ -93,7 +125,7 @@ export default async function DocPage(props: DocPageProps) {
       {native && <span id="page-start" aria-hidden="true" className="pointer-events-none absolute top-0 size-px" />}
       {native
         ? <NativeExampleDetails source={readDemo(slugAsParams)} />
-        : <DocHeading title={title} description={description} />}
+        : <DocHeading title={title} description={description} eyebrow={eyebrow} copyMarkdown={copyMarkdown} />}
       <MDXContent code={body} />
       <div className="mt-14"><Pagination {...paginationProps} /></div>
       {!isTocEmpty && (

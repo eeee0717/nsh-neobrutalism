@@ -1,0 +1,19 @@
+---
+title: Accessibility
+description: "Keyboard, focus, and semantic defaults provided by nsh/base wrappers, plus consumer responsibilities."
+---
+
+<AccessibilityPlayground />
+
+## Built in across the catalog
+
+`nsh-neobrutalism` wraps `nsh/base` primitives so `Dialog`, `AlertDialog`, `Menu`, `ContextMenu`, `Select`, `Combobox`, `Command`, `Tabs`, `RadioGroup`, `Slider`, and `Sheet` ship with roving focus, keyboard navigation, Escape dismissal, and trigger focus restoration on both macOS and Web.
+
+## Rules callers must enforce
+
+| Requirement | Rule & Enforcement |
+| --- | --- |
+| Icon-only buttons | Pass `accessibilityLabel` on every `icon*` `<Button>` (`icon-button-needs-label`) |
+| Modal actions | Keep async/save `<Button>` outside `<DialogClose>` and `<AlertDialogCancel>` (`no-nsh-pitfalls`) |
+| Floating panels | Never place buttons, inputs, or links inside `<TooltipContent>`; use `<Popover>` (`no-nsh-pitfalls`) |
+| Form semantics | Pair inputs with `<Label>` or `<Field>`, and preserve logical RTL reading order with `direction: "rtl"` |

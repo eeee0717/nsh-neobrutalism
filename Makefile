@@ -3,7 +3,7 @@ export PATH := $(HOME)/.local/share/mise/shims:/opt/homebrew/bin:$(PATH)
 PORT ?= 3000
 PNPM ?= corepack pnpm
 
-.PHONY: docs-sources docs-previews docs-deps docs-build dev-macos dev-web preview-web check test test-macos test-web
+.PHONY: docs-sources docs-previews docs-agent docs-deps docs-build dev-macos dev-web preview-web check test test-macos test-web lint-test
 
 docs-sources:
 	python3 scripts/docs-sources.py
@@ -11,10 +11,13 @@ docs-sources:
 docs-previews: docs-sources
 	. ./scripts/web-env.sh && python3 scripts/package-docs-previews.py
 
+docs-agent:
+	python3 scripts/generate-agent-docs.py
+
 docs-deps:
 	cd website && $(PNPM) install --frozen-lockfile
 
-docs-build: docs-deps docs-previews
+docs-build: docs-deps docs-previews docs-agent
 	cd website && $(PNPM) build
 
 dev-macos: docs-sources
@@ -33,6 +36,9 @@ check: docs-sources
 
 test: docs-sources
 	cd examples/docs && nsh test
+
+lint-test:
+	node --test lint/test.mjs
 
 test-macos: docs-sources
 	@for f in examples/docs/tests/fixtures/*.tsx; do mkdir -p examples/docs/.test-shots/macos/$$(basename $$f .tsx); done

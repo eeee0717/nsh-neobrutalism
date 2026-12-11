@@ -1,0 +1,39 @@
+---
+title: Borders & Shadows
+description: "Hard 2px outlines, zero-blur 4px offset shadows, tactile press displacement, and scroll clearance."
+---
+
+<BordersShadowsPlayground />
+
+## The border and shadow grammar
+
+Every lifted surface uses solid `2px` outlines paired with zero-blur `4px` offset shadows colored by `var(--border)`. Blurred Tailwind elevation utilities (`shadow-sm` through `shadow-2xl`) are disallowed across the system.
+
+| Class | Use |
+| --- | --- |
+| `border-2 border-border` | Frame around buttons, cards, inputs, and overlays |
+| `shadow-[4px_4px_0_0_var(--border)]` | Hard offset elevation for lifted cards and controls |
+| `border-2 border-border shadow-none` | Flat secondary controls (`variant="noShadow"` or group items) |
+
+## Tactile displacement variants
+
+Choose interactive motion through `Button` props instead of passing shadow or border overrides through `class`:
+
+| Variant | Rest state | Hover / press behavior |
+| --- | --- | --- |
+| `default` / `neutral` | `4px` offset shadow | Translates `+4px, +4px` and collapses shadow |
+| `reverse` | Flat (`shadow-none`) | Lifts `-4px, -4px` and reveals the `4px` shadow |
+| `noShadow` | Flat (`shadow-none`) | Stays stationary without offset shadow |
+
+## Scroll and edge clearance
+
+NSH `Scroll` viewports and screen-edge `Overlay` hosts clip flush `4px` and `-4px` offset shadows on both macOS and Web.
+
+<DoDont
+  doTitle="Reserve >= 4px inner padding"
+  doCode={'<Scroll class="p-2">\n  <Button label="Save" />\n</Scroll>'}
+  doNote="At least 4px padding keeps 4px and reverse shadows completely unclipped."
+  dontTitle="Mount shadowed controls flush against clip edges"
+  dontCode={'<Scroll class="p-0">\n  <Button variant="reverse" label="Save" />\n</Scroll>'}
+  dontNote="Zero padding slices off the hard shadow along Scroll and edge Overlay bounds."
+/>

@@ -1,0 +1,78 @@
+---
+title: For Agents
+description: "Install the nsh-neobrutalism skill, enable the lint preset or zero-dependency CLI, and consume Markdown docs."
+---
+
+`nsh-neobrutalism` ships an agent skill, a zero-dependency lint preset + CLI, and machine-readable Markdown endpoints so coding agents follow the same Foundations rules as humans.
+
+## Step 1. Install the skill
+
+Install the `nsh-neobrutalism` skill from GitHub (or copy `skills/nsh-neobrutalism/` into your project or global skills directory):
+
+```sh
+npx skills add eeee0717/nsh-neobrutalism
+```
+
+## Step 2. Add a pointer to `AGENTS.md`
+
+Add this block to your app's `AGENTS.md` so every coding agent loads the skill before writing TSX:
+
+```text
+UI in this repo uses `nsh-neobrutalism`. Read the `nsh-neobrutalism` skill (or
+fetch https://eeee0717.github.io/nsh-neobrutalism/agents/index.md) before writing
+TSX or Tailwind `class` attributes. Follow layout-only `class` rules, then run
+the `nsh-neobrutalism` lint check and review checklist before handing off UI work.
+```
+
+## Step 3. Turn on the lint
+
+### Option A: Oxlint JS plugin preset
+
+```ts
+import { defineConfig } from "oxlint"
+import { preset } from "../nsh-neobrutalism/lint/preset.mjs"
+
+export default defineConfig({ extends: [preset] })
+```
+
+### Option B: Zero-dependency standalone CLI
+
+```sh
+node ../nsh-neobrutalism/lint/cli.mjs src/
+```
+
+## Lint rules
+
+| Rule | What it catches |
+| --- | --- |
+| `nsh-neobrutalism/no-restyle` | Appearance classes (`bg-*`, `p-*`, `border-*`, `rounded-*`, `shadow-*`, color `text-*`) in component `class` props |
+| `nsh-neobrutalism/no-raw-tokens` | Raw Tailwind palettes (`bg-gray-100`), blurred shadows (`shadow-md`), and off-system radii (`rounded-lg`) |
+| `nsh-neobrutalism/no-raw-base-import` | Importing wrapped primitives directly from `nsh/base` instead of `nsh-neobrutalism` |
+| `nsh-neobrutalism/icon-button-needs-label` | Icon-only `<Button>` missing `accessibilityLabel` |
+| `nsh-neobrutalism/no-list-child-spacing` | Child margins (`mt-*`, `ms-*`) inside menu, group, radio, or list containers |
+| `nsh-neobrutalism/no-classname-prop` | Using React `className` instead of NSH's `class` prop |
+| `nsh-neobrutalism/no-nsh-pitfalls` | `transition-all`, `order-*`, `row-start-*` before `row-span-*`, controls inside `TooltipContent`, and action `<Button>` inside `DialogClose` |
+
+## Refused classes protocol
+
+<DoDont
+  doTitle="Use component props or wrap in View"
+  doCode={'<View class="bg-secondary border-2 border-border p-4">\n  <Button variant="neutral" class="w-full" label="Save" />\n</View>'}
+  doNote="Follow in order: (1) check props -> (2) wrap in <View> with semantic tokens -> (3) open an issue if blocked."
+  dontTitle="Restyle component internals or silence lint"
+  dontCode={'// oxlint-disable-next-line\n<Button class="bg-blue-500 p-6 rounded-xl" label="Save" />'}
+  dontNote="Never modify component appearance via class overrides, fork library files, or suppress lint rules."
+/>
+
+## Machine-readable endpoints
+
+| Endpoint | Purpose |
+| --- | --- |
+| `/llms.txt` | Compact index of Getting Started, Foundations, and all 53 components |
+| `/llms-full.txt` | Single-file Markdown bundle for one-shot context loading |
+| `/agents/index.md` | Agent reference index with package version |
+| `/agents/foundations.md` | Consolidated Foundations rules |
+| `/agents/tokens.md` | Complete semantic token and layout grammar |
+| `/agents/review.md` | Flag-on-sight review checklist |
+| `/agents/<component>.md` | Component exports, own props/variants, and TSX samples |
+| `/.well-known/agent-skills/index.json` | Standard Agent Skills discovery manifest |

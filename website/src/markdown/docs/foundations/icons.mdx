@@ -1,0 +1,35 @@
+---
+title: Icons
+description: "Official nsh-icon + nsh-icon-lucide stack, slot ownership, currentColor, and accessible icon buttons."
+---
+
+<IconsPlayground />
+
+## One icon set and slot ownership
+
+`nsh-neobrutalism` pairs with `nsh-icon` and `nsh-icon-lucide` so `strokeWidth={2}` at `16px` matches built-in component chrome across macOS and Web.
+
+- Import `<Icon>` from `"nsh-icon"` and icons from `"nsh-icon-lucide"` instead of `lucide-react`.
+- Pass `<Icon icon={...} />` cleanly inside buttons, triggers, and items—let the component slot supply `currentColor` and `disabled:opacity-50` styling.
+
+## Special NSH icon rules
+
+| Pattern | Rule |
+| --- | --- |
+| Radio indicators | Render `<View class="size-2 rounded-full bg-current" />` (Lucide `Circle` has `fill='none'` baked into its SVG URI) |
+| Spinners | Pass `class="animate-spin"` directly on `<Icon icon={LoaderCircle} />` without an extra wrapper `<View>` |
+| Icon-only buttons | Always pass `accessibilityLabel` when `size` is `"icon*"` or when rendering only an `<Icon />` child |
+
+```tsx
+import { Icon } from "nsh-icon"
+import { Plus } from "nsh-icon-lucide"
+import { Button } from "nsh-neobrutalism"
+
+export function IconButtonExample() {
+  return (
+    <Button size="icon" accessibilityLabel="Create item">
+      <Icon icon={Plus} />
+    </Button>
+  )
+}
+```

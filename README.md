@@ -121,6 +121,15 @@ make test-macos   # Run tests + macOS screenshots
 make test-web     # Run tests + Web screenshots
 ```
 
+## Foundations & For Agents
+
+`nsh-neobrutalism` ships prescriptive design rules, a consumer agent skill, plain-Markdown documentation endpoints, and a zero-dependency lint preset so humans and coding agents follow the same system rules:
+
+- **Foundations**: [docs.md / Website `/docs/foundations/color`](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/color/) — semantic tokens, borders/shadows, typography/radius, layout/RTL, interaction/motion, icons, and accessibility.
+- **For Agents**: [`/docs/for-agents`](https://eeee0717.github.io/nsh-neobrutalism/docs/for-agents/), [`/llms.txt`](https://eeee0717.github.io/nsh-neobrutalism/llms.txt), [`/agents/index.md`](https://eeee0717.github.io/nsh-neobrutalism/agents/index.md), and `/.well-known/agent-skills/index.json`.
+- **Consumer Skill**: [`skills/nsh-neobrutalism/SKILL.md`](./skills/nsh-neobrutalism/SKILL.md) (install via `npx skills add eeee0717/nsh-neobrutalism`).
+- **Lint Preset & CLI**: [`lint/preset.mjs`](./lint/preset.mjs) (Oxlint `jsPlugins`) and standalone zero-dependency CLI (`node lint/cli.mjs src/`).
+
 ## License & Attribution
 
 MIT — see [LICENSE](./LICENSE).

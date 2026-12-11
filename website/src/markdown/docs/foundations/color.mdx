@@ -1,0 +1,60 @@
+---
+title: Color
+description: "Every color is a semantic slot. Call applyPalette() once before mount() and step surfaces from canvas to card."
+---
+
+<ColorPlayground />
+
+## Built-in NSH slots
+
+Library components read built-in NSH theme tokens, so apps compile on frame 1 with zero `nsh.json` edits. Use these same semantic slots in your own `<View>` and `<Text>` containers:
+
+| Class | Role |
+| --- | --- |
+| `bg-background` | Page canvas |
+| `bg-secondary` / `bg-card` | Cards, panels, and inputs (stepped above canvas) |
+| `bg-primary` | Primary buttons, active navigation, and brand fills |
+| `text-foreground` | Primary copy on canvas and cards |
+| `text-primary-foreground` | Text and icons on `primary` fills |
+| `text-muted-foreground` | Metadata, hints, and captions |
+| `border-border` | Standard `2px` outlines and hard shadow color |
+| `ring-ring` | Keyboard focus ring |
+| `bg-destructive` | Destructive actions and error states |
+
+If your app copies the root `theme.json` into its manifest, Neobrutalism alias tokens (`bg-main`, `bg-secondary-background`, `text-main-foreground`, `bg-overlay`, `chart-1`–`chart-5`, `chart-active-dot`) also compile with zero warnings.
+
+## Surface ladder and rules
+
+<DoDont
+  doTitle="Use semantic tokens on your own View"
+  doCode={'<View class="bg-secondary border-2 border-border p-4">\n  <Button label="Submit" />\n</View>'}
+  doNote="Stepped semantic surfaces adapt automatically when applyPalette() switches themes."
+  dontTitle="Pass raw Tailwind scales or restyle components"
+  dontCode={'<Button class="bg-blue-500 text-white" label="Submit" />'}
+  dontNote="Raw color scales bypass applyPalette() and trigger both no-raw-tokens and no-restyle."
+/>
+
+## Switching palettes
+
+Call `applyPalette(name, mode, overrides)` before `mount()` to select any of the 17 monochromatic or 13 duotone Neobrutalism palettes, or pass custom `main` and `bg` values to `applyTheme()`.
+
+```tsx
+import { mount } from "nsh"
+import { applyPalette, Button, Card, CardContent, CardHeader, CardTitle } from "nsh-neobrutalism"
+
+export function ColorExample() {
+  return (
+    <Card class="w-80">
+      <CardHeader>
+        <CardTitle>Emerald Monochromatic</CardTitle>
+      </CardHeader>
+      <CardContent class="flex flex-col gap-3">
+        <Button label="Primary Action" />
+      </CardContent>
+    </Card>
+  )
+}
+
+applyPalette("emerald", "monochromatic")
+mount(ColorExample)
+```

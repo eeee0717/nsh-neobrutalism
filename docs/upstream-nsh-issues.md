@@ -81,13 +81,13 @@ These entries record existing behavior or discrepancies the bare repro did not r
 
 ### Capability Candidates
 
-#### 7. `nshm` cannot auto-register default theme tokens or augment `tokens.d.ts` on `nsh add`
+#### 7. `nshm` cannot auto-register default theme tokens, augment `tokens.d.ts`, or restrict default Tailwind scales on `nsh add`
 
 - **Status**: Candidate (RFC / enhancement)
 - **Affected `nsh` version**: `0.8.1` / `0.9.0`
-- **Symptom / Repro**: Installing a component library `nshm` via `nsh add` does not register its theme tokens into the host app's `.nsh/types/nsh/tokens.d.ts`, causing `unknown class` build warnings if the library references custom token names without the consumer manually adding `theme.json`.
-- **Proposed upstream fix**: Allow `nshm` manifests to declare default theme tokens / token schema or merge package `theme.json` defaults into `.nsh/types`.
-- **Local workaround**: Library components target built-in NSH theme slots (`bg-primary`, `bg-secondary`, `rounded-(--radius)`, `shadow-[4px_4px_0_0_var(--border)]`) while `applyPalette()`/`applyTheme()` dual-write both NSH and Neobrutalism tokens at runtime (`docs/adr/0002-package-theme-customization-contract.md`).
+- **Symptom / Repro**: Installing a component library `nshm` via `nsh add` does not register its theme tokens into the host app's `.nsh/types/nsh/tokens.d.ts`, causing `unknown class` build warnings if the library references custom token names without the consumer manually adding `theme.json`. Additionally, because NSH's Tailwind utility parser lives in the Rust compiler (`nsh-core`), a design-system `nshm` cannot disable or reset default color scales (`bg-gray-100`), blurred shadows (`shadow-md`), or off-system radii (`rounded-lg`) at compile time the way Tailwind CSS v4 themes do.
+- **Proposed upstream fix**: Allow `nshm` manifests to declare default theme tokens / token schema or merge package `theme.json` defaults into `.nsh/types`, and optionally configure allowed/disabled utility namespaces.
+- **Local workaround**: Library components target built-in NSH theme slots (`bg-primary`, `bg-secondary`, `rounded-(--radius)`, `shadow-[4px_4px_0_0_var(--border)]`) while `applyPalette()`/`applyTheme()` dual-write both NSH and Neobrutalism tokens at runtime (`docs/adr/0002-package-theme-customization-contract.md`), and `lint/` (`no-raw-tokens` / `no-restyle`) enforces scale restrictions statically in TSX.
 
 #### 9. `nsh/base` `Sheet`: `SheetProps` omits `backdropTestID`
 

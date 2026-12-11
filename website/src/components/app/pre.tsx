@@ -20,7 +20,7 @@ export function Pre(props: PreProps) {
     >
       <pre
         className={cn(
-          "bg-black border-2 border-border code text-sm max-h-[300px] overflow-auto p-4 not-prose",
+          "bg-black text-white border-2 border-border code text-sm max-h-[300px] overflow-auto p-4 pr-14 not-prose",
           className,
         )}
       >

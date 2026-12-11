@@ -15,7 +15,7 @@ const computedFields = <T extends { slug: string }>(data: T) => {
 
 const docs = defineCollection({
   name: "docs",
-  pattern: "{docs,native}/*.mdx",
+  pattern: "{docs,native}/**/*.mdx",
   schema: s
     .object({
       slug: s.path(),

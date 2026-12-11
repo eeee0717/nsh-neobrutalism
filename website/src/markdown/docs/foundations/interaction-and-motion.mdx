@@ -1,0 +1,25 @@
+---
+title: Interaction & Motion
+description: "Hover rules, scoped 150ms transitions, high-contrast focus rings, and modal keyboard dismissal."
+---
+
+<InteractionMotionPlayground />
+
+## Scoped transitions (`transform, box-shadow` only)
+
+Interactive displacement components must avoid `transition-all`. In NSH, `transition-all` includes `background-color` in its 150ms transition, causing buttons to lag behind cards and views when `applyPalette()` updates the theme.
+
+<DoDont
+  doTitle="Scope transitions to transform and box-shadow"
+  doCode={'style={{ transitionProperty: "transform, box-shadow", transitionDuration: 150 }}'}
+  doNote="Fill swaps stay instantaneous (0ms) while press displacement glides smoothly."
+  dontTitle="Use transition-all on interactive surfaces"
+  dontCode={'<View class="bg-primary transition-all duration-150" />'}
+  dontNote="Causes visible 150ms color lag during palette switches and fails no-nsh-pitfalls."
+/>
+
+## Focus rings and hover discipline
+
+- **Hover shows interactivity, never functionality**: Keep primary actions and controls visible without requiring hover, so touch and keyboard navigation work identically.
+- **Offset focus rings on every control**: Flush rings (`focus-visible:ring-2` alone) disappear into `2px #000000` borders and `4px` hard shadows. Always pair `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` on interactive controls and clear focus framing on text fields.
+- **Keyboard dismissal**: Popups, menus, dialogs, sheets, drawers, and tooltips close on `Escape` and restore focus to their trigger.

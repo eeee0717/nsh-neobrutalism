@@ -7,6 +7,10 @@ website/.next/
 website/.velite/
 website/out/
 website/public/native/
+website/public/llms.txt
+website/public/llms-full.txt
+website/public/agents/
+website/public/.well-known/
 website/next-env.d.ts
 website/tsconfig.tsbuildinfo
 target/
