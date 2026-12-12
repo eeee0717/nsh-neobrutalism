@@ -10,6 +10,13 @@ import {
 import { Icon } from "nsh-icon";
 import { ChevronLeft, ChevronRight } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import {
+  CALENDAR_MONTH_GRID_WIDTH,
+  calendarWeekdayColumn,
+  computeCalendarCellWidth,
+  computeCalendarIdealWidth,
+  normalizeNumberOfMonths,
+} from "../internal/geometry";
 import { mergeStyleProps } from "../internal/style";
 
 export type { CalendarEntry, CalendarItemKind, CalendarValue, DateMatcher };
@@ -61,7 +68,7 @@ const CALENDAR_SINGLE_BODY_CLASSES = "flex flex-col";
 const CALENDAR_MULTI_BODY_CLASSES = "flex flex-row flex-wrap items-start justify-center gap-2";
 const CALENDAR_MONTH_CLASSES = "flex flex-col gap-2";
 const CALENDAR_ROW_CLASSES = "flex flex-row items-center justify-center";
-const MONTH_GRID_WIDTH = 7 * 36;
+const MONTH_GRID_WIDTH = CALENDAR_MONTH_GRID_WIDTH;
 
 const CALENDAR_ITEM_CLASSES =
   "group p-0 flex items-center justify-center rounded-(--radius) text-sm font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-outside:opacity-50 disabled:opacity-50";
@@ -95,14 +102,10 @@ export function Calendar(props: CalendarProps) {
     "renderItem",
   ]);
 
-  const isMultiMonth = () => (own.numberOfMonths ?? 1) > 1;
+  const isMultiMonth = () => normalizeNumberOfMonths(own.numberOfMonths) > 1;
   const width = signal(0);
-  const idealWidth = () => {
-    const months = own.numberOfMonths ?? 1;
-    return months * MONTH_GRID_WIDTH + (months - 1) * 8 + 28;
-  };
-  const cellWidth = () => width() > 0 && width() < MONTH_GRID_WIDTH + 28
-    ? Math.max(1, Math.floor((width() - 28) / 7)) : 36;
+  const idealWidth = () => computeCalendarIdealWidth(own.numberOfMonths);
+  const cellWidth = () => computeCalendarCellWidth(width());
   const navigationWidth = () => isMultiMonth() ? 28 : Math.max(28, cellWidth() * 2 - 6);
 
   const defaultRenderItem = (entry: CalendarEntry): JSX.Element => {
@@ -148,8 +151,7 @@ export function Calendar(props: CalendarProps) {
       case "year":
         return <Text class={cn(ITEM_TEXT_CLASSES, "px-2 py-1 group-selected:font-bold")}>{String(entry.value)}</Text>;
       case "day": {
-        const date = new Date(`${entry.date}T12:00:00Z`);
-        const column = (date.getUTCDay() - (props.firstDayOfWeek ?? 0) + 7) % 7;
+        const column = calendarWeekdayColumn(entry.date, props.firstDayOfWeek);
         return (
           <View class={cn(
             DAY_CLASSES,

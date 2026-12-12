@@ -1,12 +1,15 @@
 import { expect, open, test } from "nsh/test";
 import { isRealTarget, snap } from "./helpers/visual";
 
+let cachedRealTarget: boolean | undefined;
+
 test("Toast renders variants, role=alert accessibility, ToastAction, ToastClose, icon overrides, and live palette updates", async () => {
   const app = await open("./fixtures/toast.tsx", {
     platform: "macos",
     width: 720,
     height: 560,
   });
+  cachedRealTarget = await isRealTarget(app);
 
   // Idle Toaster renders no overlay
   expect(app.texts()).toContain("Active: 0");
@@ -188,13 +191,18 @@ test("Toast dismisses newest on Escape and supports swipe-to-dismiss via app.dra
 });
 
 test("Toast pauses auto-dismiss on hover and completes deterministic auto-hide & exit cleanup under manual clock (headless)", async () => {
-  const probe = await open("./fixtures/toast.tsx", {
-    platform: "macos",
-    width: 720,
-    height: 560,
-  });
-  if (await isRealTarget(probe)) {
+  if (cachedRealTarget === true || Boolean(process.env?.NSH_TEST_TARGET)) {
     return;
+  }
+  if (cachedRealTarget === undefined) {
+    const probe = await open("./fixtures/toast.tsx", {
+      platform: "macos",
+      width: 720,
+      height: 560,
+    });
+    if (await isRealTarget(probe)) {
+      return;
+    }
   }
 
   const app = await open("./fixtures/toast.tsx", {

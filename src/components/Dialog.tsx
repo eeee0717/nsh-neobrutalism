@@ -1,27 +1,24 @@
 import {
   context,
   split,
-  Text,
   View,
-  windowSize,
   type JSX,
   type TextProps,
   type ViewProps,
 } from "nsh";
-import {
-  Dialog as BaseDialog,
-  type DialogProps as BaseDialogProps,
-} from "nsh/base";
+import { type DialogProps as BaseDialogProps } from "nsh/base";
 import { cn } from "../cn";
 import {
+  CenteredModalContent,
+  CenteredModalDescription,
+  CenteredModalFooter,
+  CenteredModalTitle,
+  CenteredModalTrigger,
   createModalState,
   DEFAULT_MODAL_CONTEXT_VALUE,
   ModalCloseButton,
-  useCenteredModalScale,
-  useModalTextRegistration,
   type ModalContextValue,
 } from "../internal/modal";
-import { mergeStyleProps } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 
 export interface DialogProps {
@@ -57,7 +54,6 @@ export interface DialogTitleProps extends TextProps {}
 export interface DialogDescriptionProps extends TextProps {}
 
 const DialogContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
-
 const DialogShowCloseContext = context<() => boolean>(() => true);
 
 const DIALOG_CONTENT_BASE_CLASSES =
@@ -89,24 +85,8 @@ export function Dialog(props: DialogProps) {
 
 /** Trigger button that opens its parent `Dialog`. */
 export function DialogTrigger(props: DialogTriggerProps) {
-  const [own, rest] = split(props, ["disabled", "hasPopup", "expanded", "onPress"]);
   const ctx = DialogContext();
-
-  return (
-    <Button
-      {...rest}
-      disabled={own.disabled}
-      hasPopup={own.hasPopup ?? true}
-      expanded={own.expanded !== undefined ? own.expanded : ctx.open()}
-      onPress={() => {
-        if (own.disabled) {
-          return;
-        }
-        ctx.setOpen(true);
-        own.onPress?.();
-      }}
-    />
-  );
+  return <CenteredModalTrigger {...props} ctx={ctx} />;
 }
 
 /** Button that closes its parent `Dialog` on press. */
@@ -141,47 +121,20 @@ export function DialogContent(props: DialogContentProps) {
     "closeButtonAccessibilityLabel",
     "closeButtonTestID",
     "closeButtonClass",
-    "role",
-    "animation",
-    "closeOnEscape",
-    "closeOnBackdropPress",
-    "autoFocus",
-    "backdropClass",
-    "accessibilityLabel",
-    "accessibilityDescription",
-    "onOpenChange",
     "class",
-    "style",
     "children",
   ]);
   const ctx = DialogContext();
   const showClose = () => own.showCloseButton !== false;
-  const scale = useCenteredModalScale(ctx.open, () => own.animation === undefined);
 
   return (
-    <BaseDialog
+    <CenteredModalContent
       {...rest}
-      open={ctx.open()}
-      role={own.role ?? "dialog"}
-      animation={own.animation ?? "fade"}
-      closeOnEscape={own.closeOnEscape ?? true}
-      closeOnBackdropPress={own.closeOnBackdropPress ?? true}
-      autoFocus={own.autoFocus ?? true}
-      backdropClass={cn("bg-black/80", own.backdropClass)}
-      accessibilityLabel={own.accessibilityLabel ?? ctx.titleText()}
-      accessibilityDescription={own.accessibilityDescription ?? ctx.descriptionText()}
-      onOpenChange={(event) => {
-        ctx.setOpen(event.open);
-        own.onOpenChange?.(event);
-      }}
-      class={dialogContentVariants({ class: own.class })}
-      style={mergeStyleProps(
-        {
-          ...(windowSize().width < 544 ? { maxWidth: Math.max(0, windowSize().width - 32) } : {}),
-          ...(own.animation === undefined ? { transform: [{ scale }] } : {}),
-        },
-        own.style,
-      )}
+      ctx={ctx}
+      defaultRole="dialog"
+      defaultCloseOnBackdropPress
+      maxViewportWidthThreshold={544}
+      baseClass={dialogContentVariants({ class: own.class })}
     >
       <DialogShowCloseContext.Provider value={showClose}>
         {own.children}
@@ -196,7 +149,7 @@ export function DialogContent(props: DialogContentProps) {
           />
         ) : null}
       </DialogShowCloseContext.Provider>
-    </BaseDialog>
+    </CenteredModalContent>
   );
 }
 
@@ -217,56 +170,29 @@ export function DialogHeader(props: DialogHeaderProps) {
 
 /** Footer action row inside `DialogContent`. */
 export function DialogFooter(props: DialogFooterProps) {
-  const [own, rest] = split(props, ["class", "children"]);
-
-  return (
-    <View
-      {...rest}
-      class={cn(
-        "flex gap-2",
-        windowSize().width < 640 ? "flex-col-reverse items-stretch" : "flex-row flex-wrap items-center justify-end",
-        own.class,
-      )}
-    >
-      {own.children}
-    </View>
-  );
+  return <CenteredModalFooter {...props} />;
 }
 
 /** Bold heading text inside `DialogHeader`, automatically linking to `accessibilityLabel`. */
 export function DialogTitle(props: DialogTitleProps) {
-  const [own, rest] = split(props, ["class", "children"]);
   const ctx = DialogContext();
-
-  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
-
   return (
-    <Text
-      {...rest}
-      class={cn("text-lg font-bold leading-none tracking-tight text-foreground", own.class)}
-    >
-      {own.children}
-    </Text>
+    <CenteredModalTitle
+      {...props}
+      ctx={ctx}
+      baseClass="text-lg font-bold leading-none tracking-tight text-foreground"
+    />
   );
 }
 
 /** Supporting description text inside `DialogHeader`, automatically linking to `accessibilityDescription`. */
 export function DialogDescription(props: DialogDescriptionProps) {
-  const [own, rest] = split(props, ["class", "children"]);
   const ctx = DialogContext();
-
-  useModalTextRegistration(
-    () => own.children,
-    ctx.descriptionText,
-    ctx.setDescriptionText,
-  );
-
   return (
-    <Text
-      {...rest}
-      class={cn("text-sm font-medium text-foreground", own.class)}
-    >
-      {own.children}
-    </Text>
+    <CenteredModalDescription
+      {...props}
+      ctx={ctx}
+      baseClass="text-sm font-medium text-foreground"
+    />
   );
 }

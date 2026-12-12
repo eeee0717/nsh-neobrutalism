@@ -10,6 +10,7 @@ import { Icon } from "nsh-icon";
 import { Dot } from "nsh-icon-lucide";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { normalizeOtpGroupCount } from "../internal/geometry";
 
 export type { OtpInputCompleteEvent, OtpInputRef, OtpInputValidationType };
 
@@ -51,7 +52,7 @@ export function InputOTP(props: InputOTPProps) {
 
   const cellSize = () => !own.showSeparators || windowSize().width >= 340 ? 40
     : windowSize().width >= 310 ? 32 : 28;
-  const groupCount = () => Math.max(1, Math.min(rest.length, Math.trunc(rest.groups ?? 1)));
+  const groupCount = () => normalizeOtpGroupCount(rest.length, rest.groups);
   const input = (
     <BaseOtpInput
       {...rest}

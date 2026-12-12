@@ -151,84 +151,25 @@ export interface ToastFunction {
   dismissAll(): string[];
 }
 
-export const DEFAULT_TOAST_TIMEOUT = 4000;
-export const DEFAULT_TOAST_LIMIT = 3;
-
-let toastIdCounter = 0;
-
-function nextToastId(): string {
-  toastIdCounter += 1;
-  return `nsh-toast-${toastIdCounter}`;
-}
-
-function toBaseTimeout(timeout: number | null | undefined): number | null {
-  if (timeout === null || timeout === undefined || !Number.isFinite(timeout)) {
-    return null;
-  }
-  return timeout;
-}
+import {
+  DEFAULT_TOAST_LIMIT,
+  DEFAULT_TOAST_TIMEOUT,
+  motionsEqual,
+  normalizeToastInput,
+  synthesizeAccessibilityLabel,
+  toBaseTimeout,
+} from "./pure-helpers";
+export {
+  DEFAULT_TOAST_LIMIT,
+  DEFAULT_TOAST_TIMEOUT,
+  motionsEqual,
+  normalizeToastInput,
+  synthesizeAccessibilityLabel,
+  toBaseTimeout,
+};
 
 function normalizeMotion(motion: ToastMotion | null | undefined): ToastMotion | null {
-  return motion ?? null;
-}
-
-function motionsEqual(a: ToastMotion | null, b: ToastMotion | null): boolean {
-  if (a === b) return true;
-  if (a === null || b === null) return false;
-  return (
-    (a.duration ?? null) === (b.duration ?? null) &&
-    (a.exitDuration ?? null) === (b.exitDuration ?? null) &&
-    (a.collapsedPeek ?? null) === (b.collapsedPeek ?? null) &&
-    (a.expandedGap ?? null) === (b.expandedGap ?? null) &&
-    (a.collapsedScaleStep ?? null) === (b.collapsedScaleStep ?? null) &&
-    (a.collapsedVisible ?? null) === (b.collapsedVisible ?? null)
-  );
-}
-
-function normalizeToastInput(
-  input: ToastInput,
-  forcedVariant: ToastVariant | undefined,
-  defaultTimeout: number | null,
-  forcedId?: string,
-): ToastData {
-  if (typeof input === "string") {
-    const variant = forcedVariant ?? "default";
-    return {
-      id: forcedId ?? nextToastId(),
-      variant,
-      title: input,
-      timeout: variant === "loading" ? Infinity : defaultTimeout,
-      dismissible: true,
-    };
-  }
-
-  const variant = forcedVariant ?? input.variant ?? "default";
-  const timeout =
-    input.timeout !== undefined
-      ? input.timeout
-      : variant === "loading"
-        ? Infinity
-        : defaultTimeout;
-
-  return {
-    ...input,
-    id: forcedId ?? input.id ?? nextToastId(),
-    variant,
-    timeout,
-    dismissible: input.dismissible ?? true,
-  };
-}
-
-/** Synthesize a screen-reader label from `accessibilityLabel`, or plain text `title` + `description`. */
-export function synthesizeAccessibilityLabel(data: ToastData): string | undefined {
-  if (data.accessibilityLabel !== undefined) {
-    return data.accessibilityLabel;
-  }
-  const parts = [
-    extractPlainText(data.title),
-    extractPlainText(data.description),
-  ].filter((part): part is string => part !== undefined);
-  return parts.length > 0 ? parts.join(". ") : undefined;
+  return motion ? { ...motion } : null;
 }
 
 interface InternalToastManagerRecord {
@@ -243,11 +184,15 @@ function createInternalToastManager(
   let currentMotion = normalizeMotion(options?.motion);
   let inner = new BaseToastManager(currentMotion);
   const dataById = new Map<string, ToastData>();
+  const endingIds = new Set<string>();
   const defaultTimeout =
     options?.timeout !== undefined ? options.timeout : DEFAULT_TOAST_TIMEOUT;
   let defaultLimit = options?.limit ?? DEFAULT_TOAST_LIMIT;
   const version = signal(0);
   let disposed = false;
+
+  const isActiveToast = (id: string): boolean =>
+    inner.get(id) !== null && !endingIds.has(id);
 
   const bump = () => {
     version.update((v) => v + 1);
@@ -271,6 +216,7 @@ function createInternalToastManager(
     if (disposed) {
       return data.id;
     }
+    endingIds.delete(data.id);
     dataById.set(data.id, data);
     inner.push(data.id, data.id, { timeout: toBaseTimeout(data.timeout) });
     bump();
@@ -294,24 +240,32 @@ function createInternalToastManager(
 
     pending.then(
       (value) => {
-        if (disposed) {
+        if (disposed || !isActiveToast(id)) {
           return;
         }
-        const resolved =
-          typeof promiseOptions.success === "function"
-            ? promiseOptions.success(value)
-            : promiseOptions.success;
-        pushNormalized(resolved, "success", id);
+        try {
+          const resolved =
+            typeof promiseOptions.success === "function"
+              ? promiseOptions.success(value)
+              : promiseOptions.success;
+          pushNormalized(resolved, "success", id);
+        } catch {
+          // Do not leave an unhandled rejection on the toast side-effect branch.
+        }
       },
       (err) => {
-        if (disposed) {
+        if (disposed || !isActiveToast(id)) {
           return;
         }
-        const rejected =
-          typeof promiseOptions.error === "function"
-            ? promiseOptions.error(err)
-            : promiseOptions.error;
-        pushNormalized(rejected, "error", id);
+        try {
+          const rejected =
+            typeof promiseOptions.error === "function"
+              ? promiseOptions.error(err)
+              : promiseOptions.error;
+          pushNormalized(rejected, "error", id);
+        } catch {
+          // Do not leave an unhandled rejection on the toast side-effect branch.
+        }
       },
     );
 
@@ -319,7 +273,7 @@ function createInternalToastManager(
   };
 
   const update = (id: string, patch: Partial<Omit<ToastData, "id">>): boolean => {
-    if (disposed || inner.get(id) === null) {
+    if (disposed || !isActiveToast(id)) {
       return false;
     }
     const existing = dataById.get(id);
@@ -355,6 +309,7 @@ function createInternalToastManager(
     const existing = dataById.get(id);
     const changed = inner.dismiss(id);
     if (changed) {
+      endingIds.add(id);
       bump();
       existing?.onDismiss?.();
     }
@@ -367,6 +322,9 @@ function createInternalToastManager(
     }
     const ids = inner.dismissAll();
     if (ids.length > 0) {
+      for (const id of ids) {
+        endingIds.add(id);
+      }
       bump();
       for (const id of ids) {
         dataById.get(id)?.onDismiss?.();
@@ -380,18 +338,21 @@ function createInternalToastManager(
       return { changed: false, presented: [], ending: [], removed: [] };
     }
     const result = inner.advance(paused ?? false);
-    if (result.ending.length > 0) {
-      for (const id of result.ending) {
-        dataById.get(id)?.onDismiss?.();
-      }
-    }
+    const endingData = result.ending.map((id) => {
+      endingIds.add(id);
+      return dataById.get(id);
+    });
     const removed = result.removed.map((entry) => {
       const value = dataById.get(entry.id) ?? null;
       dataById.delete(entry.id);
+      endingIds.delete(entry.id);
       return { id: entry.id, status: entry.status, value };
     });
     if (result.changed) {
       bump();
+    }
+    for (const data of endingData) {
+      data?.onDismiss?.();
     }
     return {
       changed: result.changed,
@@ -446,6 +407,7 @@ function createInternalToastManager(
       return;
     }
     disposed = true;
+    endingIds.clear();
     dataById.clear();
     inner.dispose();
     bump();
@@ -456,14 +418,22 @@ function createInternalToastManager(
     if (disposed) {
       return;
     }
-    if (next.limit !== undefined) {
+    let limitChanged = false;
+    if (next.limit !== undefined && next.limit !== defaultLimit) {
       defaultLimit = next.limit;
+      limitChanged = true;
     }
     if (next.motion === undefined) {
+      if (limitChanged) {
+        bump();
+      }
       return;
     }
     const nextMotion = normalizeMotion(next.motion);
     if (motionsEqual(currentMotion, nextMotion)) {
+      if (limitChanged) {
+        bump();
+      }
       return;
     }
     const snapshot = inner.entries();

@@ -96,12 +96,12 @@ export function ContextMenuItem(props: ContextMenuItemProps) {
       {...rest}
       class={cn(
         "py-1.5",
-        destructive() && "data-destructive:bg-transparent data-destructive:text-red-500 data-destructive:hover:bg-red-500 data-destructive:hover:text-white data-destructive:focus:bg-red-500 data-destructive:focus:text-white",
+        destructive() && "data-destructive:bg-transparent data-destructive:text-destructive data-destructive:hover:bg-destructive data-destructive:hover:text-destructive-foreground data-destructive:focus:bg-destructive data-destructive:focus:text-destructive-foreground",
         own.class,
       )}
     >
       {destructive()
-        ? wrapPrimitiveTextChildren(own.children, "text-sm font-medium text-red-500 group-hover:text-white group-focus:text-white")
+        ? wrapPrimitiveTextChildren(own.children, "text-sm font-medium text-destructive group-hover:text-destructive-foreground group-focus:text-destructive-foreground")
         : own.children}
     </MenuItem>
   );

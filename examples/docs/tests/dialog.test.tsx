@@ -1,5 +1,5 @@
 import { expect, open, test } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { snap, waitForVisual } from "./helpers/visual";
 
 test("Dialog opens centered over bg-black/80 backdrop, exposes dialog semantics, and dismisses via close button, DialogClose, Escape, and backdrop press", async () => {
   const app = await open("./fixtures/dialog.tsx", {
@@ -53,7 +53,7 @@ test("Dialog opens centered over bg-black/80 backdrop, exposes dialog semantics,
     label: "Close",
   });
 
-  await app.wait(200);
+  await waitForVisual(app, 200);
   await snap(app, "dialog", "open-default");
 
   // Close via top-right X close button
@@ -135,7 +135,7 @@ test("Dialog supports controlled open, showCloseButton={false}, closeIcon overri
   expect(app.texts()).toContain("Palette: emerald");
   await app.press("id:dialog-trigger-uncontrolled");
   await app.waitFor("id:dialog-content-uncontrolled");
-  await app.wait(200);
+  await waitForVisual(app, 200);
   await snap(app, "dialog", "palette-emerald");
   await app.keyboard.press("Escape");
   await app.waitFor("id:dialog-content-uncontrolled", { state: "gone" });
@@ -155,14 +155,14 @@ test("Dialog traps Tab focus inside the modal and restores focus to the trigger 
 
   // autoFocus lands on 1st control ("Cancel"); Tab moves to 2nd ("Save Changes")
   await app.keyboard.press("Tab");
-  await app.wait(100);
+  await waitForVisual(app, 100);
   await snap(app, "dialog", "focus-visible");
   await app.keyboard.press("Enter");
   expect(app.texts()).toContain("SaveCount: 1");
 
   // Tab moves to 3rd control (X close button), then wraps back to 1st ("Cancel") inside modal
   await app.keyboard.press("Tab");
-  await app.wait(100);
+  await waitForVisual(app, 100);
   await snap(app, "dialog", "focus-close-btn");
   await app.keyboard.press("Tab");
   await app.keyboard.press("Enter");

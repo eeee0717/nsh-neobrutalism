@@ -1,23 +1,23 @@
 import {
   context,
   split,
-  Text,
   View,
-  windowSize,
   type JSX,
   type TextProps,
   type ViewProps,
 } from "nsh";
-import { Dialog as BaseDialog, type DialogProps as BaseDialogProps } from "nsh/base";
+import { type DialogProps as BaseDialogProps } from "nsh/base";
 import { cn } from "../cn";
 import {
+  CenteredModalContent,
+  CenteredModalDescription,
+  CenteredModalFooter,
+  CenteredModalTitle,
+  CenteredModalTrigger,
   createModalState,
   DEFAULT_MODAL_CONTEXT_VALUE,
-  useCenteredModalScale,
-  useModalTextRegistration,
   type ModalContextValue,
 } from "../internal/modal";
-import { mergeStyleProps } from "../internal/style";
 import { Button, type ButtonProps } from "./Button";
 
 export type AlertDialogSize = "default" | "sm";
@@ -53,7 +53,6 @@ export interface AlertDialogActionProps extends ButtonProps {
 export interface AlertDialogCancelProps extends ButtonProps {}
 
 const AlertDialogContext = context<ModalContextValue>(DEFAULT_MODAL_CONTEXT_VALUE);
-
 const AlertDialogSizeContext = context<() => AlertDialogSize>(() => "default");
 
 const ALERT_DIALOG_BASE_CLASSES =
@@ -94,24 +93,8 @@ export function AlertDialog(props: AlertDialogProps) {
 
 /** Trigger button that opens its parent `AlertDialog`. */
 export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
-  const [own, rest] = split(props, ["disabled", "hasPopup", "expanded", "onPress"]);
   const ctx = AlertDialogContext();
-
-  return (
-    <Button
-      {...rest}
-      disabled={own.disabled}
-      hasPopup={own.hasPopup ?? true}
-      expanded={own.expanded !== undefined ? own.expanded : ctx.open()}
-      onPress={() => {
-        if (own.disabled) {
-          return;
-        }
-        ctx.setOpen(true);
-        own.onPress?.();
-      }}
-    />
-  );
+  return <CenteredModalTrigger {...props} ctx={ctx} />;
 }
 
 /**
@@ -119,57 +102,24 @@ export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
  * Escape dismisses by default. Backdrop press and swipe require explicit opt-in.
  */
 export function AlertDialogContent(props: AlertDialogContentProps) {
-  const [own, rest] = split(props, [
-    "size",
-    "role",
-    "animation",
-    "closeOnEscape",
-    "closeOnBackdropPress",
-    "closeOnSwipe",
-    "autoFocus",
-    "backdropClass",
-    "accessibilityLabel",
-    "accessibilityDescription",
-    "onOpenChange",
-    "class",
-    "style",
-    "children",
-  ]);
+  const [own, rest] = split(props, ["size", "class", "children"]);
   const ctx = AlertDialogContext();
   const size = (): AlertDialogSize => own.size ?? "default";
-  const needsWidthLimit = () => windowSize().width < (size() === "sm" ? 416 : 544);
-  const scale = useCenteredModalScale(ctx.open, () => own.animation === undefined);
 
   return (
-    <BaseDialog
+    <CenteredModalContent
       {...rest}
-      open={ctx.open()}
-      role={own.role ?? "alertdialog"}
-      animation={own.animation ?? "fade"}
-      closeOnEscape={own.closeOnEscape ?? true}
-      closeOnBackdropPress={own.closeOnBackdropPress ?? false}
-      closeOnSwipe={own.closeOnSwipe ?? false}
-      autoFocus={own.autoFocus ?? true}
-      backdropClass={cn("bg-black/80", own.backdropClass)}
-      accessibilityLabel={own.accessibilityLabel ?? ctx.titleText()}
-      accessibilityDescription={own.accessibilityDescription ?? ctx.descriptionText()}
-      onOpenChange={(event) => {
-        ctx.setOpen(event.open);
-        own.onOpenChange?.(event);
-      }}
-      class={alertDialogContentVariants({ size: size(), class: own.class })}
-      style={mergeStyleProps(
-        {
-          ...(needsWidthLimit() ? { maxWidth: Math.max(0, windowSize().width - 32) } : {}),
-          ...(own.animation === undefined ? { transform: [{ scale }] } : {}),
-        },
-        own.style,
-      )}
+      ctx={ctx}
+      defaultRole="alertdialog"
+      defaultCloseOnBackdropPress={false}
+      defaultCloseOnSwipe={false}
+      maxViewportWidthThreshold={size() === "sm" ? 416 : 544}
+      baseClass={alertDialogContentVariants({ size: size(), class: own.class })}
     >
       <AlertDialogSizeContext.Provider value={size}>
         {own.children}
       </AlertDialogSizeContext.Provider>
-    </BaseDialog>
+    </CenteredModalContent>
   );
 }
 
@@ -207,71 +157,44 @@ export function AlertDialogMedia(props: AlertDialogMediaProps) {
 
 /** Bold heading text inside `AlertDialogHeader`, automatically linking to `accessibilityLabel`. */
 export function AlertDialogTitle(props: AlertDialogTitleProps) {
-  const [own, rest] = split(props, ["class", "children"]);
+  const [own, rest] = split(props, ["class"]);
   const ctx = AlertDialogContext();
   const size = AlertDialogSizeContext();
-
-  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
-
   return (
-    <Text
+    <CenteredModalTitle
       {...rest}
-      class={cn(
+      ctx={ctx}
+      baseClass={cn(
         "text-lg font-bold leading-none tracking-tight text-foreground",
         size() === "sm" && "text-center",
-        own.class,
       )}
-    >
-      {own.children}
-    </Text>
+      class={own.class}
+    />
   );
 }
 
 /** Supporting description text inside `AlertDialogHeader`, automatically linking to `accessibilityDescription`. */
 export function AlertDialogDescription(props: AlertDialogDescriptionProps) {
-  const [own, rest] = split(props, ["class", "children"]);
+  const [own, rest] = split(props, ["class"]);
   const ctx = AlertDialogContext();
   const size = AlertDialogSizeContext();
-
-  useModalTextRegistration(
-    () => own.children,
-    ctx.descriptionText,
-    ctx.setDescriptionText,
-  );
-
   return (
-    <Text
+    <CenteredModalDescription
       {...rest}
-      class={cn(
+      ctx={ctx}
+      baseClass={cn(
         "text-sm font-medium text-foreground",
         size() === "sm" && "text-center",
-        own.class,
       )}
-    >
-      {own.children}
-    </Text>
+      class={own.class}
+    />
   );
 }
 
 /** Footer action row inside `AlertDialogContent`. */
 export function AlertDialogFooter(props: AlertDialogFooterProps) {
-  const [own, rest] = split(props, ["class", "children"]);
   const size = AlertDialogSizeContext();
-
-  return (
-    <View
-      {...rest}
-      class={cn(
-        "flex gap-2",
-        size() === "sm" ? "flex-row items-stretch"
-          : windowSize().width < 640 ? "flex-col-reverse items-stretch"
-          : "flex-row flex-wrap items-center justify-end",
-        own.class,
-      )}
-    >
-      {own.children}
-    </View>
-  );
+  return <CenteredModalFooter {...props} compactRow={size() === "sm"} />;
 }
 
 /** Primary confirmation button over Neobrutalism `Button` (`variant="default"`, closes on press by default). */

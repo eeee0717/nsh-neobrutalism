@@ -6,13 +6,13 @@ import {
 } from "./component-metadata.mjs";
 import {
   classifyComponentClass,
+  cleanUtility,
   detectRawToken,
   isMarginClass,
   isOrderClass,
   isRowSpanClass,
   isRowStartClass,
   splitClasses,
-  stripVariants,
 } from "./class-classifier.mjs";
 
 export const ICON_BUTTON_SIZES = new Set(["icon", "icon-xs", "icon-sm", "icon-lg"]);
@@ -56,12 +56,12 @@ export function evaluateClassNameProp(hasClassName) {
 }
 
 /** Rule 3: `no-restyle` */
-export function evaluateComponentRestyle(canonicalName, classString) {
+export function evaluateComponentRestyle(canonicalName, classString, preSplitTokens) {
   if (!canonicalName || typeof classString !== "string" || !classString.trim()) return [];
   const meta = COMPONENT_EXPORTS[canonicalName];
   if (!meta) return [];
 
-  const tokens = splitClasses(classString);
+  const tokens = preSplitTokens ?? splitClasses(classString);
   const disallowed = [];
   for (const token of tokens) {
     const result = classifyComponentClass(token);
@@ -84,10 +84,11 @@ export function evaluateComponentRestyle(canonicalName, classString) {
 }
 
 /** Rule 4: `no-raw-tokens` */
-export function evaluateRawTokens(classString) {
+export function evaluateRawTokens(classString, preSplitTokens) {
   if (typeof classString !== "string" || !classString.trim()) return [];
   const diagnostics = [];
-  for (const token of splitClasses(classString)) {
+  const tokens = preSplitTokens ?? splitClasses(classString);
+  for (const token of tokens) {
     const raw = detectRawToken(token);
     if (raw) {
       diagnostics.push({
@@ -127,11 +128,12 @@ export function evaluateIconButtonNeedsLabel(canonicalName, info) {
 }
 
 /** Rule 6: `no-list-child-spacing` */
-export function evaluateListChildSpacing(parentCanonicalName, childClassString) {
+export function evaluateListChildSpacing(parentCanonicalName, childClassString, preSplitTokens) {
   if (!parentCanonicalName || !LIST_CONTAINERS.has(parentCanonicalName)) return [];
   if (typeof childClassString !== "string" || !childClassString.trim()) return [];
 
-  const margins = splitClasses(childClassString).filter((token) => isMarginClass(token));
+  const tokens = preSplitTokens ?? splitClasses(childClassString);
+  const margins = tokens.filter((token) => isMarginClass(token));
   if (margins.length === 0) return [];
   return [
     {
@@ -146,13 +148,14 @@ export function evaluateNshPitfalls({
   canonicalName,
   localName,
   classString,
+  tokens: preSplitTokens,
   ancestorCanonicals = [],
   attrs = {},
 }) {
   const diagnostics = [];
-  const tokens = typeof classString === "string" ? splitClasses(classString) : [];
+  const tokens = preSplitTokens ?? (typeof classString === "string" ? splitClasses(classString) : []);
 
-  if (tokens.some((token) => stripVariants(token).utility === "transition-all")) {
+  if (tokens.some((token) => cleanUtility(token) === "transition-all")) {
     diagnostics.push({
       ruleId: "nsh-neobrutalism/no-nsh-pitfalls",
       message:
@@ -168,9 +171,18 @@ export function evaluateNshPitfalls({
     });
   }
 
-  const rowStartIdx = tokens.findIndex((token) => isRowStartClass(token));
-  const rowSpanIdx = tokens.findIndex((token) => isRowSpanClass(token));
-  if (rowStartIdx !== -1 && rowSpanIdx > rowStartIdx) {
+  let firstRowStartIdx = -1;
+  let lastRowSpanIdx = -1;
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (firstRowStartIdx === -1 && isRowStartClass(token)) {
+      firstRowStartIdx = i;
+    }
+    if (isRowSpanClass(token)) {
+      lastRowSpanIdx = i;
+    }
+  }
+  if (firstRowStartIdx !== -1 && lastRowSpanIdx > firstRowStartIdx) {
     diagnostics.push({
       ruleId: "nsh-neobrutalism/no-nsh-pitfalls",
       message:

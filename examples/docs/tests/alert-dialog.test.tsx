@@ -1,5 +1,5 @@
 import { expect, open, test } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { snap, waitForVisual } from "./helpers/visual";
 
 test("AlertDialog renders centered, exposes alertdialog semantics, blocks backdrop dismissal, and closes via Escape, Cancel or Action", async () => {
   const app = await open("./fixtures/alert-dialog.tsx", {
@@ -44,7 +44,7 @@ test("AlertDialog renders centered, exposes alertdialog semantics, blocks backdr
     description: "This action cannot be undone and permanently deletes your workspace data.",
   });
 
-  await app.wait(200);
+  await waitForVisual(app, 200);
   await snap(app, "alert-dialog", "open-default");
 
   // Escape dismisses by default and fires onCancel.
@@ -99,7 +99,7 @@ test("AlertDialog supports default vs sm widths, AlertDialogMedia, controlled op
   expect(smHeader!.x).toBeGreaterThan(100);
   expect(Math.abs(smHeader!.x + smHeader!.width / 2 - 400)).toBeLessThan(20);
   expect(app.shows("id:alert-media-sm")).toBe(true);
-  await app.wait(200);
+  await waitForVisual(app, 200);
   await snap(app, "alert-dialog", "open-sm");
   await app.press("id:alert-cancel-sm");
   await app.waitFor("id:alert-content-sm", { state: "gone" });
@@ -127,7 +127,7 @@ test("AlertDialog supports default vs sm widths, AlertDialogMedia, controlled op
   expect(app.texts()).toContain("Palette: emerald");
   await app.press("id:alert-trigger-default");
   await app.waitFor("id:alert-content-default");
-  await app.wait(200);
+  await waitForVisual(app, 200);
   await snap(app, "alert-dialog", "palette-emerald");
   await app.press("id:alert-cancel-default");
   await app.waitFor("id:alert-content-default", { state: "gone" });
@@ -147,7 +147,7 @@ test("AlertDialog traps Tab focus inside the modal and restores focus to the tri
 
   // autoFocus lands on 1st control ("Cancel"); Tab moves to 2nd ("Continue"); Tab wraps back to 1st ("Cancel")
   await app.keyboard.press("Tab");
-  await app.wait(100);
+  await waitForVisual(app, 100);
   await snap(app, "alert-dialog", "focus-visible");
   await app.keyboard.press("Tab");
   await app.keyboard.press("Enter");

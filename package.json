@@ -18,6 +18,9 @@
     "test": "bun run docs:sources && cd examples/docs && nsh test",
     "test:macos": "bun run docs:sources && bun scripts/run-target-tests.mjs macos",
     "test:web": "bun run docs:sources && bun scripts/run-target-tests.mjs web",
+    "test:pbt": "bun test tests/bugs.pbt.test.mjs",
+    "test:proof": "bun test tests/invariants.proof.test.mjs",
+    "bench": "bun scripts/bench.mjs",
     "lint:test": "bun test lint/lint.test.mjs"
   }
 }

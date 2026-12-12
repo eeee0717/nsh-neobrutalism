@@ -7,39 +7,43 @@ export type ClassValue =
   | Record<string, boolean | undefined>
   | readonly ClassValue[];
 
-function collect(value: ClassValue, tokens: string[]): void {
+function append(out: string, token: string): string {
+  return out.length === 0 ? token : `${out} ${token}`;
+}
+
+function collect(value: ClassValue, out: string): string {
   if (!value) {
-    return;
+    return out;
   }
   if (typeof value === "string") {
     const trimmed = value.trim();
-    if (trimmed.length > 0) {
-      tokens.push(trimmed);
-    }
-    return;
+    return trimmed.length > 0 ? append(out, trimmed) : out;
   }
   if (Array.isArray(value)) {
+    let next = out;
     for (let i = 0; i < value.length; i += 1) {
-      collect(value[i], tokens);
+      next = collect(value[i], next);
     }
-    return;
+    return next;
   }
+  let next = out;
   const map = value as Record<string, boolean | undefined>;
-  for (const key of Object.keys(map)) {
-    if (map[key]) {
+  for (const key in map) {
+    if (Object.hasOwn(map, key) && map[key]) {
       const trimmed = key.trim();
       if (trimmed.length > 0) {
-        tokens.push(trimmed);
+        next = append(next, trimmed);
       }
     }
   }
+  return next;
 }
 
 /** Merge conditional, nested, and consumer-override Tailwind classes in order. */
 export function cn(...inputs: ClassValue[]): string {
-  const tokens: string[] = [];
+  let out = "";
   for (let i = 0; i < inputs.length; i += 1) {
-    collect(inputs[i], tokens);
+    out = collect(inputs[i], out);
   }
-  return tokens.join(" ");
+  return out;
 }

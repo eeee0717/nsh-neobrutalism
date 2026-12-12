@@ -45,7 +45,7 @@ interface PreviewPlayer {
 let load: Promise<() => Promise<PreviewPlayer>> | undefined
 const available: PreviewPlayer[] = []
 
-function preserveAnimatedSnapping(player: Player) {
+export function preserveAnimatedSnapping(player: Player) {
   const animate = player.animateScroll?.bind(player)
   const end = player.endScrollAnimation?.bind(player)
   if (!animate || !end) return

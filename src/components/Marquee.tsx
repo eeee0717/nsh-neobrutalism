@@ -90,9 +90,10 @@ export function Marquee(props: MarqueeProps) {
         ? own.duration
         : 0;
     }
-    const speed = own.speed ?? DEFAULT_SPEED;
+    const speed = own.speed === undefined ? DEFAULT_SPEED : own.speed;
     if (!Number.isFinite(speed) || speed <= 0) return 0;
-    return (width / speed) * 1000;
+    const ms = (width / speed) * 1000;
+    return Number.isFinite(ms) && ms > 0 ? ms : 0;
   };
 
   const getBounds = (width: number, reverse: boolean, rtl: boolean) => {

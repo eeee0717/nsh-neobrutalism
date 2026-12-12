@@ -20,7 +20,9 @@ import {
 } from "nsh";
 import {
   Button as BaseButton,
+  Dialog as BaseDialog,
   Sheet as BaseSheet,
+  type DialogProps as BaseDialogProps,
   type OpenChangeReason,
   type SheetDetent,
   type SheetProps as BaseSheetProps,
@@ -107,6 +109,140 @@ export function useCenteredModalScale(open: () => boolean, enabled: () => boolea
     return () => { animation.stop(); };
   });
   return scale;
+}
+
+export interface CenteredModalTriggerInternalProps extends ButtonProps {
+  ctx: ModalContextValue;
+}
+
+/** Shared trigger button wired to a centered modal `ModalContextValue`. */
+export function CenteredModalTrigger(props: CenteredModalTriggerInternalProps) {
+  const [own, rest] = split(props, ["ctx", "disabled", "hasPopup", "expanded", "onPress"]);
+  const ctx = own.ctx;
+  return (
+    <Button
+      {...rest}
+      disabled={own.disabled}
+      hasPopup={own.hasPopup ?? true}
+      expanded={own.expanded !== undefined ? own.expanded : ctx.open()}
+      onPress={() => {
+        if (own.disabled) {
+          return;
+        }
+        ctx.setOpen(true);
+        own.onPress?.();
+      }}
+    />
+  );
+}
+
+export interface CenteredModalContentInternalProps extends Omit<BaseDialogProps, "open"> {
+  ctx: ModalContextValue;
+  defaultRole: "dialog" | "alertdialog";
+  defaultCloseOnBackdropPress: boolean;
+  defaultCloseOnSwipe?: boolean;
+  maxViewportWidthThreshold: number;
+  baseClass: string;
+}
+
+/** Shared centered `BaseDialog` shell used by `DialogContent` and `AlertDialogContent`. */
+export function CenteredModalContent(props: CenteredModalContentInternalProps) {
+  const [own, rest] = split(props, [
+    "ctx",
+    "defaultRole",
+    "defaultCloseOnBackdropPress",
+    "defaultCloseOnSwipe",
+    "maxViewportWidthThreshold",
+    "baseClass",
+    "role",
+    "animation",
+    "closeOnEscape",
+    "closeOnBackdropPress",
+    "closeOnSwipe",
+    "autoFocus",
+    "backdropClass",
+    "accessibilityLabel",
+    "accessibilityDescription",
+    "onOpenChange",
+    "class",
+    "style",
+    "children",
+  ]);
+  const ctx = own.ctx;
+  const scale = useCenteredModalScale(ctx.open, () => own.animation === undefined);
+  const needsWidthLimit = () => windowSize().width < own.maxViewportWidthThreshold;
+
+  return (
+    <BaseDialog
+      {...rest}
+      open={ctx.open()}
+      role={own.role ?? own.defaultRole}
+      animation={own.animation ?? "fade"}
+      closeOnEscape={own.closeOnEscape ?? true}
+      closeOnBackdropPress={own.closeOnBackdropPress ?? own.defaultCloseOnBackdropPress}
+      closeOnSwipe={own.closeOnSwipe ?? own.defaultCloseOnSwipe}
+      autoFocus={own.autoFocus ?? true}
+      backdropClass={cn("bg-black/80", own.backdropClass)}
+      accessibilityLabel={own.accessibilityLabel ?? ctx.titleText()}
+      accessibilityDescription={own.accessibilityDescription ?? ctx.descriptionText()}
+      onOpenChange={(event) => {
+        ctx.setOpen(event.open);
+        own.onOpenChange?.(event);
+      }}
+      class={cn(own.baseClass, own.class)}
+      style={mergeStyleProps(
+        {
+          ...(needsWidthLimit() ? { maxWidth: Math.max(0, windowSize().width - 32) } : {}),
+          ...(own.animation === undefined ? { transform: [{ scale }] } : {}),
+        },
+        own.style,
+      )}
+    >
+      {own.children}
+    </BaseDialog>
+  );
+}
+
+export function CenteredModalTitle(props: TextProps & { ctx: ModalContextValue; baseClass: string }) {
+  const [own, rest] = split(props, ["ctx", "baseClass", "class", "children"]);
+  const ctx = own.ctx;
+  useModalTextRegistration(() => own.children, ctx.titleText, ctx.setTitleText);
+  return (
+    <Text {...rest} class={cn(own.baseClass, own.class)}>
+      {own.children}
+    </Text>
+  );
+}
+
+export function CenteredModalDescription(props: TextProps & { ctx: ModalContextValue; baseClass: string }) {
+  const [own, rest] = split(props, ["ctx", "baseClass", "class", "children"]);
+  const ctx = own.ctx;
+  useModalTextRegistration(() => own.children, ctx.descriptionText, ctx.setDescriptionText);
+  return (
+    <Text {...rest} class={cn(own.baseClass, own.class)}>
+      {own.children}
+    </Text>
+  );
+}
+
+export function CenteredModalFooter(props: ViewProps & { compactRow?: boolean }) {
+  const [own, rest] = split(props, ["compactRow", "class", "children"]);
+  return (
+    <View
+      {...rest}
+      class={cn(
+        "flex gap-2",
+        own.compactRow
+          ? "flex-row items-stretch"
+          : windowSize().width < 640
+            ? "flex-col-reverse items-stretch"
+            : "flex-row flex-wrap items-center justify-end",
+        own.class,
+      )}
+    >
+      {own.children}
+    </View>
+  );
 }
 
 /** Synchronize plain-text children (e.g. a modal title or description) with an enclosing modal context. */
@@ -430,20 +566,8 @@ export interface PanelContentProps extends Omit<BaseSheetProps, "side"> {
   closeButtonClass?: string;
 }
 
-function detentHeight(detent: SheetDetent, screen: number, room: number): number {
-  if (detent === "large") return room;
-  if (detent === "medium") return Math.min(room, screen / 2);
-  const requested = "height" in detent ? detent.height : room * detent.fraction;
-  return Math.min(room, Math.max(0, requested));
-}
-
-function sameDetent(left: SheetDetent, right: SheetDetent | null | undefined): boolean {
-  if (left === right) return true;
-  if (typeof left !== "object" || !right || typeof right !== "object") return false;
-  return "height" in left
-    ? "height" in right && left.height === right.height
-    : "fraction" in right && left.fraction === right.fraction;
-}
+export { detentHeight, sameDetent, computeHiddenHeight } from "./pure-helpers";
+import { computeHiddenHeight } from "./pure-helpers";
 
 /** Shared edge-docked panel over `nsh/base` `Sheet` used by `SheetContent` and `DrawerContent`. */
 export function PanelContent(props: PanelContentProps) {
@@ -476,19 +600,15 @@ export function PanelContent(props: PanelContentProps) {
   const hasDetents = () => Boolean(own.detents && own.detents.length > 0);
   const restingDetent = signal(props.defaultDetent);
   const panelHeight = signal<number | undefined>(undefined);
-  const hiddenHeight = () => {
-    const detents = own.detents;
-    if (!detents?.length || keyboardFrame().height > 0) return 0;
-    const measured = panelHeight();
-    const inset = safeArea().top;
-    const screen = measured !== undefined && detents.includes("large") ? measured + inset : windowSize().height;
-    const room = Math.max(0, screen - inset);
-    const heights = detents.map((detent) => detentHeight(detent, screen, room));
-    const selected = props.detent ?? restingDetent();
-    const index = detents.findIndex(detent => sameDetent(detent, selected));
-    const visible = index < 0 ? Math.min(...heights) : heights[index];
-    return Math.max(0, (measured ?? Math.max(...heights)) - visible);
-  };
+  const hiddenHeight = () =>
+    computeHiddenHeight({
+      detents: own.detents,
+      selected: props.detent ?? restingDetent(),
+      screen: windowSize().height,
+      inset: safeArea().top,
+      measured: panelHeight(),
+      keyboardHeight: keyboardFrame().height,
+    });
 
   const controller = createModalContentController({
     ctx,

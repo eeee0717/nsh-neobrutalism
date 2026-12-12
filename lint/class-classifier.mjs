@@ -42,7 +42,7 @@ const ALLOWED_EXACT_LAYOUT = new Set([
   "peer",
 ]);
 
-const ALLOWED_LAYOUT_PREFIXES = [
+export const ALLOWED_LAYOUT_PREFIXES = [
   "w-",
   "min-w-",
   "max-w-",
@@ -114,7 +114,7 @@ const ALLOWED_LAYOUT_PREFIXES = [
   "select-",
 ];
 
-const DISALLOWED_APPEARANCE_PREFIXES = [
+export const DISALLOWED_APPEARANCE_PREFIXES = [
   "p-",
   "px-",
   "py-",
@@ -138,6 +138,9 @@ const DISALLOWED_APPEARANCE_PREFIXES = [
   "decoration-",
 ];
 
+const ALLOWED_LAYOUT_PREFIX_SET = new Set(ALLOWED_LAYOUT_PREFIXES);
+const DISALLOWED_APPEARANCE_PREFIX_SET = new Set(DISALLOWED_APPEARANCE_PREFIXES);
+
 const DISALLOWED_EXACT_APPEARANCE = new Set([
   "border",
   "rounded",
@@ -157,31 +160,59 @@ const ORDER_RE = /^order-/;
 const ROW_START_RE = /^row-start-/;
 const ROW_SPAN_RE = /^row-span-/;
 
-/** Split a static Tailwind class string while keeping `[...]` bracket expressions intact. */
-export function splitClasses(raw) {
-  if (typeof raw !== "string" || !raw.trim()) return [];
-  const tokens = [];
-  let current = "";
-  let bracketDepth = 0;
+function isWsCode(code) {
+  return code === 32 || (code >= 9 && code <= 13);
+}
 
-  for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (ch === "[") {
-      bracketDepth++;
-      current += ch;
-    } else if (ch === "]") {
-      bracketDepth = Math.max(0, bracketDepth - 1);
-      current += ch;
-    } else if (/\s/.test(ch) && bracketDepth === 0) {
-      if (current) {
-        tokens.push(current);
-        current = "";
+function pushWhitespaceSplit(str, tokens) {
+  let start = -1;
+  for (let i = 0; i < str.length; i += 1) {
+    if (isWsCode(str.charCodeAt(i))) {
+      if (start !== -1) {
+        tokens.push(str.slice(start, i));
+        start = -1;
       }
-    } else {
-      current += ch;
+    } else if (start === -1) {
+      start = i;
     }
   }
-  if (current) tokens.push(current);
+  if (start !== -1) tokens.push(str.slice(start));
+}
+
+/** Split a static Tailwind class string while keeping balanced `[...]` bracket expressions intact. */
+export function splitClasses(raw) {
+  if (typeof raw !== "string") return [];
+  const len = raw.length;
+  if (len === 0) return [];
+  const tokens = [];
+  let tokenStart = -1;
+  let bracketDepth = 0;
+
+  for (let i = 0; i < len; i += 1) {
+    const code = raw.charCodeAt(i);
+    if (code === 91) {
+      if (tokenStart === -1) tokenStart = i;
+      bracketDepth += 1;
+    } else if (code === 93) {
+      if (tokenStart === -1) tokenStart = i;
+      if (bracketDepth > 0) bracketDepth -= 1;
+    } else if (bracketDepth === 0 && isWsCode(code)) {
+      if (tokenStart !== -1) {
+        tokens.push(raw.slice(tokenStart, i));
+        tokenStart = -1;
+      }
+    } else if (tokenStart === -1) {
+      tokenStart = i;
+    }
+  }
+  if (tokenStart !== -1) {
+    const tail = raw.slice(tokenStart);
+    if (bracketDepth > 0) {
+      pushWhitespaceSplit(tail, tokens);
+    } else {
+      tokens.push(tail);
+    }
+  }
   return tokens;
 }
 
@@ -189,11 +220,14 @@ export function splitClasses(raw) {
 export function stripVariants(token) {
   let bracketDepth = 0;
   let lastColon = -1;
-  for (let i = 0; i < token.length; i++) {
-    const ch = token[i];
-    if (ch === "[") bracketDepth++;
-    else if (ch === "]") bracketDepth = Math.max(0, bracketDepth - 1);
-    else if (ch === ":" && bracketDepth === 0) lastColon = i;
+  for (let i = 0; i < token.length; i += 1) {
+    const code = token.charCodeAt(i);
+    if (code === 91) bracketDepth += 1;
+    else if (code === 93) {
+      if (bracketDepth > 0) bracketDepth -= 1;
+    } else if (code === 58 && bracketDepth === 0) {
+      lastColon = i;
+    }
   }
   if (lastColon === -1) return { variants: [], utility: token };
   return {
@@ -202,20 +236,36 @@ export function stripVariants(token) {
   };
 }
 
+/** Strip variants plus leading (`!bg-red-500`) and Tailwind v4 trailing (`bg-red-500!`) `!`. */
+export function cleanUtility(token) {
+  let s = stripVariants(token).utility;
+  while (s.length > 0 && s.charCodeAt(0) === 33) s = s.slice(1);
+  while (s.length > 0 && s.charCodeAt(s.length - 1) === 33) s = s.slice(0, -1);
+  return s;
+}
+
+function matchesPrefixSet(clean, set) {
+  if (clean.length === 0) return false;
+  const start = clean.charCodeAt(0) === 45 ? 1 : 0;
+  const d1 = clean.indexOf("-", start);
+  if (d1 === -1) return false;
+  if (set.has(clean.slice(0, d1 + 1))) return true;
+  const d2 = clean.indexOf("-", d1 + 1);
+  if (d2 === -1) return false;
+  return set.has(clean.slice(0, d2 + 1));
+}
+
 /** Classify whether a single class token is allowed as layout-only on a component `class` prop. */
 export function classifyComponentClass(token) {
-  const { utility } = stripVariants(token);
-  const clean = utility.startsWith("!") ? utility.slice(1) : utility;
+  const clean = cleanUtility(token);
 
   if (TEXT_ALIGN_UTILITIES.has(clean)) return { allowed: true };
   if (ALLOWED_EXACT_LAYOUT.has(clean)) return { allowed: true };
-  if (ALLOWED_LAYOUT_PREFIXES.some((prefix) => clean.startsWith(prefix))) {
-    return { allowed: true };
-  }
+  if (matchesPrefixSet(clean, ALLOWED_LAYOUT_PREFIX_SET)) return { allowed: true };
 
   if (
     DISALLOWED_EXACT_APPEARANCE.has(clean) ||
-    DISALLOWED_APPEARANCE_PREFIXES.some((prefix) => clean.startsWith(prefix)) ||
+    matchesPrefixSet(clean, DISALLOWED_APPEARANCE_PREFIX_SET) ||
     clean.startsWith("text-")
   ) {
     return { allowed: false, utility: clean };
@@ -224,10 +274,49 @@ export function classifyComponentClass(token) {
   return { allowed: true };
 }
 
+const RAW_TOKEN_PREFIXES = new Set([
+  "bg-",
+  "text-",
+  "border-",
+  "ring-",
+  "fill-",
+  "stroke-",
+  "caret-",
+  "accent-",
+  "decoration-",
+  "shadow-",
+  "rounded-",
+]);
+
 /** Detect raw Tailwind color palettes, blurred shadows, or off-system radii. */
 export function detectRawToken(token) {
-  const { utility } = stripVariants(token);
-  const clean = utility.startsWith("!") ? utility.slice(1) : utility;
+  const clean = cleanUtility(token);
+  const d1 = clean.indexOf("-");
+  if (d1 === -1 || !RAW_TOKEN_PREFIXES.has(clean.slice(0, d1 + 1))) {
+    return null;
+  }
+
+  if (d1 === 6 && clean.startsWith("shadow-")) {
+    if (BLURRED_SHADOW_RE.test(clean)) {
+      return {
+        kind: "shadow",
+        token,
+        suggestion:
+          "Use `shadow-[4px_4px_0_0_var(--border)]` or `shadow-none` instead of blurred Tailwind shadows.",
+      };
+    }
+    return null;
+  }
+  if (d1 === 7 && clean.startsWith("rounded-")) {
+    if (OFF_SYSTEM_RADIUS_RE.test(clean)) {
+      return {
+        kind: "radius",
+        token,
+        suggestion: "Use `rounded-(--radius)`, `rounded-full`, or `rounded-none`.",
+      };
+    }
+    return null;
+  }
 
   if (RAW_TAILWIND_PALETTE_RE.test(clean)) {
     return {
@@ -237,40 +326,21 @@ export function detectRawToken(token) {
         "Use semantic Neobrutalism slots (`bg-background`, `bg-secondary`, `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`) and `applyPalette()`.",
     };
   }
-  if (BLURRED_SHADOW_RE.test(clean)) {
-    return {
-      kind: "shadow",
-      token,
-      suggestion:
-        "Use `shadow-[4px_4px_0_0_var(--border)]` or `shadow-none` instead of blurred Tailwind shadows.",
-    };
-  }
-  if (OFF_SYSTEM_RADIUS_RE.test(clean)) {
-    return {
-      kind: "radius",
-      token,
-      suggestion: "Use `rounded-(--radius)`, `rounded-full`, or `rounded-none`.",
-    };
-  }
   return null;
 }
 
 export function isMarginClass(token) {
-  const { utility } = stripVariants(token);
-  return MARGIN_RE.test(utility);
+  return MARGIN_RE.test(cleanUtility(token));
 }
 
 export function isOrderClass(token) {
-  const { utility } = stripVariants(token);
-  return ORDER_RE.test(utility);
+  return ORDER_RE.test(cleanUtility(token));
 }
 
 export function isRowStartClass(token) {
-  const { utility } = stripVariants(token);
-  return ROW_START_RE.test(utility);
+  return ROW_START_RE.test(cleanUtility(token));
 }
 
 export function isRowSpanClass(token) {
-  const { utility } = stripVariants(token);
-  return ROW_SPAN_RE.test(utility);
+  return ROW_SPAN_RE.test(cleanUtility(token));
 }

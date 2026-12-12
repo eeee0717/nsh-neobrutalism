@@ -21,6 +21,7 @@ import { Icon } from "nsh-icon";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "nsh-icon-lucide";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { rtlPageMap, type SlideFrame } from "../internal/geometry";
 import { mergeStyleProps, PRESS_TRANSITION_STYLE } from "../internal/style";
 
 export type CarouselOrientation = Axis;
@@ -68,42 +69,8 @@ const CarouselContext = context<CarouselContextValue>({
   select: () => {},
 });
 
-interface SlideFrame {
-  start: number;
-  width: number;
-}
-
-function nearestOffset(offsets: number[], target: number, period: number): number {
-  let nearest = 0;
-  let smallest = Infinity;
-  for (let index = 0; index < offsets.length; index++) {
-    const delta = Math.abs(offsets[index] - target);
-    const distance = period > 0 ? Math.min(delta, period - delta) : delta;
-    if (distance < smallest) {
-      nearest = index;
-      smallest = distance;
-    }
-  }
-  return nearest;
-}
-
-function rtlPageMap(frames: SlideFrame[], viewport: number, looping: boolean) {
-  const ordered = frames.slice().sort((left, right) => left.start - right.start);
-  const first = ordered[0];
-  const last = ordered[ordered.length - 1];
-  const span = last.start + last.width - first.start;
-  const gap = ordered.length > 1 ? Math.max(0, ordered[1].start - first.start - first.width) : 0;
-  const period = looping && span + gap >= viewport + Math.max(...ordered.map(frame => frame.width)) - 0.5
-    ? span + gap : 0;
-  const offset = (value: number) => period > 0
-    ? ((value % period) + period) % period
-    : Math.max(0, Math.min(value, Math.max(0, span - viewport)));
-  const physical = ordered.map(frame => offset(frame.start - first.start));
-  const logical = ordered.reverse().map(frame => offset(frame.start + frame.width - first.start - viewport));
-  return {
-    toPhysical: logical.map(target => nearestOffset(physical, target, period)),
-    toLogical: physical.map(target => nearestOffset(logical, target, period)),
-  };
+function normalizeCarouselIndex(index: number): number {
+  return typeof index === "number" && Number.isFinite(index) ? Math.max(0, Math.trunc(index)) : 0;
 }
 
 const CONTROL_BUTTON_CLASSES =
@@ -137,7 +104,7 @@ export function Carousel(props: CarouselProps) {
   const rightToLeft = signal(false);
   const slides = signal<(() => SlideFrame | undefined)[]>([]);
   const viewportWidth = signal(0);
-  const localIndex = signal(own.defaultIndex ?? 0);
+  const localIndex = signal(normalizeCarouselIndex(own.defaultIndex ?? 0));
   const focused = signal(false);
   const registerItem = () => {
     const frame = signal<SlideFrame | undefined>(undefined);
@@ -151,23 +118,34 @@ export function Carousel(props: CarouselProps) {
     return frames.length && frames.length === slides().length
       ? rtlPageMap(frames, viewportWidth(), looping) : undefined;
   });
+  const clampLogical = (index: number) => {
+    const safe = normalizeCarouselIndex(index);
+    const count = slides().length;
+    return count > 0 ? Math.min(safe, count - 1) : safe;
+  };
   const project = (index: number, mapping?: number[]) => {
-    if (!rightToLeft()) return index;
+    const safe = normalizeCarouselIndex(index);
+    if (!rightToLeft()) return safe;
     const last = Math.max(0, slides().length - 1);
-    return mapping?.[Math.min(last, Math.max(0, index))] ?? Math.max(0, last - index);
+    return mapping?.[Math.min(last, safe)] ?? Math.max(0, last - safe);
   };
   const toPhysical = (index: number) => project(index, pageMap()?.toPhysical);
   const toLogical = (index: number) => project(index, pageMap()?.toLogical);
-  const selectedIndex = () => Math.min(Math.max(0, slides().length - 1), Math.max(0, own.index ?? localIndex()));
+  const selectedIndex = () => {
+    const last = Math.max(0, slides().length - 1);
+    return Math.min(last, normalizeCarouselIndex(own.index ?? localIndex()));
+  };
   const sharesStop = (index: number) => {
-    if (!rightToLeft() || index >= slides().length || index === selectedIndex()) return false;
+    if (!rightToLeft() || index < 0 || index >= slides().length || index === selectedIndex()) return false;
     const stop = toPhysical(index);
     return toLogical(stop) !== index || stop === toPhysical(selectedIndex());
   };
   const select = (index: number) => {
-    if (index === (own.index ?? localIndex())) return;
-    if (own.index == null) localIndex.set(index);
-    own.onChange?.({ index });
+    if (typeof index !== "number" || !Number.isFinite(index)) return;
+    const bounded = clampLogical(index);
+    if (bounded === clampLogical(own.index ?? localIndex())) return;
+    if (own.index == null) localIndex.set(bounded);
+    own.onChange?.({ index: bounded });
   };
   effect(() => {
     if (!rightToLeft() || !focused()) return;
@@ -180,7 +158,7 @@ export function Carousel(props: CarouselProps) {
     <CarouselContext.Provider value={{
       axis: () => resolvedAxis,
       reversed: rightToLeft,
-      mapIndex: (index) => index >= slides().length ? index : toPhysical(index),
+      mapIndex: (index) => (index >= slides().length ? normalizeCarouselIndex(index) : toPhysical(index)),
       registerItem,
       setViewportWidth: viewportWidth.set,
       sharesStop,

@@ -1,33 +1,10 @@
-import { expect, open, test, type App } from "nsh/test";
-import { snap } from "./helpers/visual";
+import { expect, open, test } from "nsh/test";
+import { pressBackdrop, snap, waitForVisual } from "./helpers/visual";
 
 const WIDTH = 800;
 const HEIGHT = 600;
 const SIDE_DRAWER_WIDTH = 384; // w-96
 const BORDER_WIDTH = 2; // border-{l,r,t,b}-2
-
-/**
- * `nsh/base` `Sheet` renders its animated backdrop without a `backdropTestID` prop.
- * On real macOS, synthesizing a press at a background control's coordinates hits the
- * topmost modal backdrop directly (leaving the covered background control unpressed).
- * In headless mode, `app.press` rejects with `ERR_NSH_TEST_COVERED` naming the covering
- * `view:<id>` backdrop node, which we then press at an uncovered viewport corner.
- */
-async function pressDrawerBackdrop(
-  app: App,
-  coveredBgSelector: string,
-  position: { x: number; y: number },
-): Promise<void> {
-  try {
-    await app.press(coveredBgSelector);
-  } catch (error) {
-    const err = error as { code?: string; message?: string };
-    expect(err.code).toBe("ERR_NSH_TEST_COVERED");
-    const match = (err.message ?? String(error)).match(/view:\d+/);
-    expect(match).not.toBeNull();
-    await app.press(match![0], { position });
-  }
-}
 
 test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in showCloseButton, docks to all 4 edges, and updates palette live", async () => {
   const app = await open("./fixtures/drawer.tsx", {
@@ -45,7 +22,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   // 1. Uncontrolled Drawer defaults: side="bottom", grabber=true ("Resize drawer"), showCloseButton=false
   await app.press("id:trigger-default");
   await app.waitFor("id:drawer-default-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Uncontrolled: open (1)");
   expect(app.texts()).toContain("Move Goal");
   expect(app.shows("id:close-x-default")).toBe(false);
@@ -75,7 +52,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   // Bottom edge: grabber visible, showCloseButton=true visible
   await app.press("id:open-side-bottom");
   await app.waitFor("id:drawer-controlled-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("ControlledOpen: open");
   expect(app.texts()).toContain("Active side: bottom");
   expect(app.shows("id:close-x-controlled")).toBe(true);
@@ -94,7 +71,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   // Top edge: grabber hidden by default (side !== "bottom"), docked to y=0 with border-b-2
   await app.press("id:open-side-top");
   await app.waitFor("id:drawer-controlled-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Active side: top");
   expect(app.shows("label:Resize drawer")).toBe(false);
   const topHeader = app.layout("id:drawer-controlled-header");
@@ -112,7 +89,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   // Left edge: w-96 with border-r-2
   await app.press("id:open-side-left");
   await app.waitFor("id:drawer-controlled-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Active side: left");
   expect(app.shows("label:Resize drawer")).toBe(false);
   const leftHeader = app.layout("id:drawer-controlled-header");
@@ -130,7 +107,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   // Right edge: w-96 with border-l-2
   await app.press("id:open-side-right");
   await app.waitFor("id:drawer-controlled-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Active side: right");
   expect(app.shows("label:Resize drawer")).toBe(false);
   const rightHeader = app.layout("id:drawer-controlled-header");
@@ -149,7 +126,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   await app.press("id:trigger-custom-icon");
   await app.waitFor("id:close-custom-icon");
   expect(app.shows("label:Dismiss drawer")).toBe(true);
-  await app.wait(250);
+  await waitForVisual(app, 250);
   await snap(app, "drawer", "custom-close-icon");
   await app.press("label:Dismiss drawer");
   await app.waitFor("id:close-custom-icon", { state: "gone" });
@@ -159,7 +136,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
   expect(app.texts()).toContain("Palette: emerald");
   await app.press("id:trigger-default");
   await app.waitFor("id:drawer-default-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   await snap(app, "drawer", "palette-emerald");
   await app.press("id:drawer-close-default");
   await app.waitFor("id:drawer-default-body", { state: "gone" });
@@ -182,7 +159,7 @@ test("Drawer exposes modal role=dialog semantics, traps Tab focus, dismisses on 
   await snap(app, "drawer", "focus-visible");
   await app.keyboard.press("Enter");
   await app.waitFor("id:drawer-default-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
 
   // Auto-linked accessibilityLabel from DrawerTitle + modal role="dialog"
   expect(app.accessibility("role:dialog")).toMatchObject({
@@ -237,8 +214,8 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   // Backdrop press closes default bottom drawer without leaking through to background action
   await app.press("id:trigger-default");
   await app.waitFor("id:drawer-default-body");
-  await app.wait(250);
-  await pressDrawerBackdrop(app, "id:bg-action", { x: 20, y: 20 });
+  await waitForVisual(app, 250);
+  await pressBackdrop(app, "id:bg-action", { x: 20, y: 20 });
   await app.waitFor("id:drawer-default-body", { state: "gone" });
   expect(app.texts()).toContain("Cancels: 1");
   expect(app.texts()).toContain("BgClicks: 0");
@@ -246,7 +223,7 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   // Explicit accessibilityLabel overrides DrawerTitle fallback
   await app.press("id:open-side-left");
   await app.waitFor("id:drawer-controlled-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.accessibility("role:dialog")).toMatchObject({
     role: "dialog",
     label: "Controlled left drawer",
@@ -257,16 +234,16 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   // Locked drawer blocks Escape & backdrop dismissal while still firing onCancel
   await app.press("id:trigger-locked");
   await app.waitFor("id:close-locked-btn");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   const cancelsBeforeLocked = app.texts().find((t) => t.startsWith("Cancels:"));
   await app.keyboard.press("Escape");
-  await app.wait(100);
+  await waitForVisual(app, 100);
   expect(app.shows("id:close-locked-btn")).toBe(true);
   expect(app.texts().find((t) => t.startsWith("Cancels:"))).not.toBe(cancelsBeforeLocked);
 
   const cancelsAfterEscape = app.texts().find((t) => t.startsWith("Cancels:"));
-  await pressDrawerBackdrop(app, "id:bg-action", { x: 20, y: 20 });
-  await app.wait(100);
+  await pressBackdrop(app, "id:bg-action", { x: 20, y: 20 });
+  await waitForVisual(app, 100);
   expect(app.shows("id:close-locked-btn")).toBe(true);
   expect(app.texts().find((t) => t.startsWith("Cancels:"))).not.toBe(cancelsAfterEscape);
 
@@ -276,7 +253,7 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   // Uncontrolled detents cycle medium -> large -> medium via DrawerSwipeHandle grabber.
   await app.press("id:trigger-detents");
   await app.waitFor("id:drawer-detents-body");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.shows("label:Resize drawer")).toBe(true);
   expect(app.texts()).toContain("Detent: medium");
   expect(app.texts()).toContain("Current detent: medium");
@@ -286,13 +263,13 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   await snap(app, "drawer", "detent-medium");
 
   await app.press("label:Resize drawer");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Detent: large");
   expect(app.texts()).toContain("Current detent: large");
   await snap(app, "drawer", "detent-large");
 
   await app.press("label:Resize drawer");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("Detent: medium");
 
   await app.press("id:close-detents-btn");
@@ -301,21 +278,21 @@ test("Drawer cycles NSH-native detents via grabber and controlled state, dismiss
   // Controlled detent updates via both grabber press and external controls
   await app.press("id:trigger-controlled-detent");
   await app.waitFor("id:close-controlled-detent-btn");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.shows("id:custom-swipe-handle")).toBe(true);
   expect(app.shows("label:Adjust drawer height")).toBe(true);
   expect(app.texts()).toContain("ControlledDetent: fraction:0.4");
 
   await app.press("label:Adjust drawer height");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("ControlledDetent: fraction:0.8");
 
   await app.press("id:set-detent-40");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("ControlledDetent: fraction:0.4");
 
   await app.press("id:set-detent-80");
-  await app.wait(250);
+  await waitForVisual(app, 250);
   expect(app.texts()).toContain("ControlledDetent: fraction:0.8");
 
   await app.press("id:close-controlled-detent-btn");

@@ -17,6 +17,7 @@ import {
 } from "nsh";
 import { Progress as BaseProgress, type ProgressProps as BaseProgressProps } from "nsh/base";
 import { cn } from "../cn";
+import { indicatorBorderClass, normalizeProgressPercentage } from "../internal/geometry";
 import { mergeStyleProps } from "../internal/style";
 
 export interface ProgressProps extends BaseProgressProps {
@@ -77,28 +78,6 @@ function AnimatedProgress(props: BaseProgressProps) {
   const [own, rest] = split(props, ["ref"]);
   const ref = useProgressMotion(() => props.value ?? 0, () => Boolean(props.indeterminate), () => own.ref);
   return <BaseProgress {...rest} ref={ref} />;
-}
-
-function normalizeProgressPercentage(
-  value: number | undefined,
-  min = 0,
-  max = 100,
-): number {
-  if (value === undefined || !Number.isFinite(value)) {
-    return 0;
-  }
-  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) {
-    return value >= max ? 100 : 0;
-  }
-  const pct = ((value - min) / (max - min)) * 100;
-  return Math.min(100, Math.max(0, pct));
-}
-
-function indicatorBorderClass(percentage: number, indeterminate: boolean): string {
-  if (indeterminate) {
-    return "border-r-2 border-border";
-  }
-  return percentage > 0 && percentage < 100 ? "border-r-2 border-border" : "";
 }
 
 const ProgressContext = context<ProgressContextValue>({

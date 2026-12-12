@@ -47,12 +47,15 @@ export const defaultStyling: StylingSettings = {
 };
 
 export function normalizeStyling(input: unknown): StylingSettings {
-  if (typeof input !== "object" || input === null) return defaultStyling;
+  if (typeof input !== "object" || input === null) return { ...defaultStyling };
   const saved = input as Partial<StylingSettings>;
   const mode = saved.mode === "duotone" ? "duotone" : DEFAULT_COLOR_MODE;
   const fallback = mode === DEFAULT_COLOR_MODE ? DEFAULT_COLOR_NAME : colors[mode][0].name;
-  const option = (value: unknown, available: number[], fallbackValue: number) =>
-    typeof value === "number" && available.includes(value) ? value : fallbackValue;
+  const option = (value: unknown, available: number[], fallbackValue: number) => {
+    if (typeof value !== "number" || !Number.isFinite(value)) return fallbackValue;
+    const normalized = value === 0 ? 0 : value;
+    return available.includes(normalized) ? normalized : fallbackValue;
+  };
   return {
     mode,
     color: getPalette(mode, typeof saved.color === "string" ? saved.color : "")?.name ?? fallback,

@@ -44,18 +44,36 @@ function isNeobrutalismSpecifier(source) {
   return source === "nsh-neobrutalism" || source.startsWith("nsh-neobrutalism/");
 }
 
+const TRANSPARENT_JSX_PARENTS = new Set([
+  "JSXExpressionContainer",
+  "CallExpression",
+  "ArrowFunctionExpression",
+  "FunctionExpression",
+  "ConditionalExpression",
+  "LogicalExpression",
+  "ReturnStatement",
+  "BlockStatement",
+  "ArrayExpression",
+]);
+
 function createProgramTracker(context) {
   const bindings = new Map();
   let importsNeobrutalism = false;
 
   return {
     recordImport(node) {
+      if (node.importKind === "type") return;
       const source = node.source?.value;
       if (typeof source !== "string") return;
       if (isNeobrutalismSpecifier(source)) {
         importsNeobrutalism = true;
         for (const spec of node.specifiers || []) {
-          if (spec.type === "ImportSpecifier" && spec.imported && spec.local) {
+          if (
+            spec.type === "ImportSpecifier" &&
+            spec.importKind !== "type" &&
+            spec.imported &&
+            spec.local
+          ) {
             const importedName = spec.imported.name || spec.imported.value;
             if (COMPONENT_EXPORTS[importedName]) {
               bindings.set(spec.local.name, importedName);
@@ -70,10 +88,15 @@ function createProgramTracker(context) {
     },
     resolveParentCanonical(node) {
       let cur = node.parent;
-      while (cur && cur.type === "JSXElement") {
-        const tag = getJsxTagName(cur.openingElement?.name);
-        const canonical = this.resolveCanonical(tag);
-        if (canonical) return canonical;
+      while (cur) {
+        if (cur.type === "JSXElement") {
+          const tag = getJsxTagName(cur.openingElement?.name);
+          return this.resolveCanonical(tag);
+        }
+        if (TRANSPARENT_JSX_PARENTS.has(cur.type)) {
+          cur = cur.parent;
+          continue;
+        }
         break;
       }
       return null;
@@ -123,10 +146,16 @@ const plugin = {
       "Disallow importing wrapped components directly from nsh/base.",
       (_context, tracker) => ({
         ImportDeclaration(node) {
+          if (node.importKind === "type") return;
           const source = node.source?.value;
           if (typeof source !== "string") return;
           const names = (node.specifiers || [])
-            .filter((s) => s.type === "ImportSpecifier" && s.imported)
+            .filter(
+              (s) =>
+                s.type === "ImportSpecifier" &&
+                s.importKind !== "type" &&
+                s.imported,
+            )
             .map((s) => s.imported.name || s.imported.value);
           tracker.reportList(node, evaluateBaseImport(source, names));
         },

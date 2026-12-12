@@ -98,7 +98,6 @@ import {
   type PaletteInput,
   type ThemeOverrides,
 } from "nsh-neobrutalism/theme";
-import { CATEGORIES, DEMO_REGISTRY } from "../demos/registry";
 
 test("cn merges strings, falsy values, conditional maps, and nested arrays in order", () => {
   const inputs: ClassValue[] = [
@@ -500,47 +499,6 @@ test("root barrel matches every runtime export across all 53 component subpaths,
   for (const plotName of FORBIDDEN_PLOT_EXPORTS) {
     expect(plotName in barrel).toBe(false);
   }
-});
-
-test("Showcase DEMO_REGISTRY registers all 53 components (18 v0.1 + 13 v0.2 + 17 v0.3 + 5 v1.0) with valid categories", () => {
-  const ids = DEMO_REGISTRY.map((entry) => entry.id);
-
-  expect(DEMO_REGISTRY.length).toBe(53);
-  expect(new Set(ids).size).toBe(53);
-  expect([...ids].sort()).toEqual([...ALL_COMPONENT_IDS].sort());
-
-  const v02Set = new Set<string>(V02_COMPONENT_IDS);
-  const v03Set = new Set<string>(V03_COMPONENT_IDS);
-  const v10Set = new Set<string>(V10_COMPONENT_IDS);
-  let v01Count = 0;
-  let v02Count = 0;
-  let v03Count = 0;
-  let v10Count = 0;
-  for (const entry of DEMO_REGISTRY) {
-    const expectedMilestone = v10Set.has(entry.id)
-      ? "v1.0"
-      : v03Set.has(entry.id)
-        ? "v0.3"
-        : v02Set.has(entry.id)
-          ? "v0.2"
-          : "v0.1";
-    expect(entry.milestone).toBe(expectedMilestone);
-    if (entry.milestone === "v0.1") {
-      v01Count += 1;
-    } else if (entry.milestone === "v0.2") {
-      v02Count += 1;
-    } else if (entry.milestone === "v0.3") {
-      v03Count += 1;
-    } else if (entry.milestone === "v1.0") {
-      v10Count += 1;
-    }
-    expect(CATEGORIES).toContain(entry.category);
-    expect(typeof entry.demo).toBe("function");
-  }
-  expect(v01Count).toBe(18);
-  expect(v02Count).toBe(13);
-  expect(v03Count).toBe(17);
-  expect(v10Count).toBe(5);
 });
 
 test("every *Variants() helper emits zero transition-all and zero unbuilt upstream tokens", () => {

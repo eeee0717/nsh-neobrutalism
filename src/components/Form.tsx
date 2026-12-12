@@ -213,63 +213,14 @@ const FormContext = context<FormController<FormValues> | undefined>(undefined);
 const FormFieldContext = context<InternalFormFieldContext | undefined>(undefined);
 const FormItemContext = context<FormItemContextValue | undefined>(undefined);
 
+import {
+  collectFormErrors,
+  collectSchemaErrors,
+  isPromiseLike,
+  normalizeMessage,
+} from "../internal/form-logic";
+
 const FORM_MESSAGE_TEXT_CLASSES = "text-sm font-medium leading-snug text-destructive";
-
-function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
-  return (
-    value !== null &&
-    (typeof value === "object" || typeof value === "function") &&
-    typeof (value as { then?: unknown }).then === "function"
-  );
-}
-
-function normalizeMessage(message: unknown): string | undefined {
-  if (typeof message !== "string") {
-    return undefined;
-  }
-  const trimmed = message.trim();
-  return trimmed.length > 0 ? trimmed : undefined;
-}
-
-function collectSchemaErrors<T extends FormValues>(
-  result: StandardSchemaV1Result<T> | undefined,
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (!result || !("issues" in result) || !result.issues) {
-    return out;
-  }
-  for (const issue of result.issues) {
-    const seg = issue.path?.[0];
-    if (seg === undefined) {
-      continue;
-    }
-    const key =
-      typeof seg === "object" && seg !== null && "key" in seg
-        ? String(seg.key)
-        : String(seg);
-    const msg = normalizeMessage(issue.message);
-    if (key && msg && !(key in out)) {
-      out[key] = msg;
-    }
-  }
-  return out;
-}
-
-function collectFormErrors<T extends FormValues>(
-  result: FormErrors<T> | undefined | null | void,
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (!result || typeof result !== "object") {
-    return out;
-  }
-  for (const [key, rawMsg] of Object.entries(result)) {
-    const msg = normalizeMessage(rawMsg);
-    if (msg) {
-      out[key] = msg;
-    }
-  }
-  return out;
-}
 
 /**
  * Create a signal-driven form controller supporting flat record models, sync/async
@@ -311,13 +262,14 @@ export function createForm<T extends FormValues>(
   const fieldSeq = new Map<string, number>();
   let resetCount = 0;
   let submitSeq = 0;
+  let activeSubmits = 0;
 
   const fieldValidators = new Map<string, FormFieldValidator<unknown, T>>();
 
   const activeValidationMode = (): FormValidationMode =>
     isSubmitted() ? reValidateMode : mode;
 
-  const validate = (targetName?: keyof T & string): Promise<boolean> => {
+  const validate = async (targetName?: keyof T & string): Promise<boolean> => {
     const seq = ++nextSeq;
     const startResetCount = resetCount;
     if (targetName !== undefined) {
@@ -418,33 +370,31 @@ export function createForm<T extends FormValues>(
       fieldEntries.some(([, res]) => isPromiseLike(res));
 
     if (!hasAsync) {
-      const valid = applyResults(
+      return applyResults(
         schemaRes as StandardSchemaV1Result<T> | undefined,
         formRes as FormErrors<T> | undefined | null | void,
         fieldEntries,
       );
-      return Promise.resolve(valid);
     }
 
-    return Promise.all([
+    const [resolvedSchema, resolvedForm, resolvedFields] = await Promise.all([
       Promise.resolve(schemaRes),
       Promise.resolve(formRes),
       Promise.all(
         fieldEntries.map(async ([key, res]) => [key, await res] as const),
       ),
-    ]).then(([resolvedSchema, resolvedForm, resolvedFields]) =>
-      applyResults(
-        resolvedSchema as StandardSchemaV1Result<T> | undefined,
-        resolvedForm as FormErrors<T> | undefined | null | void,
-        resolvedFields,
-      ),
+    ]);
+    return applyResults(
+      resolvedSchema as StandardSchemaV1Result<T> | undefined,
+      resolvedForm as FormErrors<T> | undefined | null | void,
+      resolvedFields,
     );
   };
 
   const setValue = <K extends keyof T & string>(name: K, nextValue: T[K]): void => {
     values.set({ ...values(), [name]: nextValue });
     if (activeValidationMode() === "onChange") {
-      void validate(name);
+      void validate(name).catch(() => {});
     }
   };
 
@@ -453,7 +403,7 @@ export function createForm<T extends FormValues>(
       touched.set({ ...touched(), [name]: true });
     }
     if (activeValidationMode() === "onBlur") {
-      void validate(name);
+      void validate(name).catch(() => {});
     }
   };
 
@@ -488,12 +438,13 @@ export function createForm<T extends FormValues>(
     return async () => {
       const mySubmitSeq = ++submitSeq;
       const myResetCount = resetCount;
+      activeSubmits += 1;
       isSubmitting.set(true);
       isSubmitted.set(true);
       submitCount.update((c) => c + 1);
       try {
         const valid = await validate();
-        if (resetCount !== myResetCount) {
+        if (resetCount !== myResetCount || submitSeq !== mySubmitSeq) {
           return;
         }
         if (valid) {
@@ -502,8 +453,9 @@ export function createForm<T extends FormValues>(
           await onInvalid?.({ ...errors() });
         }
       } finally {
-        if (submitSeq === mySubmitSeq) {
-          isSubmitting.set(false);
+        if (resetCount === myResetCount) {
+          activeSubmits = Math.max(0, activeSubmits - 1);
+          isSubmitting.set(activeSubmits > 0);
         }
       }
     };
@@ -513,6 +465,7 @@ export function createForm<T extends FormValues>(
     const target = { ...(nextValues ?? initialDefaults) } as T;
     formSeq = ++nextSeq;
     resetCount += 1;
+    activeSubmits = 0;
     batch(() => {
       baselineValues.set(target);
       values.set({ ...target });

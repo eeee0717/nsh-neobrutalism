@@ -43,6 +43,14 @@ import {
   X,
 } from "nsh-icon-lucide";
 import { cn } from "../cn";
+import {
+  clampPage,
+  dedupeKeys,
+  defaultCompareValues,
+  normalizePageSize,
+  readRowField,
+  resolveRowKeyWith,
+} from "../internal/datatable-logic";
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
 import {
@@ -132,27 +140,6 @@ function mergeDataTableClasses(
   return merged as DataTableClasses;
 }
 
-function defaultGetRowKey<T>(row: T, index: number): string {
-  if (
-    row !== null &&
-    typeof row === "object" &&
-    "id" in row &&
-    (typeof (row as { id?: unknown }).id === "string" ||
-      typeof (row as { id?: unknown }).id === "number")
-  ) {
-    return String((row as { id: string | number }).id);
-  }
-  return String(index);
-}
-
-function resolveRowKeyWith<T>(
-  row: T,
-  index: number,
-  getRowKey?: (row: T, index: number) => string,
-): string {
-  return getRowKey ? getRowKey(row, index) : defaultGetRowKey(row, index);
-}
-
 /**
  * Layer 1 Neobrutalist `DataTable` thinly wrapping `nsh/base` `DataTable`.
  *
@@ -184,11 +171,14 @@ export function DataTable<T = any>(props: DataTableProps<T>) {
   const activeSelectedKeys = (): readonly string[] =>
     own.selectedRowKeys !== undefined ? own.selectedRowKeys : internalSelectedKeys();
 
+  const selectedKeySet = computed(() => new Set(activeSelectedKeys()));
+
   const updateSelectedKeys = (next: string[]) => {
+    const unique = dedupeKeys(next);
     if (own.selectedRowKeys === undefined) {
-      internalSelectedKeys.set(next);
+      internalSelectedKeys.set(unique);
     }
-    own.onSelectedRowKeysChange?.(next);
+    own.onSelectedRowKeysChange?.(unique);
   };
 
   const resolveRowKey = (row: T, index: number): string =>
@@ -227,8 +217,13 @@ export function DataTable<T = any>(props: DataTableProps<T>) {
           const rows = own.data ?? [];
           const start = own.dataStart ?? 0;
           const currentKeys = rows.map((row, idx) => resolveRowKey(row, start + idx));
-          const selectedSet = new Set(activeSelectedKeys());
-          const selectedCount = currentKeys.filter((k) => selectedSet.has(k)).length;
+          const selectedSet = selectedKeySet();
+          let selectedCount = 0;
+          for (let i = 0; i < currentKeys.length; i += 1) {
+            if (selectedSet.has(currentKeys[i])) {
+              selectedCount += 1;
+            }
+          }
           return {
             currentKeys,
             selectedSet,
@@ -247,16 +242,18 @@ export function DataTable<T = any>(props: DataTableProps<T>) {
               accessibilityLabel="Select all rows"
               onChange={({ checked }) => {
                 const { currentKeys, selectedSet } = selectionSummary();
-                const currentSet = new Set(currentKeys);
                 if (checked) {
+                  const seen = new Set(selectedSet);
                   const next = [...activeSelectedKeys()];
                   for (const key of currentKeys) {
-                    if (!selectedSet.has(key)) {
+                    if (!seen.has(key)) {
+                      seen.add(key);
                       next.push(key);
                     }
                   }
                   updateSelectedKeys(next);
                 } else {
+                  const currentSet = new Set(currentKeys);
                   updateSelectedKeys(
                     activeSelectedKeys().filter((key) => !currentSet.has(key)),
                   );
@@ -293,24 +290,30 @@ export function DataTable<T = any>(props: DataTableProps<T>) {
           const row = currentRow();
           return row !== undefined ? resolveRowKey(row, cell.row) : "";
         };
-        const isRowSelected = () => {
-          const key = rowKey();
-          return key !== "" && activeSelectedKeys().includes(key);
-        };
+        const isRowSelected = () =>
+          currentRow() !== undefined && selectedKeySet().has(rowKey());
 
         return (
           <View class="flex items-center justify-center">
             <Checkbox
-              testID={rowKey() ? `data-table-select-row-${rowKey()}` : undefined}
+              testID={
+                currentRow() !== undefined
+                  ? `data-table-select-row-${rowKey()}`
+                  : undefined
+              }
               checked={isRowSelected()}
               disabled={currentRow() === undefined}
-              accessibilityLabel={rowKey() ? `Select row ${rowKey()}` : "Select row"}
+              accessibilityLabel={
+                currentRow() !== undefined && rowKey() !== ""
+                  ? `Select row ${rowKey()}`
+                  : "Select row"
+              }
               onChange={({ checked }) => {
+                if (currentRow() === undefined) return;
                 const key = rowKey();
-                if (!key) return;
                 const prev = activeSelectedKeys();
                 if (checked) {
-                  if (!prev.includes(key)) {
+                  if (!selectedKeySet().has(key)) {
                     updateSelectedKeys([...prev, key]);
                   }
                 } else {
@@ -467,37 +470,6 @@ export interface DataTableController<T = any> {
   >;
 }
 
-function readRowField<T>(row: T, key: string, columnIndex: number): unknown {
-  if (Array.isArray(row)) {
-    return columnIndex >= 0 ? row[columnIndex] : undefined;
-  }
-  if (row !== null && typeof row === "object") {
-    return (row as Record<string, unknown>)[key];
-  }
-  return undefined;
-}
-
-function defaultCompareValues(a: unknown, b: unknown): number {
-  if (a === b) return 0;
-  if (a === null || a === undefined) return 1;
-  if (b === null || b === undefined) return -1;
-  if (typeof a === "number" && typeof b === "number") {
-    const aNaN = Number.isNaN(a);
-    const bNaN = Number.isNaN(b);
-    if (aNaN && bNaN) return 0;
-    if (aNaN) return 1;
-    if (bNaN) return -1;
-    return a - b;
-  }
-  if (typeof a === "boolean" && typeof b === "boolean") {
-    return Number(a) - Number(b);
-  }
-  if (a instanceof Date && b instanceof Date) {
-    return a.getTime() - b.getTime();
-  }
-  return String(a).localeCompare(String(b));
-}
-
 /**
  * Opt-in signal controller managing client-side sorting, live text filtering,
  * column visibility (`hidden`), multi-row selection, and bounded pagination.
@@ -527,26 +499,36 @@ export function createDataTable<T = any>(
         options.onSelectedRowKeysChange !== undefined;
 
   const sourceIndexByRow = computed(() => {
-    const map = new WeakMap<object, number>();
+    const objectMap = new WeakMap<object, number>();
+    const primitiveMap = new Map<unknown, number>();
     const raw = sourceData();
-    for (let i = 0; i < raw.length; i++) {
+    for (let i = 0; i < raw.length; i += 1) {
       const item = raw[i];
-      if (item !== null && typeof item === "object" && !map.has(item)) {
-        map.set(item, i);
+      if (item !== null && typeof item === "object") {
+        if (!objectMap.has(item)) {
+          objectMap.set(item, i);
+        }
+      } else if (!primitiveMap.has(item)) {
+        primitiveMap.set(item, i);
       }
     }
-    return map;
+    return { objectMap, primitiveMap };
   });
 
   const resolveSourceIndex = (row: T, fallbackIndex: number): number => {
+    const { objectMap, primitiveMap } = sourceIndexByRow();
     if (row !== null && typeof row === "object") {
-      const mapped = sourceIndexByRow().get(row);
+      const mapped = objectMap.get(row);
+      if (mapped !== undefined) {
+        return mapped;
+      }
+    } else {
+      const mapped = primitiveMap.get(row);
       if (mapped !== undefined) {
         return mapped;
       }
     }
-    const idx = sourceData().indexOf(row);
-    return idx >= 0 ? idx : fallbackIndex;
+    return fallbackIndex;
   };
 
   const resolveRowKey = (row: T, fallbackIndex: number): string =>
@@ -555,24 +537,22 @@ export function createDataTable<T = any>(
   const sortSignal = signal<DataTableSort | null>(options.initialSort ?? null);
   const searchSignal = signal<string>(options.initialSearch ?? "");
   const hiddenColumnsSignal = signal<string[]>([...initialHidden]);
-  const rawPageSignal = signal<number>(Math.max(1, Math.floor(options.initialPage ?? 1)));
-  const pageSizeSignal = signal<number>(
-    options.pageSize !== undefined && options.pageSize > 0
-      ? Math.floor(options.pageSize)
-      : 10,
+  const hiddenColumnSet = computed(() => new Set(hiddenColumnsSignal()));
+  const rawPageSignal = signal<number>(clampPage(options.initialPage ?? 1, Number.MAX_SAFE_INTEGER));
+  const pageSizeSignal = signal<number>(normalizePageSize(options.pageSize, 10));
+  const selectedRowKeysSignal = signal<string[]>(
+    dedupeKeys(options.initialSelectedRowKeys ?? []),
   );
-  const selectedRowKeysSignal = signal<string[]>([
-    ...(options.initialSelectedRowKeys ?? []),
-  ]);
+  const selectedRowKeySet = computed(() => new Set(selectedRowKeysSignal()));
 
   const setSelectedRowKeys = (keys: string[]) => {
-    const next = [...keys];
+    const next = dedupeKeys(keys);
     selectedRowKeysSignal.set(next);
     options.onSelectedRowKeysChange?.(next);
   };
 
   const columns = computed<DataTableColumn[]>(() => {
-    const hiddenSet = new Set(hiddenColumnsSignal());
+    const hiddenSet = hiddenColumnSet();
     return sourceColumns().map((col) => ({
       ...col,
       hidden: hiddenSet.has(col.key),
@@ -584,12 +564,12 @@ export function createDataTable<T = any>(
   );
 
   const isColumnVisible = (key: string): boolean =>
-    !hiddenColumnsSignal().includes(key);
+    !hiddenColumnSet().has(key);
 
   const setColumnVisibility = (key: string, visible: boolean) => {
     if (lockedSet.has(key)) return;
     const prev = hiddenColumnsSignal();
-    const isHidden = prev.includes(key);
+    const isHidden = hiddenColumnSet().has(key);
     if (visible && isHidden) {
       hiddenColumnsSignal.set(prev.filter((k) => k !== key));
     } else if (!visible && !isHidden) {
@@ -606,53 +586,63 @@ export function createDataTable<T = any>(
     rawPageSignal.set(1);
   };
 
-  const filteredRows = computed<T[]>(() => {
+  const matchedRows = computed<T[]>(() => {
     const rawRows = sourceData();
     const trimmed = searchSignal().trim();
     const normalized = trimmed.toLowerCase();
 
-    let next: T[];
     if (!normalized) {
-      next = [...rawRows];
-    } else if (options.filterFn) {
-      next = rawRows.filter((row) => options.filterFn!(row, trimmed));
-    } else {
-      const cols = columns();
-      const keys =
-        options.searchKeys !== undefined
-          ? options.searchKeys
-          : cols.filter((c) => !c.hidden).map((c) => c.key);
-      const colIndexByKey = new Map<string, number>();
-      cols.forEach((c, idx) => colIndexByKey.set(c.key, idx));
-
-      next = rawRows.filter((row) =>
-        keys.some((key) => {
-          const val = readRowField(row, key, colIndexByKey.get(key) ?? -1);
-          return val !== null && val !== undefined
-            ? String(val).toLowerCase().includes(normalized)
-            : false;
-        }),
-      );
+      return [...rawRows];
     }
+    if (options.filterFn) {
+      return rawRows.filter((row) => options.filterFn!(row, trimmed));
+    }
+    const cols = columns();
+    const keys =
+      options.searchKeys !== undefined
+        ? options.searchKeys
+        : cols.filter((c) => !c.hidden).map((c) => c.key);
+    const colIndexByKey = new Map<string, number>();
+    for (let i = 0; i < cols.length; i += 1) {
+      colIndexByKey.set(cols[i].key, i);
+    }
+    const keyIndices = keys.map((key) => [key, colIndexByKey.get(key) ?? -1] as const);
 
+    return rawRows.filter((row) =>
+      keyIndices.some(([key, idx]) => {
+        const val = readRowField(row, key, idx);
+        return val !== null && val !== undefined
+          ? String(val).toLowerCase().includes(normalized)
+          : false;
+      }),
+    );
+  });
+
+  const filteredRows = computed<T[]>(() => {
+    const base = matchedRows();
     const activeSort = sortSignal();
-    if (activeSort) {
-      const { key, direction = "ascending" } = activeSort;
-      const customComparator = options.sortComparators?.[key];
-      const colIdx = sourceColumns().findIndex((c) => c.key === key);
-
-      next = [...next].sort((a, b) => {
-        const cmp = customComparator
-          ? customComparator(a, b)
-          : defaultCompareValues(
-              readRowField(a, key, colIdx),
-              readRowField(b, key, colIdx),
-            );
-        return direction === "descending" ? -cmp : cmp;
-      });
+    if (!activeSort) {
+      return base;
     }
-
-    return next;
+    const { key, direction = "ascending" } = activeSort;
+    const descSign = direction === "descending" ? -1 : 1;
+    const customComparator = options.sortComparators?.[key];
+    if (customComparator) {
+      return [...base].sort((a, b) => descSign * customComparator(a, b));
+    }
+    const colIdx = sourceColumns().findIndex((c) => c.key === key);
+    // Schwartzian transform: extract each sort value once in O(N) instead of O(N log N).
+    const decorated = new Array<{ row: T; value: unknown }>(base.length);
+    for (let i = 0; i < base.length; i += 1) {
+      const row = base[i];
+      decorated[i] = { row, value: readRowField(row, key, colIdx) };
+    }
+    decorated.sort((a, b) => descSign * defaultCompareValues(a.value, b.value));
+    const sorted = new Array<T>(decorated.length);
+    for (let i = 0; i < decorated.length; i += 1) {
+      sorted[i] = decorated[i].row;
+    }
+    return sorted;
   });
 
   const totalRows = computed(() => filteredRows().length);
@@ -661,18 +651,16 @@ export function createDataTable<T = any>(
     Math.max(1, Math.ceil(totalRows() / Math.max(1, pageSizeSignal()))),
   );
 
-  const page = computed(() =>
-    Math.min(Math.max(1, rawPageSignal()), pageCount()),
-  );
+  const page = computed(() => clampPage(rawPageSignal(), pageCount()));
 
   const setPage = (nextPage: number) => {
-    const clamped = Math.min(Math.max(1, Math.floor(nextPage)), pageCount());
-    rawPageSignal.set(clamped);
+    rawPageSignal.set(clampPage(nextPage, pageCount()));
   };
 
   const setPageSize = (nextSize: number) => {
-    if (nextSize <= 0 || !Number.isFinite(nextSize)) return;
-    pageSizeSignal.set(Math.floor(nextSize));
+    const normalized = normalizePageSize(nextSize, -1);
+    if (normalized < 1) return;
+    pageSizeSignal.set(normalized);
     rawPageSignal.set(1);
   };
 
@@ -699,7 +687,7 @@ export function createDataTable<T = any>(
 
   const toggleRowSelection = (key: string) => {
     const prev = selectedRowKeysSignal();
-    if (prev.includes(key)) {
+    if (selectedRowKeySet().has(key)) {
       setSelectedRowKeys(prev.filter((k) => k !== key));
     } else {
       setSelectedRowKeys([...prev, key]);
@@ -708,20 +696,24 @@ export function createDataTable<T = any>(
 
   const toggleAllSelection = (scope: "page" | "all" = "page") => {
     const targetRows = scope === "all" ? filteredRows() : rows();
-    const targetKeys = targetRows.map((row, idx) => resolveRowKey(row, idx));
+    const targetKeys = dedupeKeys(
+      targetRows.map((row, idx) => resolveRowKey(row, idx)),
+    );
     if (targetKeys.length === 0) return;
 
     const current = selectedRowKeysSignal();
-    const selectedSet = new Set(current);
+    const selectedSet = selectedRowKeySet();
     const allSelected = targetKeys.every((k) => selectedSet.has(k));
 
     if (allSelected) {
       const targetSet = new Set(targetKeys);
       setSelectedRowKeys(current.filter((k) => !targetSet.has(k)));
     } else {
+      const seen = new Set(selectedSet);
       const next = [...current];
       for (const key of targetKeys) {
-        if (!selectedSet.has(key)) {
+        if (!seen.has(key)) {
+          seen.add(key);
           next.push(key);
         }
       }
@@ -734,9 +726,17 @@ export function createDataTable<T = any>(
   };
 
   const selectedRows = computed<T[]>(() => {
-    const selectedSet = new Set(selectedRowKeysSignal());
+    const selectedSet = selectedRowKeySet();
     if (selectedSet.size === 0) return [];
-    return sourceData().filter((row, idx) => selectedSet.has(resolveRowKey(row, idx)));
+    const raw = sourceData();
+    const out: T[] = [];
+    for (let i = 0; i < raw.length; i += 1) {
+      const row = raw[i];
+      if (selectedSet.has(resolveRowKeyWith(row, i, options.getRowKey))) {
+        out.push(row);
+      }
+    }
+    return out;
   });
 
   const tableProps: DataTableController<T>["tableProps"] = {

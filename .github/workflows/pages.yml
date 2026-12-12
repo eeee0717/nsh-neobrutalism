@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: website/public/native
-          key: ${{ runner.os }}-native-preview-v1-${{ hashFiles('nsh.json', 'theme.json', 'src/**', 'examples/docs/nsh.json', 'examples/docs/nsh.lock', 'examples/docs/App.tsx', 'examples/docs/demos/**', 'examples/docs/samples/**', 'examples/docs/charts/**', 'examples/docs/styling/**', 'scripts/docs-sources.mjs', 'scripts/package-docs-previews.mjs', 'scripts/llvm-env.mjs') }}
+          key: ${{ runner.os }}-native-preview-v1-${{ hashFiles('nsh.json', 'theme.json', 'src/**', 'examples/docs/nsh.json', 'examples/docs/nsh.lock', 'examples/docs/App.tsx', 'examples/docs/samples/**', 'examples/docs/charts/**', 'examples/docs/styling/**', 'scripts/docs-sources.mjs', 'scripts/package-docs-previews.mjs', 'scripts/llvm-env.mjs') }}
 
       - uses: dtolnay/rust-toolchain@stable
         if: steps.native-cache.outputs.cache-hit != 'true'

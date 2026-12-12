@@ -38,40 +38,10 @@ export function popupTransitionStyle(): ViewStyle {
   };
 }
 
-export const POPUP_END_STYLE: ViewStyle = { opacity: 0, transform: [{ scale: 0.95 }] };
-
-export function popupStartStyle(side?: string): ViewStyle {
-  const offset = side === "left" ? { translateX: 8 }
-    : side === "right" ? { translateX: -8 }
-    : side === "top" ? { translateY: 8 }
-    : side === "bottom" ? { translateY: -8 }
-    : { translateY: 0 };
-  return { opacity: 0, transform: [offset, { scale: 0.95 }] };
-}
-
-/**
- * Scoped `150ms` displacement/shadow transition for pressable Neobrutalist controls.
- * Keeps `background-color` out of `transitionProperty` so live Palette switches snap immediately.
- */
-export const PRESS_TRANSITION_STYLE: ViewStyle = {
-  transitionProperty: "transform, box-shadow",
-  transitionDuration: 150,
-  transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-};
-
-/**
- * Resets hard shadow and hover/active displacement for buttons inside flush
- * composite containers (`ButtonGroup`, `InputGroup`, joined `ToggleGroup`).
- */
-export const DISPLACEMENT_RESET_CLASSES =
-  "shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none";
-
-/** Merge a base style prop underneath an optional consumer override so later styles win. */
-export function mergeStyleProps<T>(
-  base: StyleProp<T>,
-  override: StyleProp<T> | undefined,
-): StyleProp<T> {
-  if (base === undefined) return override;
-  if (override === undefined) return base;
-  return [base, override];
-}
+export {
+  DISPLACEMENT_RESET_CLASSES,
+  mergeStyleProps,
+  POPUP_END_STYLE,
+  popupStartStyle,
+  PRESS_TRANSITION_STYLE,
+} from "./pure-helpers";

@@ -1,4 +1,5 @@
 import { cleanup, context, effect, signal, type ViewRef } from "nsh";
+import { resolveDescribedBy, resolveFieldControlValues } from "./pure-helpers";
 
 export interface DescribedByRegistry {
   describedBy: () => ViewRef | null;
@@ -12,7 +13,7 @@ export function createDescribedByRegistry(): DescribedByRegistry {
   const errorRef = signal<ViewRef | undefined>(undefined);
 
   return {
-    describedBy: () => errorRef() ?? descriptionRef() ?? null,
+    describedBy: () => resolveDescribedBy(errorRef(), descriptionRef()),
     setDescriptionRef: (node) => descriptionRef.set(node),
     setErrorRef: (node) => errorRef.set(node),
   };
@@ -69,13 +70,7 @@ export function resolveFieldControl(
 } {
   const ctx = FieldControlContext();
   return {
-    invalid: () => {
-      const explicit = getInvalid();
-      return explicit !== undefined ? explicit : ctx.invalid();
-    },
-    describedBy: () => {
-      const explicit = getDescribedBy();
-      return explicit !== undefined ? explicit : ctx.describedBy();
-    },
+    invalid: () => resolveFieldControlValues(getInvalid(), undefined, ctx.invalid(), undefined).invalid,
+    describedBy: () => resolveFieldControlValues(undefined, getDescribedBy(), undefined, ctx.describedBy()).describedBy,
   };
 }

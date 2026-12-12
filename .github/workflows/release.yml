@@ -54,7 +54,7 @@ jobs:
             ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-
 
       - name: Type-check & Test
-        run: bun run lint:test && bun run check && bun run test
+        run: bun run lint:test && bun run test:pbt && bun run test:proof && bun run check && bun run test
 
       - name: Create GitHub Release if missing
         env:

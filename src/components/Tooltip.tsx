@@ -20,6 +20,7 @@ import {
 } from "nsh/base";
 import { cn } from "../cn";
 import { wrapPrimitiveTextChildren } from "../internal/children";
+import { mergeHandlers } from "../internal/pure-helpers";
 import { mergeStyleProps, POPUP_END_STYLE, popupStartStyle, popupTransitionStyle } from "../internal/style";
 
 export interface TooltipSharedOptions {
@@ -96,18 +97,6 @@ const DEFAULT_TOOLTIP_CLASS =
   "border-2 border-border rounded-(--radius) bg-secondary text-foreground px-3 py-1.5 text-sm font-medium";
 
 const DEFAULT_TOOLTIP_TEXT_CLASS = "text-sm font-medium text-foreground";
-
-function mergeHandlers<Args extends unknown[]>(
-  first?: (...args: Args) => void,
-  second?: (...args: Args) => void,
-): ((...args: Args) => void) | undefined {
-  if (first === undefined) return second;
-  if (second === undefined) return first;
-  return (...args: Args) => {
-    first(...args);
-    second(...args);
-  };
-}
 
 /**
  * Provides shared `delay`, `placement`, `align`, `offset`, `margin`, and `disabled`

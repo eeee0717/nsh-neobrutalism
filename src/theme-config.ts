@@ -83,321 +83,71 @@ export const colorModes: { value: ColorMode; label: string }[] = [
 export const DEFAULT_COLOR_MODE: ColorMode = "monochromatic";
 export const DEFAULT_COLOR_NAME = "blue";
 
-// Palettes ported from ekmas/neobrutalism-components (src/data/colors.ts).
-const monochromatic: Palette[] = [
-  {
-    name: "red",
-    main: "hsl(359, 100%, 69%)",
-    bg: "hsl(0, 100%, 94%)",
-    chart1: "#FF6164",
-    chart2: "#5294FF",
-    chart3: "#FACC00",
-    chart4: "#05E17A",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "orange",
-    main: "hsl(28, 100%, 51%)",
-    bg: "hsl(33, 100%, 92%)",
-    chart1: "#FF7A05",
-    chart2: "#0099FF",
-    chart3: "#FFBF00",
-    chart4: "#00D696",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "amber",
-    main: "hsl(45, 100%, 50%)",
-    bg: "hsl(48, 96%, 89%)",
-    chart1: "#FFBF00",
-    chart2: "#0099FF",
-    chart3: "#FF7A05",
-    chart4: "#00D696",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "yellow",
-    main: "hsl(49, 100%, 49%)",
-    bg: "hsl(54, 92%, 88%)",
-    chart1: "#FACC00",
-    chart2: "#7A83FF",
-    chart3: "#FF4D50",
-    chart4: "#00D696",
-    chart5: "#0099FF",
-  },
-  {
-    name: "lime",
-    main: "hsl(84, 100%, 45%)",
-    bg: "hsl(84, 71%, 89%)",
-    chart1: "#8AE500",
-    chart2: "#0099FF",
-    chart3: "#FF4D50",
-    chart4: "#FACC00",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "green",
-    main: "hsl(152, 96%, 45%)",
-    bg: "hsl(142, 84%, 93%)",
-    chart1: "#05E17A",
-    chart2: "#FF7A05",
-    chart3: "#0099FF",
-    chart4: "#FFBF00",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "emerald",
-    main: "hsl(162, 100%, 42%)",
-    bg: "hsl(156, 84%, 90%)",
-    chart1: "#00D696",
-    chart2: "#7A83FF",
-    chart3: "#FACC00",
-    chart4: "#FF4D50",
-    chart5: "#0099FF",
-  },
-  {
-    name: "teal",
-    main: "hsl(173, 100%, 42%)",
-    bg: "hsl(170, 82%, 89%)",
-    chart1: "#00D6BD",
-    chart2: "#0099FF",
-    chart3: "#7A83FF",
-    chart4: "#FF4D50",
-    chart5: "#FACC00",
-  },
-  {
-    name: "cyan",
-    main: "hsl(190, 100%, 47%)",
-    bg: "hsl(190, 95%, 90%)",
-    chart1: "#00C8F0",
-    chart2: "#FF7A05",
-    chart3: "#7A83FF",
-    chart4: "#FF4D50",
-    chart5: "#FACC00",
-  },
-  {
-    name: "sky",
-    main: "hsl(204, 100%, 50%)",
-    bg: "hsl(207, 89%, 93%)",
-    chart1: "#0099FF",
-    chart2: "#FF4D50",
-    chart3: "#FACC00",
-    chart4: "#05E17A",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "blue",
-    main: "hsl(217, 100%, 66%)",
-    bg: "hsl(214, 95%, 93%)",
-    chart1: "#5294FF",
-    chart2: "#FF4D50",
-    chart3: "#FACC00",
-    chart4: "#05E17A",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "indigo",
-    main: "hsl(236, 100%, 76%)",
-    bg: "hsl(236, 100%, 94%)",
-    chart1: "#858DFF",
-    chart2: "#FACC00",
-    chart3: "#FF4D50",
-    chart4: "#00D696",
-    chart5: "#0099FF",
-  },
-  {
-    name: "violet",
-    main: "hsl(258, 100%, 76%)",
-    bg: "hsl(259, 94%, 95%)",
-    chart1: "#A985FF",
-    chart2: "#00D696",
-    chart3: "#FACC00",
-    chart4: "#FF4D50",
-    chart5: "#0099FF",
-  },
-  {
-    name: "purple",
-    main: "hsl(276, 100%, 74%)",
-    bg: "hsl(270, 100%, 95%)",
-    chart1: "#CA7AFF",
-    chart2: "#FFBF00",
-    chart3: "#00D696",
-    chart4: "#FF7A05",
-    chart5: "#0099FF",
-  },
-  {
-    name: "fuchsia",
-    main: "hsl(291, 100%, 71%)",
-    bg: "hsl(290, 100%, 95%)",
-    chart1: "#E96BFF",
-    chart2: "#FACC00",
-    chart3: "#FF7A05",
-    chart4: "#FF4D50",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "pink",
-    main: "hsl(332, 96%, 69%)",
-    bg: "hsl(327, 73%, 95%)",
-    chart1: "#FC64AB",
-    chart2: "#FACC00",
-    chart3: "#FF7A05",
-    chart4: "#FF4D50",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "rose",
-    main: "hsl(353, 100%, 70%)",
-    bg: "hsl(355, 100%, 94%)",
-    chart1: "#FF6678",
-    chart2: "#7A83FF",
-    chart3: "#FACC00",
-    chart4: "#00D696",
-    chart5: "#5294FF",
-  },
-];
+type PaletteTuple = readonly [string, string, string, string, string, string, string, string];
 
-const duotone: Palette[] = [
-  {
-    name: "red",
-    main: "hsl(359, 100%, 69%)",
-    bg: "hsl(204, 100%, 80%)",
-    chart1: "#FF6164",
-    chart2: "#0099FF",
-    chart3: "#FACC00",
-    chart4: "#05E17A",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "orange",
-    main: "hsl(28, 100%, 51%)",
-    bg: "hsl(204, 100%, 80%)",
-    chart1: "#FF7A05",
-    chart2: "#0099FF",
-    chart3: "#FFBF00",
-    chart4: "#00D696",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "amber",
-    main: "hsl(45, 100%, 50%)",
-    bg: "hsl(28, 100%, 80%)",
-    chart1: "#FFBF00",
-    chart2: "#FF7A05",
-    chart3: "#0099FF",
-    chart4: "#00D696",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "yellow",
-    main: "hsl(49, 100%, 49%)",
-    bg: "hsl(236, 100%, 80%)",
-    chart1: "#FACC00",
-    chart2: "#7A83FF",
-    chart3: "#FF4D50",
-    chart4: "#00D696",
-    chart5: "#0099FF",
-  },
-  {
-    name: "lime",
-    main: "hsl(84, 100%, 45%)",
-    bg: "hsl(204, 100%, 80%)",
-    chart1: "#8AE500",
-    chart2: "#0099FF",
-    chart3: "#FF4D50",
-    chart4: "#FACC00",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "green",
-    main: "hsl(152, 96%, 45%)",
-    bg: "hsl(28, 100%, 80%)",
-    chart1: "#05E17A",
-    chart2: "#FF7A05",
-    chart3: "#0099FF",
-    chart4: "#FFBF00",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "emerald",
-    main: "hsl(162, 100%, 42%)",
-    bg: "hsl(236, 100%, 80%)",
-    chart1: "#00D696",
-    chart2: "#7A83FF",
-    chart3: "#FACC00",
-    chart4: "#FF4D50",
-    chart5: "#0099FF",
-  },
-  {
-    name: "teal",
-    main: "hsl(173, 100%, 42%)",
-    bg: "hsl(204, 100%, 80%)",
-    chart1: "#00D6BD",
-    chart2: "#0099FF",
-    chart3: "#7A83FF",
-    chart4: "#FF4D50",
-    chart5: "#FACC00",
-  },
-  {
-    name: "cyan",
-    main: "hsl(190, 100%, 47%)",
-    bg: "hsl(28, 100%, 80%)",
-    chart1: "#00C8F0",
-    chart2: "#FF7A05",
-    chart3: "#7A83FF",
-    chart4: "#FF4D50",
-    chart5: "#FACC00",
-  },
-  {
-    name: "sky",
-    main: "hsl(204, 100%, 50%)",
-    bg: "hsl(236, 100%, 80%)",
-    chart1: "#0099FF",
-    chart2: "#7A83FF",
-    chart3: "#FACC00",
-    chart4: "#05E17A",
-    chart5: "#FF4D50",
-  },
-  {
-    name: "violet",
-    main: "hsl(258, 100%, 76%)",
-    bg: "hsl(162, 100%, 80%)",
-    chart1: "#A985FF",
-    chart2: "#00D696",
-    chart3: "#FACC00",
-    chart4: "#FF4D50",
-    chart5: "#0099FF",
-  },
-  {
-    name: "fuchsia",
-    main: "hsl(291, 100%, 71%)",
-    bg: "hsl(49, 100%, 80%)",
-    chart1: "#E96BFF",
-    chart2: "#FACC00",
-    chart3: "#FF7A05",
-    chart4: "#FF4D50",
-    chart5: "#7A83FF",
-  },
-  {
-    name: "rose",
-    main: "hsl(353, 100%, 70%)",
-    bg: "hsl(236, 100%, 80%)",
-    chart1: "#FF6678",
-    chart2: "#7A83FF",
-    chart3: "#FACC00",
-    chart4: "#00D696",
-    chart5: "#5294FF",
-  },
-];
+function expandPalettes(rows: readonly PaletteTuple[]): Palette[] {
+  return rows.map(([name, main, bg, chart1, chart2, chart3, chart4, chart5]) => ({
+    name,
+    main,
+    bg,
+    chart1,
+    chart2,
+    chart3,
+    chart4,
+    chart5,
+  }));
+}
+
+// Palettes ported from ekmas/neobrutalism-components (src/data/colors.ts).
+const monochromatic: Palette[] = expandPalettes([
+  ["red", "hsl(359, 100%, 69%)", "hsl(0, 100%, 94%)", "#FF6164", "#5294FF", "#FACC00", "#05E17A", "#7A83FF"],
+  ["orange", "hsl(28, 100%, 51%)", "hsl(33, 100%, 92%)", "#FF7A05", "#0099FF", "#FFBF00", "#00D696", "#7A83FF"],
+  ["amber", "hsl(45, 100%, 50%)", "hsl(48, 96%, 89%)", "#FFBF00", "#0099FF", "#FF7A05", "#00D696", "#7A83FF"],
+  ["yellow", "hsl(49, 100%, 49%)", "hsl(54, 92%, 88%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
+  ["lime", "hsl(84, 100%, 45%)", "hsl(84, 71%, 89%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
+  ["green", "hsl(152, 96%, 45%)", "hsl(142, 84%, 93%)", "#05E17A", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["emerald", "hsl(162, 100%, 42%)", "hsl(156, 84%, 90%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
+  ["teal", "hsl(173, 100%, 42%)", "hsl(170, 82%, 89%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
+  ["cyan", "hsl(190, 100%, 47%)", "hsl(190, 95%, 90%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],
+  ["sky", "hsl(204, 100%, 50%)", "hsl(207, 89%, 93%)", "#0099FF", "#FF4D50", "#FACC00", "#05E17A", "#7A83FF"],
+  ["blue", "hsl(217, 100%, 66%)", "hsl(214, 95%, 93%)", "#5294FF", "#FF4D50", "#FACC00", "#05E17A", "#7A83FF"],
+  ["indigo", "hsl(236, 100%, 76%)", "hsl(236, 100%, 94%)", "#858DFF", "#FACC00", "#FF4D50", "#00D696", "#0099FF"],
+  ["violet", "hsl(258, 100%, 76%)", "hsl(259, 94%, 95%)", "#A985FF", "#00D696", "#FACC00", "#FF4D50", "#0099FF"],
+  ["purple", "hsl(276, 100%, 74%)", "hsl(270, 100%, 95%)", "#CA7AFF", "#FFBF00", "#00D696", "#FF7A05", "#0099FF"],
+  ["fuchsia", "hsl(291, 100%, 71%)", "hsl(290, 100%, 95%)", "#E96BFF", "#FACC00", "#FF7A05", "#FF4D50", "#7A83FF"],
+  ["pink", "hsl(332, 96%, 69%)", "hsl(327, 73%, 95%)", "#FC64AB", "#FACC00", "#FF7A05", "#FF4D50", "#7A83FF"],
+  ["rose", "hsl(353, 100%, 70%)", "hsl(355, 100%, 94%)", "#FF6678", "#7A83FF", "#FACC00", "#00D696", "#5294FF"],
+]);
+
+const duotone: Palette[] = expandPalettes([
+  ["red", "hsl(359, 100%, 69%)", "hsl(204, 100%, 80%)", "#FF6164", "#0099FF", "#FACC00", "#05E17A", "#7A83FF"],
+  ["orange", "hsl(28, 100%, 51%)", "hsl(204, 100%, 80%)", "#FF7A05", "#0099FF", "#FFBF00", "#00D696", "#7A83FF"],
+  ["amber", "hsl(45, 100%, 50%)", "hsl(28, 100%, 80%)", "#FFBF00", "#FF7A05", "#0099FF", "#00D696", "#7A83FF"],
+  ["yellow", "hsl(49, 100%, 49%)", "hsl(236, 100%, 80%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
+  ["lime", "hsl(84, 100%, 45%)", "hsl(204, 100%, 80%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
+  ["green", "hsl(152, 96%, 45%)", "hsl(28, 100%, 80%)", "#05E17A", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["emerald", "hsl(162, 100%, 42%)", "hsl(236, 100%, 80%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
+  ["teal", "hsl(173, 100%, 42%)", "hsl(204, 100%, 80%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
+  ["cyan", "hsl(190, 100%, 47%)", "hsl(28, 100%, 80%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],
+  ["sky", "hsl(204, 100%, 50%)", "hsl(236, 100%, 80%)", "#0099FF", "#7A83FF", "#FACC00", "#05E17A", "#FF4D50"],
+  ["violet", "hsl(258, 100%, 76%)", "hsl(162, 100%, 80%)", "#A985FF", "#00D696", "#FACC00", "#FF4D50", "#0099FF"],
+  ["fuchsia", "hsl(291, 100%, 71%)", "hsl(49, 100%, 80%)", "#E96BFF", "#FACC00", "#FF7A05", "#FF4D50", "#7A83FF"],
+  ["rose", "hsl(353, 100%, 70%)", "hsl(236, 100%, 80%)", "#FF6678", "#7A83FF", "#FACC00", "#00D696", "#5294FF"],
+]);
 
 export const colors: Record<ColorMode, Palette[]> = {
   monochromatic,
   duotone,
 };
 
+const paletteByMode: Record<ColorMode, Map<string, Palette>> = {
+  monochromatic: new Map(monochromatic.map((p) => [p.name, p])),
+  duotone: new Map(duotone.map((p) => [p.name, p])),
+};
+
 /** Look up a built-in palette by color mode and name. */
 export function getPalette(mode: ColorMode, name: string): Palette | undefined {
-  return colors[mode].find((palette) => palette.name === name);
+  return Object.hasOwn(paletteByMode, mode) ? paletteByMode[mode].get(name) : undefined;
 }
 
 export const defaultPalette: Palette = getPalette(
@@ -422,14 +172,35 @@ function normalizeRadius(radius: number | string | undefined): string {
   if (radius === undefined) {
     return "5px";
   }
-  return typeof radius === "number" ? `${radius}px` : radius;
+  if (typeof radius === "number") {
+    if (!Number.isFinite(radius)) {
+      return "5px";
+    }
+    const clamped = radius <= 0 ? 0 : radius;
+    return `${clamped}px`;
+  }
+  return radius;
 }
 
-/** Build an NSH light-only `Theme` object from a Neobrutalism `Palette` or `PaletteInput`. */
-export function createNeobrutalismTheme(
-  paletteInput: Palette | PaletteInput = defaultPalette,
+function normalizeShadowOffset(value: number | undefined): number {
+  if (value === undefined || !Number.isFinite(value)) {
+    return 4;
+  }
+  return value === 0 ? 0 : value;
+}
+
+type ThemeResult = {
+  cssVars: {
+    theme: Record<string, string | number>;
+    light: Record<string, string | number>;
+    dark: Record<string, string | number>;
+  };
+};
+
+function buildNeobrutalismTheme(
+  paletteInput: Palette | PaletteInput,
   overrides?: ThemeOverrides,
-) {
+): ThemeResult {
   const palette = resolvePalette(paletteInput);
   const border = overrides?.border ?? "#000000";
   const foreground = overrides?.foreground ?? "#000000";
@@ -438,16 +209,16 @@ export function createNeobrutalismTheme(
   const overlay = overrides?.overlay ?? "rgba(0, 0, 0, 0.8)";
   const destructive = overrides?.destructive ?? "#FF4D50";
   const radius = normalizeRadius(overrides?.radius);
-  const shadowX = overrides?.shadowX ?? 4;
-  const shadowY = overrides?.shadowY ?? 4;
+  const shadowX = normalizeShadowOffset(overrides?.shadowX);
+  const shadowY = normalizeShadowOffset(overrides?.shadowY);
 
   const themeVars: Record<string, string | number> = {
     "radius-base": radius,
     radius,
     "box-shadow-x": `${shadowX}px`,
     "box-shadow-y": `${shadowY}px`,
-    "reverse-box-shadow-x": `${-shadowX}px`,
-    "reverse-box-shadow-y": `${-shadowY}px`,
+    "reverse-box-shadow-x": `${shadowX === 0 ? 0 : -shadowX}px`,
+    "reverse-box-shadow-y": `${shadowY === 0 ? 0 : -shadowY}px`,
   };
   if (overrides?.headingFontWeight !== undefined) {
     themeVars["heading-font-weight"] = overrides.headingFontWeight;
@@ -503,4 +274,32 @@ export function createNeobrutalismTheme(
       dark: { ...vars },
     },
   };
+}
+
+const defaultThemeCache = new WeakMap<Palette, ThemeResult>();
+for (const p of monochromatic) {
+  defaultThemeCache.set(p, buildNeobrutalismTheme(p));
+}
+for (const p of duotone) {
+  defaultThemeCache.set(p, buildNeobrutalismTheme(p));
+}
+
+/** Build an NSH light-only `Theme` object from a Neobrutalism `Palette` or `PaletteInput`. */
+export function createNeobrutalismTheme(
+  paletteInput: Palette | PaletteInput = defaultPalette,
+  overrides?: ThemeOverrides,
+) {
+  if (overrides === undefined) {
+    const cached = defaultThemeCache.get(paletteInput as Palette);
+    if (cached) {
+      return {
+        cssVars: {
+          theme: { ...cached.cssVars.theme },
+          light: { ...cached.cssVars.light },
+          dark: { ...cached.cssVars.dark },
+        },
+      };
+    }
+  }
+  return buildNeobrutalismTheme(paletteInput, overrides);
 }

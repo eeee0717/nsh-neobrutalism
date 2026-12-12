@@ -61,6 +61,9 @@ jobs:
       - name: Verify lint preset & CLI
         run: bun run lint:test
 
+      - name: Run PBT & formal invariant proofs
+        run: bun run test:pbt && bun run test:proof
+
       - name: Verify agent docs generation
         run: bun run docs:agent
 
