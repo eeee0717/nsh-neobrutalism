@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils"
-
 import { CopyButton } from "./copy-button"
 
 interface PreProps extends React.HTMLProps<HTMLPreElement> {
@@ -11,13 +10,10 @@ interface PreProps extends React.HTMLProps<HTMLPreElement> {
 }
 
 export function Pre(props: PreProps) {
-  const { children, __rawstring__ = "", wrapperClassName, className } = props
+  const { children, __rawstring__, wrapperClassName, className } = props
 
   return (
-    <div
-      data-slot="pre-wrapper"
-      className={cn("relative shadow-shadow", wrapperClassName)}
-    >
+    <div data-slot="pre-wrapper" className={cn("relative shadow-shadow", wrapperClassName)}>
       <pre
         className={cn(
           "bg-black text-white border-2 border-border code text-sm max-h-[300px] overflow-auto p-4 pr-14 not-prose",

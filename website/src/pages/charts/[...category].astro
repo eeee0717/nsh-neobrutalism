@@ -1,0 +1,70 @@
+---
+import fs from "node:fs"
+import path from "node:path"
+import { chartCategories } from "@/components/app/chart-categories"
+import { ChartGallery } from "@/components/app/chart-gallery"
+import { buttonVariants } from "@/components/ui/button"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { REPO_ROOT } from "@/lib/repo-paths"
+import { withBase } from "@/lib/url"
+import chartExamples from "../../../../examples/docs/charts/catalog.json"
+
+export function getStaticPaths() {
+  return [
+    { params: { category: undefined }, props: { family: chartCategories[0].family, index: true } },
+    ...chartCategories.map(({ family }) => ({
+      params: { category: family },
+      props: { family, index: false },
+    })),
+  ]
+}
+
+const { family, index } = Astro.props
+const category = chartCategories.find((group) => group.family === family)!
+const template = fs.readFileSync(path.join(REPO_ROOT, "examples", "docs", "charts", "example.tsx"), "utf8")
+---
+
+<BaseLayout
+  title={index ? "Charts" : `${category.label} Charts`}
+  description="Interactive NSH charts with examples you can copy into your app."
+  canonicalPath={index ? "/charts/" : `/charts/${category.family}/`}
+>
+  <main class="min-h-dvh bg-background bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)] bg-[size:70px_70px] px-5 pt-[70px]">
+    <div class="mx-auto max-w-[1300px] py-16">
+      <header class="mb-[50px] flex flex-col gap-8 text-center">
+        <h1 class="text-2xl xl:text-3xl 2xl:text-4xl">Charts</h1>
+        <p class="text-base md:text-lg xl:text-xl">
+          Interactive charts built with NSH. Copy an example into your app.
+          <br />
+          Visit the <a href={withBase("/docs/chart")} class="underline underline-offset-4">Chart docs</a> for setup and usage.
+        </p>
+      </header>
+      <div id="examples" class="scroll-mt-24">
+        <nav
+          id="charts"
+          aria-label="Chart types"
+          class="mb-6 flex w-fit max-w-full scroll-mt-24 flex-wrap gap-1 rounded-base border-2 border-border bg-secondary-background p-1"
+        >
+          {chartCategories.map(({ family: catFamily, label }) => {
+            const active = category.family === catFamily
+            return (
+              <a
+                href={`${withBase(`/charts/${catFamily}`)}#charts`}
+                aria-current={active ? "page" : undefined}
+                class={buttonVariants({
+                  variant: "noShadow",
+                  className: active
+                    ? "px-3 font-heading"
+                    : "border-transparent bg-secondary-background px-3 font-heading text-foreground hover:border-border",
+                })}
+              >
+                {label}
+              </a>
+            )
+          })}
+        </nav>
+        <ChartGallery client:load category={category} examples={chartExamples} template={template} index={index} />
+      </div>
+    </div>
+  </main>
+</BaseLayout>

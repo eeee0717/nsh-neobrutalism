@@ -1,0 +1,15 @@
+---
+import { readDemo } from "@/lib/native-demos"
+import { NativeSampleClient } from "../native-sample"
+
+interface Props {
+  component: string
+  name: string
+  title: string
+}
+
+const { component, name, title } = Astro.props
+const source = readDemo(component, name)
+---
+
+<NativeSampleClient client:visible component={component} name={name} title={title} source={source} />

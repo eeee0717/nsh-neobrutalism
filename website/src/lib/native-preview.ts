@@ -1,4 +1,5 @@
 import { getStyling, subscribeStyling } from "./styling-preferences"
+import { BASE_URL } from "./url"
 
 type AssetMap = Record<string, string>
 type Sides = Record<string, { url: string }>
@@ -72,7 +73,7 @@ function viewportSize() {
 }
 
 async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
-  const manifestURL = new URL(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/native/preview.json`, location.origin)
+  const manifestURL = new URL(`${BASE_URL}/native/preview.json`, location.origin)
   const url = (path: string) => new URL(path, manifestURL).href
   const resolve = (paths: AssetMap) => Object.fromEntries(
     Object.entries(paths).map(([key, path]) => [key, url(path)]),
@@ -103,7 +104,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
     return pending
   }
   const [runtime, wasm] = await Promise.all([
-    import(/* webpackIgnore: true */ url(app.runtime)),
+    import(/* @vite-ignore */ url(app.runtime)),
     fetch(url(app.wasm)),
     ...app.fonts.map(loadFont),
     ...(app.entryChunks ?? []).flatMap(id => (app.chunkFonts[id] ?? []).map(loadFont)),

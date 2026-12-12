@@ -1,0 +1,14 @@
+---
+import { DoDont as DoDontCard } from "../foundations-playgrounds"
+
+interface Props {
+  doTitle: string
+  doCode: string
+  doNote: string
+  dontTitle: string
+  dontCode: string
+  dontNote: string
+}
+---
+
+<DoDontCard {...Astro.props} />

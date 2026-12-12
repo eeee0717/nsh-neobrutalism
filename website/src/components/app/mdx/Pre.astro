@@ -1,0 +1,18 @@
+---
+import { CopyButton } from "../copy-button"
+
+const { class: className, ...rest } = Astro.props
+const filteredRest = Object.fromEntries(
+  Object.entries(rest).filter(([key]) => key !== "style"),
+)
+---
+
+<div data-slot="pre-wrapper" class="relative shadow-shadow">
+  <pre
+    {...filteredRest}
+    class:list={[
+      "bg-black text-white border-2 border-border code text-sm max-h-[300px] overflow-auto p-4 pr-14 not-prose",
+      className,
+    ]}
+  ><CopyButton client:load /><slot /></pre>
+</div>

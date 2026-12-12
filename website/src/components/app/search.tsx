@@ -1,11 +1,10 @@
 "use client"
 
 import { Search as SearchIcon } from "lucide-react"
-
 import React, { useCallback, useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { navigate } from "astro:transitions/client"
 import type { NavigationGroup } from "@/data/navigation"
-
+import { withBase } from "@/lib/url"
 import { Button } from "@/components/ui/button"
 import {
   CommandDialog,
@@ -18,15 +17,13 @@ import {
 } from "@/components/ui/command"
 
 export default function Search({ groups }: { groups: NavigationGroup[] }) {
-  const router = useRouter()
-
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((open) => !open)
+        setOpen((current) => !current)
       }
     }
     document.addEventListener("keydown", down)
@@ -54,36 +51,30 @@ export default function Search({ groups }: { groups: NavigationGroup[] }) {
           ⌘ K
         </span>
       </Button>
-      <CommandDialog
-        title="Search documentation"
-        open={open}
-        onOpenChange={setOpen}
-      >
+      <CommandDialog title="Search documentation" open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Search documentation..." />
         <CommandList className="command-scrollbar **:data-[slot=command-item]:py-1.5!">
           <CommandEmpty>No results found.</CommandEmpty>
-          {groups.map(({ heading, links }, index) => {
-            return (
-              <React.Fragment key={heading}>
-                <CommandGroup heading={heading}>
-                  {links.map(({ text, href }) => {
-                    return (
-                      <CommandItem
-                        value={text}
-                        onSelect={() => {
-                          runCommand(() => router.push(href))
-                        }}
-                        key={href}
-                      >
-                        {text}
-                      </CommandItem>
-                    )
-                  })}
-                </CommandGroup>
-                {index < groups.length - 1 && <CommandSeparator />}
-              </React.Fragment>
-            )
-          })}
+          {groups.map(({ heading, links }, index) => (
+            <React.Fragment key={heading}>
+              <CommandGroup heading={heading}>
+                {links.map(({ text, href }) => (
+                  <CommandItem
+                    value={text}
+                    onSelect={() => {
+                      runCommand(() => {
+                        void navigate(withBase(href))
+                      })
+                    }}
+                    key={href}
+                  >
+                    {text}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+              {index < groups.length - 1 && <CommandSeparator />}
+            </React.Fragment>
+          ))}
         </CommandList>
       </CommandDialog>
     </>

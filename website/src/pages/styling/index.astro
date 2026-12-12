@@ -1,0 +1,37 @@
+---
+import { NativePreview } from "@/components/app/native-preview"
+import { StylingCustomizer } from "@/components/app/styling-customizer"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+---
+
+<BaseLayout
+  title="Styling"
+  description="Customize the Neobrutalism palette, type and shadows for your NSH app."
+  canonicalPath="/styling/"
+>
+  <main class="min-h-dvh bg-background bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)] bg-[size:70px_70px] px-5 pt-[70px]">
+    <div class="mx-auto max-w-[1300px] pt-16 pb-28">
+      <header class="flex flex-col gap-8 text-center">
+        <h1 class="text-2xl xl:text-3xl 2xl:text-4xl">Styling</h1>
+        <p class="text-base md:text-lg xl:text-xl">
+          Choose a color scheme with other styling options and copy the styling to your project.
+        </p>
+        <StylingCustomizer client:load />
+      </header>
+      <div class="mt-[72px] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="min-w-0">
+          <NativePreview client:load slug="styling" name="controls" title="Settings and controls" bare />
+        </div>
+        <div class="hidden min-w-0 lg:block">
+          <NativePreview client:visible slug="styling" name="messages" title="Chat and activity" bare lazy />
+        </div>
+        <div class="order-first flex min-w-0 flex-col gap-5 sm:order-none">
+          <NativePreview client:load slug="styling" name="chart" title="Chart styling" bare />
+          <div class="hidden min-w-0 sm:block">
+            <NativePreview client:visible slug="styling" name="scroll" title="Scroll area styling" bare lazy />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

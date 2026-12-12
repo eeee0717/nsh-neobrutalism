@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eeee0717.github.io/nsh-neobrutalism/sitemap-index.xml

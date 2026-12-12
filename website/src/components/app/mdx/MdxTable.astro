@@ -1,0 +1,9 @@
+---
+const { class: className, ...rest } = Astro.props
+---
+
+<div class="not-prose my-6 overflow-x-auto rounded-base border-2 border-border bg-secondary-background shadow-shadow">
+  <table class:list={["w-full border-collapse text-left text-sm", className]} {...rest}>
+    <slot />
+  </table>
+</div>

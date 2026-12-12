@@ -1,0 +1,67 @@
+---
+import "@/styling/code.css"
+import Pagination from "@/components/app/pagination"
+import Sidebar from "@/components/app/sidebar"
+import { TableOfContents } from "@/components/app/toc"
+import type { NavigationGroup } from "@/data/navigation"
+import BaseLayout from "./BaseLayout.astro"
+
+interface TocItem {
+  depth: number
+  value: string
+  id: string
+}
+
+interface Props {
+  title: string
+  description: string
+  canonicalPath?: string
+  navigation: NavigationGroup[]
+  currentPath: string
+  pagination: {
+    prev?: { name: string; path: string }
+    next?: { name: string; path: string }
+  }
+  toc: TocItem[]
+}
+
+const { title, description, canonicalPath, navigation, currentPath, pagination, toc } = Astro.props
+const isTocEmpty = toc.length < 2
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+  <Sidebar client:load transition:persist="docs-sidebar" groups={navigation} initialPath={currentPath} />
+  <div class="docs min-h-[100dvh] w-full bg-background" style="padding-top: calc(var(--banner-h) + 70px);">
+    <div class="lg:ml-[250px] xl:mr-[250px] mr-0 ml-0 prose-p:text-foreground/90 prose-p:mt-4 prose-headings:scroll-mt-32 prose-h1:mb-2 prose-ul:pl-5 prose-ul:my-4 prose-ul:list-disc prose-ol:pl-5 prose-ol:my-4 prose-li:font-base sm:prose-li:text-base prose-li:text-sm prose-li:mt-2 lg:py-16 sm:py-14 py-10 leading-relaxed prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b-2 prose-h2:border-border/15 prose-h3:mt-8 prose-headings:font-heading sm:prose-h1:text-4xl prose-h1:text-3xl sm:prose-h2:text-2xl prose-h2:text-xl prose-h3:mb-4 sm:prose-h3:text-xl prose-h3:text-lg prose-p:leading-7 sm:prose-p:text-base prose-p:text-sm prose-p:font-base prose-code:px-1.5 prose-code:py-0.5 prose-a:underline prose-a:decoration-2 prose-a:underline-offset-2 prose-a:font-heading prose-code:rounded-[4px] prose-code:font-mono prose-code:text-[0.85em] prose-code:font-medium prose-code:border prose-code:border-border/30 prose-code:text-foreground prose-code:bg-secondary-background prose-code:before:content-none prose-code:after:content-none">
+      <article class="2xl:max-w-[820px] max-w-[760px] w-full px-5 sm:px-8 mx-auto relative">
+        <slot />
+        <div class="mt-14">
+          <Pagination prev={pagination.prev} next={pagination.next} />
+        </div>
+      </article>
+    </div>
+  </div>
+
+  {!isTocEmpty && (
+    <aside
+      class="fixed bg-secondary-background border-l-4 not-prose border-l-border overflow-hidden xl:flex hidden flex-col right-0 w-[250px]"
+      style="top: calc(var(--banner-h) + 70px); height: calc(100svh - var(--banner-h) - 70px);"
+    >
+      <TableOfContents client:load items={toc} />
+    </aside>
+  )}
+
+  <footer class="lg:ml-[250px] border-t-4 border-border bg-secondary-background text-center font-base sm:text-base text-sm text-foreground">
+    <div class="xl:mr-[250px] px-5 py-6">
+      NSH Neobrutalism · MIT. Original component design by{" "}
+      <a
+        href="https://samuelbreznjak.com"
+        target="_blank"
+        rel="noreferrer"
+        class="font-heading underline decoration-2 underline-offset-2"
+      >
+        Samuel
+      </a>
+    </div>
+  </footer>
+</BaseLayout>

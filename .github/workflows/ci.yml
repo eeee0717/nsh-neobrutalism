@@ -44,15 +44,15 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Verify lint preset & CLI
-        run: make lint-test
+        run: npm run lint:test
 
       - name: Verify agent docs generation
-        run: make docs-agent
+        run: npm run docs:agent
 
       - name: Type-check
         run: |
           nsh --version
-          make check
+          npm run check
 
       - name: Run headless tests
-        run: make test
+        run: npm run test

@@ -3,16 +3,13 @@
 docs/v1.0-*-evidence/
 examples/docs/sources.json
 examples/docs/sample-registry.ts
-website/.next/
-website/.velite/
+website/.astro/
 website/out/
 website/public/native/
 website/public/llms.txt
 website/public/llms-full.txt
 website/public/agents/
 website/public/.well-known/
-website/next-env.d.ts
-website/tsconfig.tsbuildinfo
 target/
 node_modules/
 .DS_Store
