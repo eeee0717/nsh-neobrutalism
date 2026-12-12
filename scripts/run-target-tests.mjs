@@ -7,7 +7,7 @@ import { withLlvmEnv } from "./llvm-env.mjs";
 
 const target = process.argv[2];
 if (target !== "macos" && target !== "web") {
-  console.error("Usage: node scripts/run-target-tests.mjs <macos|web>");
+  console.error("Usage: bun scripts/run-target-tests.mjs <macos|web>");
   process.exit(1);
 }
 

@@ -3,21 +3,21 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "bun": ">=1.2"
   },
   "scripts": {
-    "docs:sources": "node scripts/docs-sources.mjs",
-    "docs:previews": "npm run docs:sources && node scripts/package-docs-previews.mjs",
-    "docs:agent": "node scripts/generate-agent-docs.mjs",
-    "docs:deps": "cd website && corepack pnpm install --frozen-lockfile",
-    "docs:build": "npm run docs:deps && npm run docs:previews && npm run docs:agent && cd website && corepack pnpm build",
-    "dev:macos": "npm run docs:sources && cd examples/docs && nsh dev",
-    "dev:web": "npm run docs:deps && npm run docs:previews && npm run docs:agent && cd website && corepack pnpm dev",
-    "preview:web": "npm run docs:build && node scripts/serve-out.mjs",
-    "check": "npm run docs:sources && nsh check examples/docs -- -p tsconfig.json && nsh check examples/docs && node scripts/check-docs-snippets.mjs",
-    "test": "npm run docs:sources && cd examples/docs && nsh test",
-    "test:macos": "npm run docs:sources && node scripts/run-target-tests.mjs macos",
-    "test:web": "npm run docs:sources && node scripts/run-target-tests.mjs web",
-    "lint:test": "node --test lint/test.mjs"
+    "docs:sources": "bun scripts/docs-sources.mjs",
+    "docs:previews": "bun run docs:sources && bun scripts/package-docs-previews.mjs",
+    "docs:agent": "bun scripts/generate-agent-docs.mjs",
+    "docs:deps": "cd website && bun install --frozen-lockfile",
+    "docs:build": "bun run docs:deps && bun run docs:previews && bun run docs:agent && cd website && bun run build",
+    "dev:macos": "bun run docs:sources && cd examples/docs && nsh dev",
+    "dev:web": "bun run docs:deps && bun run docs:previews && bun run docs:agent && cd website && bun run dev",
+    "preview:web": "bun run docs:build && bun scripts/serve-out.mjs",
+    "check": "bun run docs:sources && nsh check examples/docs -- -p tsconfig.json && nsh check examples/docs && bun scripts/check-docs-snippets.mjs",
+    "test": "bun run docs:sources && cd examples/docs && nsh test",
+    "test:macos": "bun run docs:sources && bun scripts/run-target-tests.mjs macos",
+    "test:web": "bun run docs:sources && bun scripts/run-target-tests.mjs web",
+    "lint:test": "bun test lint/lint.test.mjs"
   }
 }

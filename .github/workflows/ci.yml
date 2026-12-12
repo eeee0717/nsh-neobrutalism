@@ -34,9 +34,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ci-
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - uses: oven-sh/setup-bun@v2
 
       - name: Install nsh
         run: |
@@ -44,15 +42,15 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Verify lint preset & CLI
-        run: npm run lint:test
+        run: bun run lint:test
 
       - name: Verify agent docs generation
-        run: npm run docs:agent
+        run: bun run docs:agent
 
       - name: Type-check
         run: |
           nsh --version
-          npm run check
+          bun run check
 
       - name: Run headless tests
-        run: npm run test
+        run: bun run test

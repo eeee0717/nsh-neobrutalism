@@ -38,9 +38,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ci-
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - uses: oven-sh/setup-bun@v2
 
       - name: Install nsh
         run: |
@@ -48,7 +46,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Type-check & Test
-        run: npm run lint:test && npm run check && npm run test
+        run: bun run lint:test && bun run check && bun run test
 
       - name: Create GitHub Release if missing
         env:

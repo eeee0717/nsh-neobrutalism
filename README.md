@@ -125,21 +125,19 @@ Copy [`theme.json`](./theme.json) into your app manifest (`"theme": "theme.json"
 
 ## Local Development
 
-Requires Node.js 22 (with Corepack) and the project's NSH toolchain. Native component examples live in [`examples/docs/samples/`](./examples/docs/samples/), component guides live in [`website/src/markdown/`](./website/src/markdown/), and the Astro documentation site builds from [`website/`](./website/).
+Requires [Bun](https://bun.sh/) (`>= 1.2`) and the project's NSH toolchain. Native component examples live in [`examples/docs/samples/`](./examples/docs/samples/), component guides live in [`website/src/markdown/`](./website/src/markdown/), and the Astro documentation site builds from [`website/`](./website/).
 
 ```sh
-pnpm check         # Type-check library, examples, and MDX snippets
-pnpm test          # Run headless nsh/test suite
-pnpm lint:test     # Run lint preset & CLI unit tests
-pnpm docs:agent    # Generate llms.txt, agents/*.md, and skill discovery manifest
-pnpm dev:macos     # Open native component previews on macOS
-pnpm dev:web       # Start Astro docs development server
-pnpm preview:web   # Build and serve full static documentation site
-pnpm test:macos    # Run tests + capture macOS screenshots
-pnpm test:web      # Run tests + capture Web screenshots
+bun run check         # Type-check library, examples, and MDX snippets
+bun run test          # Run headless nsh/test suite
+bun run lint:test     # Run lint preset & CLI unit tests
+bun run docs:agent    # Generate llms.txt, agents/*.md, and skill discovery manifest
+bun run dev:macos     # Open native component previews on macOS
+bun run dev:web       # Start Astro docs development server
+bun run preview:web   # Build and serve full static documentation site
+bun run test:macos    # Run tests + capture macOS screenshots
+bun run test:web      # Run tests + capture Web screenshots
 ```
-
-(`npm run <script>` works identically if you prefer `npm`.)
 
 ## License & Attribution
 
