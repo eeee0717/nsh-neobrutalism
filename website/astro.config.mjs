@@ -15,7 +15,16 @@ export default defineConfig({
   trailingSlash: "always",
   site: "https://eeee0717.github.io",
   base: normalizedBase,
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname
+        return pathname !== normalizedBase && !pathname.includes("/docs/nsh/")
+      },
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: JSON.parse(fs.readFileSync("./src/data/theme.json", "utf-8")),

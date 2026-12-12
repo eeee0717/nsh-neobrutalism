@@ -9,6 +9,7 @@ const canonicalUrl = Astro.site ? new URL(target, Astro.site).href : target
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
     <title>NSH Neobrutalism Docs</title>
     <link rel="canonical" href={canonicalUrl} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
