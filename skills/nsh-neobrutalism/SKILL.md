@@ -3,7 +3,7 @@ name: nsh-neobrutalism
 description: Build, edit, or review Native Shell (NSH) TSX interfaces with `nsh-neobrutalism`, choose semantic tokens or components, or resolve `nsh-neobrutalism/*` lint diagnostics.
 ---
 
-Use this skill whenever writing, editing, or reviewing UI built with `nsh-neobrutalism` on macOS or Web.
+Use this skill whenever writing, editing, or reviewing UI built with `nsh-neobrutalism` across Native Shell Desktop, Web, and Mobile targets.
 
 ## Workflow
 

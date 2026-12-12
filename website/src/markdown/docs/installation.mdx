@@ -1,9 +1,9 @@
 ---
 title: Installation
-description: Add the NSH package to your app, apply a palette and run it on macOS or Web.
+description: Add the NSH package to your app, apply a palette, and run it across Native Shell GUI targets.
 ---
 
-Start in a Native Shell TSX app with an `nsh.json` manifest. The library declares NSH 0.8 or newer. Install the [Native Shell CLI](https://nsh.dev/docs/installation/) and Rust toolchain before building the native icon dependencies.
+Start in a Native Shell TSX app with an `nsh.json` manifest. The library declares NSH 0.9 or newer. Install the [Native Shell CLI](https://nsh.dev/docs/installation/) and Rust toolchain before building the native icon dependencies.
 
 ## Add the package
 
@@ -46,9 +46,12 @@ mount(App)
 
 ## Run your app
 
-On macOS, run `nsh dev` in the app directory. To package the Web version, install the Rust Web target and run `nsh package --target web --run`. On macOS the icon build also uses Homebrew LLVM. From an app next to this checkout, the commands are:
+Run `nsh dev` in your app directory to launch on Desktop or Mobile targets. To package the Web build, install the Rust Web target (`wasm32-unknown-unknown`) and run `nsh package --target web --run`. When cross-compiling `nsh-icon` to Web on macOS, ensure Homebrew LLVM is installed (`brew install llvm`) and source `scripts/web-env.sh`:
 
 ```sh
+nsh dev
+
+# Web build (from a sibling app directory on macOS)
 rustup target add wasm32-unknown-unknown
 brew install llvm
 . ../nsh-neobrutalism/scripts/web-env.sh

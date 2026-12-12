@@ -399,7 +399,7 @@ export function TypographyRadiusPlayground() {
           )}
           style={{ fontWeight: Number(weight) }}
         >
-          Build crisp macOS &amp; Web interfaces
+          Build crisp cross-platform NSH interfaces
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <div
@@ -656,7 +656,7 @@ export function AccessibilityPlayground() {
       rule: "nsh-neobrutalism/icon-button-needs-label",
       good: '<Button size="icon" accessibilityLabel="Create item"><Icon icon={Plus} /></Button>',
       bad: '<Button size="icon"><Icon icon={Plus} /></Button>',
-      note: "Icon-only Buttons need `accessibilityLabel` so macOS VoiceOver and Web screen readers announce an action instead of reading nothing.",
+      note: "Icon-only Buttons need `accessibilityLabel` so native and Web screen readers announce an action instead of reading nothing.",
     },
     tooltip: {
       rule: "nsh-neobrutalism/no-nsh-pitfalls",

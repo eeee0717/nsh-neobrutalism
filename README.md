@@ -2,36 +2,46 @@
 
 [![CI](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/ci.yml)
 [![Deploy Docs](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml/badge.svg)](https://github.com/eeee0717/nsh-neobrutalism/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/eeee0717/nsh-neobrutalism)](https://github.com/eeee0717/nsh-neobrutalism/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**Project site** · https://eeee0717.github.io/nsh-neobrutalism/
+[Docs](https://eeee0717.github.io/nsh-neobrutalism/docs/) · [Foundations](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/color/) · [Styling](https://eeee0717.github.io/nsh-neobrutalism/styling/) · [For Agents](https://eeee0717.github.io/nsh-neobrutalism/docs/for-agents/) · [`llms.txt`](https://eeee0717.github.io/nsh-neobrutalism/llms.txt)
 
-A Native Shell (`longbridge/nsh`, `nsh >= 0.8`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) (`neobrutalism.dev`), layered on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
+Cross-platform [Native Shell (`longbridge/nsh`)](https://github.com/longbridge/nsh) (`nsh >= 0.9`) port of [ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) ([neobrutalism.dev](https://www.neobrutalism.dev/)), built in pure TSX on top of `nsh/base` and NSH's native Tailwind CSS v4 engine.
 
-- **Tier 1 Targets (`v0.1`–`v1.0`)**: Desktop (**macOS** primary) and **Web**
-- **Deferred (post-`v1.0`)**: Mobile (`iOS` / `Android`)
+Write your UI once and run the same TSX components across Native Shell GUI targets:
+
+- **Supported GUI targets**: **Desktop** (macOS, Linux, Windows), **Web**, and **Mobile** (iOS, Android)
+- **Interactive verification**: 1:1 visual calibration and automated screenshot/UI tests currently run continuously on **macOS** and **Web** (Chromium), with portable `nsh/base` + Tailwind primitives across Desktop and Mobile
 - **Out of scope**: Terminal TUI
 
-## Design System
+## Highlights
 
-- **Light-only Neobrutalism**: Faithful to upstream `ekmas/neobrutalism-components` with crisp `2px` `#000000` borders, `4px 4px 0px 0px #000000` zero-blur hard offset shadows (`shadow-[4px_4px_0_0_var(--border)]`), `5px` base radius, and `150ms` scoped `transform, box-shadow` press/hover displacement.
-- **30 Built-in Palettes**:
-  - **17 Monochromatic palettes**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue` (default), `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`.
-  - **13 Duotone palettes**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `violet`, `fuchsia`, `rose`.
-- **Zero-Warning Theme DX**: Components map internally to NSH's built-in `default-theme.json` slots (`primary`, `secondary`, `background`, `border`, `ring`, `radius`) while `applyPalette()` / `applyTheme()` dual-write both NSH and upstream Neobrutalism tokens (`main`, `main-foreground`, `secondary-background`, `radius-base`, etc.) at runtime with zero `unknown class` build warnings.
+- **53 Components**: Full catalog from layout primitives, menus, modals, and forms to charts (`ChartContainer`), virtualized `DataTable`, `Sidebar`, and `Command`
+- **30 Built-in Palettes**: 17 monochromatic and 13 duotone Neobrutalism palettes with runtime `applyPalette()` and `applyTheme()`
+- **Zero-Warning Theme DX**: Components map internally to NSH's built-in `default-theme.json` slots (`primary`, `secondary`, `background`, `border`, `ring`, `radius`) while dual-writing upstream Neobrutalism alias tokens at runtime (`main`, `secondary-background`, `radius-base`, etc.)
+- **Foundations & Interactive Playgrounds**: Prescriptive rules across Color, Borders & Shadows, Typography & Radius, Spacing & Layout, Interaction & Motion, Icons, and Accessibility
+- **Agent-First Packaging**: Installable consumer [Skill](./skills/nsh-neobrutalism/SKILL.md), `/llms.txt` + `/agents/*.md` endpoints, `/.well-known/agent-skills/index.json`, plus an Oxlint JS plugin preset & zero-dependency CLI (`lint/`)
 
-## Installation (`nshm`)
+## Installation
 
-From a sibling NSH app, use `nsh add --path ../nsh-neobrutalism` to install this checkout. To use the published package, run:
+Add `nsh-neobrutalism` to any Native Shell TSX app (`nsh >= 0.9`):
 
 ```sh
 nsh add github:eeee0717/nsh-neobrutalism
 ```
 
-`nsh-neobrutalism` depends on the official `nsh-icon` (`^0.2`) and `nsh-icon-lucide` (`^0.2`) packages. For Web builds on macOS, ensure Homebrew `llvm` is installed (`brew install llvm`) and source `scripts/web-env.sh` when cross-compiling `nsh-icon`.
+Or install from a sibling local checkout:
+
+```sh
+nsh add --path ../nsh-neobrutalism
+```
+
+`nsh-neobrutalism` declares official `nsh-icon` (`^0.2`) and `nsh-icon-lucide` (`^0.2`) dependencies. When cross-compiling `nsh-icon` to `--target web` on macOS, install Homebrew `llvm` (`brew install llvm`) and source [`scripts/web-env.sh`](./scripts/web-env.sh).
 
 ## Quick Start
 
-Call `applyPalette()` before `mount()` for zero-config, zero-warning Neobrutalism styling (no `theme.json` required in your app):
+Call `applyPalette()` before `mount()` for frame-1 Neobrutalism styling with zero `nsh.json` edits or build warnings:
 
 ```tsx
 import { mount, signal, Text, View } from "nsh";
@@ -52,11 +62,11 @@ applyPalette(); // defaults to "blue" ("monochromatic")
 function App() {
   const count = signal(0);
   return (
-    <View class="flex-1 bg-secondary p-6">
+    <View class="flex-1 bg-background p-6">
       <Card>
         <CardHeader>
           <CardTitle>Neobrutalism Card</CardTitle>
-          <CardDescription>Ported from ekmas/neobrutalism-components</CardDescription>
+          <CardDescription>Cross-platform Native Shell UI</CardDescription>
           <CardAction>
             <Button
               label="Emerald"
@@ -69,7 +79,7 @@ function App() {
         <CardContent>
           <Text class="text-foreground">{`Count: ${count()}`}</Text>
         </CardContent>
-        <CardFooter>
+        <CardFooter class="gap-2">
           <Button label="Increment" onPress={() => count.update((n) => n + 1)} />
           <Button label="Reverse" variant="reverse" onPress={() => count.update((n) => n + 1)} />
         </CardFooter>
@@ -81,20 +91,29 @@ function App() {
 mount(App);
 ```
 
-To get typed `token("main")` / `token("secondary-background")` lookups in your own app code, copy [`theme.json`](./theme.json) into your app and reference `"theme": "theme.json"` in `nsh.json`. You can also customize any palette with `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
+Copy [`theme.json`](./theme.json) into your app manifest (`"theme": "theme.json"`) if you want typed `token("main")` / `token("secondary-background")` lookups or `setTheme(null)` reset support, or pass custom colors and overrides via `applyTheme(paletteInput, overrides)` from `nsh-neobrutalism/theme`.
+
+## Foundations & For Agents
+
+`nsh-neobrutalism` ships prescriptive system constraints, a consumer agent skill, plain-Markdown documentation endpoints, and a zero-dependency lint preset so humans and coding agents build consistent UI:
+
+- **Foundations**: [Color](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/color/), [Borders & Shadows](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/borders-and-shadows/), [Typography & Radius](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/typography-and-radius/), [Spacing & Layout](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/spacing-and-layout/), [Interaction & Motion](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/interaction-and-motion/), [Icons](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/icons/), and [Accessibility](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/accessibility/)
+- **For Agents**: [Setup Guide](https://eeee0717.github.io/nsh-neobrutalism/docs/for-agents/) · [`/llms.txt`](https://eeee0717.github.io/nsh-neobrutalism/llms.txt) · [`/llms-full.txt`](https://eeee0717.github.io/nsh-neobrutalism/llms-full.txt) · [`/agents/index.md`](https://eeee0717.github.io/nsh-neobrutalism/agents/index.md) · [`/.well-known/agent-skills/index.json`](https://eeee0717.github.io/nsh-neobrutalism/.well-known/agent-skills/index.json)
+- **Consumer Skill**: [`skills/nsh-neobrutalism/SKILL.md`](./skills/nsh-neobrutalism/SKILL.md) — install with `npx skills add eeee0717/nsh-neobrutalism`
+- **Lint Preset & CLI**: Oxlint `jsPlugins` preset ([`lint/preset.mjs`](./lint/preset.mjs)) and standalone CLI (`node lint/cli.mjs src/`)
 
 ## Components & Exports (53 Components)
 
-### Package Entry Points (`nsh.json`)
+### Entry Points ([`nsh.json`](./nsh.json))
 
-- Barrel: `nsh-neobrutalism`
-- Utilities & Theme: `nsh-neobrutalism/theme`, `nsh-neobrutalism/cn`
+- Root barrel: `nsh-neobrutalism`
+- Theme & helpers: `nsh-neobrutalism/theme`, `nsh-neobrutalism/cn`
 - Per-component subpaths: `nsh-neobrutalism/<component-kebab>`
 
 ### Exported Components
 
 | Category | Components & Subpath |
-|---|---|
+| --- | --- |
 | Layout & Display | `Alert` (`/alert`), `Avatar` (`/avatar`), `Badge` (`/badge`), `Card` (`/card`), `Carousel` (`/carousel`), `Empty` (`/empty`), `ImageCard` (`/image-card`), `Item` (`/item`), `Kbd` (`/kbd`), `Resizable` (`/resizable`), `ScrollArea` (`/scroll-area`), `Skeleton` (`/skeleton`), `Table` (`/table`) |
 | Actions, Navigation & Disclosure | `Accordion` (`/accordion`), `Breadcrumb` (`/breadcrumb`), `Button` (`/button`), `ButtonGroup` (`/button-group`), `Collapsible` (`/collapsible`), `Pagination` (`/pagination`), `Sidebar` (`/sidebar`), `Tabs` (`/tabs`) |
 | Overlays & Dialogs | `AlertDialog` (`/alert-dialog`), `Dialog` (`/dialog`), `Drawer` (`/drawer`), `HoverCard` (`/hover-card`), `Popover` (`/popover`), `Sheet` (`/sheet`), `Tooltip` (`/tooltip`) |
@@ -104,31 +123,21 @@ To get typed `token("main")` / `token("secondary-background")` lookups in your o
 | Charts, Data & Forms | `ChartContainer` (`/chart`), `DataTable` (`/data-table`), `Form` (`/form`) |
 | Motion | `Marquee` (`/marquee`) |
 
-## Component documentation
+## Local Development
 
-The Web documentation in `website/` adapts the layout from `ekmas/neobrutalism-components` at `d9bc689`. Each component page includes the NSH preview, its TSX source, installation instructions and a usage guide. Select **Original docs** to open the corresponding upstream page in a new tab for comparison.
-
-Native documentation examples live in `examples/docs/samples/<component>/`. Both the macOS app and the Web embeds run `default.tsx` in the opening preview. Each variant under **Examples** runs its own TSX file and shows that file in its **Code** tab. The NSH guides in `website/src/markdown/native/` set the order of the examples. Use Node.js 22 with Corepack, Python 3, and the project's NSH toolchain. Set `PORT` to change the local Web server port.
+Requires Node.js 22 (with Corepack), Python 3, and the project's NSH toolchain. Native component examples live in [`examples/docs/samples/`](./examples/docs/samples/), component guides live in [`website/src/markdown/`](./website/src/markdown/), and the documentation site exports from [`website/`](./website/).
 
 ```sh
-make check        # Type-check the library and native examples
-make test         # Run headless nsh/test suite
-make dev-macos    # Open native component previews and code on macOS
-make dev-web      # Start the documentation development server
-make docs-previews # Repackage Web embeds after changing NSH examples
-make preview-web  # Build and serve the static documentation site
-make test-macos   # Run tests + macOS screenshots
-make test-web     # Run tests + Web screenshots
+make check         # Type-check library, examples, and MDX snippets
+make test          # Run headless nsh/test suite
+make lint-test     # Run lint preset & CLI unit tests
+make docs-agent    # Generate llms.txt, agents/*.md, and skill discovery manifest
+make dev-macos     # Open native component previews on macOS
+make dev-web       # Start Next.js docs development server
+make preview-web   # Build and serve full static documentation site
+make test-macos    # Run tests + capture macOS screenshots
+make test-web      # Run tests + capture Web screenshots
 ```
-
-## Foundations & For Agents
-
-`nsh-neobrutalism` ships prescriptive design rules, a consumer agent skill, plain-Markdown documentation endpoints, and a zero-dependency lint preset so humans and coding agents follow the same system rules:
-
-- **Foundations**: [docs.md / Website `/docs/foundations/color`](https://eeee0717.github.io/nsh-neobrutalism/docs/foundations/color/) — semantic tokens, borders/shadows, typography/radius, layout/RTL, interaction/motion, icons, and accessibility.
-- **For Agents**: [`/docs/for-agents`](https://eeee0717.github.io/nsh-neobrutalism/docs/for-agents/), [`/llms.txt`](https://eeee0717.github.io/nsh-neobrutalism/llms.txt), [`/agents/index.md`](https://eeee0717.github.io/nsh-neobrutalism/agents/index.md), and `/.well-known/agent-skills/index.json`.
-- **Consumer Skill**: [`skills/nsh-neobrutalism/SKILL.md`](./skills/nsh-neobrutalism/SKILL.md) (install via `npx skills add eeee0717/nsh-neobrutalism`).
-- **Lint Preset & CLI**: [`lint/preset.mjs`](./lint/preset.mjs) (Oxlint `jsPlugins`) and standalone zero-dependency CLI (`node lint/cli.mjs src/`).
 
 ## License & Attribution
 

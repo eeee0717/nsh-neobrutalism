@@ -270,7 +270,7 @@ def build_foundations_bundle(version: str) -> tuple[str, list[tuple[str, str, st
         "",
         "# Foundations",
         "",
-        "Prescriptive design and Native Shell (NSH) platform rules for building macOS and Web interfaces with `nsh-neobrutalism`.",
+        "Prescriptive design and Native Shell (NSH) platform rules for building cross-platform interfaces with `nsh-neobrutalism`.",
     ]
     toc: list[tuple[str, str, str]] = []
     foundations_dir = ROOT / "website" / "src" / "markdown" / "docs" / "foundations"
@@ -465,7 +465,7 @@ def main() -> None:
     llms_lines = [
         "# nsh-neobrutalism",
         "",
-        f"> Neobrutalism component library (`v{version}`) for Native Shell (`nsh >= 0.8`) macOS and Web apps. Full bundle: {BASE_URL}/llms-full.txt. Agent index: {BASE_URL}/agents/index.md. Skill discovery: {BASE_URL}/.well-known/agent-skills/index.json.",
+        f"> Neobrutalism component library (`v{version}`) for cross-platform Native Shell (`nsh >= 0.9`) apps across Desktop, Web, and Mobile. Full bundle: {BASE_URL}/llms-full.txt. Agent index: {BASE_URL}/agents/index.md. Skill discovery: {BASE_URL}/.well-known/agent-skills/index.json.",
         "",
         "## Get started",
         f"- [Introduction]({BASE_URL}/docs/): Overview of the 53-component NSH port",
