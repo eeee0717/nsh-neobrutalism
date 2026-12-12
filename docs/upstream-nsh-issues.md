@@ -210,6 +210,10 @@ NSH 0.9.0 (`24aaed6`) exposes `natural`, `linear` and `stepAfter` in `nsh/base/p
 
 With NSH `0.9.0 (24aaed6)` in Chrome, switching chart groups in place releases preview players to the docs pool and restarts them for the new group. After switching from Area to Bar, the Interactive Bar preview accepted the Mobile button press and pointer hover, but Home and End were handled as scroll keys instead of moving the Plot tooltip. Loading the same Bar preview in a fresh document restored both keys. The chart categories use separate document navigations so their previews start in a fresh player pool. The reset lifecycle still needs an isolated upstream repro.
 
+#### 51. install.sh removes ~/.nsh/target while .built markers reference $NSH_HOME/target
+
+On NSH `0.9.0 (24aaed6)`, compiled `nsh-icon` runner binaries and Cargo artifacts are stored under `~/.nsh/target` and referenced by `$NSH_HOME/target/...` paths inside `~/.nsh/builds/<hash>/.built/*.json`. However, `nsh.dev/install.sh`'s `place()` moves `~/.nsh` to `~/.nsh.old` and only carries over `nshms`, `builds`, and `source` when replacing the directory, discarding `~/.nsh/target`. If CI restores `~/.nsh/builds` before running `install.sh` (or omits `~/.nsh/target`), `nsh check` and `nsh test` rebuild the Rust crates from scratch on every run (~5–10 minutes). Official CI workflows avoid this by installing NSH via `native-shell/setup-nsh@v1` into `$RUNNER_TOOL_CACHE` and pinning `CARGO_TARGET_DIR` outside `~/.nsh` so `actions/cache@v4` preserves the compiled Cargo artifacts and prebuilt NSH runtimes cleanly.
+
 ## Independent Review of Entries 38–46
 
 Verified on December 11, 2026 at official `main` [`402dad1d24faf2592ea98ef8056a392b3016ba2e`](https://github.com/longbridge/nsh/commit/402dad1d24faf2592ea98ef8056a392b3016ba2e), using the headless runner, Chromium 158, and AppKit on macOS 27.0.1 for entries 42, 43 and 45. The fixtures import NSH and `nsh/base` directly. The Web probe reads computed styles and link URLs from the rendered browser DOM.

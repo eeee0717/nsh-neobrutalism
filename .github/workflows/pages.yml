@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rebuild_previews:
+        description: Force rebuild of NSH WebAssembly previews
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,45 +23,76 @@ jobs:
   build:
     name: Build component documentation
     runs-on: ubuntu-24.04
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../target
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
       - uses: actions/checkout@v4
 
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Cache packaged NSH web previews
+        id: native-cache
+        if: ${{ inputs.rebuild_previews != true }}
+        uses: actions/cache@v4
+        with:
+          path: website/public/native
+          key: ${{ runner.os }}-native-preview-v1-${{ hashFiles('nsh.json', 'theme.json', 'src/**', 'examples/docs/nsh.json', 'examples/docs/nsh.lock', 'examples/docs/App.tsx', 'examples/docs/demos/**', 'examples/docs/samples/**', 'examples/docs/charts/**', 'examples/docs/styling/**', 'scripts/docs-sources.mjs', 'scripts/package-docs-previews.mjs', 'scripts/llvm-env.mjs') }}
+
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.native-cache.outputs.cache-hit != 'true'
         with:
           targets: wasm32-unknown-unknown
 
       - name: Install LLVM for wasm32 build
+        if: steps.native-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang llvm
 
+      - uses: native-shell/setup-nsh@v1
+        id: nsh
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        with:
+          components: web
+
+      - name: Read Rust version
+        id: rustc
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v4
+        if: steps.native-cache.outputs.cache-hit != 'true'
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
+            ${{ env.CARGO_TARGET_DIR }}
             ~/.nsh/builds
             ~/.nsh/nshms
-          key: ${{ runner.os }}-pages-${{ hashFiles('nsh.json', 'examples/docs/nsh.lock') }}
+          key: ${{ runner.os }}-pages-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-${{ hashFiles('nsh.json', 'examples/docs/nsh.json', 'examples/docs/nsh.lock') }}
           restore-keys: |
-            ${{ runner.os }}-pages-
+            ${{ runner.os }}-pages-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-
+            ${{ runner.os }}-pages-${{ steps.nsh.outputs.cachekey }}-
 
-      - name: Install nsh
-        run: |
-          curl -fsSL https://nsh.dev/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - uses: oven-sh/setup-bun@v2
+      - name: Package NSH web previews
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        env:
+          CC_wasm32_unknown_unknown: clang
+          AR_wasm32_unknown_unknown: llvm-ar
+        run: bun run docs:previews
 
       - uses: actions/configure-pages@v5
         id: pages
 
-      - name: Build documentation and NSH previews
+      - name: Build Astro documentation
         env:
-          CC_wasm32_unknown_unknown: clang
-          AR_wasm32_unknown_unknown: llvm-ar
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: bun run docs:build
+        run: |
+          bun run docs:deps
+          bun run docs:agent
+          cd website && bun run build
 
       - uses: actions/upload-pages-artifact@v3
         with:

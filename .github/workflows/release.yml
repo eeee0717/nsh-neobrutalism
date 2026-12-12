@@ -12,6 +12,10 @@ jobs:
   release:
     name: Verify Tag & Publish Release
     runs-on: ubuntu-24.04
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../target
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -27,23 +31,27 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: native-shell/setup-nsh@v1
+        id: nsh
+
+      - name: Read Rust version
+        id: rustc
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
+            ${{ env.CARGO_TARGET_DIR }}
             ~/.nsh/builds
             ~/.nsh/nshms
-          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/docs/nsh.lock') }}
+          key: ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-${{ hashFiles('nsh.json', 'examples/docs/nsh.json', 'examples/docs/nsh.lock') }}
           restore-keys: |
-            ${{ runner.os }}-ci-
-
-      - uses: oven-sh/setup-bun@v2
-
-      - name: Install nsh
-        run: |
-          curl -fsSL https://nsh.dev/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+            ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-
+            ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-
 
       - name: Type-check & Test
         run: bun run lint:test && bun run check && bun run test

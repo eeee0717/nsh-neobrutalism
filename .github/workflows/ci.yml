@@ -15,37 +15,95 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check-and-test:
-    name: Check & Test
+  fast-checks:
+    name: Lint, Agent Docs & Website
     runs-on: ubuntu-24.04
+    outputs:
+      nsh_changed: ${{ steps.changes.outputs.nsh_changed }}
     steps:
       - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: actions/cache@v4
         with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            ~/.nsh/builds
-            ~/.nsh/nshms
-          key: ${{ runner.os }}-ci-${{ hashFiles('nsh.json', 'examples/docs/nsh.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-ci-
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
 
-      - name: Install nsh
+      - name: Detect NSH code or docs snippet changes
+        id: changes
         run: |
-          curl -fsSL https://nsh.dev/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "nsh_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+            CHANGED=$(git diff --name-only "$BASE_REF...HEAD" 2>/dev/null || true)
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              echo "nsh_changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            CHANGED=$(git diff --name-only "$BEFORE..${{ github.sha }}" 2>/dev/null || true)
+          fi
+
+          if [ -z "$CHANGED" ]; then
+            echo "nsh_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if printf '%s\n' "$CHANGED" | grep -Eq '^(src/|examples/|scripts/|website/src/markdown/|nsh\.json$|theme\.json$|tsconfig\.json$|package\.json$|\.github/workflows/ci\.yml$)'; then
+            echo "nsh_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "nsh_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Verify lint preset & CLI
         run: bun run lint:test
 
       - name: Verify agent docs generation
         run: bun run docs:agent
+
+      - name: Install website dependencies & type-check
+        run: |
+          bun run docs:deps
+          cd website && bunx tsc --noEmit
+
+  check-and-test:
+    name: NSH Check & Test
+    needs: fast-checks
+    if: needs.fast-checks.outputs.nsh_changed == 'true'
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../target
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: native-shell/setup-nsh@v1
+        id: nsh
+
+      - name: Read Rust version
+        id: rustc
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ${{ env.CARGO_TARGET_DIR }}
+            ~/.nsh/builds
+            ~/.nsh/nshms
+          key: ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-${{ hashFiles('nsh.json', 'examples/docs/nsh.json', 'examples/docs/nsh.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-${{ steps.rustc.outputs.version }}-
+            ${{ runner.os }}-ci-${{ steps.nsh.outputs.cachekey }}-
 
       - name: Type-check
         run: |
