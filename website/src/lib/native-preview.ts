@@ -28,6 +28,7 @@ interface Player {
   runModule(url: string, options: object): Promise<void>
   loadSides(names: string[] | undefined, sides: Sides): Promise<unknown>
   hostEvent(name: string, data: unknown): void
+  setDark?: (dark: boolean) => void
   reset(): void
   animateScroll?: (element: HTMLElement, x: number, y: number) => void
   endScrollAnimation?: (element: HTMLElement, reached: boolean) => void
@@ -78,7 +79,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
   const resolve = (paths: AssetMap) => Object.fromEntries(
     Object.entries(paths).map(([key, path]) => [key, url(path)]),
   )
-  const response = await fetch(manifestURL)
+  const response = await fetch(manifestURL, { cache: "no-cache" })
   if (!response.ok) throw new Error(`Could not load the preview manifest (${response.status})`)
   const app: Manifest = await response.json()
   const assets = resolve(app.assets)
@@ -138,11 +139,17 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
       ...getStyling(),
       resolvedAppearance: isDarkAppearance() ? "dark" : "light",
     })
-    const refreshStyling = () => player.hostEvent("preview-styling", stylingPayload())
+    const refreshStyling = () => {
+      player.setDark?.(isDarkAppearance())
+      player.hostEvent("preview-styling", stylingPayload())
+    }
     return {
       mount,
       start: async sample => {
-        const styling = stylingPayload()
+        const prevStyling = getStyling()
+        const dark = isDarkAppearance()
+        const styling = { ...prevStyling, resolvedAppearance: dark ? "dark" : "light" }
+        player.setDark?.(dark)
         await player.runModule(url(app.code), {
           appId: app.id,
           capabilities: app.capabilities ?? "",
@@ -152,7 +159,9 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
           params: { component: sample, previewViewport: viewportSize(), styling },
         })
         stopStyling = subscribeStyling(refreshStyling)
-        if (styling.resolvedAppearance !== (isDarkAppearance() ? "dark" : "light")) refreshStyling()
+        if (prevStyling !== getStyling() || styling.resolvedAppearance !== (isDarkAppearance() ? "dark" : "light")) {
+          refreshStyling()
+        }
       },
       select: sample => player.hostEvent("select-component", sample),
       resize: () => player.hostEvent("preview-viewport", viewportSize()),

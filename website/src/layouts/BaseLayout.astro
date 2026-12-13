@@ -124,7 +124,6 @@ const defaultJsonLd = {
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
         <Search client:load groups={searchGroups} />
-        <ThemeToggle client:load />
         <a
           href="https://github.com/eeee0717/nsh-neobrutalism"
           target="_blank"
@@ -137,6 +136,7 @@ const defaultJsonLd = {
           </svg>
           <span class="hidden sm:inline">GitHub</span>
         </a>
+        <ThemeToggle client:load />
       </div>
     </header>
     <slot />
