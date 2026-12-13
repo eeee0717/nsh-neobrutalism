@@ -67,10 +67,10 @@ jobs:
       - name: Verify agent docs generation
         run: bun run docs:agent
 
-      - name: Install website dependencies & type-check
+      - name: Install website dependencies, type-check & build
         run: |
           bun run docs:deps
-          cd website && bunx tsc --noEmit
+          cd website && bunx tsc --noEmit && bun run build
 
   check-and-test:
     name: NSH Check & Test

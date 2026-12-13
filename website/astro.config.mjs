@@ -32,6 +32,18 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    esbuild: {
+      // Avoid per-file tsconfig lookup on shared files imported from ../examples/docs and ../src,
+      // whose tsconfigs extend gitignored examples/docs/.nsh/tsconfig.json (absent on native-cache hits).
+      tsconfigRaw: JSON.stringify({
+        compilerOptions: {
+          target: "ESNext",
+          jsx: "react-jsx",
+          jsxImportSource: "react",
+          verbatimModuleSyntax: true,
+        },
+      }),
+    },
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
