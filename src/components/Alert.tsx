@@ -16,7 +16,7 @@ const BASE_CLASSES =
 
 const VARIANT_CLASSES: Record<AlertVariant, string> = {
   default: "bg-background text-foreground",
-  destructive: "bg-black text-white",
+  destructive: "bg-destructive text-primary-foreground",
 };
 
 /** Compute Neobrutalism alert Tailwind classes for a given variant. */

@@ -38,6 +38,16 @@
   --chart-active-dot: #000;
 }
 
+.dark {
+  --background: hsl(214, 27%, 18%);
+  --secondary-background: #212121;
+  --foreground: #e6e6e6;
+  --main-foreground: #000000;
+  --border: #000000;
+  --ring: #e6e6e6;
+  --chart-active-dot: #ffffff;
+}
+
 @theme inline {
   --color-main: var(--main);
   --color-background: var(--background);
@@ -90,6 +100,12 @@ body,
 .scrollbar {
   --sb-track-color: #ffffff;
   --sb-thumb-color: #000000;
+}
+
+.dark body,
+.dark .scrollbar {
+  --sb-track-color: #212121;
+  --sb-thumb-color: #e6e6e6;
 }
 
 .nsh-preview {
@@ -193,7 +209,7 @@ body::-webkit-scrollbar-thumb,
 }
 
 .command-scrollbar::-webkit-scrollbar-thumb {
-  background: #000;
+  background: var(--foreground);
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -203,6 +219,6 @@ body::-webkit-scrollbar-thumb,
   }
 
   .command-scrollbar {
-    scrollbar-color: #000 transparent;
+    scrollbar-color: var(--foreground) transparent;
   }
 }

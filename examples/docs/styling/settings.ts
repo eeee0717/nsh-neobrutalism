@@ -25,12 +25,15 @@ export const fonts = [
   { name: "Work Sans", weights: allWeights },
 ];
 
+export type AppearanceMode = "system" | "light" | "dark";
+export const appearances: readonly AppearanceMode[] = ["system", "light", "dark"];
 export const radii = [0, 5, 10, 15];
 export const offsets = [-4, -2, 0, 2, 4];
 export const headings = [700, 800, 900];
 export const textWeights = [500, 600, 700];
 
 export type StylingSettings = {
+  appearance: AppearanceMode;
   mode: ColorMode;
   color: string;
   font: string;
@@ -42,13 +45,15 @@ export type StylingSettings = {
 };
 
 export const defaultStyling: StylingSettings = {
-  mode: DEFAULT_COLOR_MODE, color: DEFAULT_COLOR_NAME, font: defaultFont,
+  appearance: "system", mode: DEFAULT_COLOR_MODE, color: DEFAULT_COLOR_NAME, font: defaultFont,
   radius: 5, shadowX: 4, shadowY: 4, heading: 700, base: 500,
 };
 
 export function normalizeStyling(input: unknown): StylingSettings {
   if (typeof input !== "object" || input === null) return { ...defaultStyling };
   const saved = input as Partial<StylingSettings>;
+  const appearance: AppearanceMode =
+    saved.appearance === "light" || saved.appearance === "dark" ? saved.appearance : "system";
   const mode = saved.mode === "duotone" ? "duotone" : DEFAULT_COLOR_MODE;
   const fallback = mode === DEFAULT_COLOR_MODE ? DEFAULT_COLOR_NAME : colors[mode][0].name;
   const option = (value: unknown, available: number[], fallbackValue: number) => {
@@ -57,6 +62,7 @@ export function normalizeStyling(input: unknown): StylingSettings {
     return available.includes(normalized) ? normalized : fallbackValue;
   };
   return {
+    appearance,
     mode,
     color: getPalette(mode, typeof saved.color === "string" ? saved.color : "")?.name ?? fallback,
     font: fonts.find(font => font.name === saved.font)?.name ?? defaultFont,

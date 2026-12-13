@@ -17,7 +17,7 @@ export interface CheckboxProps extends BaseCheckboxProps {
 const ROOT_CLASSES = "group flex flex-row items-center gap-2 disabled:opacity-50";
 
 const BOX_CLASSES =
-  "size-4 shrink-0 flex items-center justify-center outline-2 outline-border bg-transparent text-white checked:bg-primary indeterminate:bg-primary group-focus-visible:outline-transparent group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
+  "size-4 shrink-0 flex items-center justify-center outline-2 outline-border bg-transparent text-primary-foreground checked:bg-primary indeterminate:bg-primary group-focus-visible:outline-transparent group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2";
 
 /** Neobrutalist checkbox wrapping `nsh/base` `Checkbox` with controlled/uncontrolled support and Lucide Chrome Icons. */
 export function Checkbox(props: CheckboxProps) {

@@ -5,6 +5,7 @@ import { getCollection } from "astro:content"
 import { ClientRouter } from "astro:transitions"
 import Search from "@/components/app/search"
 import { StylingPreferences } from "@/components/app/styling-preferences"
+import { ThemeToggle } from "@/components/app/theme-toggle"
 import { buildNavigation } from "@/data/navigation"
 import { withBase } from "@/lib/url"
 
@@ -84,6 +85,22 @@ const defaultJsonLd = {
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultJsonLd)} />
+    <script is:inline>
+      (function () {
+        function syncAppearance() {
+          try {
+            var raw = localStorage.getItem("nsh-neobrutalism:styling")
+            var parsed = raw ? JSON.parse(raw) : null
+            var mode = parsed && (parsed.appearance === "light" || parsed.appearance === "dark") ? parsed.appearance : "system"
+            var dark = mode === "dark" || (mode === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+            document.documentElement.classList.toggle("dark", dark)
+            document.documentElement.style.colorScheme = dark ? "dark" : "light"
+          } catch {}
+        }
+        syncAppearance()
+        document.addEventListener("astro:after-swap", syncAppearance)
+      })()
+    </script>
     <ClientRouter />
   </head>
   <body>
@@ -96,7 +113,7 @@ const defaultJsonLd = {
         <a
           aria-label="NSH Neobrutalism home"
           href={withBase("/docs")}
-          class="flex size-8 items-center justify-center rounded-base border-2 border-border bg-main text-xl font-heading"
+          class="flex size-8 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground text-xl font-heading"
         >
           N
         </a>
@@ -105,8 +122,9 @@ const defaultJsonLd = {
         <a class="hidden lg:inline" href={withBase("/styling")}>Styling</a>
         <a class="hidden min-[380px]:inline" href={withBase("/charts")}>Charts</a>
       </nav>
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3">
         <Search client:load groups={searchGroups} />
+        <ThemeToggle client:load />
         <a
           href="https://github.com/eeee0717/nsh-neobrutalism"
           target="_blank"

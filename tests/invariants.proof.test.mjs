@@ -102,42 +102,38 @@ function contrastRatio(c1, c2) {
 }
 
 describe("Formal Invariant Proofs (Exhaustive Finite-Domain + Bounded BFS)", () => {
-  test("PROOF-01: Exhaustive 30-palette completeness, light===dark parity, and WCAG 2.1 contrast guarantees", () => {
-    let checkedPalettes = 0;
+  test("PROOF-01: Exhaustive 60-variant (30 palettes x Light/Dark) completeness and WCAG 2.1 contrast guarantees", () => {
+    let checkedVariants = 0;
     const seenKeys = new Set();
-    let minFgBg = Infinity;
-    let minMainFgMain = Infinity;
-    let maxMainFgMain = 0;
 
     for (const { value: mode } of colorModes) {
       for (const p of colors[mode]) {
-        checkedPalettes += 1;
         seenKeys.add(`${mode}:${p.name}`);
         expect(getPalette(mode, p.name)).toEqual(p);
         const theme = createNeobrutalismTheme(p);
-        expect(theme.cssVars.light).toEqual(theme.cssVars.dark);
+        expect(Object.keys(theme.cssVars.dark).sort()).toEqual(Object.keys(theme.cssVars.light).sort());
         expect(theme.cssVars.light).not.toBe(theme.cssVars.dark);
 
-        const fgBg = contrastRatio(theme.cssVars.light.foreground, theme.cssVars.light.background);
-        const fgSec = contrastRatio(theme.cssVars.light.foreground, theme.cssVars.light["secondary-background"]);
-        const fgDestr = contrastRatio(theme.cssVars.light.foreground, theme.cssVars.light.destructive);
-        const mainFgMain = contrastRatio(theme.cssVars.light["main-foreground"], theme.cssVars.light.main);
+        // Light variant checks (30 variants)
+        checkedVariants += 1;
+        expect(contrastRatio(theme.cssVars.light.foreground, theme.cssVars.light.background)).toBeGreaterThanOrEqual(7.0);
+        expect(contrastRatio(theme.cssVars.light.foreground, theme.cssVars.light["secondary-background"])).toBeGreaterThanOrEqual(7.0);
+        expect(contrastRatio(theme.cssVars.light["primary-foreground"], theme.cssVars.light.destructive)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(theme.cssVars.light["main-foreground"], theme.cssVars.light.main)).toBeGreaterThanOrEqual(4.5);
 
-        if (fgBg < minFgBg) minFgBg = fgBg;
-        if (mainFgMain < minMainFgMain) minMainFgMain = mainFgMain;
-        if (mainFgMain > maxMainFgMain) maxMainFgMain = mainFgMain;
-
-        // Every palette guarantees WCAG AAA (>= 7:1) on bg, secondaryBackground, and >= 4.5:1 on destructive
-        expect(fgBg).toBeGreaterThanOrEqual(7.0);
-        expect(fgSec).toBeGreaterThanOrEqual(7.0);
-        expect(fgDestr).toBeGreaterThanOrEqual(4.5);
-        // Primary CTA/accent pair meets >= 4.5:1 AA across all 30 upstream palettes (#000000 on bright main)
-        expect(mainFgMain).toBeGreaterThanOrEqual(4.5);
+        // Dark variant checks (30 variants)
+        checkedVariants += 1;
+        expect(contrastRatio(theme.cssVars.dark.foreground, theme.cssVars.dark.background)).toBeGreaterThanOrEqual(7.0);
+        expect(contrastRatio(theme.cssVars.dark.foreground, theme.cssVars.dark["secondary-background"])).toBeGreaterThanOrEqual(7.0);
+        expect(contrastRatio(theme.cssVars.dark["primary-foreground"], theme.cssVars.dark.destructive)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(theme.cssVars.dark["main-foreground"], theme.cssVars.dark.main)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(theme.cssVars.dark.ring, theme.cssVars.dark.background)).toBeGreaterThanOrEqual(7.0);
+        expect(contrastRatio(theme.cssVars.dark["chart-active-dot"], theme.cssVars.dark.background)).toBeGreaterThanOrEqual(7.0);
       }
     }
 
-    expect(checkedPalettes).toBe(30);
     expect(seenKeys.size).toBe(30);
+    expect(checkedVariants).toBe(60);
     expect(contrastRatio("#FF4D50", "#000000")).toBeGreaterThan(6.4);
   });
 

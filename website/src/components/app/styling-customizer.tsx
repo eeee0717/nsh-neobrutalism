@@ -5,8 +5,8 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { Check, ChevronDown, X } from "lucide-react"
 import { useSyncExternalStore, type ReactNode } from "react"
 import { colorModes, colors, createNeobrutalismTheme, getPalette } from "../../../../src/theme-config"
-import { defaultStyling, fonts, headings, offsets, radii, stylingOverrides, textWeights, type StylingSettings } from "../../../../examples/docs/styling/settings"
-import { getStyling, setStyling, subscribeStyling } from "@/lib/styling-preferences"
+import { appearances, defaultStyling, fonts, headings, offsets, radii, stylingOverrides, textWeights, type StylingSettings } from "../../../../examples/docs/styling/settings"
+import { getStyling, isDarkAppearance, setStyling, subscribeStyling } from "@/lib/styling-preferences"
 import { DocsTabs, DocsTabsContent, DocsTabsList, DocsTabsTrigger } from "@/components/app/docs-tabs"
 import { Pre } from "@/components/app/pre"
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ function Picker({ label, options, value, select }: {
               <Select.List className="min-w-0 p-1">
                 {options.map(option => (
                   <Select.Item key={option.value} value={option.value}
-                    className="relative flex min-w-0 items-center gap-2 rounded-base border-2 border-transparent px-2 py-1.5 pr-8 text-sm outline-none data-highlighted:border-border data-highlighted:bg-main">
+                    className="relative flex min-w-0 items-center gap-2 rounded-base border-2 border-transparent px-2 py-1.5 pr-8 text-sm outline-none data-highlighted:border-border data-highlighted:bg-main data-highlighted:text-main-foreground">
                     {option.swatch}
                     <Select.ItemText>{option.label}</Select.ItemText>
                     <Select.ItemIndicator className="absolute right-2"><Check className="size-4" /></Select.ItemIndicator>
@@ -79,6 +79,7 @@ function Picker({ label, options, value, select }: {
 
 function Customize({ settings }: { settings: StylingSettings }) {
   const update = (next: Partial<StylingSettings>) => setStyling({ ...settings, ...next })
+  const dark = isDarkAppearance(settings.appearance)
   return (
     <Dialog>
       <DialogTrigger render={<Button />}>Customize</DialogTrigger>
@@ -93,6 +94,8 @@ function Customize({ settings }: { settings: StylingSettings }) {
             </DialogClose>
           </div>
           <div className="grid min-h-0 flex-1 auto-rows-min gap-4 overflow-y-auto px-4 pb-2">
+            <Options label="Appearance" values={appearances} value={settings.appearance}
+              select={appearance => update({ appearance })} format={capitalize} />
             <Options label="Color Mode" values={colorModes.map(item => item.value)} value={settings.mode}
               select={mode => update({ mode })} format={value => colorModes.find(item => item.value === value)!.label} />
             <Picker label="Color" value={settings.color} select={color => update({ color })}
@@ -100,7 +103,7 @@ function Customize({ settings }: { settings: StylingSettings }) {
                 value: color.name, label: capitalize(color.name),
                 swatch: <span aria-hidden="true" className="flex shrink-0 overflow-hidden rounded-base border-2 border-border">
                   <span className="size-4" style={{ backgroundColor: color.main }} />
-                  <span className="size-4 border-l-2 border-border" style={{ backgroundColor: color.bg }} />
+                  <span className="size-4 border-l-2 border-border" style={{ backgroundColor: dark ? (color.darkBg ?? color.bg) : color.bg }} />
                 </span>,
               }))} />
             <Picker label="Font" value={settings.font} select={font => update({ font })}

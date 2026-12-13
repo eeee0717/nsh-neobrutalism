@@ -43,11 +43,11 @@ const ITEM_BASE_CLASSES =
 const ITEM_VARIANT_CLASSES: Record<MenuItemVariant, string> = {
   default: "",
   destructive:
-    "data-destructive:bg-destructive data-destructive:text-foreground data-destructive:focus:bg-destructive data-destructive:focus:border-border data-destructive:focus:text-foreground",
+    "data-destructive:bg-destructive data-destructive:text-primary-foreground data-destructive:focus:bg-destructive data-destructive:focus:border-border data-destructive:focus:text-primary-foreground",
 };
 
 export const MENU_ITEM_TEXT_CLASSES =
-  "text-sm font-medium text-foreground group-focus:text-primary-foreground group-data-destructive:text-foreground";
+  "text-sm font-medium text-foreground group-focus:text-primary-foreground group-data-destructive:text-primary-foreground";
 
 const MENU_INDICATOR_CLASSES =
   "size-4 shrink-0 flex items-center justify-center text-primary-foreground group-focus:text-foreground opacity-0 checked:opacity-100";
@@ -314,7 +314,7 @@ export function MenuShortcut(props: MenuShortcutProps) {
     <Text
       {...rest}
       class={cn(
-        "ms-auto text-xs font-mono text-primary-foreground opacity-80 group-focus:text-foreground group-data-destructive:text-foreground",
+        "ms-auto text-xs font-mono text-primary-foreground opacity-80 group-focus:text-foreground group-data-destructive:text-primary-foreground",
         own.class,
       )}
     >

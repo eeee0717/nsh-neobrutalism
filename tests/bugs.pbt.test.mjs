@@ -70,6 +70,7 @@ import oxlintPlugin from "../lint/oxlint-plugin.mjs";
 import { scanTsxSource } from "../lint/tsx-scanner.mjs";
 import { stripBase, withBase, withTrailingSlash } from "../website/src/lib/url.ts";
 import {
+  appearances,
   defaultStyling,
   fonts,
   headings,
@@ -131,7 +132,7 @@ describe("Pure-logic historical bug PBT suite", () => {
     }, { trials: 300 });
   });
 
-  test("BUG-05 & BUG-29: theme-config handles all 30 palettes, invalid modes, non-finite overrides, light===dark, and fresh clones", () => {
+  test("BUG-05 & BUG-29: theme-config handles all 30 palettes, invalid modes, non-finite overrides, light/dark token parity, and fresh clones", () => {
     const radiusArb = arb.oneOf(undefined, 0, -0, -10, 5, 12, NaN, Infinity, -Infinity, "8px");
     const offsetArb = arb.oneOf(undefined, 0, -0, -4, 4, NaN, Infinity, -Infinity);
     forAll(
@@ -146,13 +147,21 @@ describe("Pure-logic historical bug PBT suite", () => {
         const fresh = createNeobrutalismTheme(palette);
         const sx = themeB.cssVars.theme["box-shadow-x"];
         const rsx = themeB.cssVars.theme["reverse-box-shadow-x"];
+        const lightKeys = Object.keys(themeB.cssVars.light).sort();
+        const darkKeys = Object.keys(themeB.cssVars.dark).sort();
         return (
           fresh.cssVars.light.main === palette.main &&
-          JSON.stringify(themeB.cssVars.light) === JSON.stringify(themeB.cssVars.dark) &&
+          JSON.stringify(lightKeys) === JSON.stringify(darkKeys) &&
           themeB.cssVars.light !== themeB.cssVars.dark &&
           themeB.cssVars.light.primary === palette.main &&
           themeB.cssVars.light.main === palette.main &&
           themeB.cssVars.light.background === palette.bg &&
+          themeB.cssVars.dark["secondary-background"] === "#212121" &&
+          themeB.cssVars.dark.foreground === "#E6E6E6" &&
+          themeB.cssVars.dark.ring === "#E6E6E6" &&
+          themeB.cssVars.dark.main === palette.main &&
+          typeof themeB.cssVars.dark.background === "string" &&
+          themeB.cssVars.dark.background.startsWith("hsl(") &&
           !String(themeB.cssVars.theme.radius).startsWith("-") &&
           !String(sx).includes("NaN") &&
           !String(sx).includes("Infinity") &&
@@ -431,11 +440,14 @@ describe("Pure-logic historical bug PBT suite", () => {
       { mode: "invalid", color: "neon", radius: -0, shadowX: NaN, shadowY: Infinity, heading: 999, base: 100 },
       { mode: "duotone", color: "blue", radius: 10, shadowX: -2, shadowY: 0, font: "Inter", heading: 800, base: 600 },
       { mode: "monochromatic", color: "__proto__", radius: "5px", shadowX: -0, shadowY: -4 },
+      { appearance: "dark", mode: "duotone", color: "sky" },
+      { appearance: "bogus", mode: "monochromatic", color: "blue" },
     );
     forAll("normalizeStyling total sanitization", [badInputArb], (input) => {
       const out = normalizeStyling(input);
       const ov = stylingOverrides(out);
       return (
+        appearances.includes(out.appearance) &&
         colorModes.some((m) => m.value === out.mode) &&
         allowedColors.has(out.color) &&
         allowedFonts.has(out.font) &&

@@ -1,4 +1,4 @@
-import { getStyling, subscribeStyling } from "./styling-preferences"
+import { getStyling, isDarkAppearance, subscribeStyling } from "./styling-preferences"
 import { BASE_URL } from "./url"
 
 type AssetMap = Record<string, string>
@@ -120,7 +120,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
       assets,
       data,
       sides,
-      dark: false,
+      dark: isDarkAppearance(),
       embedded: true,
       history: false,
       dialogs: "viewport",
@@ -134,11 +134,15 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
     preserveAnimatedSnapping(player)
     await player.loadSides(app.entrySides, sides)
     let stopStyling: (() => void) | undefined
-    const refreshStyling = () => player.hostEvent("preview-styling", getStyling())
+    const stylingPayload = () => ({
+      ...getStyling(),
+      resolvedAppearance: isDarkAppearance() ? "dark" : "light",
+    })
+    const refreshStyling = () => player.hostEvent("preview-styling", stylingPayload())
     return {
       mount,
       start: async sample => {
-        const styling = getStyling()
+        const styling = stylingPayload()
         await player.runModule(url(app.code), {
           appId: app.id,
           capabilities: app.capabilities ?? "",
@@ -148,7 +152,7 @@ async function loadPackage(): Promise<() => Promise<PreviewPlayer>> {
           params: { component: sample, previewViewport: viewportSize(), styling },
         })
         stopStyling = subscribeStyling(refreshStyling)
-        if (styling !== getStyling()) refreshStyling()
+        if (styling.resolvedAppearance !== (isDarkAppearance() ? "dark" : "light")) refreshStyling()
       },
       select: sample => player.hostEvent("select-component", sample),
       resize: () => player.hostEvent("preview-viewport", viewportSize()),

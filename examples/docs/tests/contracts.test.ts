@@ -1,4 +1,4 @@
-import { mount, token } from "nsh";
+import { mount, setColorScheme, token } from "nsh";
 import { expect, test } from "nsh/test";
 import pkgManifest from "../../../nsh.json";
 import canonicalTheme from "../../../theme.json";
@@ -118,7 +118,7 @@ test("cn merges strings, falsy values, conditional maps, and nested arrays in or
   expect(cn()).toBe("");
 });
 
-test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism tokens, and mirrors dark", () => {
+test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism tokens, and generates Plan A dark tokens", () => {
   const theme = createNeobrutalismTheme();
   const { cssVars } = theme;
 
@@ -129,7 +129,7 @@ test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism t
   expect(cssVars.theme?.["reverse-box-shadow-x"]).toBe("-4px");
   expect(cssVars.theme?.["reverse-box-shadow-y"]).toBe("-4px");
 
-  // Built-in NSH slots + upstream Neobrutalism aliases
+  // Built-in NSH slots + upstream Neobrutalism aliases (light)
   expect(cssVars.light?.primary).toBe(defaultPalette.main);
   expect(cssVars.light?.main).toBe(defaultPalette.main);
   expect(cssVars.light?.background).toBe(defaultPalette.bg);
@@ -139,9 +139,35 @@ test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism t
   expect(cssVars.light?.ring).toBe("#000000");
   expect(cssVars.light?.overlay).toBe("rgba(0, 0, 0, 0.8)");
 
-  // Light mirrored into dark
-  expect(cssVars.dark).toEqual(cssVars.light);
+  // Plan A dark tokens (identical key set, distinct dark surface/foreground/ring/dot values)
+  expect(Object.keys(cssVars.dark ?? {}).sort()).toEqual(Object.keys(cssVars.light ?? {}).sort());
   expect(cssVars.dark).not.toBe(cssVars.light);
+  expect(cssVars.dark?.background).toBe(defaultPalette.darkBg);
+  expect(cssVars.dark?.background).not.toBe(cssVars.light?.background);
+  expect(cssVars.dark?.secondary).toBe("#212121");
+  expect(cssVars.dark?.["secondary-background"]).toBe("#212121");
+  expect(cssVars.dark?.foreground).toBe("#E6E6E6");
+  expect(cssVars.dark?.main).toBe(defaultPalette.main);
+  expect(cssVars.dark?.["main-foreground"]).toBe("#000000");
+  expect(cssVars.dark?.["primary-foreground"]).toBe("#000000");
+  expect(cssVars.dark?.border).toBe("#000000");
+  expect(cssVars.dark?.ring).toBe("#E6E6E6");
+  expect(cssVars.dark?.["chart-active-dot"]).toBe("#FFFFFF");
+});
+
+test("setColorScheme('dark') activates Plan A dark tokens at runtime and restores cleanly", () => {
+  try {
+    applyPalette("blue", "monochromatic");
+    setColorScheme("dark");
+    expect(token("secondary")).toBe("#212121ff");
+    expect(token("foreground")).toBe("#e6e6e6ff");
+    expect(token("ring")).toBe("#e6e6e6ff");
+    expect(token("primary-foreground")).toBe("#000000ff");
+    expect(token("border")).toBe("#000000ff");
+  } finally {
+    setColorScheme("system");
+    applyPalette();
+  }
 });
 
 test("createNeobrutalismTheme fills PaletteInput default charts and normalizes ThemeOverrides", () => {
@@ -664,8 +690,10 @@ test("alertVariants and badgeVariants use zero-warning built-in tokens, ring-off
   expect(alertDef).toContain("shadow-[4px_4px_0_0_var(--border)]");
 
   const alertDestructive = alertVariants({ variant: "destructive", class: "mt-2" });
-  expect(alertDestructive).toContain("bg-black");
-  expect(alertDestructive).toContain("text-white");
+  expect(alertDestructive).toContain("bg-destructive");
+  expect(alertDestructive).toContain("text-primary-foreground");
+  expect(alertDestructive).not.toContain("bg-black");
+  expect(alertDestructive).not.toContain("text-white");
   expect(alertDestructive).not.toContain("text-destructive-foreground");
   expect(alertDestructive.endsWith("mt-2")).toBe(true);
 
@@ -931,7 +959,7 @@ test("menuItemVariants uses a single focused edge, supports destructive & inset,
   expect(destructive).not.toContain("transition-all");
   expect(destructive).not.toContain("text-destructive-foreground");
   expect(destructive).toContain("data-destructive:bg-destructive");
-  expect(destructive).toContain("data-destructive:text-foreground");
+  expect(destructive).toContain("data-destructive:text-primary-foreground");
   expect(destructive.endsWith("mt-1")).toBe(true);
 });
 

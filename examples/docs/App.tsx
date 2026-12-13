@@ -1,4 +1,4 @@
-import { computed, host, mount, platform, Scroll, signal, Text, View, windowSize, type JSX } from "nsh";
+import { computed, host, mount, platform, Scroll, setColorScheme, signal, Text, View, windowSize, type JSX } from "nsh";
 import { applyPalette, Button, Input, Tabs, TabsList, TabsTrigger } from "nsh-neobrutalism";
 import sources from "./sources.json";
 import { samples } from "./sample-registry";
@@ -25,6 +25,14 @@ const previews: Record<string, () => JSX.Element> = { ...samples, ...gallerySamp
 
 function applyPreviewStyling(settings: unknown) {
   const next = normalizeStyling(settings);
+  const resolved =
+    typeof settings === "object" &&
+    settings !== null &&
+    ((settings as { resolvedAppearance?: unknown }).resolvedAppearance === "light" ||
+      (settings as { resolvedAppearance?: unknown }).resolvedAppearance === "dark")
+      ? ((settings as { resolvedAppearance: "light" | "dark" }).resolvedAppearance)
+      : next.appearance;
+  setColorScheme(resolved);
   applyPalette(next.color, next.mode, stylingOverrides(next));
   styling.set(next);
 }
@@ -85,6 +93,7 @@ function App() {
   const current = signal("data-table");
   const search = signal("");
   const rtl = signal(false);
+  const appearance = signal<"system" | "light" | "dark">("system");
   const menuOpen = signal(false);
   const entry = computed(() => entries.find((item) => item.id === current())!);
 
@@ -93,6 +102,17 @@ function App() {
       <View class="flex-row items-center justify-between border-b-2 border-border bg-secondary p-3">
         <Text class="text-lg font-bold">NSH Neobrutalism Docs</Text>
         <View class="flex-row gap-2">
+          <Button
+            testID="appearance-toggle"
+            size="sm"
+            variant="neutral"
+            label={`Theme: ${appearance()}`}
+            onPress={() => {
+              const next = appearance() === "system" ? "dark" : appearance() === "dark" ? "light" : "system";
+              appearance.set(next);
+              setColorScheme(next);
+            }}
+          />
           <Button testID="rtl-toggle" size="sm" variant="neutral" label={rtl() ? "RTL" : "LTR"} onPress={() => rtl.set(!rtl())} />
           {() => windowSize().width < 760 ? (
             <Button testID="docs-menu" size="sm" label="Components" onPress={() => menuOpen.set(!menuOpen())} />

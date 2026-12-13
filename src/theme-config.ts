@@ -34,11 +34,12 @@ export type DuotoneColorName =
   | "fuchsia"
   | "rose";
 
-/** Neobrutalism theme palette defining main, background, and chart colors. */
+/** Neobrutalism theme palette defining main, background, optional dark background, and chart colors. */
 export type Palette = {
   name: string;
   main: string;
   bg: string;
+  darkBg?: string;
   chart1: string;
   chart2: string;
   chart3: string;
@@ -50,6 +51,7 @@ export type Palette = {
 export type PaletteInput = {
   main: string;
   bg: string;
+  darkBg?: string;
   name?: string;
   chart1?: string;
   chart2?: string;
@@ -73,6 +75,18 @@ export type ThemeOverrides = {
   shadowY?: number;
   headingFontWeight?: number;
   baseFontWeight?: number;
+  dark?: Partial<{
+    background: string;
+    secondaryBackground: string;
+    main: string;
+    foreground: string;
+    mainForeground: string;
+    border: string;
+    ring: string;
+    overlay: string;
+    destructive: string;
+    chartActiveDot: string;
+  }>;
 };
 
 export const colorModes: { value: ColorMode; label: string }[] = [
@@ -85,11 +99,43 @@ export const DEFAULT_COLOR_NAME = "blue";
 
 type PaletteTuple = readonly [string, string, string, string, string, string, string, string];
 
+/** Derive a low-lightness (18% L) tinted Plan A dark canvas background from a light background color. */
+export function deriveDarkBackground(bg: string): string {
+  const s = bg.trim();
+  const hsl = /^hsl\(\s*([0-9.]+)\s*,\s*([0-9.]+)%\s*,\s*([0-9.]+)%\s*\)$/i.exec(s);
+  if (hsl) {
+    const h = Math.round(Number(hsl[1])) % 360;
+    const sat = Math.min(28, Math.round(Number(hsl[2]) * 0.28));
+    return `hsl(${h < 0 ? h + 360 : h}, ${sat}%, 18%)`;
+  }
+  const hex = /^#([0-9a-f]{6})$/i.exec(s);
+  if (hex) {
+    const n = parseInt(hex[1], 16);
+    const r = ((n >> 16) & 255) / 255;
+    const g = ((n >> 8) & 255) / 255;
+    const b = (n & 255) / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const d = max - min;
+    let h = 0;
+    if (d > 0) {
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+      else if (max === g) h = ((b - r) / d + 2) * 60;
+      else h = ((r - g) / d + 4) * 60;
+    }
+    const l = (max + min) / 2;
+    const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    return `hsl(${Math.round(h)}, ${Math.min(28, Math.round(sat * 100 * 0.28))}%, 18%)`;
+  }
+  return "#232933";
+}
+
 function expandPalettes(rows: readonly PaletteTuple[]): Palette[] {
   return rows.map(([name, main, bg, chart1, chart2, chart3, chart4, chart5]) => ({
     name,
     main,
     bg,
+    darkBg: deriveDarkBackground(bg),
     chart1,
     chart2,
     chart3,
@@ -160,6 +206,7 @@ function resolvePalette(input: Palette | PaletteInput): Palette {
     name: input.name ?? "custom",
     main: input.main,
     bg: input.bg,
+    darkBg: input.darkBg ?? deriveDarkBackground(input.bg),
     chart1: input.chart1 ?? defaultPalette.chart1,
     chart2: input.chart2 ?? defaultPalette.chart2,
     chart3: input.chart3 ?? defaultPalette.chart3,
@@ -266,12 +313,55 @@ function buildNeobrutalismTheme(
     "popover-foreground": foreground,
   };
 
+  const darkBg = overrides?.dark?.background ?? palette.darkBg ?? deriveDarkBackground(palette.bg);
+  const darkSecondaryBackground = overrides?.dark?.secondaryBackground ?? "#212121";
+  const darkMain = overrides?.dark?.main ?? palette.main;
+  const darkForeground = overrides?.dark?.foreground ?? "#E6E6E6";
+  const darkMainForeground = overrides?.dark?.mainForeground ?? mainForeground;
+  const darkBorder = overrides?.dark?.border ?? border;
+  const darkRing = overrides?.dark?.ring ?? "#E6E6E6";
+  const darkOverlay = overrides?.dark?.overlay ?? overlay;
+  const darkDestructive = overrides?.dark?.destructive ?? destructive;
+  const darkChartActiveDot = overrides?.dark?.chartActiveDot ?? "#FFFFFF";
+
+  const darkVars: Record<string, string | number> = {
+    background: darkBg,
+    "secondary-background": darkSecondaryBackground,
+    main: darkMain,
+    foreground: darkForeground,
+    "main-foreground": darkMainForeground,
+    border: darkBorder,
+    ring: darkRing,
+    overlay: darkOverlay,
+    "chart-1": palette.chart1,
+    "chart-2": palette.chart2,
+    "chart-3": palette.chart3,
+    "chart-4": palette.chart4,
+    "chart-5": palette.chart5,
+    "chart-active-dot": darkChartActiveDot,
+    // Compatibility aliases for shadcn/NSH base consumers
+    primary: darkMain,
+    "primary-foreground": darkMainForeground,
+    card: darkBg,
+    "card-foreground": darkForeground,
+    secondary: darkSecondaryBackground,
+    "secondary-foreground": darkForeground,
+    muted: darkSecondaryBackground,
+    "muted-foreground": darkForeground,
+    accent: darkMain,
+    "accent-foreground": darkMainForeground,
+    destructive: darkDestructive,
+    "destructive-foreground": "#000000",
+    input: darkBorder,
+    popover: darkSecondaryBackground,
+    "popover-foreground": darkForeground,
+  };
+
   return {
     cssVars: {
       theme: themeVars,
       light: vars,
-      // Light-only design system: mirror light tokens into dark so system dark mode does not override them.
-      dark: { ...vars },
+      dark: darkVars,
     },
   };
 }
@@ -284,7 +374,7 @@ for (const p of duotone) {
   defaultThemeCache.set(p, buildNeobrutalismTheme(p));
 }
 
-/** Build an NSH light-only `Theme` object from a Neobrutalism `Palette` or `PaletteInput`. */
+/** Build a system-adaptive light/dark NSH `Theme` object from a Neobrutalism `Palette` or `PaletteInput`. */
 export function createNeobrutalismTheme(
   paletteInput: Palette | PaletteInput = defaultPalette,
   overrides?: ThemeOverrides,
