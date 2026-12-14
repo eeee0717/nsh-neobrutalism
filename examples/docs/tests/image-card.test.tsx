@@ -15,7 +15,7 @@ test("ImageCard renders image & caption strip, derives accessibilityLabel, prese
   expect(app.accessibility("id:image-card-url")?.label).toBe("Neobrutalism Card");
   expect(app.accessibility("id:image-card-custom")?.label).toBe("Geometric shape preview");
 
-  expect(app.viewStyle("id:image-card-url")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:image-card-url")?.backgroundColor).toBe("#effdf5ff");
 
   const cardLayout = app.layout("id:image-card-url");
   expect(cardLayout).not.toBeNull();

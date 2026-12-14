@@ -143,15 +143,16 @@ test("createNeobrutalismTheme defaults to green, dual-writes NSH & Neobrutalism 
   expect(Object.keys(cssVars.dark ?? {}).sort()).toEqual(Object.keys(cssVars.light ?? {}).sort());
   expect(cssVars.dark).not.toBe(cssVars.light);
   expect(cssVars.dark?.background).toBe(defaultPalette.darkBg);
+  expect(cssVars.dark?.background).toBe("#232327");
   expect(cssVars.dark?.background).not.toBe(cssVars.light?.background);
-  expect(cssVars.dark?.secondary).toBe("#212121");
-  expect(cssVars.dark?.["secondary-background"]).toBe("#212121");
-  expect(cssVars.dark?.foreground).toBe("#E6E6E6");
+  expect(cssVars.dark?.secondary).toBe("#18181B");
+  expect(cssVars.dark?.["secondary-background"]).toBe("#18181B");
+  expect(cssVars.dark?.foreground).toBe("#EBEBEB");
   expect(cssVars.dark?.main).toBe(defaultPalette.main);
   expect(cssVars.dark?.["main-foreground"]).toBe("#000000");
   expect(cssVars.dark?.["primary-foreground"]).toBe("#000000");
   expect(cssVars.dark?.border).toBe("#000000");
-  expect(cssVars.dark?.ring).toBe("#E6E6E6");
+  expect(cssVars.dark?.ring).toBe("#FFFFFF");
   expect(cssVars.dark?.["chart-active-dot"]).toBe("#FFFFFF");
 });
 
@@ -159,9 +160,10 @@ test("setColorScheme('dark') activates Plan A dark tokens at runtime and restore
   try {
     applyPalette("green", "monochromatic");
     setColorScheme("dark");
-    expect(token("secondary")).toBe("#212121ff");
-    expect(token("foreground")).toBe("#e6e6e6ff");
-    expect(token("ring")).toBe("#e6e6e6ff");
+    expect(token("background")).toBe("#232327ff");
+    expect(token("secondary")).toBe("#18181bff");
+    expect(token("foreground")).toBe("#ebebebff");
+    expect(token("ring")).toBe("#ffffffff");
     expect(token("primary-foreground")).toBe("#000000ff");
     expect(token("border")).toBe("#000000ff");
   } finally {

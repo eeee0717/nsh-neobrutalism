@@ -99,8 +99,8 @@ function apply(next: StylingSettings) {
     "--reverse-box-shadow-y": `${next.shadowY === 0 ? 0 : -next.shadowY}px`,
     "--heading-font-weight": String(next.heading),
     "--base-font-weight": String(next.base),
-    "--sb-track-color": dark ? "#212121" : "#ffffff",
-    "--sb-thumb-color": dark ? "#e6e6e6" : "#000000",
+    "--sb-track-color": dark ? "#18181b" : "#ffffff",
+    "--sb-thumb-color": dark ? "#ebebeb" : "#000000",
   }
   for (const [property, value] of Object.entries(values)) {
     document.documentElement.style.setProperty(property, value)

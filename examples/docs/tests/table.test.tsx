@@ -30,11 +30,11 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   });
   expect(app.shows("id:table-empty-header")).toBe(true);
   expect(app.layout("id:table-empty")?.clipped).toBe(false);
-  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#effdf5ff");
 
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#defcf0ff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#defcf0ff");
-  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#effdf5ff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#effdf5ff");
+  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#effdf5ff");
   expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#00dc82ff");
 
   // The frame starts at the edge of the scroll area and ends above the caption.
@@ -67,13 +67,13 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   await app.press("id:table-select-inv1");
   expect(app.texts()).toContain("Selected: INV-001");
   expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#00dc82ff");
-  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#effdf5ff");
 
   // Live palette switch updates header, footer, and selected row immediately
   await app.press("id:table-palette-emerald");
   expect(app.texts()).toContain("Palette: emerald");
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#defcf0ff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#effdf5ff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#effdf5ff");
   await snap(app, "table", "palette-emerald");
 });
 

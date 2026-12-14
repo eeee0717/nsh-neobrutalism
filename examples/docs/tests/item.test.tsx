@@ -20,9 +20,9 @@ test("Item renders variants, size context propagation, slots, separator, and liv
     label: "Project items",
   });
 
-  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBe("#effdf5ff");
   expect(app.viewStyle("id:item-variant-outline")?.backgroundColor).toBe("#ffffffff");
-  // Green background is hsl(155, 84%, 93%) -> #defcf0ff
+  // Green background is #EFFDF5 -> #effdf5ff
   const mutedBgDefault = app.viewStyle("id:item-variant-muted")?.backgroundColor;
   expect(mutedBgDefault).toBeDefined();
   expect(mutedBgDefault).not.toBe("#ffffffff");

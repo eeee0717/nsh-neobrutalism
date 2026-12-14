@@ -99,35 +99,9 @@ export const DEFAULT_COLOR_NAME = "green";
 
 type PaletteTuple = readonly [string, string, string, string, string, string, string, string];
 
-/** Derive a low-lightness (18% L) tinted Plan A dark canvas background from a light background color. */
-export function deriveDarkBackground(bg: string): string {
-  const s = bg.trim();
-  const hsl = /^hsl\(\s*([0-9.]+)\s*,\s*([0-9.]+)%\s*,\s*([0-9.]+)%\s*\)$/i.exec(s);
-  if (hsl) {
-    const h = Math.round(Number(hsl[1])) % 360;
-    const sat = Math.min(28, Math.round(Number(hsl[2]) * 0.28));
-    return `hsl(${h < 0 ? h + 360 : h}, ${sat}%, 18%)`;
-  }
-  const hex = /^#([0-9a-f]{6})$/i.exec(s);
-  if (hex) {
-    const n = parseInt(hex[1], 16);
-    const r = ((n >> 16) & 255) / 255;
-    const g = ((n >> 8) & 255) / 255;
-    const b = (n & 255) / 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    const d = max - min;
-    let h = 0;
-    if (d > 0) {
-      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
-      else if (max === g) h = ((b - r) / d + 2) * 60;
-      else h = ((r - g) / d + 4) * 60;
-    }
-    const l = (max + min) / 2;
-    const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-    return `hsl(${Math.round(h)}, ${Math.min(28, Math.round(sat * 100 * 0.28))}%, 18%)`;
-  }
-  return "#232933";
+/** Derive the neutral dark canvas background (`#232327`) for Plan A dark mode. */
+export function deriveDarkBackground(_bg: string): string {
+  return "#232327";
 }
 
 function expandPalettes(rows: readonly PaletteTuple[]): Palette[] {
@@ -151,7 +125,7 @@ const monochromatic: Palette[] = expandPalettes([
   ["amber", "hsl(45, 100%, 50%)", "hsl(48, 96%, 89%)", "#FFBF00", "#0099FF", "#FF7A05", "#00D696", "#7A83FF"],
   ["yellow", "hsl(49, 100%, 49%)", "hsl(54, 92%, 88%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
   ["lime", "hsl(84, 100%, 45%)", "hsl(84, 71%, 89%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
-  ["green", "#00DC82", "hsl(155, 84%, 93%)", "#00DC82", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["green", "#00DC82", "#EFFDF5", "#00DC82", "#FF5E7E", "#FACC00", "#5294FF", "#7A83FF"],
   ["emerald", "hsl(162, 100%, 42%)", "hsl(156, 84%, 90%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
   ["teal", "hsl(173, 100%, 42%)", "hsl(170, 82%, 89%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
   ["cyan", "hsl(190, 100%, 47%)", "hsl(190, 95%, 90%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],
@@ -171,7 +145,7 @@ const duotone: Palette[] = expandPalettes([
   ["amber", "hsl(45, 100%, 50%)", "hsl(28, 100%, 80%)", "#FFBF00", "#FF7A05", "#0099FF", "#00D696", "#7A83FF"],
   ["yellow", "hsl(49, 100%, 49%)", "hsl(236, 100%, 80%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
   ["lime", "hsl(84, 100%, 45%)", "hsl(204, 100%, 80%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
-  ["green", "#00DC82", "hsl(28, 100%, 80%)", "#00DC82", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["green", "#00DC82", "hsl(28, 100%, 80%)", "#00DC82", "#FF5E7E", "#FACC00", "#5294FF", "#7A83FF"],
   ["emerald", "hsl(162, 100%, 42%)", "hsl(236, 100%, 80%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
   ["teal", "hsl(173, 100%, 42%)", "hsl(204, 100%, 80%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
   ["cyan", "hsl(190, 100%, 47%)", "hsl(28, 100%, 80%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],
@@ -314,12 +288,12 @@ function buildNeobrutalismTheme(
   };
 
   const darkBg = overrides?.dark?.background ?? palette.darkBg ?? deriveDarkBackground(palette.bg);
-  const darkSecondaryBackground = overrides?.dark?.secondaryBackground ?? "#212121";
+  const darkSecondaryBackground = overrides?.dark?.secondaryBackground ?? "#18181B";
   const darkMain = overrides?.dark?.main ?? palette.main;
-  const darkForeground = overrides?.dark?.foreground ?? "#E6E6E6";
+  const darkForeground = overrides?.dark?.foreground ?? "#EBEBEB";
   const darkMainForeground = overrides?.dark?.mainForeground ?? mainForeground;
   const darkBorder = overrides?.dark?.border ?? border;
-  const darkRing = overrides?.dark?.ring ?? "#E6E6E6";
+  const darkRing = overrides?.dark?.ring ?? "#FFFFFF";
   const darkOverlay = overrides?.dark?.overlay ?? overlay;
   const darkDestructive = overrides?.dark?.destructive ?? destructive;
   const darkChartActiveDot = overrides?.dark?.chartActiveDot ?? "#FFFFFF";

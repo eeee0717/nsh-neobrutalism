@@ -50,8 +50,8 @@ test("Tabs supports uncontrolled/controlled state, variants, orientations, disab
   expect(Math.abs(accLayout!.y - pwdLayout!.y)).toBeLessThanOrEqual(2);
 
   // Verify default vs line TabsList surface styling
-  expect(app.viewStyle("id:tabs-default-list")?.backgroundColor).toBe("#defcf0ff");
-  expect(app.viewStyle("id:tabs-line-list")?.backgroundColor).not.toBe("#defcf0ff");
+  expect(app.viewStyle("id:tabs-default-list")?.backgroundColor).toBe("#effdf5ff");
+  expect(app.viewStyle("id:tabs-line-list")?.backgroundColor).not.toBe("#effdf5ff");
 
   await snap(app, "tabs", "default");
 

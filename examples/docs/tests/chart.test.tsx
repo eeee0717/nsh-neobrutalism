@@ -17,12 +17,12 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
   expect(app.texts()).toContain("Desktop");
   expect(app.texts()).toContain("Mobile");
 
-  // Default green palette chart-1 (#00dc82ff) and chart-2 (#ff7a05ff)
+  // Default green palette chart-1 (#00dc82ff) and chart-2 (#ff5e7eff)
   expect(app.viewStyle("id:chart-bar-legend-swatch-desktop")?.backgroundColor).toBe(
     "#00dc82ff",
   );
   expect(app.viewStyle("id:chart-bar-legend-swatch-mobile")?.backgroundColor).toBe(
-    "#ff7a05ff",
+    "#ff5e7eff",
   );
 
   // Mod-5 cycling on 6-series config: index 5 ("s6") matches index 0 ("s1")

@@ -156,12 +156,11 @@ describe("Pure-logic historical bug PBT suite", () => {
           themeB.cssVars.light.primary === palette.main &&
           themeB.cssVars.light.main === palette.main &&
           themeB.cssVars.light.background === palette.bg &&
-          themeB.cssVars.dark["secondary-background"] === "#212121" &&
-          themeB.cssVars.dark.foreground === "#E6E6E6" &&
-          themeB.cssVars.dark.ring === "#E6E6E6" &&
+          themeB.cssVars.dark["secondary-background"] === "#18181B" &&
+          themeB.cssVars.dark.foreground === "#EBEBEB" &&
+          themeB.cssVars.dark.ring === "#FFFFFF" &&
           themeB.cssVars.dark.main === palette.main &&
-          typeof themeB.cssVars.dark.background === "string" &&
-          themeB.cssVars.dark.background.startsWith("hsl(") &&
+          themeB.cssVars.dark.background === "#232327" &&
           !String(themeB.cssVars.theme.radius).startsWith("-") &&
           !String(sx).includes("NaN") &&
           !String(sx).includes("Infinity") &&
