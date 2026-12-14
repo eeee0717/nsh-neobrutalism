@@ -66,7 +66,7 @@ function DataTableFixture() {
   const loading = signal(false);
   const loadMoreCount = signal(0);
   const nativeSelectionLog = signal("none");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const rtl = signal(false);
   const standalonePage = signal(1);
   let tableRef: DataTableRef | undefined;

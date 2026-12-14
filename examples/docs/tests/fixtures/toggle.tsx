@@ -8,7 +8,7 @@ import { Toggle } from "nsh-neobrutalism/toggle";
 function ToggleFixture() {
   const uncontrolledState = signal(false);
   const controlledPressed = signal(true);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

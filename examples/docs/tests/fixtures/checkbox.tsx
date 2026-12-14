@@ -10,7 +10,7 @@ function CheckboxFixture() {
   const controlled = signal(false);
   const indeterminate = signal(true);
   const customChecked = signal(true);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

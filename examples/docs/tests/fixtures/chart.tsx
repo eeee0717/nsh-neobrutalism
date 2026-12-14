@@ -69,7 +69,7 @@ const LABELLESS_CONFIG: ChartConfig = {
 };
 
 function ChartFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const hoveredIndex = signal<number | null>(null);
   const isRtl = signal(false);
 

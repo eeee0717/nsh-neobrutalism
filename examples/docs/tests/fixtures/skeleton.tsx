@@ -4,7 +4,7 @@ import { Skeleton } from "nsh-neobrutalism/skeleton";
 import { applyPalette } from "nsh-neobrutalism/theme";
 
 function SkeletonFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

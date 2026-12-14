@@ -15,7 +15,7 @@ function ResizableFixture() {
   const vertSizes = signal<number[]>([]);
   const lockedSizes = signal<number[]>([]);
   const showInspector = signal(true);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <View class="flex-1 bg-secondary p-6 gap-5">

@@ -57,7 +57,7 @@ import {
   CardTitle,
 } from "nsh-neobrutalism";
 
-applyPalette(); // defaults to "blue" ("monochromatic")
+applyPalette(); // defaults to "green" ("monochromatic", #00DC82)
 
 function App() {
   const count = signal(0);

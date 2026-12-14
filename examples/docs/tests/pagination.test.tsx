@@ -12,7 +12,7 @@ test("Pagination supports data-driven mode, bounds auto-disabling, ellipses, com
     "Controlled: 1 | Uncontrolled: 5 | Declarative: 2 | Compact: 2 | Href: (none)",
   );
   expect(app.texts()).toContain("Page 2 of 6");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Navigation landmark & current-page selected state
   const controlledA11y = app.accessibility("id:pg-controlled");

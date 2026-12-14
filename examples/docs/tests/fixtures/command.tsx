@@ -56,7 +56,7 @@ function CommandFixture() {
   const cancelCount = signal(0);
   const loading = signal(false);
   const matchedCount = signal(-1);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const dialogOpen = signal(false);
   const dialogSelected = signal("none");
   const dialogCancelCount = signal(0);

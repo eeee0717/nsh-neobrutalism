@@ -111,7 +111,7 @@ test("HoverCard supports controlled open, interactive card actions, Escape & out
   });
   expect(app.texts()).toContain("Controlled: closed");
   expect(app.texts()).toContain("CardClicks: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Open controlled card
   await app.press("id:hover-card-controlled-toggle");

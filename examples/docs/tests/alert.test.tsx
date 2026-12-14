@@ -13,7 +13,7 @@ test("Alert renders variants, optional leading icon, role=alert, host overrides,
   expect(app.texts()).toContain("Terminal Notice");
   expect(app.texts()).toContain("Error");
   expect(app.texts()).toContain("Override Alert");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Accessibility role="alert" on root container and host-prop forwarding
   expect(app.accessibility("id:alert-default")).toMatchObject({ role: "alert" });

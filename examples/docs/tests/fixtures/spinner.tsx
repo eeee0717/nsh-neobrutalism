@@ -8,7 +8,7 @@ import InButton from "../../samples/spinner/in-button";
 import WithBadge from "../../samples/spinner/with-badge";
 
 function SpinnerFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

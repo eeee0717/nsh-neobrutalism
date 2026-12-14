@@ -22,7 +22,7 @@ function CarouselFixture() {
   const rtlIndex = signal(0);
   const rtlFocus = signal("blurred");
   const pairIndex = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

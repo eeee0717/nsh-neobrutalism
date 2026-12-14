@@ -16,7 +16,7 @@ function PopoverFixture() {
   const controlledOpen = signal(false);
   const actionClicks = signal(0);
   const anchorRef = signal<ViewRef | null>(null);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-8">

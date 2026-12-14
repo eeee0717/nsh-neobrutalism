@@ -18,7 +18,7 @@ function CalendarFixture() {
   const rangeStartLog = signal("none");
   const rangeValue = signal<CalendarValue>(null);
   const keyboardValue = signal<CalendarValue>("2026-06-15");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

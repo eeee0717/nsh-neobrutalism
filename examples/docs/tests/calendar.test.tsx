@@ -9,7 +9,7 @@ test("Calendar supports single selection, disabledMatcher, month/year picker tog
   });
 
   expect(app.texts()).toContain("Single: 2026-06-15");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.texts()).toContain("June");
   expect(app.texts()).toContain("2026");
 

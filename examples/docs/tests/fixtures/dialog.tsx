@@ -23,7 +23,7 @@ function DialogFixture() {
   const noCloseOpen = signal(false);
   const lockedOpen = signal(false);
   const lockedCancelCount = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <View class="flex-1 bg-secondary p-6 gap-4">

@@ -29,7 +29,7 @@ test("Skeleton renders pulse placeholders, hides from accessibility by default, 
   expect(app.accessibility("id:skeleton-exposed")).toMatchObject({
     label: "Loading content",
   });
-  expect(app.viewStyle("id:skeleton-exposed")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:skeleton-exposed")?.backgroundColor).toBe("#00dc82ff");
 
   await snap(app, "skeleton", "default");
 

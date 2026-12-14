@@ -10,7 +10,7 @@ test("InputOTP supports numeric typing, Backspace, onChange, onComplete, ref.foc
 
   expect(app.texts()).toContain("Numeric: ");
   expect(app.texts()).toContain("Complete: none");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.enabled("id:otp-numeric")).toBe(true);
   expect(app.enabled("id:otp-disabled")).toBe(false);
 

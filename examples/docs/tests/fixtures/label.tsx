@@ -9,7 +9,7 @@ function LabelFixture() {
   const pressCount = signal(0);
   const focusCount = signal(0);
   const objectFocusCount = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   const customTarget = {
     focus: () => objectFocusCount.update((n) => n + 1),

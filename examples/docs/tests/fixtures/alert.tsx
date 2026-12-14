@@ -10,7 +10,7 @@ import { Button } from "nsh-neobrutalism/button";
 import { applyPalette } from "nsh-neobrutalism/theme";
 
 function AlertFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

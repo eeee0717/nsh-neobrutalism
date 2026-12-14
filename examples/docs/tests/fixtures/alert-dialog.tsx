@@ -25,7 +25,7 @@ function AlertDialogFixture() {
   const smOpen = signal(false);
   const stayOpenCount = signal(0);
   const stayOpen = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <View class="flex-1 bg-secondary p-6 gap-4">

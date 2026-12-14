@@ -23,7 +23,7 @@ test("Carousel supports bounds auto-disabling, pagination selection, unclipped s
   });
 
   expect(app.texts()).toContain("Uncontrolled: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Accessibility region and slide groups
   expect(app.accessibility("id:car-uncontrolled")).toMatchObject({

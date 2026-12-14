@@ -5,7 +5,7 @@ import { Marquee } from "nsh-neobrutalism/marquee";
 import { applyPalette } from "nsh-neobrutalism/theme";
 
 function MarqueeFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const isRtl = signal(false);
   const reverse = signal(false);
   const speed = signal(60);

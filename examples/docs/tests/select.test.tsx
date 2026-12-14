@@ -13,7 +13,7 @@ test("Select renders placeholder/defaultValue, selects items in uncontrolled and
   expect(app.texts()).toContain("Apple");
   expect(app.texts()).toContain("Uncontrolled: none");
   expect(app.texts()).toContain("Controlled: banana");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   expect(app.enabled("label:Favorite fruit")).toBe(true);
   expect(app.enabled("label:Disabled fruit")).toBe(false);

@@ -9,7 +9,7 @@ test("ToggleGroup supports single/multiple modes, controlled/uncontrolled, spaci
   });
 
   expect(app.texts()).toContain("Single: center | Multiple: bold | Vertical: top");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Accessibility roles & initial states
   expect(app.accessibility("id:tgg-single")).toMatchObject({

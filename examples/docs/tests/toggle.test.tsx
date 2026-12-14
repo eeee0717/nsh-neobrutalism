@@ -9,7 +9,7 @@ test("Toggle handles controlled/uncontrolled state, variants, sizes, disabled, k
   });
 
   expect(app.texts()).toContain("Uncontrolled: false | Controlled: true");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.enabled("id:tg-uncontrolled")).toBe(true);
   expect(app.enabled("id:tg-disabled")).toBe(false);
 

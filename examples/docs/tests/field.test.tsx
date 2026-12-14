@@ -13,7 +13,7 @@ test("Field renders 10-part composition, label targetRef focus, error alert & em
   expect(app.texts()).toContain("Preferences");
   expect(app.texts()).toContain("Security alerts");
   expect(app.texts()).toContain("Digest Options");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Empty FieldError renders nothing
   expect(app.shows("id:field-empty-error")).toBe(false);

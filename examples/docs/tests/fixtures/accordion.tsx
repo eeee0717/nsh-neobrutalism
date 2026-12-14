@@ -32,7 +32,7 @@ function AccordionFixture() {
   const controlled = signal<string[]>(["c1"]);
   const controlledChanges = signal(0);
   const rawChangeEvents = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-6">

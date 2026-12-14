@@ -10,7 +10,7 @@ test("ScrollArea renders vertical & horizontal scrollbars, preserves >= 4px shad
 
   expect(app.texts()).toContain("VerticalY: 0");
   expect(app.texts()).toContain("HorizontalX: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Linked vertical, horizontal, and standalone ScrollBar nodes are present with accessible labels
   expect(app.shows("id:sa-vertical-bar")).toBe(true);

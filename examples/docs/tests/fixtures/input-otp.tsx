@@ -20,7 +20,7 @@ function InputOTPFixture() {
   const alphaValue = signal("");
   const groupedValue = signal("");
   const maskedValue = signal("12");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

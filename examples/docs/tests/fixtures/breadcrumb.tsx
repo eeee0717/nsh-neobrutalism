@@ -17,7 +17,7 @@ function BreadcrumbFixture() {
   const lastNav = signal("(none)");
   const pressCount = signal(0);
   const rtl = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

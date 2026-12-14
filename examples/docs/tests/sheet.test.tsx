@@ -15,7 +15,7 @@ test("Sheet opens and closes in uncontrolled and controlled modes, supports show
 
   expect(app.texts()).toContain("Uncontrolled: closed (0)");
   expect(app.texts()).toContain("ControlledOpen: closed");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.shows("id:sheet-default-body")).toBe(false);
   await snap(app, "sheet", "default");
 

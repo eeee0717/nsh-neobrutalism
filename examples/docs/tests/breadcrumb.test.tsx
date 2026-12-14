@@ -9,7 +9,7 @@ test("Breadcrumb supports navigation landmark semantics, link presses, current-p
   });
 
   expect(app.texts()).toContain("Nav: (none) (0)");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Navigation landmark semantics
   expect(app.accessibility("id:bc-default")).toMatchObject({

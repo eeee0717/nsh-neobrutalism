@@ -7,7 +7,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 
 function KbdFixture() {
   const rtl = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-background p-6">

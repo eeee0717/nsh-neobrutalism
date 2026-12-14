@@ -25,8 +25,8 @@ test("Kbd exposes role=keyboardkey, supports default/inverted variants, KbdGroup
   expect(app.viewStyle("id:kbd-default")?.backgroundColor).toBe("#ffffffff");
   // inverted -> bg-foreground (#000000ff)
   expect(app.viewStyle("id:kbd-inverted")?.backgroundColor).toBe("#000000ff");
-  // consumer override -> bg-primary (#5294ffff)
-  expect(app.viewStyle("id:kbd-custom")?.backgroundColor).toBe("#5294ffff");
+  // consumer override -> bg-primary (#00dc82ff)
+  expect(app.viewStyle("id:kbd-custom")?.backgroundColor).toBe("#00dc82ff");
 
   // KbdGroup horizontal LTR ordering
   const ltrFirst = app.layout("id:kbd-group-first");

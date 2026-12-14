@@ -9,7 +9,7 @@ function TextareaFixture() {
   const controlled = signal("");
   const focusCount = signal(0);
   const contentHeight = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

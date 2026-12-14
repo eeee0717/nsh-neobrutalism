@@ -12,7 +12,7 @@ function TooltipFixture() {
   const triggerClicks = signal(0);
   const controlledOpen = signal(false);
   const mergedControlledOpen = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-8">

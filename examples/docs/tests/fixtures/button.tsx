@@ -4,7 +4,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 
 function ButtonFixture() {
   const count = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   const increment = () => count.update((n) => n + 1);
 

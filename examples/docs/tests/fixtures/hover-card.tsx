@@ -10,7 +10,7 @@ function HoverCardFixture() {
   const controlledOpen = signal(false);
   const controlledReason = signal("none");
   const controlledClicks = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-8">

@@ -15,7 +15,7 @@ test("Drawer uses bottom-first defaults (grabber, no close X), supports opt-in s
 
   expect(app.texts()).toContain("Uncontrolled: closed (0)");
   expect(app.texts()).toContain("ControlledOpen: closed");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.shows("id:drawer-default-body")).toBe(false);
   await snap(app, "drawer", "default");
 

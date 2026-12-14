@@ -29,7 +29,7 @@ function ForceMountCounter() {
 function TabsFixture() {
   const controlledValue = signal("overview");
   const changeCount = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const forceMountActive = () => controlledValue() === "analytics";
 
   return (

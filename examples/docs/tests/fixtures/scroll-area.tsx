@@ -21,7 +21,7 @@ function ScrollAreaFixture() {
   const standaloneScrollRef = signal<ScrollRef | undefined>(undefined);
   const verticalOffset = signal(0);
   const horizontalOffset = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <View class="flex-1 bg-secondary p-6 gap-5">

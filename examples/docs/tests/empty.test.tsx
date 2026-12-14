@@ -18,9 +18,9 @@ test("Empty renders dashed container, EmptyMedia variants, readable slots, host 
   expect(app.accessibility("id:empty-icon-variant")?.label).toBe("No projects empty state");
   expect(app.accessibility("id:empty-default-variant")?.label).toBe("Custom empty state");
 
-  expect(app.viewStyle("id:empty-icon-variant")?.backgroundColor).toBe("#dcebfeff");
-  // Consumer class override (`bg-primary`) wins on empty-default-variant (default blue #5294ffff)
-  expect(app.viewStyle("id:empty-default-variant")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:empty-icon-variant")?.backgroundColor).toBe("#defcf0ff");
+  // Consumer class override (`bg-primary`) wins on empty-default-variant (default green #00dc82ff)
+  expect(app.viewStyle("id:empty-default-variant")?.backgroundColor).toBe("#00dc82ff");
 
   expect(app.viewStyle("id:empty-media-icon")?.backgroundColor).toBe("#ffffffff");
   expect(app.viewStyle("id:empty-media-default")?.backgroundColor).toBeUndefined();
@@ -33,6 +33,6 @@ test("Empty renders dashed container, EmptyMedia variants, readable slots, host 
   await app.press("id:empty-palette-rose");
   expect(app.texts()).toContain("Palette: rose");
   expect(app.viewStyle("id:empty-media-icon")?.backgroundColor).toBe("#ffffffff");
-  expect(app.viewStyle("id:empty-icon-variant")?.backgroundColor).not.toBe("#dcebfeff");
+  expect(app.viewStyle("id:empty-icon-variant")?.backgroundColor).not.toBe("#defcf0ff");
   await snap(app, "empty", "palette-rose");
 });

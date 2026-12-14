@@ -21,7 +21,7 @@ function SelectFixture() {
   const overridesValue = signal<string | null>("apple");
   const customTriggerValue = signal<string | null>(null);
   const invalidFlag = signal(true);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-4">

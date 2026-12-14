@@ -13,7 +13,7 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   expect(app.texts()).toContain("Paid");
   expect(app.texts()).toContain("$750.00");
   expect(app.texts()).toContain("A list of your recent invoices.");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Semantic table A11y role & label
   expect(app.accessibility("id:table-basic")).toMatchObject({
@@ -30,12 +30,12 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   });
   expect(app.shows("id:table-empty-header")).toBe(true);
   expect(app.layout("id:table-empty")?.clipped).toBe(false);
-  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-empty-header")?.backgroundColor).toBe("#defcf0ff");
 
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#dcebfeff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#dcebfeff");
-  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#dcebfeff");
-  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#00dc82ff");
 
   // The frame starts at the edge of the scroll area and ends above the caption.
   const basicLayout = app.layout("id:table-basic");
@@ -66,14 +66,14 @@ test("Table renders table A11y semantics, header/body/footer/caption, unclipped 
   // Changing selected row updates row highlight immediately
   await app.press("id:table-select-inv1");
   expect(app.texts()).toContain("Selected: INV-001");
-  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#5294ffff");
-  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-row-INV-001")?.backgroundColor).toBe("#00dc82ff");
+  expect(app.viewStyle("id:table-row-INV-002")?.backgroundColor).toBe("#defcf0ff");
 
   // Live palette switch updates header, footer, and selected row immediately
   await app.press("id:table-palette-emerald");
   expect(app.texts()).toContain("Palette: emerald");
-  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#dcebfeff");
-  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#dcebfeff");
+  expect(app.viewStyle("id:table-basic-header")?.backgroundColor).not.toBe("#defcf0ff");
+  expect(app.viewStyle("id:table-basic-footer")?.backgroundColor).not.toBe("#defcf0ff");
   await snap(app, "table", "palette-emerald");
 });
 

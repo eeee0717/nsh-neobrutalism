@@ -137,6 +137,7 @@ const PALETTE_SWATCHES: Record<
   Record<string, { main: string; bg: string; chart1: string; chart2: string; chart3: string }>
 > = {
   monochromatic: {
+    green: { main: "#00DC82", bg: "hsl(155, 84%, 93%)", chart1: "#00DC82", chart2: "#FF7A05", chart3: "#0099FF" },
     blue: { main: "hsl(217, 100%, 66%)", bg: "hsl(214, 95%, 93%)", chart1: "#5294FF", chart2: "#FF4D50", chart3: "#FACC00" },
     emerald: { main: "hsl(162, 100%, 42%)", bg: "hsl(156, 84%, 90%)", chart1: "#00D696", chart2: "#7A83FF", chart3: "#FACC00" },
     amber: { main: "hsl(45, 100%, 50%)", bg: "hsl(48, 96%, 89%)", chart1: "#FFBF00", chart2: "#0099FF", chart3: "#FF7A05" },
@@ -145,6 +146,7 @@ const PALETTE_SWATCHES: Record<
     violet: { main: "hsl(258, 100%, 76%)", bg: "hsl(259, 94%, 95%)", chart1: "#A985FF", chart2: "#00D696", chart3: "#FACC00" },
   },
   duotone: {
+    green: { main: "#00DC82", bg: "hsl(28, 100%, 80%)", chart1: "#00DC82", chart2: "#FF7A05", chart3: "#0099FF" },
     emerald: { main: "hsl(162, 100%, 42%)", bg: "hsl(236, 100%, 80%)", chart1: "#00D696", chart2: "#7A83FF", chart3: "#FACC00" },
     amber: { main: "hsl(45, 100%, 50%)", bg: "hsl(28, 100%, 80%)", chart1: "#FFBF00", chart2: "#FF7A05", chart3: "#0099FF" },
     orange: { main: "hsl(28, 100%, 51%)", bg: "hsl(204, 100%, 80%)", chart1: "#FF7A05", chart2: "#0099FF", chart3: "#FFBF00" },
@@ -156,7 +158,7 @@ const PALETTE_SWATCHES: Record<
 
 export function ColorPlayground() {
   const [mode, setMode] = useState<PaletteMode>("monochromatic")
-  const [paletteName, setPaletteName] = useState("blue")
+  const [paletteName, setPaletteName] = useState("green")
   const modeMap = PALETTE_SWATCHES[mode]
   const resolvedName = modeMap[paletteName] ? paletteName : Object.keys(modeMap)[0]
   const active = modeMap[resolvedName]
@@ -512,7 +514,7 @@ export function SpacingLayoutPlayground() {
 export function InteractionMotionPlayground() {
   const [paletteIndex, setPaletteIndex] = useState(0)
   const [ringMode, setRingMode] = useState<"offset" | "flush">("offset")
-  const fills = ["hsl(217, 100%, 66%)", "hsl(162, 100%, 42%)", "hsl(45, 100%, 50%)"]
+  const fills = ["#00DC82", "hsl(217, 100%, 66%)", "hsl(45, 100%, 50%)"]
   const activeFill = fills[paletteIndex % fills.length]
 
   return (

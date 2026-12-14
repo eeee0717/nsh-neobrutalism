@@ -8,7 +8,7 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
     height: 1100,
   });
 
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.texts()).toContain("Hovered index: none");
 
   // ChartContainer renders Neobrutalism card styling & ChartLegend renders labels
@@ -17,18 +17,18 @@ test("Chart renders Neobrutalism styling, ChartConfig legend/swatches, mod-5 tok
   expect(app.texts()).toContain("Desktop");
   expect(app.texts()).toContain("Mobile");
 
-  // Default blue palette chart-1 (#5294ffff) and chart-2 (#ff4d50ff)
+  // Default green palette chart-1 (#00dc82ff) and chart-2 (#ff7a05ff)
   expect(app.viewStyle("id:chart-bar-legend-swatch-desktop")?.backgroundColor).toBe(
-    "#5294ffff",
+    "#00dc82ff",
   );
   expect(app.viewStyle("id:chart-bar-legend-swatch-mobile")?.backgroundColor).toBe(
-    "#ff4d50ff",
+    "#ff7a05ff",
   );
 
   // Mod-5 cycling on 6-series config: index 5 ("s6") matches index 0 ("s1")
   const s1Color = app.viewStyle("id:chart-six-legend-swatch-s1")?.backgroundColor;
   const s6Color = app.viewStyle("id:chart-six-legend-swatch-s6")?.backgroundColor;
-  expect(s1Color).toBe("#5294ffff");
+  expect(s1Color).toBe("#00dc82ff");
   expect(s6Color).toBe(s1Color);
 
   // ChartLegendContent nameKey fallback: falls back to series key when config item has no label,

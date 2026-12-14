@@ -19,7 +19,7 @@ function PaginationFixture() {
   const declarativePage = signal(2);
   const compactPage = signal(2);
   const lastHref = signal("(none)");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

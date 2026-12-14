@@ -47,7 +47,7 @@ export type Palette = {
   chart5: string;
 };
 
-/** Minimal custom palette input; omitted chart colors default to the blue palette. */
+/** Minimal custom palette input; omitted chart colors default to the green palette. */
 export type PaletteInput = {
   main: string;
   bg: string;
@@ -95,7 +95,7 @@ export const colorModes: { value: ColorMode; label: string }[] = [
 ];
 
 export const DEFAULT_COLOR_MODE: ColorMode = "monochromatic";
-export const DEFAULT_COLOR_NAME = "blue";
+export const DEFAULT_COLOR_NAME = "green";
 
 type PaletteTuple = readonly [string, string, string, string, string, string, string, string];
 
@@ -151,7 +151,7 @@ const monochromatic: Palette[] = expandPalettes([
   ["amber", "hsl(45, 100%, 50%)", "hsl(48, 96%, 89%)", "#FFBF00", "#0099FF", "#FF7A05", "#00D696", "#7A83FF"],
   ["yellow", "hsl(49, 100%, 49%)", "hsl(54, 92%, 88%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
   ["lime", "hsl(84, 100%, 45%)", "hsl(84, 71%, 89%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
-  ["green", "hsl(152, 96%, 45%)", "hsl(142, 84%, 93%)", "#05E17A", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["green", "#00DC82", "hsl(155, 84%, 93%)", "#00DC82", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
   ["emerald", "hsl(162, 100%, 42%)", "hsl(156, 84%, 90%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
   ["teal", "hsl(173, 100%, 42%)", "hsl(170, 82%, 89%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
   ["cyan", "hsl(190, 100%, 47%)", "hsl(190, 95%, 90%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],
@@ -171,7 +171,7 @@ const duotone: Palette[] = expandPalettes([
   ["amber", "hsl(45, 100%, 50%)", "hsl(28, 100%, 80%)", "#FFBF00", "#FF7A05", "#0099FF", "#00D696", "#7A83FF"],
   ["yellow", "hsl(49, 100%, 49%)", "hsl(236, 100%, 80%)", "#FACC00", "#7A83FF", "#FF4D50", "#00D696", "#0099FF"],
   ["lime", "hsl(84, 100%, 45%)", "hsl(204, 100%, 80%)", "#8AE500", "#0099FF", "#FF4D50", "#FACC00", "#7A83FF"],
-  ["green", "hsl(152, 96%, 45%)", "hsl(28, 100%, 80%)", "#05E17A", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
+  ["green", "#00DC82", "hsl(28, 100%, 80%)", "#00DC82", "#FF7A05", "#0099FF", "#FFBF00", "#7A83FF"],
   ["emerald", "hsl(162, 100%, 42%)", "hsl(236, 100%, 80%)", "#00D696", "#7A83FF", "#FACC00", "#FF4D50", "#0099FF"],
   ["teal", "hsl(173, 100%, 42%)", "hsl(204, 100%, 80%)", "#00D6BD", "#0099FF", "#7A83FF", "#FF4D50", "#FACC00"],
   ["cyan", "hsl(190, 100%, 47%)", "hsl(28, 100%, 80%)", "#00C8F0", "#FF7A05", "#7A83FF", "#FF4D50", "#FACC00"],

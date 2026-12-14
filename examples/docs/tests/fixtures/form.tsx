@@ -118,7 +118,7 @@ function FieldInspectorBadge() {
 
 function FormFixture() {
   const rtl = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const showConditionalField = signal(true);
 
   const validSubmitCount = signal(0);

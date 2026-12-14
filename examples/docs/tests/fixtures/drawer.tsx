@@ -33,7 +33,7 @@ function DrawerFixture() {
   const innerClicks = signal(0);
   const uncontrolledDetentLabel = signal("medium");
   const controlledDetent = signal<SheetDetent>({ fraction: 0.4 });
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const standaloneMounted = signal(false);
   const standaloneCloses = signal(0);
 

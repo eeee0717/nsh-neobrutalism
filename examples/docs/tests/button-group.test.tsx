@@ -10,7 +10,7 @@ test("ButtonGroup supports horizontal/vertical orientations, separators, text sl
 
   expect(app.texts()).toContain("Last: none (0)");
   expect(app.texts()).toContain("Align");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   expect(app.accessibility("id:bg-horizontal")).toMatchObject({
     role: "group",

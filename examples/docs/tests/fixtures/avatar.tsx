@@ -16,7 +16,7 @@ const AVATAR_SVG =
   );
 
 function AvatarFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const svgStatus = signal<AvatarStatus | "none">("none");
   const remoteStatus = signal<AvatarStatus | "none">("none");
   const delayedStatus = signal<AvatarStatus | "none">("none");

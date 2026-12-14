@@ -30,7 +30,7 @@ function ContextMenuFixture() {
   const showFullUrls = signal(false);
   const radioPerson = signal("pedro");
   const uncontrolledRadioLog = signal("compact");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

@@ -14,7 +14,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 
 function EmptyFixture() {
   const created = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-background p-6">

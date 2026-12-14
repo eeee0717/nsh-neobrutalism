@@ -28,7 +28,7 @@ function DropdownMenuFixture() {
   const showPanel = signal(false);
   const radioPosition = signal("bottom");
   const uncontrolledRadioLog = signal("left");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

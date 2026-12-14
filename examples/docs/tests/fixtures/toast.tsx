@@ -53,7 +53,7 @@ function ToastFixture() {
   const actionCount = signal(0);
   const dismissCount = signal(0);
   const expanded = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const customIcons = signal(false);
 
   let pendingResolve: ((value: string) => void) | null = null;

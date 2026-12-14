@@ -46,7 +46,7 @@ test("inline Command filters items, skips disabled, supports loading/empty, keyb
   expect(app.texts()).toContain("Highlighted: new-file");
   await app.keyboard.press("ArrowDown");
   expect(app.texts()).toContain("Highlighted: open-terminal");
-  expect(app.viewStyle("id:cmd-inline >> role:option[Open Terminal]")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:cmd-inline >> role:option[Open Terminal]")?.backgroundColor).toBe("#00dc82ff");
   await app.keyboard.press("ArrowDown");
   expect(app.texts()).toContain("Highlighted: theme-blue");
 

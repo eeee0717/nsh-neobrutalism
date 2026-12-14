@@ -17,7 +17,7 @@ test("Popover toggles on trigger press, renders unclipped header/title/descripti
   });
   expect(app.texts()).toContain("Uncontrolled: closed");
   expect(app.texts()).toContain("Actions: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Open via trigger press
   await app.press("id:popover-trigger");

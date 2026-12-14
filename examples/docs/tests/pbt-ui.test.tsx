@@ -248,7 +248,7 @@ test("BUG-18 (Stateful): live createToastManager randomized lifecycle enforces n
   }
 });
 
-test("BUG-02 & BUG-29 (30-palette sweep): applyPalette() updates primary/background tokens across all 30 palettes and resets to blue", () => {
+test("BUG-02 & BUG-29 (30-palette sweep): applyPalette() updates primary/background tokens across all 30 palettes and resets to green", () => {
   try {
     for (const mode of ["monochromatic", "duotone"] as const) {
       for (const p of colors[mode]) {

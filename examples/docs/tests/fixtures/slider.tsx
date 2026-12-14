@@ -7,7 +7,7 @@ function SliderFixture() {
   const controlled = signal<SliderValue>(25);
   const rangeVal = signal<SliderValue>([20, 75]);
   const lastEnd = signal<string>("none");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

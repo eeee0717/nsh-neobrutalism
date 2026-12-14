@@ -9,7 +9,7 @@ test("InputGroup supports inline/block addons, addon-press focus forwarding, typ
   });
 
   expect(app.texts()).toContain("Search:  | Focus: 0 | Submitted: none");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.enabled("id:ig-search-input")).toBe(true);
   expect(app.enabled("id:ig-disabled-input")).toBe(false);
   expect(app.enabled("id:ig-disabled-btn")).toBe(false);

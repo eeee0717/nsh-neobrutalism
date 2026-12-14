@@ -33,7 +33,7 @@ function SheetFixture() {
   const bgClicks = signal(0);
   const innerClicks = signal(0);
   const detentLabel = signal("medium");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const standaloneMounted = signal(false);
   const standaloneCloses = signal(0);
 

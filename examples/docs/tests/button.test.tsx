@@ -9,7 +9,7 @@ test("Button renders variants/sizes, handles press & disabled, keyboard focus, a
   });
 
   expect(app.texts()).toContain("Count: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
   expect(app.enabled("id:btn-default")).toBe(true);
   expect(app.enabled("id:btn-disabled")).toBe(false);
 

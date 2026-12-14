@@ -18,28 +18,28 @@
   /* Any Google font works here. --font-dm-sans is set by next/font on <html>. */
   --base-font-family: var(--font-dm-sans), sans-serif;
 
-  --background: hsl(214, 95%, 93%);
+  --background: hsl(155, 84%, 93%);
   --secondary-background: oklch(100% 0 0);
   --foreground: oklch(0% 0 0);
   --main-foreground: oklch(0% 0 0);
 
-  --main: hsl(217, 100%, 66%);
+  --main: #00dc82;
   --border: oklch(0% 0 0);
   --ring: oklch(0% 0 0);
   --overlay: oklch(0% 0 0 / 0.8);
 
   --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
 
-  --chart-1: #5294ff;
-  --chart-2: #ff4d50;
-  --chart-3: #facc00;
-  --chart-4: #05e17a;
+  --chart-1: #00dc82;
+  --chart-2: #ff7a05;
+  --chart-3: #0099ff;
+  --chart-4: #ffbf00;
   --chart-5: #7a83ff;
   --chart-active-dot: #000;
 }
 
 .dark {
-  --background: hsl(214, 27%, 18%);
+  --background: hsl(155, 24%, 18%);
   --secondary-background: #212121;
   --foreground: #e6e6e6;
   --main-foreground: #000000;

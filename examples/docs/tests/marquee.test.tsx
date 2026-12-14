@@ -73,12 +73,12 @@ test("Marquee renders items, gives children precedence over items, hides cloned 
 
   // 4. Default styling & live palette switching
   expect(app.viewStyle("id:marquee-items")?.backgroundColor).toBe("#ffffffff");
-  expect(app.viewStyle("id:marquee-rtl")?.backgroundColor).toBe("#5294ffff");
+  expect(app.viewStyle("id:marquee-rtl")?.backgroundColor).toBe("#00dc82ff");
   await snap(app, "marquee", "default");
 
   await app.press("id:marquee-outside-target");
   expect(app.texts()).toContain("Palette: emerald");
-  expect(app.viewStyle("id:marquee-rtl")?.backgroundColor).not.toBe("#5294ffff");
+  expect(app.viewStyle("id:marquee-rtl")?.backgroundColor).not.toBe("#00dc82ff");
 
   await snap(app, "marquee", "palette-emerald");
 

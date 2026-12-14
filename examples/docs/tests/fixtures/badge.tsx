@@ -8,7 +8,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 function BadgeFixture() {
   const pressCount = signal(0);
   const openedHref = signal("none");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

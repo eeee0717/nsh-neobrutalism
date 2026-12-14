@@ -12,7 +12,7 @@ test("Item renders variants, size context propagation, slots, separator, and liv
   expect(app.texts()).toContain("Outline Variant");
   expect(app.texts()).toContain("Muted Variant");
   expect(app.texts()).toContain("Pressed: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // ItemGroup semantic list role
   expect(app.accessibility("id:item-group-variants")).toMatchObject({
@@ -20,12 +20,12 @@ test("Item renders variants, size context propagation, slots, separator, and liv
     label: "Project items",
   });
 
-  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBe("#dcebfeff");
+  expect(app.viewStyle("id:item-variant-default")?.backgroundColor).toBe("#defcf0ff");
   expect(app.viewStyle("id:item-variant-outline")?.backgroundColor).toBe("#ffffffff");
-  // Blue background is hsl(217, 100%, 94%) -> #e0ecffff
-  const mutedBgBlue = app.viewStyle("id:item-variant-muted")?.backgroundColor;
-  expect(mutedBgBlue).toBeDefined();
-  expect(mutedBgBlue).not.toBe("#ffffffff");
+  // Green background is hsl(155, 84%, 93%) -> #defcf0ff
+  const mutedBgDefault = app.viewStyle("id:item-variant-muted")?.backgroundColor;
+  expect(mutedBgDefault).toBeDefined();
+  expect(mutedBgDefault).not.toBe("#ffffffff");
 
   expect(app.viewStyle("id:item-media-icon")?.backgroundColor).toBeUndefined();
   expect(app.viewStyle("id:item-media-default")?.backgroundColor).toBeUndefined();
@@ -65,7 +65,7 @@ test("Item renders variants, size context propagation, slots, separator, and liv
   await app.press("id:item-palette-emerald");
   expect(app.texts()).toContain("Palette: emerald");
   expect(app.viewStyle("id:item-media-icon")?.backgroundColor).toBeUndefined();
-  expect(app.viewStyle("id:item-variant-muted")?.backgroundColor).not.toBe(mutedBgBlue);
+  expect(app.viewStyle("id:item-variant-muted")?.backgroundColor).not.toBe(mutedBgDefault);
   await snap(app, "item", "palette-emerald");
 });
 

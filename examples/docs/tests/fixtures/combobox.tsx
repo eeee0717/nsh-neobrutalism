@@ -39,7 +39,7 @@ function ComboboxFixture() {
   const multiConfirm = signal<string[]>([]);
 
   const overrideValue = signal<string[]>(["solid"]);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-4">

@@ -6,7 +6,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 function SwitchFixture() {
   const uncontrolledState = signal("false");
   const controlled = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

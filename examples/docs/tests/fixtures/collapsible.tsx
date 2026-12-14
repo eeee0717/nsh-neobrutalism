@@ -30,7 +30,7 @@ function RetainedCounter() {
 function CollapsibleFixture() {
   const controlledOpen = signal(true);
   const openChanges = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary" contentClass="p-6">

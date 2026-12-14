@@ -17,7 +17,7 @@ function ToggleGroupFixture() {
   const multiVal = signal<string[]>(["bold"]);
   const vertVal = signal("top");
   const rtl = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">

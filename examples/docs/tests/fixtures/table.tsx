@@ -19,7 +19,7 @@ const INVOICES = [
 ];
 
 function TableFixture() {
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const selectedInvoice = signal("INV-002");
 
   return (

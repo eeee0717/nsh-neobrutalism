@@ -32,7 +32,7 @@ function FieldFixture() {
   const compactOptIn = signal(false);
   const rtl = signal(false);
   const emailFocusCount = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   const emailErrors = () => {
     if (!submittedInvalid()) {

@@ -13,7 +13,7 @@ test("Combobox renders single/controlled/multiple/disabled/invalid states, clean
   expect(app.texts()).toContain("Multi: ui");
   expect(app.texts()).toContain("1 selected");
   expect(app.texts()).toContain("Tags");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   expect(app.enabled("id:combo-uncontrolled-input")).toBe(true);
   expect(app.enabled("id:combo-disabled-input")).toBe(false);

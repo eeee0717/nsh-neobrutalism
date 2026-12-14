@@ -11,7 +11,7 @@ function ButtonGroupFixture() {
   const lastAction = signal("none");
   const pressCount = signal(0);
   const rtl = signal(false);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   const trigger = (name: string) => {
     lastAction.set(name);

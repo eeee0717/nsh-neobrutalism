@@ -118,7 +118,7 @@ test("cn merges strings, falsy values, conditional maps, and nested arrays in or
   expect(cn()).toBe("");
 });
 
-test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism tokens, and generates Plan A dark tokens", () => {
+test("createNeobrutalismTheme defaults to green, dual-writes NSH & Neobrutalism tokens, and generates Plan A dark tokens", () => {
   const theme = createNeobrutalismTheme();
   const { cssVars } = theme;
 
@@ -157,7 +157,7 @@ test("createNeobrutalismTheme defaults to blue, dual-writes NSH & Neobrutalism t
 
 test("setColorScheme('dark') activates Plan A dark tokens at runtime and restores cleanly", () => {
   try {
-    applyPalette("blue", "monochromatic");
+    applyPalette("green", "monochromatic");
     setColorScheme("dark");
     expect(token("secondary")).toBe("#212121ff");
     expect(token("foreground")).toBe("#e6e6e6ff");
@@ -211,9 +211,9 @@ test("createNeobrutalismTheme fills PaletteInput default charts and normalizes T
   expect(theme.cssVars.light?.destructive).toBe("#D92D20");
 });
 
-test("applyPalette() defaults to blue/monochromatic, covers all 30 palettes, and applyTheme accepts custom input", () => {
+test("applyPalette() defaults to green/monochromatic, covers all 30 palettes, and applyTheme accepts custom input", () => {
   const zeroArg: Palette | undefined = applyPalette();
-  expect(zeroArg?.name).toBe("blue");
+  expect(zeroArg?.name).toBe("green");
   expect(applyPalette("nonexistent-palette")).toBeUndefined();
 
   expect(colors.monochromatic.length).toBe(17);
@@ -515,7 +515,7 @@ test("root barrel matches every runtime export across all 53 component subpaths,
 
   // Explicit theme value sanity checks
   expect(rootBarrel.DEFAULT_COLOR_MODE).toBe("monochromatic");
-  expect(rootBarrel.DEFAULT_COLOR_NAME).toBe("blue");
+  expect(rootBarrel.DEFAULT_COLOR_NAME).toBe("green");
   expect(rootBarrel.defaultPalette).toEqual(defaultPalette);
   expect(rootBarrel.defaultTheme).toEqual(createNeobrutalismTheme());
 

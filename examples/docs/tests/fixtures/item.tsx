@@ -19,7 +19,7 @@ import { applyPalette } from "nsh-neobrutalism/theme";
 function ItemFixture() {
   const pressCount = signal(0);
   const disabledPressCount = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll testID="item-scroll" class="flex-1 bg-background p-4">

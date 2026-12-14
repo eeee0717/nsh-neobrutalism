@@ -73,7 +73,7 @@ function SidebarFixture() {
   const searchValue = signal("");
   const actionClicks = signal(0);
   const groupActionClicks = signal(0);
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
   const mountShortcutShell = signal(true);
 
   return (

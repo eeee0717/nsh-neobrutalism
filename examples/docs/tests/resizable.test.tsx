@@ -10,7 +10,7 @@ test("Resizable supports horizontal/vertical drag resizing, min/max clamping, fi
 
   expect(app.texts()).toContain("PanelA: 180");
   expect(app.texts()).toContain("LockedSizes: 0");
-  expect(app.texts()).toContain("Palette: blue");
+  expect(app.texts()).toContain("Palette: green");
 
   // Initial panel dimensions match configured sizes
   const initialA = app.layout("id:res-horiz-a");

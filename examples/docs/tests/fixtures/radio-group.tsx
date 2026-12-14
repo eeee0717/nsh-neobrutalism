@@ -7,7 +7,7 @@ function RadioGroupFixture() {
   const uncontrolledValue = signal("comfortable");
   const controlledValue = signal("email");
   const horizontalValue = signal("left");
-  const paletteLabel = signal("blue");
+  const paletteLabel = signal("green");
 
   return (
     <Scroll class="flex-1 bg-secondary p-6">
